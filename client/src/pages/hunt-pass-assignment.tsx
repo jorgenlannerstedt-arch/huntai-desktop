@@ -582,6 +582,75 @@ export default function HuntPassAssignment() {
     }
   }, [invitation?.id, invitation?.recipients]);
 
+  // Save updated pass assignments to database
+  const saveUpdatedPassAssignments = async () => {
+    if (!invitation?.id) return;
+    
+    const passAssignments: {[hunterId: string]: {[dayIndex: number]: string[]}} = {};
+    
+    // Filter passes that belong to sessions with selected areas
+    const validPasses = passFields.filter(pass => {
+      const dayIndex = pass.dayIndex || 0;
+      const sessionIndex = pass.sessionIndex || 0;
+      const sessionHasArea = huntingDayAreas[dayIndex]?.[sessionIndex] && 
+        huntingDayAreas[dayIndex][sessionIndex].length > 0;
+      return sessionHasArea;
+    });
+    
+    // Separate assigned and unassigned passes
+    const assignedPasses = validPasses.filter(pass => pass.hunterId && pass.hunterId.trim() && pass.hunterId !== 'unassigned');
+    const unassignedPasses = validPasses.filter(pass => !pass.hunterId || !pass.hunterId.trim() || pass.hunterId === 'unassigned');
+    
+    // Save assigned passes
+    assignedPasses.forEach(pass => {
+      if (!passAssignments[pass.hunterId!]) {
+        passAssignments[pass.hunterId!] = {};
+      }
+      if (!passAssignments[pass.hunterId!][pass.dayIndex]) {
+        passAssignments[pass.hunterId!][pass.dayIndex] = [];
+      }
+      
+      const sessionIndex = pass.sessionIndex || 0;
+      passAssignments[pass.hunterId!][pass.dayIndex][sessionIndex] = pass.passName;
+    });
+    
+    // Save unassigned passes
+    if (unassignedPasses.length > 0) {
+      passAssignments['unassigned'] = {};
+      unassignedPasses.forEach(pass => {
+        if (!passAssignments['unassigned'][pass.dayIndex]) {
+          passAssignments['unassigned'][pass.dayIndex] = [];
+        }
+        const sessionIndex = pass.sessionIndex || 0;
+        passAssignments['unassigned'][pass.dayIndex][sessionIndex] = pass.passName;
+      });
+    }
+
+    // Ensure nested array structure is correct
+    Object.values(passAssignments).forEach(hunterAssignments => {
+      Object.values(hunterAssignments).forEach(dayAssignments => {
+        if (Array.isArray(dayAssignments)) {
+          for (let i = 0; i < dayAssignments.length; i++) {
+            if (dayAssignments[i] === undefined) {
+              dayAssignments[i] = '';
+            }
+          }
+        }
+      });
+    });
+
+    await apiRequest(`/api/hunt-invitations/${invitation.id}/pass-assignments`, 'POST', passAssignments);
+    
+    // Clean up old unassigned passes if none remain
+    if (unassignedPasses.length === 0 && invitation?.additionalNotes?.includes('UNASSIGNED_PASSES')) {
+      const cleanedNotes = invitation.additionalNotes.replace(/<!-- UNASSIGNED_PASSES:.*?-->/gs, '').trim();
+      await apiRequest(`/api/hunt-invitations/${invitation.id}`, 'PATCH', {
+        additionalNotes: cleanedNotes
+      });
+      console.log('🧹 Cleaned phantom markers from additionalNotes');
+    }
+  };
+
   // Auto-save functionality
   useEffect(() => {
     const autoSaveState = async () => {
@@ -1603,7 +1672,7 @@ export default function HuntPassAssignment() {
                                       <Button
                                         variant="ghost"
                                         size="sm"
-                                        onClick={(e) => {
+                                        onClick={async (e) => {
                                           e.stopPropagation();
                                           // Clear the selected area AND remove all passes/hunters for this session
                                           setHuntingDayAreas(prev => ({
@@ -1618,6 +1687,13 @@ export default function HuntPassAssignment() {
                                           setPassFields(prev => prev.filter(field => 
                                             !(field.dayIndex === dayIndex && (field.sessionIndex || 0) === 0)
                                           ));
+                                          
+                                          // Also save updated pass assignments to database to clean phantom markers
+                                          try {
+                                            await saveUpdatedPassAssignments();
+                                          } catch (error) {
+                                            console.warn('Failed to clean phantom markers:', error);
+                                          }
                                           
                                           console.log('🗑️ Cleared Såt 1 area and removed all hunters/passes for day', dayIndex, 'session 0');
                                         }}
@@ -1783,7 +1859,7 @@ export default function HuntPassAssignment() {
                                               <Button
                                                 variant="ghost"
                                                 size="sm"
-                                                onClick={(e) => {
+                                                onClick={async (e) => {
                                                   e.stopPropagation();
                                                   // Clear the selected area AND remove all passes/hunters for this session
                                                   setHuntingDayAreas(prev => ({
@@ -1798,6 +1874,13 @@ export default function HuntPassAssignment() {
                                                   setPassFields(prev => prev.filter(field => 
                                                     !(field.dayIndex === dayIndex && (field.sessionIndex || 0) === sessionIndex)
                                                   ));
+                                                  
+                                                  // Also save updated pass assignments to database to clean phantom markers
+                                                  try {
+                                                    await saveUpdatedPassAssignments();
+                                                  } catch (error) {
+                                                    console.warn('Failed to clean phantom markers:', error);
+                                                  }
                                                   
                                                   console.log(`🗑️ Cleared Såt ${sessionNumber} area and removed all hunters/passes for day`, dayIndex, `session ${sessionIndex}`);
                                                 }}
