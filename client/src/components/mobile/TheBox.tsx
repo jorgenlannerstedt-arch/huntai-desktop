@@ -124,13 +124,6 @@ export default function TheBox({
 
         {/* Content */}
         <div className="px-4 pb-4">
-          {/* Show non-hunting day message */}
-          {currentDayStatus === 'inactive' && (
-            <div className="bg-orange-100 text-orange-800 p-3 rounded-lg mb-3">
-              <div className="font-semibold text-sm">Ej jaktdag</div>
-              <div className="text-xs">Ingen jakt planerad för denna dag. Vila och förbered dig för nästa jaktdag.</div>
-            </div>
-          )}
           
           {/* Hunt started - Show mode selection after blink completes */}
           {huntMode === 'started' && hasConfirmedArrival && showModeSelection && currentDayStatus === 'active' && (
@@ -243,8 +236,8 @@ export default function TheBox({
             </div>
           )}
 
-          {/* Navigation button or farewell message */}
-          {!isNavigatingToPass && (
+          {/* Navigation button or farewell message - only show on active hunting days */}
+          {!isNavigatingToPass && currentDayStatus === 'active' && (
             <>
               {isFinalDayComplete ? (
                 <div className="bg-white/10 backdrop-blur-sm p-4 rounded-lg">
