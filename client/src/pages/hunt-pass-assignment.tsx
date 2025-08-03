@@ -2080,7 +2080,18 @@ export default function HuntPassAssignment() {
                                           console.log(`🔵 BEFORE: daySessionCounts state:`, daySessionCounts);
                                           const currentCount = daySessionCounts[dayIndex] || 1;
                                           const newCount = currentCount + 1;
-                                          console.log(`🔵 Adding session: Day ${dayIndex}, CurrentCount: ${currentCount}, NewCount: ${newCount}`);
+                                          const newSessionIndex = newCount - 1; // 0-based index for the new session
+                                          console.log(`🔵 Adding session: Day ${dayIndex}, CurrentCount: ${currentCount}, NewCount: ${newCount}, NewSessionIndex: ${newSessionIndex}`);
+                                          
+                                          // Clear any existing area data for the new session to prevent preselection
+                                          setHuntingDayAreas(prev => ({
+                                            ...prev,
+                                            [dayIndex]: {
+                                              ...prev[dayIndex],
+                                              [newSessionIndex]: '' // Ensure new session starts with no area selected
+                                            }
+                                          }));
+                                          
                                           setDaySessionCounts(prev => {
                                             const updated = {
                                               ...prev,
