@@ -39,20 +39,20 @@ export default function TestFoxLoader() {
             <h2 className="text-xl font-semibold mb-4">Different Sizes</h2>
             <div className="flex items-center gap-8">
               <div className="text-center">
-                <FoxLoader size={40} message="Small (40px)" />
-                <div className="text-xs text-red-500 mt-1">DEBUG: Text should be above</div>
+                <FoxLoader size={40} message="Laddar..." />
+                <div className="text-xs text-red-500 mt-1">Small (40px)</div>
               </div>
               <div className="text-center">
-                <FoxLoader size={60} message="Medium (60px)" />
-                <div className="text-xs text-red-500 mt-1">DEBUG: Text should be above</div>
+                <FoxLoader size={60} message="Laddar..." />
+                <div className="text-xs text-red-500 mt-1">Medium (60px)</div>
               </div>
               <div className="text-center">
-                <FoxLoader size={80} message="Large (80px)" />
-                <div className="text-xs text-red-500 mt-1">DEBUG: Text should be above</div>
+                <FoxLoader size={80} message="Laddar..." />
+                <div className="text-xs text-red-500 mt-1">Large (80px)</div>
               </div>
               <div className="text-center">
-                <FoxLoader size={100} message="Extra Large (100px)" />
-                <div className="text-xs text-red-500 mt-1">DEBUG: Text should be above</div>
+                <FoxLoader size={100} message="Laddar..." />
+                <div className="text-xs text-red-500 mt-1">Extra Large (100px)</div>
               </div>
             </div>
           </div>
