@@ -4703,7 +4703,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     try {
       const userId = req.user.claims.sub;
       const invitationId = parseInt(req.params.id);
-      const { passFields, huntingDayAreas, daySessionCounts, hasAttemptedPassCreation } = req.body;
+      const { passFields, huntingDayAreas, daySessionCounts, hasAttemptedPassCreation, huntingDayStatus } = req.body;
 
       const state = await storage.saveHuntInvitationState({
         invitationId,
@@ -4712,6 +4712,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         passFields,
         huntingDayAreas,
         daySessionCounts,
+        huntingDayStatus,
         hasAttemptedPassCreation,
       });
 
@@ -4741,6 +4742,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           passFields: state.passFields,
           huntingDayAreas: state.huntingDayAreas,
           daySessionCounts: state.daySessionCounts,
+          huntingDayStatus: state.huntingDayStatus,
           hasAttemptedPassCreation: state.hasAttemptedPassCreation,
         }
       });
