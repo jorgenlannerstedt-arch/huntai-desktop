@@ -2488,6 +2488,47 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           </div>
         </div>
       )}
+
+      {/* Dev Buttons for Pre-Navigation States - Only visible when not navigating */}
+      {!isNavigatingToPass && (
+        <div className="absolute bottom-4 left-4 right-4 z-20">
+          <div className="bg-black/50 backdrop-blur-sm rounded-lg p-2">
+            <div className="text-xs text-white mb-2 text-center">Dev: Hunt States</div>
+            <div className="flex space-x-2">
+              <button
+                onClick={() => setHuntMode('briefing')}
+                className={`flex-1 py-2 px-3 text-xs rounded ${
+                  huntMode === 'briefing' 
+                    ? 'bg-yellow-600 text-white' 
+                    : 'bg-gray-600 text-gray-200'
+                }`}
+              >
+                Briefing
+              </button>
+              <button
+                onClick={() => setHuntMode('waiting')}
+                className={`flex-1 py-2 px-3 text-xs rounded ${
+                  huntMode === 'waiting' 
+                    ? 'bg-blue-600 text-white' 
+                    : 'bg-gray-600 text-gray-200'
+                }`}
+              >
+                Waiting
+              </button>
+              <button
+                onClick={() => setHuntMode('started')}
+                className={`flex-1 py-2 px-3 text-xs rounded ${
+                  huntMode === 'started' 
+                    ? 'bg-green-600 text-white' 
+                    : 'bg-gray-600 text-gray-200'
+                }`}
+              >
+                Started
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
