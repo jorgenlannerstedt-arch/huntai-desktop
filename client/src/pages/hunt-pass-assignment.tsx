@@ -439,6 +439,7 @@ export default function HuntPassAssignment() {
           setDaySessionCounts(response.state.daySessionCounts || {});
           setHasAttemptedPassCreation(response.state.hasAttemptedPassCreation || {});
           setHuntingDayStatus(response.state.huntingDayStatus || {});
+          console.log('📂 Loaded huntingDayStatus from saved state:', response.state.huntingDayStatus);
           
           // Load passFields from state if they exist and no DB assignments were loaded
           if (response.state.passFields && response.state.passFields.length > 0) {
@@ -1702,11 +1703,16 @@ export default function HuntPassAssignment() {
                                   <Button
                                     variant="outline"
                                     size="sm"
-                                    onClick={() => {
-                                      setHuntingDayStatus(prev => ({
-                                        ...prev,
-                                        [dayIndex]: 'inactive'
-                                      }));
+                                    onClick={async () => {
+                                      console.log('🚫 Setting day', dayIndex, 'as inactive (Ej jaktdag)');
+                                      setHuntingDayStatus(prev => {
+                                        const newStatus = {
+                                          ...prev,
+                                          [dayIndex]: 'inactive'
+                                        };
+                                        console.log('🚫 Updated huntingDayStatus:', newStatus);
+                                        return newStatus;
+                                      });
                                       // Clear selected areas when marking as inactive
                                       setHuntingDayAreas(prev => ({
                                         ...prev,
@@ -1716,6 +1722,31 @@ export default function HuntPassAssignment() {
                                         ...prev,
                                         [dayIndex]: 0
                                       }));
+                                      
+                                      // Save state immediately after changes
+                                      try {
+                                        if (invitation?.id) {
+                                          await apiRequest(`/api/hunt-invitations/${invitation.id}/save-state`, 'POST', {
+                                            passFields,
+                                            huntingDayAreas: {
+                                              ...huntingDayAreas,
+                                              [dayIndex]: {}
+                                            },
+                                            daySessionCounts: {
+                                              ...daySessionCounts,
+                                              [dayIndex]: 0
+                                            },
+                                            hasAttemptedPassCreation,
+                                            huntingDayStatus: {
+                                              ...huntingDayStatus,
+                                              [dayIndex]: 'inactive'
+                                            }
+                                          });
+                                          console.log('💾 Successfully saved Ej jaktdag state for day', dayIndex);
+                                        }
+                                      } catch (error) {
+                                        console.error('❌ Failed to save Ej jaktdag state:', error);
+                                      }
                                     }}
                                     className="text-xs h-8 px-3 flex-shrink-0"
                                   >
