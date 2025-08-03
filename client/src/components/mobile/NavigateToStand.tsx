@@ -1913,62 +1913,64 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
 
-        {/* DEV Buttons - Context Sensitive */}
-        <div className="flex gap-2">
-          {!activeMode ? (
-            <>
-              <button
-                onClick={handleDevNearPass}
-                className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Near Pass
-              </button>
-              <button
-                onClick={handleDevActiveHunt}
-                className="bg-orange-600 hover:bg-orange-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Active Hunt
-              </button>
-            </>
-          ) : (
-            <>
-              <button
-                onClick={simulateShotFromOther}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Shot Other
-              </button>
-              <button
-                onClick={simulateShotFromSelf}
-                className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Shot Self
-              </button>
-              <button
-                onClick={() => {
-                  // Calculate hunt duration if hunt was started
-                  let duration = 0;
-                  if (huntStartTime) {
-                    duration = Math.floor((Date.now() - huntStartTime.getTime()) / (1000 * 60));
-                  }
-                  
-                  setHuntDurationMinutes(duration);
-                  setHuntTerminated(true);
-                  console.log('DEV: Hunt terminated by jaktledare, duration:', duration, 'minutes');
-                }}
-                className="bg-gray-600 hover:bg-gray-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Terminate
-              </button>
+        {/* DEV Buttons - Only show during navigation mode */}
+        {isNavigatingToPass && (
+          <div className="flex gap-2">
+            {!activeMode ? (
+              <>
+                <button
+                  onClick={handleDevNearPass}
+                  className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded text-sm font-bold"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  [DEV] Near Pass
+                </button>
+                <button
+                  onClick={handleDevActiveHunt}
+                  className="bg-orange-600 hover:bg-orange-700 text-white px-3 py-2 rounded text-sm font-bold"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  [DEV] Active Hunt
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  onClick={simulateShotFromOther}
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded text-sm font-bold"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  [DEV] Shot Other
+                </button>
+                <button
+                  onClick={simulateShotFromSelf}
+                  className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded text-sm font-bold"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  [DEV] Shot Self
+                </button>
+                <button
+                  onClick={() => {
+                    // Calculate hunt duration if hunt was started
+                    let duration = 0;
+                    if (huntStartTime) {
+                      duration = Math.floor((Date.now() - huntStartTime.getTime()) / (1000 * 60));
+                    }
+                    
+                    setHuntDurationMinutes(duration);
+                    setHuntTerminated(true);
+                    console.log('DEV: Hunt terminated by jaktledare, duration:', duration, 'minutes');
+                  }}
+                  className="bg-gray-600 hover:bg-gray-700 text-white px-3 py-2 rounded text-sm font-bold"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  [DEV] Terminate
+                </button>
 
-            </>
-          )}
-        </div>
+              </>
+            )}
+          </div>
+        )}
 
         <button
           onClick={() => setMenuOpen(!menuOpen)}
@@ -2489,10 +2491,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* Dev Buttons for Pre-Navigation States - Only visible when not navigating */}
+      {/* Dev Buttons for Pre-Navigation States - Over nav bar area */}
       {!isNavigatingToPass && (
-        <div className="absolute bottom-4 left-4 right-4 z-20">
-          <div className="bg-black/50 backdrop-blur-sm rounded-lg p-2">
+        <div className="absolute top-4 left-4 right-4 z-30">
+          <div className="bg-black/70 backdrop-blur-sm rounded-lg p-2">
             <div className="text-xs text-white mb-2 text-center">Dev: Hunt States</div>
             <div className="flex space-x-2">
               <button
