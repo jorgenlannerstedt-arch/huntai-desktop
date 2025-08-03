@@ -193,6 +193,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Hunt termination listener - checks localStorage for hunt leader termination notifications
   useEffect(() => {
     const checkForHuntTermination = () => {
+      // Skip hunt termination checks when in dev mode
+      if (devModeActive) {
+        console.log('🔧 Skipping hunt termination check - dev mode active');
+        return;
+      }
+      
       const hunterName = 'Magnus Svensson';
       const terminationKey = `huntTerminated_${hunterName}`;
       const terminationData = localStorage.getItem(terminationKey);
@@ -248,7 +254,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       window.removeEventListener('storage', handleStorageChange);
       clearInterval(interval);
     };
-  }, [huntTerminated]);
+  }, [huntTerminated, devModeActive]);
 
   // Force re-check for selected pass when component becomes visible (handles navigation back from pass selection)
   useEffect(() => {
@@ -324,6 +330,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Play war horn sound only when the last såt on the last day is terminated
   useEffect(() => {
     try {
+      // Skip war horn when in dev mode
+      if (devModeActive) {
+        console.log('🔧 Skipping war horn check - dev mode active');
+        return;
+      }
+      
       if (huntTerminated && isLastSatOfLastDay()) {
         console.log('🎺 Playing war horn sound - LAST SÅT OF LAST DAY terminated!');
         const audio = new Audio(WarHornSound);
@@ -337,7 +349,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     } catch (error) {
       console.error('Error in war horn effect:', error);
     }
-  }, [huntTerminated]);
+  }, [huntTerminated, devModeActive]);
 
   // Check for gathering location when hunt terminates
   useEffect(() => {
@@ -2503,6 +2515,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               // Enable dev mode to prevent useEffect from overriding our state
               setDevModeActive(true);
               
+              // Clear any hunt termination states that might interfere
+              setHuntTerminated(false);
+              localStorage.removeItem('huntTerminated_Magnus Svensson');
+              
               // Cycle through proper hunt sequence:
               // 1. Day 1/2 (Ej jaktdag) -> 2. Genomgång Day 2/2 -> 3. Navigation to pass
               let nextMode: 'briefing' | 'waiting' | 'started';
@@ -2547,6 +2563,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               
               setHuntMode(nextMode);
               console.log(`🔧 Set huntMode to: ${nextMode}, activeMode to: false`);
+              
+              // Force a re-render to ensure state is applied
+              setTimeout(() => {
+                console.log('🔧 FORCE UPDATE - Current hunt after timeout:', {
+                  passName: currentHunt.passName,
+                  currentDay: currentHunt.currentDay,
+                  totalDays: currentHunt.totalDays
+                });
+              }, 100);
             }}
             className="bg-red-600 hover:bg-red-700 text-white py-3 px-6 rounded-lg font-bold text-base shadow-xl border-2 border-white"
           >
