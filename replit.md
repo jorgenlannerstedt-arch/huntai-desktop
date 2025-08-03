@@ -8,6 +8,7 @@ Huntbase is a full-stack hunting management application for hunting property man
 - **Data Integrity Enhanced**: Comprehensive duplicate name validation for all hunting stands and service markers with automatic conflict resolution for GPX imports
 - **State Management Improved**: Robust temporary state system that preserves user work across page reloads until formal database saving
 - **UI Enhancement Added**: Collapsible Såt sections with chevron controls for managing long pass lists, improving usability when dealing with multiple sessions and many pass assignments
+- **"Ej jaktdag" Fix Completed (August 2025)**: Resolved critical state persistence issue where "non-hunting day" button states weren't saving. Fixed complete data flow from frontend button clicks through backend API routes to database storage and state restoration on page reload.
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
