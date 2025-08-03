@@ -41,6 +41,7 @@ import NavigateToStandTest from "@/components/mobile/NavigateToStandTest";
 import AdvancedDogTest from "@/pages/advanced-dog-test";
 import DemoActiveHunt from "@/pages/demo-active-hunt";
 import TestFoxLoader from "@/pages/test-fox-loader";
+import { FoxLoader } from "@/components/ui/fox-loader";
 
 // Mobile menu sub-pages
 import NewPassForm from "@/pages/mobile/NewPassForm";
@@ -96,10 +97,7 @@ function AuthenticatedRouter() {
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Laddar...</p>
-        </div>
+        <FoxLoader size={60} />
       </div>
     );
   }

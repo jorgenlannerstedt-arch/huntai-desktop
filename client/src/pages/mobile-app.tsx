@@ -23,6 +23,7 @@ import {
   cacheEssentialData
 } from '@/services/mobile-auth';
 import { apiRequest } from '@/lib/queryClient';
+import { FoxLoader } from '@/components/ui/fox-loader';
 
 export default function MobileApp() {
   const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
@@ -294,10 +295,7 @@ export default function MobileApp() {
   if (currentScreen === 'loading') {
     return (
       <div className="h-screen w-full bg-white flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Laddar...</p>
-        </div>
+        <FoxLoader size={60} />
       </div>
     );
   }

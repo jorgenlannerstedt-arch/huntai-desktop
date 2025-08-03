@@ -11,6 +11,7 @@ import { Plus, MapPin, Activity, Battery, Clock, Smartphone } from 'lucide-react
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
+import { FoxLoader } from '@/components/ui/fox-loader';
 
 const DOG_BREEDS = [
   "Labrador Retriever", "Golden Retriever", "Tyskt sittande fågelhund", "Breton", 
@@ -88,10 +89,7 @@ export default function DogTrackersPage() {
     return (
       <div className="container mx-auto p-6">
         <div className="flex items-center justify-center h-96">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Laddar hundsändare...</p>
-          </div>
+          <FoxLoader size={60} message="Laddar hundsändare..." />
         </div>
       </div>
     );

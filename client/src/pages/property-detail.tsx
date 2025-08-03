@@ -21,6 +21,7 @@ import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import QRCodeComponent from "@/components/qr-code";
+import { FoxLoader } from "@/components/ui/fox-loader";
 
 
 interface PropertyDetailData {
@@ -596,10 +597,7 @@ export default function PropertyDetailPage() {
       <>
         <Navigation />
         <div className="h-screen flex items-center justify-center">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Laddar jaktmarksinformation...</p>
-          </div>
+          <FoxLoader size={60} message="Laddar jaktmarksinformation..." />
         </div>
       </>
     );

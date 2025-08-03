@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Check, X } from "lucide-react";
 import { COUNTRIES } from "@shared/schema";
 import BackButton from "@/components/back-button";
+import { FoxLoader } from "@/components/ui/fox-loader";
 
 
 export default function Settings() {
@@ -174,7 +175,7 @@ export default function Settings() {
                   />
                   <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
                     {checkingUsername && (
-                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />
+                      <FoxLoader size={16} />
                     )}
                     {!checkingUsername && usernameAvailable === true && (
                       <Check className="h-4 w-4 text-green-500" />

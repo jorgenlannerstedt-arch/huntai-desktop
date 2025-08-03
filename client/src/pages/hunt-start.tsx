@@ -8,6 +8,7 @@ import { MapPin, Clock, Users, Phone, Car, CheckCircle, ArrowLeft } from 'lucide
 import { useLocation } from 'wouter';
 import MobileHuntingInterface from '@/components/MobileHuntingInterface';
 import { apiRequest } from '@/lib/queryClient';
+import { FoxLoader } from '@/components/ui/fox-loader';
 
 interface ActiveHunt {
   id: number;
@@ -97,10 +98,7 @@ const HuntStart: React.FC = () => {
   if (isEligibilityLoading || !userLocation) {
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#16221a' }}>
-        <div className="text-white text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-          <p>Letar efter aktiva jakter...</p>
-        </div>
+        <FoxLoader size={60} message="Letar efter aktiva jakter..." />
       </div>
     );
   }

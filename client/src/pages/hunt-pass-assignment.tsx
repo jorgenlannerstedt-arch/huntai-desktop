@@ -13,6 +13,7 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain, User, Search, Plus, Trash2, Wind, Calendar } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
+import { FoxLoader } from "@/components/ui/fox-loader";
 
 
 // Fix Leaflet icon issue
@@ -903,10 +904,7 @@ export default function HuntPassAssignment() {
   if (isLoading) {
     return (
       <div className="h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Laddar jaktinbjudan...</p>
-        </div>
+        <FoxLoader size={60} message="Laddar jaktinbjudan..." />
       </div>
     );
   }
