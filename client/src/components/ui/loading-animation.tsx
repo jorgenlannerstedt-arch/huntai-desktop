@@ -12,7 +12,7 @@ export function LoadingAnimation({
   text, 
   className 
 }: LoadingAnimationProps) {
-  const [showFallback, setShowFallback] = useState(false);
+  const [showFallback, setShowFallback] = useState(true); // Start with fallback until video loads
   const [videoAttempted, setVideoAttempted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   
@@ -36,8 +36,14 @@ export function LoadingAnimation({
     return () => clearTimeout(timer);
   }, []);
 
-  const handleVideoError = () => {
-    console.log('Video error occurred, showing fallback spinner');
+  const handleVideoError = (e: any) => {
+    console.log('Video error occurred:', e.target.error);
+    console.log('Video error details:', {
+      code: e.target.error?.code,
+      message: e.target.error?.message,
+      networkState: e.target.networkState,
+      readyState: e.target.readyState
+    });
     setShowFallback(true);
   };
 
@@ -57,17 +63,20 @@ export function LoadingAnimation({
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             onError={handleVideoError}
             onLoadedData={handleVideoLoad}
             onCanPlay={() => {
               console.log('Video can play, hiding fallback');
               setShowFallback(false);
             }}
+            onLoadStart={() => {
+              console.log('Video load started');
+            }}
             style={{ display: showFallback ? 'none' : 'block' }}
           >
-            <source src="/fox-loading.mp4" type="video/mp4" />
             <source src="/fox-loading.webm" type="video/webm" />
+            <source src="/fox-loading.mp4" type="video/mp4" />
           </video>
         )}
         
