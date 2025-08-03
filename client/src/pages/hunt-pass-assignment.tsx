@@ -1598,7 +1598,28 @@ export default function HuntPassAssignment() {
                                     {huntingDayAreas[dayIndex]?.[0] || `Planera såt 1:`}
                                   </span>
                                   {huntingDayAreas[dayIndex]?.[0] ? (
-                                    <MapPin className="h-3 w-3 ml-1 flex-shrink-0" />
+                                    <>
+                                      <MapPin className="h-3 w-3 ml-1 flex-shrink-0" />
+                                      <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          // Clear the selected area for this session
+                                          setHuntingDayAreas(prev => ({
+                                            ...prev,
+                                            [dayIndex]: {
+                                              ...prev[dayIndex],
+                                              [0]: ''
+                                            }
+                                          }));
+                                          console.log('🗑️ Cleared Såt 1 area for day', dayIndex);
+                                        }}
+                                        className="h-4 w-4 p-0 ml-1 hover:bg-red-100 flex-shrink-0"
+                                      >
+                                        <X className="h-3 w-3 text-gray-400 hover:text-red-500" />
+                                      </Button>
+                                    </>
                                   ) : (
                                     <ChevronDown className="h-3 w-3 ml-1 flex-shrink-0" />
                                   )}
@@ -1751,7 +1772,28 @@ export default function HuntPassAssignment() {
                                             {sessionArea || `Planera såt ${sessionNumber}`}
                                           </span>
                                           {sessionArea ? (
-                                            <MapPin className="h-3 w-3 ml-1 flex-shrink-0" />
+                                            <>
+                                              <MapPin className="h-3 w-3 ml-1 flex-shrink-0" />
+                                              <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                onClick={(e) => {
+                                                  e.stopPropagation();
+                                                  // Clear the selected area for this session
+                                                  setHuntingDayAreas(prev => ({
+                                                    ...prev,
+                                                    [dayIndex]: {
+                                                      ...prev[dayIndex],
+                                                      [sessionIndex]: ''
+                                                    }
+                                                  }));
+                                                  console.log(`🗑️ Cleared Såt ${sessionNumber} area for day`, dayIndex);
+                                                }}
+                                                className="h-4 w-4 p-0 ml-1 hover:bg-red-100 flex-shrink-0"
+                                              >
+                                                <X className="h-3 w-3 text-gray-400 hover:text-red-500" />
+                                              </Button>
+                                            </>
                                           ) : (
                                             <ChevronDown className="h-3 w-3 ml-1 flex-shrink-0" />
                                           )}
