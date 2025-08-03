@@ -1554,8 +1554,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           huntName={currentHunt.name}
           passName={currentHunt.passName}
           userName={currentHunt.userName}
-          currentDay={currentHunt.currentDay}
-          totalDays={currentHunt.totalDays}
+          currentDay={huntingDayStatus?.currentDay || currentHunt.currentDay}
+          totalDays={huntingDayStatus?.totalDays || currentHunt.totalDays}
           currentSat={getCurrentPassInDay()}
           totalSats={currentHunt.totalPasses}
           distanceToPass={distanceToPass}
