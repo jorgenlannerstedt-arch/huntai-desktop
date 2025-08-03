@@ -2493,11 +2493,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* Simple Next Phase Dev Button */}
-      {!isNavigatingToPass && (
-        <div className="absolute bottom-24 left-4 z-40">
-          <button
-            onClick={() => {
+      {/* Simple Next Phase Dev Button - Always visible for debugging */}
+      <div className="fixed bottom-24 left-4 z-[9999]">
+        <button
+          onClick={() => {
+            console.log('🔧 DEV BUTTON CLICKED! Starting phase cycle...');
               // Cycle through phases: briefing -> waiting -> started -> briefing
               let nextMode: 'briefing' | 'waiting' | 'started';
               if (huntMode === 'briefing') {
@@ -2523,12 +2523,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setHuntMode(nextMode);
               console.log(`🔧 Set huntMode to: ${nextMode}, activeMode to: false`);
             }}
-            className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-medium text-sm shadow-lg"
+            className="bg-red-600 hover:bg-red-700 text-white py-3 px-6 rounded-lg font-bold text-base shadow-xl border-2 border-white"
           >
-            Next Phase ({huntMode})
+            🔧 CLICK ME ({huntMode})
           </button>
-        </div>
-      )}
+      </div>
     </div>
   );
 }
