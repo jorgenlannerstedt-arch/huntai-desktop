@@ -497,46 +497,9 @@ export default function HuntPassAssignment() {
         }
       });
       
-      // Parse unassigned passes from invitation additionalNotes
-      if (invitation?.additionalNotes) {
-        console.log('🔍 Checking for unassigned passes in additionalNotes:', invitation.additionalNotes);
-        // Find all UNASSIGNED_PASSES comments and use the last one (most recent)
-        const unassignedMatches = Array.from(invitation.additionalNotes.matchAll(/<!-- UNASSIGNED_PASSES: (.*?) -->/g));
-        if (unassignedMatches.length > 0) {
-          const lastMatch = unassignedMatches[unassignedMatches.length - 1];
-          console.log('🔍 Found', unassignedMatches.length, 'unassigned passes entries, using the last one:', lastMatch[1]);
-          try {
-            const unassignedData = JSON.parse(lastMatch[1]);
-            console.log('🔍 Parsed unassigned data:', unassignedData);
-            if (unassignedData.unassignedPasses?.length > 0) {
-              console.log('🔧 Loading unassigned passes:', unassignedData.unassignedPasses);
-              
-              unassignedData.unassignedPasses.forEach((assignment: any) => {
-                const dayIndex = (assignment.day || 1) - 1;
-                const sessionIndex = assignment.sessionIndex || 0;
-                
-                console.log('🔧 Adding unassigned pass:', {
-                  passName: assignment.standName,
-                  dayIndex,
-                  sessionIndex,
-                  hunterId: 'unassigned'
-                });
-                
-                loadedPassFields.push({
-                  dayIndex: dayIndex,
-                  passName: assignment.standName,
-                  sessionIndex: sessionIndex,
-                  hunterId: 'unassigned'
-                });
-              });
-            }
-          } catch (error) {
-            console.error('❌ Error parsing unassigned passes:', error);
-          }
-        } else {
-          console.log('🔍 No unassigned passes match found in additionalNotes');
-        }
-      }
+      // Skip loading unassigned passes - they should not persist across saves
+      // If the user saved a blank pass assignment, we should not reload phantom passes
+      console.log('🔍 Skipping unassigned passes loading to prevent phantom markers');
 
       setPassFields(loadedPassFields);
       setSavedPassFields(JSON.parse(JSON.stringify(loadedPassFields)));
