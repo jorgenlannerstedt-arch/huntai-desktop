@@ -426,11 +426,20 @@ export default function HuntPassAssignment() {
         const response = await apiRequest(`/api/hunt-invitations/${invitation.id}/load-state`, 'GET');
         if (response.success && response.state) {
           console.log('📂 Loading saved state:', response.state);
-          // Only load UI state, not pass fields (they come from database)
+          // Load UI state
           setHuntingDayAreas(response.state.huntingDayAreas || {});
           setDaySessionCounts(response.state.daySessionCounts || {});
           setHasAttemptedPassCreation(response.state.hasAttemptedPassCreation || {});
-          console.log('✅ Successfully loaded saved UI state (passFields loaded from DB separately)');
+          
+          // Load passFields from state if they exist and no DB assignments were loaded
+          if (response.state.passFields && response.state.passFields.length > 0) {
+            console.log('📂 Loading passFields from saved state:', response.state.passFields.length, 'passes');
+            setPassFields(response.state.passFields);
+            // Set saved fields to track for unsaved changes
+            setSavedPassFields([]);
+          }
+          
+          console.log('✅ Successfully loaded saved state including passFields');
         } else {
           console.log('📂 No saved state found, proceeding with fresh start');
         }
@@ -463,6 +472,7 @@ export default function HuntPassAssignment() {
         return;
       }
       const loadedPassFields: Array<{dayIndex: number, passName: string, hunterId?: string, sessionIndex?: number}> = [];
+      let hasDbAssignments = false;
       
       invitation.recipients.forEach((recipient: any, recipientIndex: number) => {
         console.log(`🔍 Processing recipient ${recipientIndex}:`, {
@@ -473,6 +483,7 @@ export default function HuntPassAssignment() {
         });
         
         if (recipient.assignedStands && recipient.assignedStands.length > 0) {
+          hasDbAssignments = true;
           recipient.assignedStands.forEach((stand: any, standIndex: number) => {
             const dayIndex = (stand.day || 1) - 1; // Convert 1-based to 0-based
             const sessionIndex = (stand.satNumber || 1) - 1; // Convert 1-based to 0-based session index
@@ -501,8 +512,14 @@ export default function HuntPassAssignment() {
       // If the user saved a blank pass assignment, we should not reload phantom passes
       console.log('🔍 Skipping unassigned passes loading to prevent phantom markers');
 
-      setPassFields(loadedPassFields);
-      setSavedPassFields(JSON.parse(JSON.stringify(loadedPassFields)));
+      // If we have database assignments, use them. Otherwise, saved state will handle it.
+      if (hasDbAssignments) {
+        console.log('📋 Using database assignments:', loadedPassFields.length, 'assignments');
+        setPassFields(loadedPassFields);
+        setSavedPassFields(JSON.parse(JSON.stringify(loadedPassFields)));
+      } else {
+        console.log('📋 No database assignments found - will load from saved state if available');
+      }
       
       // Restore session counts and ensure attempt flags based on loaded passes
       const sessionCounts: {[dayIndex: number]: number} = {};
