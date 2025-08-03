@@ -3,6 +3,11 @@
 ## Overview
 Huntbase is a full-stack hunting management application for hunting property management, guest hunter invitations via QR codes, hunt tracking, social features, and real-time communication. It is built to provide a comprehensive, cross-platform solution (iOS and Android) for hunters. The system aims to transition from a web prototype to a native mobile application, ensuring seamless user experience and critical features like universal QR code deep-linking for hunt access. It addresses the need for robust, privacy-conscious tools in hunting management, including advanced shot detection and real-time communication, aiming for widespread adoption among hunting communities. The ambition is to deliver a production-ready, highly reliable, and user-centric platform that integrates advanced features like AI-assisted species classification, sophisticated dog tracking, and efficient communication, setting a new standard for digital hunting tools.
 
+## Recent Changes (January 2025)
+- **Pass Assignment System Completed**: Full workflow for Såt area selection, map marker creation, and pass assignment with reliable state persistence and database integration
+- **Data Integrity Enhanced**: Comprehensive duplicate name validation for all hunting stands and service markers with automatic conflict resolution for GPX imports
+- **State Management Improved**: Robust temporary state system that preserves user work across page reloads until formal database saving
+
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 Background preferences: No SVG illustrations or fallbacks - use custom uploaded images only for backgrounds.
@@ -28,14 +33,16 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
     - **Property Management**: Interactive boundary drawing, GPX import, stand management, role-based access, analytics.
     - **Guest Hunter System**: QR code invitations, email delivery, time-based access control.
     - **Hunt Tracking**: GPS-based recording, AI-assisted species classification, photo uploads, weather data integration.
-    - **Hunt Invitation System**: Comprehensive creation, stand/area assignment with Såt area name display, draft saving, email delivery, RSVP tracking. Enhanced with alphabetical Såt sorting, automatic map zoom, intelligent auto-selection of areas, and session-specific clear functionality with X buttons that remove both area selection and all hunters/passes for that specific session. Includes robust phantom marker cleanup system and proper pass marker persistence - passes created by clicking map markers are preserved across page reloads through state management until formally saved to database.
+    - **Hunt Invitation System**: Comprehensive creation, stand/area assignment with Såt area name display, draft saving, email delivery, RSVP tracking. Enhanced with alphabetical Såt sorting, automatic map zoom, intelligent auto-selection of areas, and session-specific clear functionality with X buttons that remove both area selection and all hunters/passes for that specific session. Includes robust phantom marker cleanup system, proper pass marker persistence, and comprehensive duplicate name validation. Features complete workflow from Såt selection → marker creation → persistent state management → database saving with full data integrity and reliable cross-session persistence.
     - **Communication**: Real-time chat, push notifications, friend system, comments/likes.
     - **Mobile App**: Cross-platform native app development (iOS/Android) with universal links. Focus on privacy-friendly and battery-efficient shot detection using accelerometer/gyroscope and sound level monitoring, with manual confirmation fallback. Swedish voice recognition for wildlife observations is planned.
     - **Advanced Dog Tracking**: Universal dog visibility, proximity safety alerts, AI-powered game contact detection, real-time trail visualization, support for various GPS brands.
 
 ### System Design Choices
 - **Database Schema**: Comprehensive tables for users, hunts, properties, social features, GPS tracking, and system settings.
-- **Data Flow**: Structured flows for hunt creation, guest invitation, and property management.
+- **Data Flow**: Structured flows for hunt creation, guest invitation, and property management with robust state persistence.
+- **Data Integrity**: Complete duplicate name validation for hunting stands and service markers, with automatic numbering for GPX imports and user-friendly error messages for manual creation.
+- **State Management**: Sophisticated temporary state system with automatic cleanup, cross-session persistence, and seamless database integration for hunt pass assignments.
 - **Deployment**: Replit deployment with autoscale, Vite for frontend, ESBuild for backend, PostgreSQL with Drizzle migrations, local filesystem for image uploads.
 - **Cross-Platform Compatibility**: All features must work identically on both iOS and Android. QR code universal links are critical for seamless transition from web to native app.
 - **Privacy and Battery Optimization**: Critical consideration for native app features like shot detection and GPS tracking.
