@@ -2508,8 +2508,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 nextMode = 'briefing';
               }
               
-              console.log(`🔧 Cycling from ${huntMode} to ${nextMode}`);
+              console.log(`🔧 DEV BUTTON: Cycling from ${huntMode} to ${nextMode}`);
+              console.log(`🔧 Current activeMode: ${activeMode}, sleepMode: ${sleepMode}`);
+              console.log(`🔧 isNavigatingToPass: ${isNavigatingToPass}`);
+              console.log(`🔧 TheBox should show: ${!activeMode}`);
+              
+              // Reset modes that might interfere
+              setActiveMode(false);
+              setSleepMode(false);
+              setIsNavigatingToPass(false);
+              setSelectedMode(null);
+              setShowModeSelection(false);
+              
               setHuntMode(nextMode);
+              console.log(`🔧 Set huntMode to: ${nextMode}, activeMode to: false`);
             }}
             className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-medium text-sm shadow-lg"
           >
