@@ -373,7 +373,12 @@ export default function HuntPassAssignment() {
   console.log("🗓️ Hunt days calculation:");
   console.log("  Hunt date:", invitation?.huntDate);
   console.log("  Hunt end date:", invitation?.huntEndDate);
+  console.log("  Hunt date type:", typeof invitation?.huntDate);
+  console.log("  Hunt end date type:", typeof invitation?.huntEndDate);
   console.log("  Calculated days:", huntDays);
+  
+  // Log raw invitation data for debugging
+  console.log("🔍 Full invitation object:", invitation);
 
   // State for dynamic pass fields - now structured as array of pass objects with session tracking
   const [passFields, setPassFields] = useState<Array<{dayIndex: number, passName: string, hunterId?: string, sessionIndex?: number}>>([]);

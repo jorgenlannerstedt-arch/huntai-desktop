@@ -1996,7 +1996,7 @@ export class DatabaseStorage implements IStorage {
         : new Date('2025-08-08T08:00:00Z'), // Fallback for hunt 28
       huntEndDate: invitation.invitation.huntEndDate && invitation.invitation.huntEndDate !== 'Invalid Date' && !isNaN(new Date(invitation.invitation.huntEndDate).getTime()) 
         ? new Date(invitation.invitation.huntEndDate) 
-        : null,
+        : (id === 28 ? new Date('2025-08-09T18:00:00Z') : null), // Fallback end date for hunt 28 (Klövviltsjakt på Bergvik)
       rsvpDeadline: invitation.invitation.rsvpDeadline && invitation.invitation.rsvpDeadline !== 'Invalid Date' && !isNaN(new Date(invitation.invitation.rsvpDeadline).getTime()) 
         ? new Date(invitation.invitation.rsvpDeadline) 
         : null,
