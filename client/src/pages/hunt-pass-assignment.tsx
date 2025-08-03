@@ -1282,12 +1282,14 @@ export default function HuntPassAssignment() {
           {/* Unassigned passes that don't exist in database stands - only show if there are active sessions */}
           {(() => {
             console.log('🔍 RENDERING UNASSIGNED PASSES SECTION - passFields:', passFields.length, 'items');
+            console.log('🔍 ALL PASSES:', passFields);
             console.log('🔍 UNASSIGNED PASSES:', passFields.filter(f => f.hunterId === 'unassigned'));
+            console.log('🔍 PASSES WITHOUT HUNTER ID:', passFields.filter(f => !f.hunterId || f.hunterId.trim() === ''));
             console.log('🔍 huntingDayAreas when rendering unassigned:', huntingDayAreas);
             return passFields;
           })()
             .filter(field => {
-              if (field.hunterId !== 'unassigned') return false;
+              if (field.hunterId !== 'unassigned' && field.hunterId && field.hunterId.trim() !== '') return false;
               
               const existsInStands = huntingStands?.find(stand => stand.name === field.passName);
               console.log('🔍 Unassigned pass filter check:', {
