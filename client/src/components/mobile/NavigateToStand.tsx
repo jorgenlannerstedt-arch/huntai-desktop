@@ -2498,14 +2498,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <button
           onClick={() => {
             console.log('🔧 DEV BUTTON CLICKED! Starting phase cycle...');
-              // Cycle through phases: briefing -> waiting -> started -> briefing
+              // Cycle through proper hunt sequence:
+              // 1. Day 1/2 (Ej jaktdag) -> 2. Genomgång Day 2/2 -> 3. Navigation to pass
               let nextMode: 'briefing' | 'waiting' | 'started';
               if (huntMode === 'briefing') {
-                nextMode = 'waiting';
+                nextMode = 'waiting'; // From briefing (Genomgång) to waiting for hunt leader
               } else if (huntMode === 'waiting') {
-                nextMode = 'started';
+                nextMode = 'started'; // From waiting to navigation/hunting phase
               } else {
-                nextMode = 'briefing';
+                nextMode = 'briefing'; // Reset to briefing (Genomgång)
               }
               
               console.log(`🔧 DEV BUTTON: Cycling from ${huntMode} to ${nextMode}`);
@@ -2520,25 +2521,30 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setSelectedMode(null);
               setShowModeSelection(false);
               
-              // Ensure we have a valid pass name for testing
-              if (!currentHunt.passName || currentHunt.passName === '') {
-                setCurrentHunt(prev => ({
-                  ...prev,
-                  passName: 'S2',
-                  currentDay: 2,
-                  totalDays: 2,
-                  currentPassIndex: 0,
-                  totalPasses: 1
-                }));
-                console.log('🔧 Set hunt state to Day 2/2 with S2 pass for testing');
-              }
+              // Set up proper Day 2/2 scenario with S2 pass assignment
+              setCurrentHunt(prev => ({
+                ...prev,
+                passName: 'S2',
+                currentDay: 2,
+                totalDays: 2,
+                currentPassIndex: 0,
+                totalPasses: 1,
+                assignedStands: [
+                  {
+                    standName: 'S2',
+                    day: 2,
+                    session: 1
+                  }
+                ]
+              }));
+              console.log('🔧 Set hunt state to Day 2/2 with S2 pass assignment');
               
               setHuntMode(nextMode);
               console.log(`🔧 Set huntMode to: ${nextMode}, activeMode to: false`);
             }}
             className="bg-red-600 hover:bg-red-700 text-white py-3 px-6 rounded-lg font-bold text-base shadow-xl border-2 border-white"
           >
-            🔧 CLICK ME ({huntMode})
+            Next Phase ({huntMode === 'briefing' ? 'Day 2 Genomgång' : huntMode === 'waiting' ? 'Väntar på jaktledare' : 'Navigera till pass'})
           </button>
       </div>
     </div>
