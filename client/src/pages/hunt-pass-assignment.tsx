@@ -190,6 +190,9 @@ export default function HuntPassAssignment() {
   const [showStandNames, setShowStandNames] = useState(true);
   const [standSearchTerm, setStandSearchTerm] = useState("");
   const [showParticipants, setShowParticipants] = useState(true);
+  
+  // State for collapsible Såt sections - format: {dayIndex: {sessionIndex: boolean}}
+  const [collapsedSessions, setCollapsedSessions] = useState<{[dayIndex: number]: {[sessionIndex: number]: boolean}}>({});
 
   // Clear any cached data on mount and add retry logic
   useEffect(() => {
@@ -1946,28 +1949,54 @@ export default function HuntPassAssignment() {
                                     {/* Session display when area is selected */}
                                     {sessionArea && (
                                       <div className={`p-3 rounded-lg ${sessionIndex === 0 ? 'bg-gray-50' : getSessionStyling(sessionIndex).bg + ' ' + getSessionStyling(sessionIndex).border}`}>
-                                        <p className="text-sm font-medium text-gray-700">
-                                          Planerat såt {sessionNumber}: {sessionArea}
-                                        </p>
-                                        {passesForThisSession.length === 0 ? (
-                                          <div className="mt-2 p-2 bg-blue-50 border border-blue-200 rounded">
-                                            <p className="text-sm font-medium text-blue-800">
-                                              📍 Nästa steg: Skapa pass för detta såt
-                                            </p>
-                                            <p className="text-xs text-blue-600 mt-1">
-                                              Klicka på de gröna passmarkörerna på kartan som ska ingå i {sessionArea}. Varje klick skapar ett pass som kan tilldelas en jägare.
-                                            </p>
-                                          </div>
-                                        ) : (
-                                          <p className="text-xs text-gray-500 mt-1">
-                                            {passFields.filter(field => field.dayIndex === dayIndex && (field.sessionIndex || 0) === sessionIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan för att lägga till fler pass</span>
+                                        <div className="flex items-center justify-between">
+                                          <p className="text-sm font-medium text-gray-700">
+                                            Planerat såt {sessionNumber}: {sessionArea}
                                           </p>
+                                          <Button
+                                            variant="ghost"
+                                            size="sm"
+                                            onClick={() => {
+                                              setCollapsedSessions(prev => ({
+                                                ...prev,
+                                                [dayIndex]: {
+                                                  ...prev[dayIndex],
+                                                  [sessionIndex]: !prev[dayIndex]?.[sessionIndex]
+                                                }
+                                              }));
+                                            }}
+                                            className="h-6 w-6 p-0 ml-2"
+                                          >
+                                            {collapsedSessions[dayIndex]?.[sessionIndex] ? (
+                                              <ChevronDown className="h-3 w-3" />
+                                            ) : (
+                                              <ChevronUp className="h-3 w-3" />
+                                            )}
+                                          </Button>
+                                        </div>
+                                        {!collapsedSessions[dayIndex]?.[sessionIndex] && (
+                                          <>
+                                            {passesForThisSession.length === 0 ? (
+                                              <div className="mt-2 p-2 bg-blue-50 border border-blue-200 rounded">
+                                                <p className="text-sm font-medium text-blue-800">
+                                                  📍 Nästa steg: Skapa pass för detta såt
+                                                </p>
+                                                <p className="text-xs text-blue-600 mt-1">
+                                                  Klicka på de gröna passmarkörerna på kartan som ska ingå i {sessionArea}. Varje klick skapar ett pass som kan tilldelas en jägare.
+                                                </p>
+                                              </div>
+                                            ) : (
+                                              <p className="text-xs text-gray-500 mt-1">
+                                                {passFields.filter(field => field.dayIndex === dayIndex && (field.sessionIndex || 0) === sessionIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan för att lägga till fler pass</span>
+                                              </p>
+                                            )}
+                                          </>
                                         )}
                                       </div>
                                     )}
                                     
-                                    {/* Pass assignments for this session */}
-                                    {passFields
+                                    {/* Pass assignments for this session - only show when not collapsed */}
+                                    {!collapsedSessions[dayIndex]?.[sessionIndex] && passFields
                                       .filter(field => field.dayIndex === dayIndex && (field.sessionIndex || 0) === sessionIndex)
                                       .map((passField, passIndex) => {
                                         const sessionStyle = getSessionStyling(sessionIndex);
