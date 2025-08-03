@@ -1158,6 +1158,7 @@ export const huntInvitationStates = pgTable("hunt_invitation_states", {
   passFields: jsonb("pass_fields"), // Array of pass objects with positions and assignments
   huntingDayAreas: jsonb("hunting_day_areas"), // Selected Såt areas for each day/session
   daySessionCounts: jsonb("day_session_counts"), // Number of sessions per day
+  huntingDayStatus: jsonb("hunting_day_status"), // Status of each day (active/inactive)
   hasAttemptedPassCreation: boolean("has_attempted_pass_creation").default(false),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),

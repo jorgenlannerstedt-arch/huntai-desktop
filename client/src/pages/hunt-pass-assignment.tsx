@@ -438,6 +438,7 @@ export default function HuntPassAssignment() {
           setHuntingDayAreas(response.state.huntingDayAreas || {});
           setDaySessionCounts(response.state.daySessionCounts || {});
           setHasAttemptedPassCreation(response.state.hasAttemptedPassCreation || {});
+          setHuntingDayStatus(response.state.huntingDayStatus || {});
           
           // Load passFields from state if they exist and no DB assignments were loaded
           if (response.state.passFields && response.state.passFields.length > 0) {
@@ -2250,7 +2251,8 @@ export default function HuntPassAssignment() {
                         passFields,
                         huntingDayAreas,
                         daySessionCounts,
-                        hasAttemptedPassCreation
+                        hasAttemptedPassCreation,
+                        huntingDayStatus
                       });
 
                       console.log('💾 Saving pass assignments for', Object.keys(passAssignments).length, 'keys (including unassigned)');

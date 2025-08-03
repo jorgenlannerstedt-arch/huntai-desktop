@@ -2646,6 +2646,7 @@ export class DatabaseStorage implements IStorage {
           passFields: state.passFields,
           huntingDayAreas: state.huntingDayAreas,
           daySessionCounts: state.daySessionCounts,
+          huntingDayStatus: state.huntingDayStatus,
           hasAttemptedPassCreation: state.hasAttemptedPassCreation,
           updatedAt: new Date(),
         },
