@@ -25,14 +25,14 @@ export const FoxLoader = ({
           height={size}
           className="rounded-full object-cover"
           style={{ width: size, height: size }}
+          onLoadStart={() => console.log('Video loading started')}
+          onCanPlay={() => console.log('Video can play')}
+          onError={(e) => console.error('Video error:', e)}
         >
           <source src="/fox-loading.webm" type="video/webm" />
           <source src="/fox-loading.mp4" type="video/mp4" />
           {/* Fallback for browsers that don't support video */}
-          <div 
-            className="animate-spin rounded-full border-b-2 border-orange-500" 
-            style={{ width: size * 0.6, height: size * 0.6 }} 
-          />
+          Your browser does not support the video tag.
         </video>
       </div>
       

@@ -13,6 +13,29 @@ export default function TestFoxLoader() {
         {/* Different sizes */}
         <div className="space-y-8">
           <div>
+            <h2 className="text-xl font-semibold mb-4">Raw Video Test</h2>
+            <div className="mb-8">
+              <h3 className="text-lg mb-2">Direct Video Element (80px):</h3>
+              <video 
+                autoPlay 
+                loop 
+                muted 
+                playsInline
+                width={80}
+                height={80}
+                className="border-2 border-red-500"
+                onLoadStart={() => console.log('Direct video loading started')}
+                onCanPlay={() => console.log('Direct video can play')}
+                onError={(e) => console.error('Direct video error:', e)}
+              >
+                <source src="/fox-loading.webm" type="video/webm" />
+                <source src="/fox-loading.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+
+          <div>
             <h2 className="text-xl font-semibold mb-4">Different Sizes</h2>
             <div className="flex items-center gap-8">
               <div className="text-center">
