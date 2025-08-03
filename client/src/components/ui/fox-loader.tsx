@@ -45,7 +45,7 @@ export const FoxLoader = ({
       {/* Loading text in Rockwell font with animated dots */}
       <div className="mt-3 text-center">
         <span 
-          className={`text-sm font-medium block ${className.includes('text-white') ? 'text-white' : 'text-gray-700'}`} 
+          className={`text-xs font-medium block ${className.includes('text-white') ? 'text-white' : 'text-gray-700'}`} 
           style={{ fontFamily: 'Rockwell, serif' }}
         >
           {message === "Laddar..." || !message ? (
