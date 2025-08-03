@@ -84,6 +84,11 @@ export default function MobileHuntApp({ huntId, userId }: MobileHuntAppProps) {
     refetchInterval: 5000, // Update every 5 seconds
   });
 
+  const { data: huntingDayStatus = {} } = useQuery({
+    queryKey: [`/api/mobile-hunt/${huntId}/hunting-day-status`],
+    enabled: !!huntId,
+  });
+
   return (
     <div className="min-h-screen bg-sage">
       {/* Offline Banner */}
@@ -106,6 +111,14 @@ export default function MobileHuntApp({ huntId, userId }: MobileHuntAppProps) {
               </h1>
               <p className="text-sm text-gray-600">
                 {huntData?.property?.name || "Jaktområde"}
+                {huntingDayStatus?.totalDays > 1 && (
+                  <span className="ml-2">
+                    • Dag {huntingDayStatus.currentDay}/{huntingDayStatus.totalDays}
+                    {huntingDayStatus.currentDayStatus === 'inactive' && (
+                      <span className="text-orange-600 font-medium"> (Ej jaktdag)</span>
+                    )}
+                  </span>
+                )}
               </p>
             </div>
             <div className="flex items-center gap-2">

@@ -22,6 +22,8 @@ interface TheBoxProps {
   showModeSelection?: boolean;
   isStartingNewDay?: boolean;
   isFinalDayComplete?: boolean;
+  huntingDayStatus?: {[dayIndex: number]: 'active' | 'inactive'};
+  currentDayStatus?: 'active' | 'inactive';
 }
 
 export default function TheBox({
@@ -43,7 +45,9 @@ export default function TheBox({
   onConfirmArrival,
   showModeSelection = false,
   isStartingNewDay = false,
-  isFinalDayComplete = false
+  isFinalDayComplete = false,
+  huntingDayStatus = {},
+  currentDayStatus = 'active'
 }: TheBoxProps) {
   const [isMinimized, setIsMinimized] = useState(false);
   const [hasPlayedHorn, setHasPlayedHorn] = useState(false);
@@ -97,7 +101,12 @@ export default function TheBox({
             <div className="flex-1">
               <h2 className="text-lg font-bold">{huntName}</h2>
               <p className="text-sm text-gray-300">
-                {userName} • Dag {currentDay}/{totalDays} • Pass {currentSat}/{totalSats} • <span className="font-bold">{passName}</span>
+                {userName} • Dag {currentDay}/{totalDays} 
+                {currentDayStatus === 'inactive' ? (
+                  <span className="text-orange-300 font-medium"> (Ej jaktdag)</span>
+                ) : (
+                  <> • Pass {currentSat}/{totalSats} • <span className="font-bold">{passName}</span></>
+                )}
               </p>
             </div>
           )}
@@ -115,8 +124,16 @@ export default function TheBox({
 
         {/* Content */}
         <div className="px-4 pb-4">
+          {/* Show non-hunting day message */}
+          {currentDayStatus === 'inactive' && (
+            <div className="bg-orange-100 text-orange-800 p-3 rounded-lg mb-3">
+              <div className="font-semibold text-sm">Ej jaktdag</div>
+              <div className="text-xs">Ingen jakt planerad för denna dag. Vila och förbered dig för nästa jaktdag.</div>
+            </div>
+          )}
+          
           {/* Hunt started - Show mode selection after blink completes */}
-          {huntMode === 'started' && hasConfirmedArrival && showModeSelection && (
+          {huntMode === 'started' && hasConfirmedArrival && showModeSelection && currentDayStatus === 'active' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>

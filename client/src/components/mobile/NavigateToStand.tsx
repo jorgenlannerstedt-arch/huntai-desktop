@@ -354,6 +354,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     enabled: true
   });
 
+  // Query for hunting day status
+  const { data: huntingDayStatus } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/hunting-day-status'],
+    enabled: true,
+  });
+
   // TEMPORARY WORKAROUND: Use known S2 coordinates while debugging network issue
   const [huntingStands, setHuntingStands] = useState<any[]>([]);
   const [standsLoading, setStandsLoading] = useState(true);
@@ -1561,6 +1567,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           hasConfirmedArrival={hasConfirmedArrival}
           onConfirmArrival={handleConfirmArrival}
           showModeSelection={showModeSelection}
+          huntingDayStatus={huntingDayStatus?.huntingDayStatus || {}}
+          currentDayStatus={huntingDayStatus?.currentDayStatus || 'active'}
           isStartingNewDay={(() => {
             // Check if we're about to start a new day (current pass is first pass of day > 1)
             const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentHunt.currentDay);
