@@ -1605,7 +1605,7 @@ export default function HuntPassAssignment() {
                                         size="sm"
                                         onClick={(e) => {
                                           e.stopPropagation();
-                                          // Clear only the selected area for this session, keep passes and hunters
+                                          // Clear the selected area AND remove all passes/hunters for this session
                                           setHuntingDayAreas(prev => ({
                                             ...prev,
                                             [dayIndex]: {
@@ -1613,7 +1613,13 @@ export default function HuntPassAssignment() {
                                               [0]: ''
                                             }
                                           }));
-                                          console.log('🗑️ Cleared Såt 1 area selection for day', dayIndex, '(keeping hunters and passes)');
+                                          
+                                          // Remove all passes assigned to this session (sessionIndex 0)
+                                          setPassFields(prev => prev.filter(field => 
+                                            !(field.dayIndex === dayIndex && (field.sessionIndex || 0) === 0)
+                                          ));
+                                          
+                                          console.log('🗑️ Cleared Såt 1 area and removed all hunters/passes for day', dayIndex, 'session 0');
                                         }}
                                         className="h-4 w-4 p-0 ml-1 hover:bg-red-100 flex-shrink-0"
                                       >
@@ -1779,7 +1785,7 @@ export default function HuntPassAssignment() {
                                                 size="sm"
                                                 onClick={(e) => {
                                                   e.stopPropagation();
-                                                  // Clear only the selected area for this session, keep passes and hunters
+                                                  // Clear the selected area AND remove all passes/hunters for this session
                                                   setHuntingDayAreas(prev => ({
                                                     ...prev,
                                                     [dayIndex]: {
@@ -1787,7 +1793,13 @@ export default function HuntPassAssignment() {
                                                       [sessionIndex]: ''
                                                     }
                                                   }));
-                                                  console.log(`🗑️ Cleared Såt ${sessionNumber} area selection for day`, dayIndex, '(keeping hunters and passes)');
+                                                  
+                                                  // Remove all passes assigned to this session
+                                                  setPassFields(prev => prev.filter(field => 
+                                                    !(field.dayIndex === dayIndex && (field.sessionIndex || 0) === sessionIndex)
+                                                  ));
+                                                  
+                                                  console.log(`🗑️ Cleared Såt ${sessionNumber} area and removed all hunters/passes for day`, dayIndex, `session ${sessionIndex}`);
                                                 }}
                                                 className="h-4 w-4 p-0 ml-1 hover:bg-red-100 flex-shrink-0"
                                               >
