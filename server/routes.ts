@@ -4733,68 +4733,22 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         .set({ assignedStands: [] })
         .where(eq(huntInvitationRecipients.invitationId, invitationId));
       
-      // Handle unassigned passes separately
-      let unassignedPasses: any[] = [];
-      if (passAssignments.unassigned) {
-        console.log('🔧 Processing unassigned passes:', passAssignments.unassigned);
+      // Always clean up any existing unassigned passes to prevent phantom markers
+      const existingInvitation = await storage.getHuntInvitation(invitationId);
+      if (existingInvitation?.additionalNotes?.includes('UNASSIGNED_PASSES')) {
+        console.log('🧹 Cleaning up existing unassigned passes from additionalNotes');
+        const cleanedNotes = existingInvitation.additionalNotes.replace(/<!-- UNASSIGNED_PASSES: .*? -->/g, '').trim();
         
-        // Convert unassigned passes to storage format
-        for (const [dayIndex, stands] of Object.entries(passAssignments.unassigned as {[key: string]: any})) {
-          const dayNum = parseInt(dayIndex);
-          console.log('📝 Processing unassigned day', dayNum, 'with stands structure:', stands, 'type:', typeof stands);
-          
-          // Handle both array and object formats
-          if (Array.isArray(stands)) {
-            // Array format: stands.forEach((standName, sessionIndex) => ...)
-            stands.forEach((standName, sessionIndex) => {
-              if (standName && standName.trim()) {
-                unassignedPasses.push({
-                  standName: standName.trim(),
-                  day: dayNum + 1, // Convert 0-based to 1-based
-                  satNumber: sessionIndex + 1, // Use actual session index
-                  description: '',
-                  sessionIndex: sessionIndex // Preserve the real session index
-                });
-              }
-            });
-          } else if (typeof stands === 'object' && stands !== null) {
-            // Object format: { sessionIndex: standName, ... }
-            for (const [sessionIndexStr, standName] of Object.entries(stands)) {
-              const sessionIndex = parseInt(sessionIndexStr);
-              if (standName && typeof standName === 'string' && standName.trim()) {
-                unassignedPasses.push({
-                  standName: standName.trim(),
-                  day: dayNum + 1, // Convert 0-based to 1-based
-                  satNumber: sessionIndex + 1, // Use actual session index
-                  description: '',
-                  sessionIndex: sessionIndex // Preserve the real session index
-                });
-              }
-            }
-          }
-        }
-        
-        console.log('💾 Saving unassigned passes:', unassignedPasses);
-        
-        // Store unassigned passes in the invitation's additional_notes field as JSON
-        // This is a temporary solution - ideally we'd add a dedicated field to the schema
-        const existingInvitation = await storage.getHuntInvitation(invitationId);
-        const existingNotes = existingInvitation?.additionalNotes || '';
-        
-        // Remove any existing UNASSIGNED_PASSES comments to avoid duplication
-        const cleanedNotes = existingNotes.replace(/<!-- UNASSIGNED_PASSES: .*? -->/g, '').trim();
-        
-        const unassignedPassesData = JSON.stringify({ unassignedPasses });
-        const updatedNotes = cleanedNotes + `\n<!-- UNASSIGNED_PASSES: ${unassignedPassesData} -->`;
-        
-        // Update invitation with unassigned passes data
         await db.update(huntInvitations)
           .set({ 
-            additionalNotes: updatedNotes
+            additionalNotes: cleanedNotes
           })
           .where(eq(huntInvitations.id, invitationId));
-        
-        // Remove unassigned from processing
+      }
+      
+      // Skip processing unassigned passes - they should not persist as phantom markers
+      if (passAssignments.unassigned) {
+        console.log('🚫 Skipping unassigned passes to prevent phantom markers');
         delete passAssignments.unassigned;
       }
 
