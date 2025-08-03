@@ -2222,7 +2222,7 @@ export default function HuntPassAssignment() {
                       const result = await apiRequest(
                         `/api/hunt-invitations/${id}/pass-assignments`,
                         'POST',
-                        passAssignments
+                        { passAssignments }
                       );
                       
                       console.log('✅ Pass assignments saved successfully:', result);
