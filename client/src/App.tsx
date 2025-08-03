@@ -42,6 +42,7 @@ import AdvancedDogTest from "@/pages/advanced-dog-test";
 import DemoActiveHunt from "@/pages/demo-active-hunt";
 import LoadingTest from "@/pages/loading-test";
 import LoadingTestSimple from "@/pages/loading-test-simple";
+import FoxVideoDebug from "@/pages/fox-video-debug";
 
 // Mobile menu sub-pages
 import NewPassForm from "@/pages/mobile/NewPassForm";
@@ -75,6 +76,7 @@ function Router() {
       <Route path="/demo-active-hunt" component={DemoActiveHunt} />
       <Route path="/loading-test" component={LoadingTest} />
       <Route path="/loading-test-simple" component={LoadingTestSimple} />
+      <Route path="/fox-video-debug" component={FoxVideoDebug} />
       
       {/* Mobile menu sub-pages - unauthenticated for direct mobile access */}
       <Route path="/mobile/new-pass" component={NewPassForm} />

@@ -13,6 +13,7 @@ export function LoadingAnimation({
   className 
 }: LoadingAnimationProps) {
   const [showFallback, setShowFallback] = useState(false);
+  const [videoAttempted, setVideoAttempted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   
   const sizeClasses = {
@@ -22,28 +23,33 @@ export function LoadingAnimation({
   };
 
   useEffect(() => {
-    // Set a timeout to show fallback if video doesn't load quickly
+    setVideoAttempted(true);
+    
+    // Set a longer timeout to show fallback if video doesn't load
     const timer = setTimeout(() => {
       if (videoRef.current && videoRef.current.readyState === 0) {
+        console.log('Video failed to load after timeout, showing fallback spinner');
         setShowFallback(true);
       }
-    }, 100);
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, []);
 
   const handleVideoError = () => {
+    console.log('Video error occurred, showing fallback spinner');
     setShowFallback(true);
   };
 
   const handleVideoLoad = () => {
+    console.log('Video loaded successfully, hiding fallback');
     setShowFallback(false);
   };
 
   return (
     <div className={cn("flex flex-col items-center justify-center", className)}>
       <div className={cn("relative", sizeClasses[size])}>
-        {!showFallback && (
+        {videoAttempted && !showFallback && (
           <video 
             ref={videoRef}
             className="w-full h-full object-contain"
@@ -51,15 +57,21 @@ export function LoadingAnimation({
             loop
             muted
             playsInline
+            preload="auto"
             onError={handleVideoError}
             onLoadedData={handleVideoLoad}
+            onCanPlay={() => {
+              console.log('Video can play, hiding fallback');
+              setShowFallback(false);
+            }}
+            style={{ display: showFallback ? 'none' : 'block' }}
           >
             <source src="/fox-loading.mp4" type="video/mp4" />
             <source src="/fox-loading.webm" type="video/webm" />
           </video>
         )}
         
-        {showFallback && (
+        {(showFallback || !videoAttempted) && (
           <div className="animate-spin rounded-full border-2 border-gray-300 border-t-green-600 w-full h-full"></div>
         )}
       </div>
