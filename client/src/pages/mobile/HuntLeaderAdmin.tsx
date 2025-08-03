@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 export default function HuntLeaderAdmin() {
-  const [huntStatus, setHuntStatus] = useState<'waiting' | 'active' | 'ended'>('waiting');
+  const [huntStatus, setHuntStatus] = useState<'ej-jaktdag' | 'genomgang' | 'waiting' | 'active' | 'ended'>('ej-jaktdag');
   const [currentSession, setCurrentSession] = useState(1); // Track current såt session
   const [totalSessions] = useState(2); // Total number of såt sessions for the day
   const [wildlifeStatus, setWildlifeStatus] = useState<{[key: string]: boolean}>({});
@@ -180,7 +180,7 @@ export default function HuntLeaderAdmin() {
     }
   }, [allowedWildlife]);
 
-  const handleHuntStatusChange = (newStatus: 'waiting' | 'active' | 'ended') => {
+  const handleHuntStatusChange = (newStatus: 'ej-jaktdag' | 'genomgang' | 'waiting' | 'active' | 'ended') => {
     // Check if trying to start hunt without all hunters ready
     if (newStatus === 'active' && !allHuntersReady) {
       const notReadyHunters = allParticipants
@@ -201,6 +201,21 @@ export default function HuntLeaderAdmin() {
     }
     
     setHuntStatus(newStatus);
+    
+    // Send hunt phase update to all hunters via localStorage
+    const participants = ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström'];
+    const phaseData = {
+      huntStatus: newStatus,
+      timestamp: new Date().toISOString(),
+      session: currentSession,
+      totalSessions: totalSessions
+    };
+    
+    participants.forEach(participant => {
+      const phaseKey = `huntPhase_${participant}`;
+      localStorage.setItem(phaseKey, JSON.stringify(phaseData));
+      console.log(`🔄 Hunt phase update sent to ${participant}: ${newStatus}`);
+    });
   };
 
   const confirmHuntEnd = () => {
@@ -265,6 +280,8 @@ export default function HuntLeaderAdmin() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
+      case 'ej-jaktdag': return 'bg-blue-500';
+      case 'genomgang': return 'bg-purple-500';
       case 'waiting': return 'bg-yellow-500';
       case 'active': return 'bg-green-500';
       case 'ended': return 'bg-red-500';
@@ -274,6 +291,8 @@ export default function HuntLeaderAdmin() {
 
   const getStatusText = (status: string) => {
     switch (status) {
+      case 'ej-jaktdag': return 'Dag 1/2 (Ej jaktdag)';
+      case 'genomgang': return 'Genomgång Day 2/2';
       case 'waiting': return 'Inväntar start';
       case 'active': return 'Aktiv jakt';
       case 'ended': 
@@ -592,6 +611,30 @@ export default function HuntLeaderAdmin() {
                   {getStatusText(huntStatus)}
                 </span>
               </div>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-2 mb-3">
+              <button
+                onClick={() => handleHuntStatusChange('ej-jaktdag')}
+                className={`py-3 px-3 rounded-lg text-sm font-medium transition-colors border-2 ${
+                  huntStatus === 'ej-jaktdag' 
+                    ? 'bg-blue-600 text-white border-blue-600' 
+                    : 'bg-blue-50 text-blue-800 border-blue-300 hover:bg-blue-100'
+                }`}
+              >
+                Dag 1/2 (Ej jaktdag)
+              </button>
+              
+              <button
+                onClick={() => handleHuntStatusChange('genomgang')}
+                className={`py-3 px-3 rounded-lg text-sm font-medium transition-colors border-2 ${
+                  huntStatus === 'genomgang' 
+                    ? 'bg-purple-600 text-white border-purple-600' 
+                    : 'bg-purple-50 text-purple-800 border-purple-300 hover:bg-purple-100'
+                }`}
+              >
+                Genomgång Day 2/2
+              </button>
             </div>
             
             <div className="grid grid-cols-3 gap-3">
