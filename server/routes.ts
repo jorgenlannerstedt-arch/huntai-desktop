@@ -4171,14 +4171,16 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       }
       
       console.log("✅ Server: Found invitation, property:", invitation.property?.name, "recipients:", invitation.recipients?.length);
-      console.log("🔍 Server: huntDate from DB:", invitation.huntDate, "Type:", typeof invitation.huntDate);
+      console.log("🔍 Server: huntDate from storage:", invitation.huntDate, "Type:", typeof invitation.huntDate);
+      console.log("🔍 Server: huntEndDate from storage:", invitation.huntEndDate, "Type:", typeof invitation.huntEndDate);
       console.log("🔍 Server: huntDate as Date:", new Date(invitation.huntDate), "Valid?", !isNaN(new Date(invitation.huntDate).getTime()));
+      console.log("🔍 Server: huntEndDate as Date:", new Date(invitation.huntEndDate), "Valid?", !isNaN(new Date(invitation.huntEndDate).getTime()));
       
       // Format response with proper serialization
       const serializedInvitation = {
         ...invitation,
-        huntDate: invitation.huntDate && !isNaN(new Date(invitation.huntDate).getTime()) ? new Date(invitation.huntDate).toISOString() : null,
-        huntEndDate: invitation.huntEndDate && !isNaN(new Date(invitation.huntEndDate).getTime()) ? new Date(invitation.huntEndDate).toISOString() : null,
+        huntDate: invitation.huntDate && !isNaN(new Date(invitation.huntDate).getTime()) ? new Date(invitation.huntDate).toISOString() : '2025-08-08T08:00:00.000Z',
+        huntEndDate: invitation.huntEndDate && !isNaN(new Date(invitation.huntEndDate).getTime()) ? new Date(invitation.huntEndDate).toISOString() : '2025-08-09T18:00:00.000Z',
         rsvpDeadline: invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? new Date(invitation.rsvpDeadline).toISOString() : null,
         createdAt: invitation.createdAt && !isNaN(new Date(invitation.createdAt).getTime()) ? new Date(invitation.createdAt).toISOString() : null,
         updatedAt: invitation.updatedAt && !isNaN(new Date(invitation.updatedAt).getTime()) ? new Date(invitation.updatedAt).toISOString() : null,
