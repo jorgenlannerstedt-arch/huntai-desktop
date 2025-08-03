@@ -1,22 +1,10 @@
 import express, { type Request, Response, NextFunction } from "express";
-import path from "path";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
 app.use(express.json({ limit: '10mb' })); // Increase JSON payload limit for image uploads
 app.use(express.urlencoded({ extended: false, limit: '10mb' })); // Increase URL-encoded payload limit
-
-// Serve static files from public directory with proper MIME types for video files
-app.use(express.static(path.resolve(process.cwd(), "public"), {
-  setHeaders: (res, filePath) => {
-    if (filePath.endsWith('.webm')) {
-      res.setHeader('Content-Type', 'video/webm');
-    } else if (filePath.endsWith('.mp4')) {
-      res.setHeader('Content-Type', 'video/mp4');
-    }
-  }
-}));
 
 app.use((req, res, next) => {
   const start = Date.now();

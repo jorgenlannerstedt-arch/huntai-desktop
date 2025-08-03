@@ -1,6 +1,5 @@
 import { useRoute } from 'wouter';
 import { useState, useEffect } from 'react';
-import { FoxLoader } from '@/components/ui/fox-loader';
 
 interface GuestInvitation {
   guestName: string;
@@ -42,7 +41,8 @@ export default function GuestAccess() {
     return (
       <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center p-4">
         <div className="bg-white rounded-lg shadow-lg p-8 max-w-md w-full text-center">
-          <FoxLoader size={50} message="Laddar inbjudan..." />
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Laddar inbjudan...</p>
         </div>
       </div>
     );

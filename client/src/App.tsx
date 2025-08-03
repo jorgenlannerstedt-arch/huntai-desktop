@@ -40,8 +40,6 @@ import NavigateToStandPage from "@/pages/navigate-to-stand";
 import NavigateToStandTest from "@/components/mobile/NavigateToStandTest";
 import AdvancedDogTest from "@/pages/advanced-dog-test";
 import DemoActiveHunt from "@/pages/demo-active-hunt";
-import TestFoxLoader from "@/pages/test-fox-loader";
-import { FoxLoader } from "@/components/ui/fox-loader";
 
 // Mobile menu sub-pages
 import NewPassForm from "@/pages/mobile/NewPassForm";
@@ -73,7 +71,6 @@ function Router() {
       <Route path="/navigate-to-stand" component={NavigateToStandPage} />
       <Route path="/advanced-dog-test" component={AdvancedDogTest} />
       <Route path="/demo-active-hunt" component={DemoActiveHunt} />
-      <Route path="/test-fox-loader" component={TestFoxLoader} />
       
       {/* Mobile menu sub-pages - unauthenticated for direct mobile access */}
       <Route path="/mobile/new-pass" component={NewPassForm} />
@@ -97,7 +94,10 @@ function AuthenticatedRouter() {
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <FoxLoader size={60} />
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Laddar...</p>
+        </div>
       </div>
     );
   }

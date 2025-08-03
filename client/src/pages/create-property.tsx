@@ -21,7 +21,6 @@ import { huntingProperties } from "../../../shared/schema";
 import { MapPin, Check, Search, Edit, Save, Target, Navigation as NavigationIcon, Undo, Redo, Trash2, X, UserPlus, Phone, Mail, User, Crown, Info } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { z } from "zod";
-import { FoxLoader } from "@/components/ui/fox-loader";
 
 const createPropertySchema = z.object({
   name: z.string().min(1, "Marknamn krävs").max(100, "Namn får vara max 100 tecken"),
@@ -357,7 +356,7 @@ export default function CreatePropertyPage() {
                           />
                           {isSearching && (
                             <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                              <FoxLoader size={16} />
+                              <div className="animate-spin rounded-full h-4 w-4 border-2 border-gray-300 border-t-gray-600"></div>
                             </div>
                           )}
                           
