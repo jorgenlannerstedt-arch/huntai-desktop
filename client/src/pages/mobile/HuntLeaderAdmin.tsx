@@ -290,7 +290,7 @@ export default function HuntLeaderAdmin() {
 
   const getStatusText = (status: string) => {
     switch (status) {
-      case 'genomgang': return 'Genomgång pågår';
+      case 'genomgang': return 'Briefing pågår';
       case 'navigera': return 'Navigera till pass';
       case 'active': return 'Aktiv jakt';
       case 'ended': 
@@ -614,45 +614,85 @@ export default function HuntLeaderAdmin() {
             <div className="grid grid-cols-4 gap-2">
               <button
                 onClick={() => handleHuntStatusChange('genomgang')}
-                className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 ${
+                className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 relative ${
                   huntStatus === 'genomgang' 
                     ? 'bg-purple-600 text-white border-purple-600' 
                     : 'bg-purple-50 text-purple-800 border-purple-300 hover:bg-purple-100'
                 }`}
+                style={{ minHeight: '64px' }}
               >
-                Starta genomgång
+                {huntStatus === 'genomgang' && (
+                  <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
+                    <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                )}
+                Starta briefing
               </button>
               
               <button
                 onClick={() => handleHuntStatusChange('navigera')}
-                className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 ${
+                className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 relative ${
                   huntStatus === 'navigera' 
                     ? 'bg-yellow-600 text-white border-yellow-600' 
                     : 'bg-yellow-50 text-yellow-800 border-yellow-300 hover:bg-yellow-100'
                 }`}
+                style={{ minHeight: '64px' }}
               >
+                {huntStatus === 'navigera' && (
+                  <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
+                    <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                )}
                 Navigera till Pass
               </button>
               
               <button
                 onClick={() => handleHuntStatusChange('active')}
-                className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 ${
+                className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 relative ${
                   huntStatus === 'active' 
                     ? 'bg-green-600 text-white border-green-600' 
                     : 'bg-green-50 text-green-800 border-green-300 hover:bg-green-100'
                 }`}
+                style={{ minHeight: '64px' }}
               >
+                {huntStatus === 'active' && (
+                  <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
+                    <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                )}
                 Starta jakt
               </button>
               
               <button
                 onClick={() => handleHuntStatusChange('ended')}
-                className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 ${
+                className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 relative ${
                   huntStatus === 'ended' 
                     ? 'bg-red-600 text-white border-red-600' 
                     : 'bg-red-50 text-red-800 border-red-300 hover:bg-red-100'
                 }`}
+                style={{ minHeight: '64px' }}
               >
+                {huntStatus === 'ended' && (
+                  <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
+                    <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                )}
                 Avsluta jakt
               </button>
             </div>
