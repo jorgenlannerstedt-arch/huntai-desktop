@@ -43,7 +43,10 @@ export const FoxLoader = ({
       </div>
       
       {/* Loading text in Rockwell font */}
-      <p className="mt-3 text-sm text-gray-600 font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
+      <p 
+        className={`mt-3 text-sm font-medium ${className.includes('text-white') ? 'text-white' : 'text-gray-700'}`} 
+        style={{ fontFamily: 'Rockwell, serif' }}
+      >
         {message}
       </p>
     </div>

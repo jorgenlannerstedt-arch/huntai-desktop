@@ -40,15 +40,19 @@ export default function TestFoxLoader() {
             <div className="flex items-center gap-8">
               <div className="text-center">
                 <FoxLoader size={40} message="Small (40px)" />
+                <div className="text-xs text-red-500 mt-1">DEBUG: Text should be above</div>
               </div>
               <div className="text-center">
                 <FoxLoader size={60} message="Medium (60px)" />
+                <div className="text-xs text-red-500 mt-1">DEBUG: Text should be above</div>
               </div>
               <div className="text-center">
                 <FoxLoader size={80} message="Large (80px)" />
+                <div className="text-xs text-red-500 mt-1">DEBUG: Text should be above</div>
               </div>
               <div className="text-center">
                 <FoxLoader size={100} message="Extra Large (100px)" />
+                <div className="text-xs text-red-500 mt-1">DEBUG: Text should be above</div>
               </div>
             </div>
           </div>
