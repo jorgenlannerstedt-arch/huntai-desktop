@@ -1932,9 +1932,20 @@ export default function HuntPassAssignment() {
                                         <p className="text-sm font-medium text-gray-700">
                                           Planerat såt {sessionNumber}: {sessionArea}
                                         </p>
-                                        <p className="text-xs text-gray-500 mt-1">
-                                          {passFields.filter(field => field.dayIndex === dayIndex && (field.sessionIndex || 0) === sessionIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan för att placera skyttar</span>
-                                        </p>
+                                        {passesForThisSession.length === 0 ? (
+                                          <div className="mt-2 p-2 bg-blue-50 border border-blue-200 rounded">
+                                            <p className="text-sm font-medium text-blue-800">
+                                              📍 Nästa steg: Skapa pass för detta såt
+                                            </p>
+                                            <p className="text-xs text-blue-600 mt-1">
+                                              Klicka på de gröna passmarkörerna på kartan som ska ingå i {sessionArea}. Varje klick skapar ett pass som kan tilldelas en jägare.
+                                            </p>
+                                          </div>
+                                        ) : (
+                                          <p className="text-xs text-gray-500 mt-1">
+                                            {passFields.filter(field => field.dayIndex === dayIndex && (field.sessionIndex || 0) === sessionIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan för att lägga till fler pass</span>
+                                          </p>
+                                        )}
                                       </div>
                                     )}
                                     
