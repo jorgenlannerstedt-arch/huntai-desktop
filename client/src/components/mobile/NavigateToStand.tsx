@@ -1409,6 +1409,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   };
 
   console.log('🔧 NavigateToStand component reaching return statement');
+  console.log('🔧 Current hunt state in render:', currentHunt);
+  console.log('🔧 Current hunt mode in render:', huntMode);
   
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
@@ -2500,16 +2502,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <button
                 onClick={() => {
                   console.log('🔧 Setting hunt mode to: briefing (Day 2/2)');
+                  console.log('🔧 Current hunt state before update:', currentHunt);
                   setHuntMode('briefing');
                   // Simulate day 2 with pass S2 for testing
-                  setCurrentHunt(prev => ({
-                    ...prev,
+                  const newHuntState = {
+                    ...currentHunt,
                     currentDay: 2,
                     totalDays: 2,
                     passName: 'S2',
                     currentPassIndex: 0,
                     totalPasses: 1
-                  }));
+                  };
+                  console.log('🔧 Setting new hunt state:', newHuntState);
+                  setCurrentHunt(newHuntState);
                 }}
                 className={`py-1 px-2 text-xs rounded font-medium ${
                   huntMode === 'briefing' 
@@ -2522,16 +2527,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <button
                 onClick={() => {
                   console.log('🔧 Setting hunt mode to: waiting (Day 2/2)');
+                  console.log('🔧 Current hunt state before update:', currentHunt);
                   setHuntMode('waiting');
                   // Simulate day 2 with pass S2 for testing
-                  setCurrentHunt(prev => ({
-                    ...prev,
+                  const newHuntState = {
+                    ...currentHunt,
                     currentDay: 2,
                     totalDays: 2,
                     passName: 'S2',
                     currentPassIndex: 0,
                     totalPasses: 1
-                  }));
+                  };
+                  console.log('🔧 Setting new hunt state:', newHuntState);
+                  setCurrentHunt(newHuntState);
                 }}
                 className={`py-1 px-2 text-xs rounded font-medium ${
                   huntMode === 'waiting' 
@@ -2544,16 +2552,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <button
                 onClick={() => {
                   console.log('🔧 Setting hunt mode to: started (Day 2/2)');
+                  console.log('🔧 Current hunt state before update:', currentHunt);
                   setHuntMode('started');
                   // Simulate day 2 with pass S2 for testing
-                  setCurrentHunt(prev => ({
-                    ...prev,
+                  const newHuntState = {
+                    ...currentHunt,
                     currentDay: 2,
                     totalDays: 2,
                     passName: 'S2',
                     currentPassIndex: 0,
                     totalPasses: 1
-                  }));
+                  };
+                  console.log('🔧 Setting new hunt state:', newHuntState);
+                  setCurrentHunt(newHuntState);
                 }}
                 className={`py-1 px-2 text-xs rounded font-medium ${
                   huntMode === 'started' 
