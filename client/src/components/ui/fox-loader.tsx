@@ -9,12 +9,12 @@ export const FoxLoader = ({
   message = "Laddar...", 
   className = "" 
 }: FoxLoaderProps) => {
-  // Calculate container size to ensure fox isn't cropped - much larger margin
-  const containerSize = size + 50;
+  // Optimized container size - just enough margin for the fox
+  const containerSize = size + 24;
   
   return (
     <div className={`flex flex-col items-center justify-center ${className}`}>
-      {/* White circle container - generous sizing to prevent cropping */}
+      {/* White circle container - optimized sizing */}
       <div 
         className="bg-white rounded-full shadow-lg flex items-center justify-center overflow-hidden"
         style={{ width: containerSize, height: containerSize }}
@@ -26,10 +26,10 @@ export const FoxLoader = ({
           playsInline
           className="object-contain"
           style={{ 
-            width: size * 1.1, 
-            height: size * 1.1,
-            maxWidth: containerSize - 16,
-            maxHeight: containerSize - 16
+            width: size * 0.95, 
+            height: size * 0.95,
+            maxWidth: containerSize - 8,
+            maxHeight: containerSize - 8
           }}
           onLoadStart={() => console.log('Video loading started')}
           onCanPlay={() => console.log('Video can play')}
