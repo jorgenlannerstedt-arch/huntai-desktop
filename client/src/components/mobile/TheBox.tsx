@@ -9,7 +9,7 @@ interface TheBoxProps {
   distanceToPass: number;
   isNavigatingToPass: boolean;
   onNavigateToPass: () => void;
-  huntMode: 'waiting' | 'started';
+  huntMode: 'briefing' | 'waiting' | 'started';
   selectedMode: 'sleep' | 'active' | null;
   onModeSelect: (mode: 'sleep' | 'active') => void;
   currentDay: number;
@@ -178,8 +178,17 @@ export default function TheBox({
             </div>
           )}
 
+          {/* Briefing state - waiting for hunt leader */}
+          {huntMode === 'briefing' && !isNavigatingToPass && currentDayStatus === 'active' && (
+            <div className="text-center space-y-3">
+              <h3 className="text-xl font-bold text-yellow-300">📋 Samling</h3>
+              <p className="text-gray-300">Inväntar jaktledarens instruktioner...</p>
+              <p className="text-sm text-gray-400">Kartan visar endast områdesöversikt</p>
+            </div>
+          )}
+
           {/* Distance display with chevron on same line when navigating and hunt not started, or hunt started but mode selection not shown yet */}
-          {isNavigatingToPass && (huntMode === 'waiting' || (huntMode === 'started' && !showModeSelection)) && (
+          {isNavigatingToPass && (huntMode === 'waiting' || huntMode === 'briefing' || (huntMode === 'started' && !showModeSelection)) && (
             <div className="space-y-3">
               <div className="flex items-center justify-between pt-2">
                 <div className="flex items-baseline space-x-2">
@@ -236,8 +245,8 @@ export default function TheBox({
             </div>
           )}
 
-          {/* Navigation button or farewell message - only show on active hunting days */}
-          {!isNavigatingToPass && currentDayStatus === 'active' && (
+          {/* Navigation button or farewell message - only show on active hunting days when not in briefing */}
+          {!isNavigatingToPass && currentDayStatus === 'active' && huntMode !== 'briefing' && (
             <>
               {isFinalDayComplete ? (
                 <div className="bg-white/10 backdrop-blur-sm p-4 rounded-lg">

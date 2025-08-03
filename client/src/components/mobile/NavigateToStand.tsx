@@ -38,7 +38,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Remove debug logging to reduce console spam
   const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
-  const [huntMode, setHuntMode] = useState<'waiting' | 'started'>('waiting');
+  const [huntMode, setHuntMode] = useState<'briefing' | 'waiting' | 'started'>('briefing');
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
   const [activeMode, setActiveMode] = useState(false);
   const [sleepMode, setSleepMode] = useState(false);
@@ -1440,7 +1440,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           })()}
           allAssignedPasses={allAssignedPassesWithCoords}
           allHuntingStands={huntingStands || []} // Pass all 251 hunting stands from property
-          hideAllPasses={activeMode} // Hide all passes only during active hunt mode
+          hideAllPasses={activeMode || huntMode === 'briefing'} // Hide passes during briefing and active hunt mode
         />
       )}
 
