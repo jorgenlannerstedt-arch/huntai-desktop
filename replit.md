@@ -7,6 +7,7 @@ Huntbase is a full-stack hunting management application for hunting property man
 - **Pass Assignment System Completed**: Full workflow for Såt area selection, map marker creation, and pass assignment with reliable state persistence and database integration
 - **Data Integrity Enhanced**: Comprehensive duplicate name validation for all hunting stands and service markers with automatic conflict resolution for GPX imports
 - **State Management Improved**: Robust temporary state system that preserves user work across page reloads until formal database saving
+- **UI Enhancement Added**: Collapsible Såt sections with chevron controls for managing long pass lists, improving usability when dealing with multiple sessions and many pass assignments
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
@@ -33,7 +34,7 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
     - **Property Management**: Interactive boundary drawing, GPX import, stand management, role-based access, analytics.
     - **Guest Hunter System**: QR code invitations, email delivery, time-based access control.
     - **Hunt Tracking**: GPS-based recording, AI-assisted species classification, photo uploads, weather data integration.
-    - **Hunt Invitation System**: Comprehensive creation, stand/area assignment with Såt area name display, draft saving, email delivery, RSVP tracking. Enhanced with alphabetical Såt sorting, automatic map zoom, intelligent auto-selection of areas, and session-specific clear functionality with X buttons that remove both area selection and all hunters/passes for that specific session. Includes robust phantom marker cleanup system, proper pass marker persistence, and comprehensive duplicate name validation. Features complete workflow from Såt selection → marker creation → persistent state management → database saving with full data integrity and reliable cross-session persistence.
+    - **Hunt Invitation System**: Comprehensive creation, stand/area assignment with Såt area name display, draft saving, email delivery, RSVP tracking. Enhanced with alphabetical Såt sorting, automatic map zoom, intelligent auto-selection of areas, and session-specific clear functionality with X buttons that remove both area selection and all hunters/passes for that specific session. Includes robust phantom marker cleanup system, proper pass marker persistence, and comprehensive duplicate name validation. Features complete workflow from Såt selection → marker creation → persistent state management → database saving with full data integrity and reliable cross-session persistence. UI includes collapsible Såt sections for better organization of long pass lists.
     - **Communication**: Real-time chat, push notifications, friend system, comments/likes.
     - **Mobile App**: Cross-platform native app development (iOS/Android) with universal links. Focus on privacy-friendly and battery-efficient shot detection using accelerometer/gyroscope and sound level monitoring, with manual confirmation fallback. Swedish voice recognition for wildlife observations is planned.
     - **Advanced Dog Tracking**: Universal dog visibility, proximity safety alerts, AI-powered game contact detection, real-time trail visualization, support for various GPS brands.
