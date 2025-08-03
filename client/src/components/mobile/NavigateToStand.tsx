@@ -2520,6 +2520,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setSelectedMode(null);
               setShowModeSelection(false);
               
+              // Ensure we have a valid pass name for testing
+              if (!currentHunt.passName || currentHunt.passName === '') {
+                setCurrentHunt(prev => ({
+                  ...prev,
+                  passName: 'S2',
+                  currentDay: 2,
+                  totalDays: 2,
+                  currentPassIndex: 0,
+                  totalPasses: 1
+                }));
+                console.log('🔧 Set hunt state to Day 2/2 with S2 pass for testing');
+              }
+              
               setHuntMode(nextMode);
               console.log(`🔧 Set huntMode to: ${nextMode}, activeMode to: false`);
             }}
