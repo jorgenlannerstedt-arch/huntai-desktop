@@ -2495,12 +2495,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {!isNavigatingToPass && (
         <div className="absolute bottom-24 left-4 z-40">
           <div className="bg-black/80 backdrop-blur-sm rounded-lg p-2 border border-white/30">
-            <div className="text-xs text-white mb-2 text-center font-medium">Hunt States</div>
-            <div className="flex space-x-1">
+            <div className="text-xs text-white mb-2 text-center font-medium">Hunt States (Day 2/2)</div>
+            <div className="flex flex-wrap gap-1 mb-2">
               <button
                 onClick={() => {
-                  console.log('🔧 Setting hunt mode to: briefing');
+                  console.log('🔧 Setting hunt mode to: briefing (Day 2/2)');
                   setHuntMode('briefing');
+                  // Simulate day 2 with pass S2 for testing
+                  setCurrentHunt(prev => ({
+                    ...prev,
+                    currentDay: 2,
+                    totalDays: 2,
+                    passName: 'S2',
+                    currentPassIndex: 0,
+                    totalPasses: 1
+                  }));
                 }}
                 className={`py-1 px-2 text-xs rounded font-medium ${
                   huntMode === 'briefing' 
@@ -2512,8 +2521,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </button>
               <button
                 onClick={() => {
-                  console.log('🔧 Setting hunt mode to: waiting');
+                  console.log('🔧 Setting hunt mode to: waiting (Day 2/2)');
                   setHuntMode('waiting');
+                  // Simulate day 2 with pass S2 for testing
+                  setCurrentHunt(prev => ({
+                    ...prev,
+                    currentDay: 2,
+                    totalDays: 2,
+                    passName: 'S2',
+                    currentPassIndex: 0,
+                    totalPasses: 1
+                  }));
                 }}
                 className={`py-1 px-2 text-xs rounded font-medium ${
                   huntMode === 'waiting' 
@@ -2525,8 +2543,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </button>
               <button
                 onClick={() => {
-                  console.log('🔧 Setting hunt mode to: started');
+                  console.log('🔧 Setting hunt mode to: started (Day 2/2)');
                   setHuntMode('started');
+                  // Simulate day 2 with pass S2 for testing
+                  setCurrentHunt(prev => ({
+                    ...prev,
+                    currentDay: 2,
+                    totalDays: 2,
+                    passName: 'S2',
+                    currentPassIndex: 0,
+                    totalPasses: 1
+                  }));
                 }}
                 className={`py-1 px-2 text-xs rounded font-medium ${
                   huntMode === 'started' 
@@ -2535,6 +2562,29 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 }`}
               >
                 Started
+              </button>
+            </div>
+            
+            {/* Non-hunting day button */}
+            <div className="flex justify-center">
+              <button
+                onClick={() => {
+                  console.log('🔧 Setting to non-hunting day (Ej jaktdag)');
+                  setCurrentHunt(prev => ({
+                    ...prev,
+                    currentDay: 2,
+                    totalDays: 2,
+                    passName: '',
+                    currentPassIndex: 0,
+                    totalPasses: 0,
+                    huntingDayStatus: { 1: 'active', 2: 'inactive' },
+                    currentDayStatus: 'inactive'
+                  }));
+                  setHuntMode('briefing');
+                }}
+                className="py-1 px-2 text-xs rounded font-medium bg-orange-600 text-white hover:bg-orange-700"
+              >
+                Ej jaktdag
               </button>
             </div>
           </div>
