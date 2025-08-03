@@ -2493,145 +2493,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* Dev Buttons for Pre-Navigation States - Position above nav bar */}
+      {/* Simple Next Phase Dev Button */}
       {!isNavigatingToPass && (
         <div className="absolute bottom-24 left-4 z-40">
-          <div className="bg-black/80 backdrop-blur-sm rounded-lg p-2 border border-white/30">
-            <div className="text-xs text-white mb-2 text-center font-medium">Hunt States (Day 2/2)</div>
-            <div className="flex flex-wrap gap-1 mb-2">
-              <button
-                onClick={() => {
-                  console.log('🔧 Setting hunt mode to: briefing (Day 2/2)');
-                  console.log('🔧 Current hunt state before update:', currentHunt);
-                  
-                  // Clear localStorage to prevent overrides
-                  localStorage.removeItem('selectedPass');
-                  
-                  // Force update hunt state with day 2 scenario
-                  setHuntMode('briefing');
-                  setCurrentHunt({
-                    name: "Morgonjakten vid Bergvik",
-                    userName: "Magnus Svensson",
-                    currentDay: 2,
-                    totalDays: 2,
-                    currentPassIndex: 0,
-                    totalPasses: 1,
-                    passName: 'S2',
-                    huntType: "älgjakt",
-                    assignedStands: [
-                      { standName: "S2", description: "Såt 1", day: 2 }
-                    ]
-                  });
-                  console.log('🔧 DEV: Forced day 2 state with S2 pass');
-                }}
-                className={`py-1 px-2 text-xs rounded font-medium ${
-                  huntMode === 'briefing' 
-                    ? 'bg-yellow-600 text-white' 
-                    : 'bg-gray-600 text-gray-200'
-                }`}
-              >
-                Briefing
-              </button>
-              <button
-                onClick={() => {
-                  console.log('🔧 Setting hunt mode to: waiting (Day 2/2)');
-                  console.log('🔧 Current hunt state before update:', currentHunt);
-                  
-                  // Clear localStorage to prevent overrides
-                  localStorage.removeItem('selectedPass');
-                  
-                  // Force update hunt state with day 2 scenario
-                  setHuntMode('waiting');
-                  setCurrentHunt({
-                    name: "Morgonjakten vid Bergvik",
-                    userName: "Magnus Svensson",
-                    currentDay: 2,
-                    totalDays: 2,
-                    currentPassIndex: 0,
-                    totalPasses: 1,
-                    passName: 'S2',
-                    huntType: "älgjakt",
-                    assignedStands: [
-                      { standName: "S2", description: "Såt 1", day: 2 }
-                    ]
-                  });
-                  console.log('🔧 DEV: Forced day 2 state with S2 pass');
-                }}
-                className={`py-1 px-2 text-xs rounded font-medium ${
-                  huntMode === 'waiting' 
-                    ? 'bg-blue-600 text-white' 
-                    : 'bg-gray-600 text-gray-200'
-                }`}
-              >
-                Waiting
-              </button>
-              <button
-                onClick={() => {
-                  console.log('🔧 Setting hunt mode to: started (Day 2/2)');
-                  console.log('🔧 Current hunt state before update:', currentHunt);
-                  
-                  // Clear localStorage to prevent overrides
-                  localStorage.removeItem('selectedPass');
-                  
-                  // Force update hunt state with day 2 scenario
-                  setHuntMode('started');
-                  setCurrentHunt({
-                    name: "Morgonjakten vid Bergvik",
-                    userName: "Magnus Svensson",
-                    currentDay: 2,
-                    totalDays: 2,
-                    currentPassIndex: 0,
-                    totalPasses: 1,
-                    passName: 'S2',
-                    huntType: "älgjakt",
-                    assignedStands: [
-                      { standName: "S2", description: "Såt 1", day: 2 }
-                    ]
-                  });
-                  console.log('🔧 DEV: Forced day 2 state with S2 pass');
-                }}
-                className={`py-1 px-2 text-xs rounded font-medium ${
-                  huntMode === 'started' 
-                    ? 'bg-green-600 text-white' 
-                    : 'bg-gray-600 text-gray-200'
-                }`}
-              >
-                Started
-              </button>
-            </div>
-            
-            {/* Non-hunting day button */}
-            <div className="flex justify-center">
-              <button
-                onClick={() => {
-                  console.log('🔧 Setting to non-hunting day (Ej jaktdag)');
-                  
-                  // Clear localStorage to prevent overrides
-                  localStorage.removeItem('selectedPass');
-                  
-                  // Force day 2 non-hunting day state
-                  setCurrentHunt({
-                    name: "Morgonjakten vid Bergvik",
-                    userName: "Magnus Svensson",
-                    currentDay: 2,
-                    totalDays: 2,
-                    currentPassIndex: 0,
-                    totalPasses: 0,
-                    passName: '',
-                    huntType: "älgjakt",
-                    assignedStands: [],
-                    huntingDayStatus: { 1: 'active', 2: 'inactive' },
-                    currentDayStatus: 'inactive'
-                  });
-                  setHuntMode('briefing');
-                  console.log('🔧 DEV: Forced non-hunting day 2 state');
-                }}
-                className="py-1 px-2 text-xs rounded font-medium bg-orange-600 text-white hover:bg-orange-700"
-              >
-                Ej jaktdag
-              </button>
-            </div>
-          </div>
+          <button
+            onClick={() => {
+              // Cycle through phases: briefing -> waiting -> started -> briefing
+              let nextMode: 'briefing' | 'waiting' | 'started';
+              if (huntMode === 'briefing') {
+                nextMode = 'waiting';
+              } else if (huntMode === 'waiting') {
+                nextMode = 'started';
+              } else {
+                nextMode = 'briefing';
+              }
+              
+              console.log(`🔧 Cycling from ${huntMode} to ${nextMode}`);
+              setHuntMode(nextMode);
+            }}
+            className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-medium text-sm shadow-lg"
+          >
+            Next Phase ({huntMode})
+          </button>
         </div>
       )}
     </div>
