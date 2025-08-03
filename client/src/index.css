@@ -44,6 +44,21 @@
   animation: pulse-opacity 2s ease-in-out infinite;
 }
 
+/* Animated loading dots for Fox Loader */
+@keyframes loading-dot {
+  0%, 20%, 80%, 100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.loading-dots span {
+  animation: loading-dot 1.4s infinite both;
+  display: inline-block;
+}
+
 /* Orange frame blinking animation for Hundförare warnings */
 @keyframes orange-frame-blink {
   0%, 100% {

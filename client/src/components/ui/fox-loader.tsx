@@ -42,13 +42,24 @@ export const FoxLoader = ({
         </video>
       </div>
       
-      {/* Loading text in Rockwell font */}
+      {/* Loading text in Rockwell font with animated dots */}
       <div className="mt-3 text-center">
         <span 
           className={`text-sm font-medium block ${className.includes('text-white') ? 'text-white' : 'text-gray-700'}`} 
           style={{ fontFamily: 'Rockwell, serif' }}
         >
-          {message || "Laddar..."}
+          {message === "Laddar..." || !message ? (
+            <>
+              Laddar
+              <span className="loading-dots">
+                <span style={{animationDelay: '0s'}}>.</span>
+                <span style={{animationDelay: '0.2s'}}>.</span>
+                <span style={{animationDelay: '0.4s'}}>.</span>
+              </span>
+            </>
+          ) : (
+            message
+          )}
         </span>
       </div>
     </div>
