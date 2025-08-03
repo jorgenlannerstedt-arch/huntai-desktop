@@ -26,17 +26,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Configure multer for file uploads
   const upload = multer({ storage: multer.memoryStorage() });
 
-  // Serve video files directly with proper MIME types
-  app.get('/fox-loading.mp4', (req, res) => {
-    res.set('Content-Type', 'video/mp4');
-    res.sendFile(join(process.cwd(), 'public', 'fox-loading.mp4'));
-  });
-
-  app.get('/fox-loading.webm', (req, res) => {
-    res.set('Content-Type', 'video/webm');
-    res.sendFile(join(process.cwd(), 'public', 'fox-loading.webm'));
-  });
-
   // Auth middleware
   await setupAuth(app);
 

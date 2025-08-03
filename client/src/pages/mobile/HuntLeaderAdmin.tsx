@@ -1,7 +1,6 @@
 import { ChevronLeft, Users, Settings, Bell, MapPin, Shield, ChevronDown, ChevronUp, MessageCircle, X, Send, Sunset, Zap, AlertTriangle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { LoadingAnimation } from '@/components/ui/loading-animation';
 
 export default function HuntLeaderAdmin() {
   const [huntStatus, setHuntStatus] = useState<'waiting' | 'active' | 'ended'>('waiting');
@@ -1163,7 +1162,7 @@ export default function HuntLeaderAdmin() {
           
           {(isLoading || shotCountsLoading) ? (
             <div className="flex items-center justify-center py-4">
-              <LoadingAnimation size="sm" />
+              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-600"></div>
             </div>
           ) : (
             <div className="space-y-4">
