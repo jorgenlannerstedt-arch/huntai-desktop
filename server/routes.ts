@@ -3103,6 +3103,18 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         return res.status(400).json({ message: "Name, latitude and longitude are required" });
       }
       
+      // Check for duplicate stand names within this property
+      const existingStands = await storage.getPropertyStands(propertyId);
+      const duplicateName = existingStands.find((stand: any) => 
+        stand.name.toLowerCase() === name.toLowerCase()
+      );
+      
+      if (duplicateName) {
+        return res.status(400).json({ 
+          message: `En plats med namnet "${name}" finns redan. Välj ett annat namn.` 
+        });
+      }
+      
       const standData = {
         name: String(name),
         description: String(description || ""),
@@ -3137,6 +3149,20 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const stand = await storage.getHuntingStand(standId);
       if (!stand || stand.propertyId !== propertyId) {
         return res.status(404).json({ message: "Hunting stand not found" });
+      }
+      
+      // Check for duplicate stand names if name is being updated
+      if (name !== undefined && name !== stand.name) {
+        const existingStands = await storage.getPropertyStands(propertyId);
+        const duplicateName = existingStands.find((s: any) => 
+          s.id !== standId && s.name.toLowerCase() === name.toLowerCase()
+        );
+        
+        if (duplicateName) {
+          return res.status(400).json({ 
+            message: `En plats med namnet "${name}" finns redan. Välj ett annat namn.` 
+          });
+        }
       }
       
       // Build update data - only update provided fields
@@ -3202,12 +3228,27 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       // Extract and create hunting stands from waypoints
       const huntingStands = extractHuntingStands(gpxData);
       console.log("Extracted hunting stands:", huntingStands);
+      
+      // Get existing stands to check for duplicates
+      const existingStands = await storage.getPropertyStands(propertyId);
+      const existingNames = existingStands.map((s: any) => s.name.toLowerCase());
       const createdStands = [];
       
       for (const stand of huntingStands) {
         try {
+          let standName = String(stand.name || `Pass ${createdStands.length + 1}`);
+          
+          // Check for duplicate names and append number if needed
+          let nameCounter = 1;
+          let originalName = standName;
+          while (existingNames.includes(standName.toLowerCase()) || 
+                 createdStands.some((s: any) => s.name.toLowerCase() === standName.toLowerCase())) {
+            nameCounter++;
+            standName = `${originalName} ${nameCounter}`;
+          }
+          
           const standData = {
-            name: String(stand.name || `Pass ${createdStands.length + 1}`),
+            name: standName,
             description: String(stand.description || ""),
             latitude: Number(stand.latitude),
             longitude: Number(stand.longitude),
@@ -3216,6 +3257,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           console.log("Creating hunting stand:", standData);
           const newStand = await storage.createHuntingStand(propertyId, standData);
           createdStands.push(newStand);
+          existingNames.push(standName.toLowerCase()); // Add to existing names list
         } catch (error) {
           console.error(`Failed to create hunting stand ${stand.name}:`, error);
         }
