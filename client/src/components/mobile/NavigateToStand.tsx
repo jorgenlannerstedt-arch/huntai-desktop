@@ -2503,18 +2503,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 onClick={() => {
                   console.log('🔧 Setting hunt mode to: briefing (Day 2/2)');
                   console.log('🔧 Current hunt state before update:', currentHunt);
+                  
+                  // Clear localStorage to prevent overrides
+                  localStorage.removeItem('selectedPass');
+                  
+                  // Force update hunt state with day 2 scenario
                   setHuntMode('briefing');
-                  // Simulate day 2 with pass S2 for testing
-                  const newHuntState = {
-                    ...currentHunt,
+                  setCurrentHunt({
+                    name: "Morgonjakten vid Bergvik",
+                    userName: "Magnus Svensson",
                     currentDay: 2,
                     totalDays: 2,
-                    passName: 'S2',
                     currentPassIndex: 0,
-                    totalPasses: 1
-                  };
-                  console.log('🔧 Setting new hunt state:', newHuntState);
-                  setCurrentHunt(newHuntState);
+                    totalPasses: 1,
+                    passName: 'S2',
+                    huntType: "älgjakt",
+                    assignedStands: [
+                      { standName: "S2", description: "Såt 1", day: 2 }
+                    ]
+                  });
+                  console.log('🔧 DEV: Forced day 2 state with S2 pass');
                 }}
                 className={`py-1 px-2 text-xs rounded font-medium ${
                   huntMode === 'briefing' 
@@ -2528,18 +2536,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 onClick={() => {
                   console.log('🔧 Setting hunt mode to: waiting (Day 2/2)');
                   console.log('🔧 Current hunt state before update:', currentHunt);
+                  
+                  // Clear localStorage to prevent overrides
+                  localStorage.removeItem('selectedPass');
+                  
+                  // Force update hunt state with day 2 scenario
                   setHuntMode('waiting');
-                  // Simulate day 2 with pass S2 for testing
-                  const newHuntState = {
-                    ...currentHunt,
+                  setCurrentHunt({
+                    name: "Morgonjakten vid Bergvik",
+                    userName: "Magnus Svensson",
                     currentDay: 2,
                     totalDays: 2,
-                    passName: 'S2',
                     currentPassIndex: 0,
-                    totalPasses: 1
-                  };
-                  console.log('🔧 Setting new hunt state:', newHuntState);
-                  setCurrentHunt(newHuntState);
+                    totalPasses: 1,
+                    passName: 'S2',
+                    huntType: "älgjakt",
+                    assignedStands: [
+                      { standName: "S2", description: "Såt 1", day: 2 }
+                    ]
+                  });
+                  console.log('🔧 DEV: Forced day 2 state with S2 pass');
                 }}
                 className={`py-1 px-2 text-xs rounded font-medium ${
                   huntMode === 'waiting' 
@@ -2553,18 +2569,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 onClick={() => {
                   console.log('🔧 Setting hunt mode to: started (Day 2/2)');
                   console.log('🔧 Current hunt state before update:', currentHunt);
+                  
+                  // Clear localStorage to prevent overrides
+                  localStorage.removeItem('selectedPass');
+                  
+                  // Force update hunt state with day 2 scenario
                   setHuntMode('started');
-                  // Simulate day 2 with pass S2 for testing
-                  const newHuntState = {
-                    ...currentHunt,
+                  setCurrentHunt({
+                    name: "Morgonjakten vid Bergvik",
+                    userName: "Magnus Svensson",
                     currentDay: 2,
                     totalDays: 2,
-                    passName: 'S2',
                     currentPassIndex: 0,
-                    totalPasses: 1
-                  };
-                  console.log('🔧 Setting new hunt state:', newHuntState);
-                  setCurrentHunt(newHuntState);
+                    totalPasses: 1,
+                    passName: 'S2',
+                    huntType: "älgjakt",
+                    assignedStands: [
+                      { standName: "S2", description: "Såt 1", day: 2 }
+                    ]
+                  });
+                  console.log('🔧 DEV: Forced day 2 state with S2 pass');
                 }}
                 className={`py-1 px-2 text-xs rounded font-medium ${
                   huntMode === 'started' 
@@ -2581,17 +2605,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <button
                 onClick={() => {
                   console.log('🔧 Setting to non-hunting day (Ej jaktdag)');
-                  setCurrentHunt(prev => ({
-                    ...prev,
+                  
+                  // Clear localStorage to prevent overrides
+                  localStorage.removeItem('selectedPass');
+                  
+                  // Force day 2 non-hunting day state
+                  setCurrentHunt({
+                    name: "Morgonjakten vid Bergvik",
+                    userName: "Magnus Svensson",
                     currentDay: 2,
                     totalDays: 2,
-                    passName: '',
                     currentPassIndex: 0,
                     totalPasses: 0,
+                    passName: '',
+                    huntType: "älgjakt",
+                    assignedStands: [],
                     huntingDayStatus: { 1: 'active', 2: 'inactive' },
                     currentDayStatus: 'inactive'
-                  }));
+                  });
                   setHuntMode('briefing');
+                  console.log('🔧 DEV: Forced non-hunting day 2 state');
                 }}
                 className="py-1 px-2 text-xs rounded font-medium bg-orange-600 text-white hover:bg-orange-700"
               >
