@@ -40,6 +40,7 @@ import NavigateToStandPage from "@/pages/navigate-to-stand";
 import NavigateToStandTest from "@/components/mobile/NavigateToStandTest";
 import AdvancedDogTest from "@/pages/advanced-dog-test";
 import DemoActiveHunt from "@/pages/demo-active-hunt";
+import LoadingTest from "@/pages/loading-test";
 
 // Mobile menu sub-pages
 import NewPassForm from "@/pages/mobile/NewPassForm";
@@ -71,6 +72,7 @@ function Router() {
       <Route path="/navigate-to-stand" component={NavigateToStandPage} />
       <Route path="/advanced-dog-test" component={AdvancedDogTest} />
       <Route path="/demo-active-hunt" component={DemoActiveHunt} />
+      <Route path="/loading-test" component={LoadingTest} />
       
       {/* Mobile menu sub-pages - unauthenticated for direct mobile access */}
       <Route path="/mobile/new-pass" component={NewPassForm} />
