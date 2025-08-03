@@ -38,7 +38,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Remove debug logging to reduce console spam
   const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
-  const [huntMode, setHuntMode] = useState<'briefing' | 'waiting' | 'started'>('briefing');
+  const [huntMode, setHuntMode] = useState<'genomgang' | 'navigera' | 'active' | 'terminated'>('genomgang');
   const [devModeActive, setDevModeActive] = useState(false);
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
   const [activeMode, setActiveMode] = useState(false);
@@ -190,8 +190,30 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     };
   }, [quotaAlert]);
 
-  // Hunt termination listener - checks localStorage for hunt leader termination notifications
+  // Hunt phase listener - checks localStorage for hunt leader phase updates
   useEffect(() => {
+    const checkForHuntPhase = () => {
+      // Skip hunt phase checks when in dev mode
+      if (devModeActive) {
+        console.log('🔧 Skipping hunt phase check - dev mode active');
+        return;
+      }
+      
+      const hunterName = 'Magnus Svensson';
+      const phaseKey = `huntPhase_${hunterName}`;
+      const phaseData = localStorage.getItem(phaseKey);
+      
+      if (phaseData) {
+        try {
+          const phase = JSON.parse(phaseData);
+          console.log('🔄 Hunt phase update received from hunt leader:', phase.huntStatus);
+          setHuntMode(phase.huntStatus);
+        } catch (error) {
+          console.error('Error parsing hunt phase data:', error);
+        }
+      }
+    };
+    
     const checkForHuntTermination = () => {
       // Skip hunt termination checks when in dev mode
       if (devModeActive) {
@@ -248,11 +270,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     window.addEventListener('storage', handleStorageChange);
     
     // Also check periodically (in case both tabs are on same domain)
-    const interval = setInterval(checkForHuntTermination, 2000);
+    const phaseInterval = setInterval(checkForHuntPhase, 1000);
+    const terminationInterval = setInterval(checkForHuntTermination, 2000);
 
     return () => {
       window.removeEventListener('storage', handleStorageChange);
-      clearInterval(interval);
+      clearInterval(phaseInterval);
+      clearInterval(terminationInterval);
     };
   }, [huntTerminated, devModeActive]);
 

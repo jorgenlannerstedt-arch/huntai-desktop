@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 export default function HuntLeaderAdmin() {
-  const [huntStatus, setHuntStatus] = useState<'ej-jaktdag' | 'genomgang' | 'waiting' | 'active' | 'ended'>('ej-jaktdag');
+  const [huntStatus, setHuntStatus] = useState<'genomgang' | 'navigera' | 'active' | 'ended'>('genomgang');
   const [currentSession, setCurrentSession] = useState(1); // Track current såt session
   const [totalSessions] = useState(2); // Total number of såt sessions for the day
   const [wildlifeStatus, setWildlifeStatus] = useState<{[key: string]: boolean}>({});
@@ -180,7 +180,7 @@ export default function HuntLeaderAdmin() {
     }
   }, [allowedWildlife]);
 
-  const handleHuntStatusChange = (newStatus: 'ej-jaktdag' | 'genomgang' | 'waiting' | 'active' | 'ended') => {
+  const handleHuntStatusChange = (newStatus: 'genomgang' | 'navigera' | 'active' | 'ended') => {
     // Check if trying to start hunt without all hunters ready
     if (newStatus === 'active' && !allHuntersReady) {
       const notReadyHunters = allParticipants
@@ -280,9 +280,8 @@ export default function HuntLeaderAdmin() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'ej-jaktdag': return 'bg-blue-500';
       case 'genomgang': return 'bg-purple-500';
-      case 'waiting': return 'bg-yellow-500';
+      case 'navigera': return 'bg-yellow-500';
       case 'active': return 'bg-green-500';
       case 'ended': return 'bg-red-500';
       default: return 'bg-gray-500';
@@ -291,9 +290,8 @@ export default function HuntLeaderAdmin() {
 
   const getStatusText = (status: string) => {
     switch (status) {
-      case 'ej-jaktdag': return 'Dag 1/2 (Ej jaktdag)';
-      case 'genomgang': return 'Genomgång Day 2/2';
-      case 'waiting': return 'Inväntar start';
+      case 'genomgang': return 'Genomgång pågår';
+      case 'navigera': return 'Navigera till pass';
       case 'active': return 'Aktiv jakt';
       case 'ended': 
         return currentSession >= totalSessions ? 'Alla såt klara' : 'Avslutad';
@@ -613,45 +611,32 @@ export default function HuntLeaderAdmin() {
               </div>
             </div>
             
-            <div className="grid grid-cols-2 gap-2 mb-3">
-              <button
-                onClick={() => handleHuntStatusChange('ej-jaktdag')}
-                className={`py-3 px-3 rounded-lg text-sm font-medium transition-colors border-2 ${
-                  huntStatus === 'ej-jaktdag' 
-                    ? 'bg-blue-600 text-white border-blue-600' 
-                    : 'bg-blue-50 text-blue-800 border-blue-300 hover:bg-blue-100'
-                }`}
-              >
-                Dag 1/2 (Ej jaktdag)
-              </button>
-              
+            <div className="grid grid-cols-4 gap-2">
               <button
                 onClick={() => handleHuntStatusChange('genomgang')}
-                className={`py-3 px-3 rounded-lg text-sm font-medium transition-colors border-2 ${
+                className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 ${
                   huntStatus === 'genomgang' 
                     ? 'bg-purple-600 text-white border-purple-600' 
                     : 'bg-purple-50 text-purple-800 border-purple-300 hover:bg-purple-100'
                 }`}
               >
-                Genomgång Day 2/2
+                Starta genomgång
               </button>
-            </div>
-            
-            <div className="grid grid-cols-3 gap-3">
+              
               <button
-                onClick={() => handleHuntStatusChange('waiting')}
-                className={`py-4 px-3 rounded-lg text-sm font-medium transition-colors border-2 ${
-                  huntStatus === 'waiting' 
+                onClick={() => handleHuntStatusChange('navigera')}
+                className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 ${
+                  huntStatus === 'navigera' 
                     ? 'bg-yellow-600 text-white border-yellow-600' 
                     : 'bg-yellow-50 text-yellow-800 border-yellow-300 hover:bg-yellow-100'
                 }`}
               >
-                Inväntar start
+                Navigera till Pass
               </button>
               
               <button
                 onClick={() => handleHuntStatusChange('active')}
-                className={`py-4 px-3 rounded-lg text-sm font-medium transition-colors border-2 ${
+                className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 ${
                   huntStatus === 'active' 
                     ? 'bg-green-600 text-white border-green-600' 
                     : 'bg-green-50 text-green-800 border-green-300 hover:bg-green-100'
@@ -662,7 +647,7 @@ export default function HuntLeaderAdmin() {
               
               <button
                 onClick={() => handleHuntStatusChange('ended')}
-                className={`py-4 px-3 rounded-lg text-sm font-medium transition-colors border-2 ${
+                className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 ${
                   huntStatus === 'ended' 
                     ? 'bg-red-600 text-white border-red-600' 
                     : 'bg-red-50 text-red-800 border-red-300 hover:bg-red-100'
