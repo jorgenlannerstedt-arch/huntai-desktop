@@ -125,13 +125,13 @@ export default function TheBox({
                   <span className="text-orange-300 text-lg">Välkommen {userName}</span>
                 ) : huntMode === 'briefing' ? (
                   <div className="space-y-1">
-                    <span className="text-yellow-300 text-lg">Genomgång pågår</span>
+                    <span className="text-gray-400 text-sm">Jaktgenomgång: [time]</span>
                     {(() => {
                       const briefingLocation = localStorage.getItem('briefingGatheringLocation');
                       return briefingLocation ? (
                         <div className="text-yellow-300 text-lg flex items-center gap-2">
                           <span className="material-symbols-outlined">navigation</span>
-                          <span>Samlingsplats: {briefingLocation}</span>
+                          <span>Hitta till: {briefingLocation}</span>
                         </div>
                       ) : null;
                     })()}
