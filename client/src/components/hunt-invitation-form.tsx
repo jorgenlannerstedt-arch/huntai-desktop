@@ -223,13 +223,16 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     setHuntDayConfigs(prev => {
       const updated = [...prev];
       updated[index] = { ...updated[index], [field]: value };
-      
-
-      
       console.log("🔧 Client: Updated hunt day configs:", updated);
+      console.log("🔧 Client: Updated config for index", index, ":", updated[index]);
       return updated;
     });
   };
+
+  // Force re-render when huntDayConfigs change
+  useEffect(() => {
+    console.log("🔄 Client: huntDayConfigs state changed:", huntDayConfigs);
+  }, [huntDayConfigs]);
 
 
 
@@ -1518,8 +1521,21 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                           variant={dayConfig.isArrivalDay ? "default" : "outline"}
                           size="sm"
                           onClick={() => {
-                            console.log("🔧 Client: Socialt button clicked - current state:", dayConfig.isArrivalDay);
-                            updateHuntDayConfig(index, 'isArrivalDay', !dayConfig.isArrivalDay);
+                            console.log("🔧 Client: Socialt button clicked - current dayConfig:", dayConfig);
+                            setHuntDayConfigs(prev => {
+                              const currentConfig = prev[index];
+                              console.log("🔧 Client: Current config from state:", currentConfig);
+                              console.log("🔧 Client: About to toggle isArrivalDay from", currentConfig.isArrivalDay, "to", !currentConfig.isArrivalDay);
+                              
+                              const updated = [...prev];
+                              updated[index] = { 
+                                ...currentConfig, 
+                                isArrivalDay: !currentConfig.isArrivalDay,
+                                isHuntDay: false // Clear the other button
+                              };
+                              console.log("🔧 Client: Updated config:", updated[index]);
+                              return updated;
+                            });
                           }}
                           className={dayConfig.isArrivalDay ? "bg-blue-600 hover:bg-blue-700" : ""}
                         >
@@ -1531,8 +1547,21 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                           variant={dayConfig.isHuntDay ? "default" : "outline"}
                           size="sm"
                           onClick={() => {
-                            console.log("🔧 Client: Jaktdag button clicked - current state:", dayConfig.isHuntDay);
-                            updateHuntDayConfig(index, 'isHuntDay', !dayConfig.isHuntDay);
+                            console.log("🔧 Client: Jaktdag button clicked - current dayConfig:", dayConfig);
+                            setHuntDayConfigs(prev => {
+                              const currentConfig = prev[index];
+                              console.log("🔧 Client: Current config from state:", currentConfig);
+                              console.log("🔧 Client: About to toggle isHuntDay from", currentConfig.isHuntDay, "to", !currentConfig.isHuntDay);
+                              
+                              const updated = [...prev];
+                              updated[index] = { 
+                                ...currentConfig, 
+                                isHuntDay: !currentConfig.isHuntDay,
+                                isArrivalDay: false // Clear the other button
+                              };
+                              console.log("🔧 Client: Updated config:", updated[index]);
+                              return updated;
+                            });
                           }}
                           className={dayConfig.isHuntDay ? "bg-green-600 hover:bg-green-700" : ""}
                         >
