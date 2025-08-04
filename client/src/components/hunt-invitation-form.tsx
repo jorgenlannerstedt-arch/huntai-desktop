@@ -455,9 +455,27 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       // Show appropriate message based on invitation status
       const isActiveInvitation = initialData?.status === 'active' || initialData?.status === 'aktiv';
       
+      // Determine appropriate message based on invitation status  
+      const currentStatus = initialData?.status || "utkast";
+      const isDraft = currentStatus === "utkast";
+      const isSent = currentStatus === "skickad" || currentStatus === "sent";
+      const isActive = currentStatus === "aktiv" || currentStatus === "active";
+      
+      let title, description;
+      if (isDraft) {
+        title = "Utkast sparat";
+        description = "Ditt utkast har sparats framgångsrikt!";
+      } else if (isSent || isActive) {
+        title = "Jaktinbjudan uppdaterad";
+        description = "Jaktinbjudan har uppdaterats framgångsrikt!";
+      } else {
+        title = "Sparat";
+        description = "Ändringar har sparats framgångsrikt!";
+      }
+      
       toast({
-        title: isActiveInvitation ? "Jaktinbjudan uppdaterad" : "Utkast sparat",
-        description: isActiveInvitation ? "Jaktinbjudan har uppdaterats framgångsrikt!" : "Ditt utkast har sparats framgångsrikt!",
+        title,
+        description,
       });
       
       console.log("🔄 Client: Save successful - huntDayConfigs saved to invitation:", savedInvitation?.id);

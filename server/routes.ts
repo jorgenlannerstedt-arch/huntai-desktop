@@ -4213,6 +4213,9 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const invitationId = parseInt(req.params.id);
       const userId = req.user.claims.sub;
       
+      console.log("🔍 Server PUT request received for invitation ID:", invitationId);
+      console.log("🔍 Server PUT request body keys:", Object.keys(req.body));
+      
       // First check if the user owns this invitation
       const existing = await storage.getHuntInvitation(invitationId);
       if (!existing || existing.creatorId !== userId) {
@@ -4229,7 +4232,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         huntDayConfigs: updateData.huntDayConfigs,
         huntDateType: typeof updateData.huntDate,
         rsvpDeadlineType: typeof updateData.rsvpDeadline,
-        huntDayConfigsType: typeof updateData.huntDayConfigs
+        huntDayConfigsType: typeof updateData.huntDayConfigs,
+        status: updateData.status
       });
 
       // Function to safely convert date values
