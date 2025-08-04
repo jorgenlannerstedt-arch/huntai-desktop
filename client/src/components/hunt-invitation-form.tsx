@@ -376,9 +376,13 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   const huntEndDate = useWatch({ control: form.control, name: "huntEndDate" });
   
   useEffect(() => {
-    if (huntDate) {
+    if (huntDate && huntDayConfigs.length === 0) {
+      // Only generate new hunt days if we don't already have saved configurations
+      console.log("🔄 Client: No existing huntDayConfigs, generating new ones from date range");
       const newDays = generateHuntDaysFromRange(huntDate, huntEndDate || "");
       setHuntDayConfigs(newDays);
+    } else if (huntDate && huntDayConfigs.length > 0) {
+      console.log("🔄 Client: Existing huntDayConfigs found, preserving saved data:", huntDayConfigs);
     }
   }, [huntDate, huntEndDate]);
 
