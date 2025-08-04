@@ -181,6 +181,17 @@ export default function HuntLeaderAdmin() {
   }, [allowedWildlife]);
 
   const handleHuntStatusChange = (newStatus: 'genomgang' | 'navigera' | 'active' | 'ended') => {
+    // Implement sequential phase progression
+    const phaseOrder = ['genomgang', 'navigera', 'active', 'ended'] as const;
+    const currentIndex = phaseOrder.indexOf(huntStatus);
+    const targetIndex = phaseOrder.indexOf(newStatus);
+    
+    // Only allow progression to next phase or current phase (no skipping phases)
+    if (targetIndex > currentIndex + 1) {
+      alert(`Måste följa ordningen: ${phaseOrder.join(' → ')}`);
+      return;
+    }
+    
     // Check if trying to start hunt without all hunters ready
     if (newStatus === 'active' && !allHuntersReady) {
       const notReadyHunters = allParticipants
