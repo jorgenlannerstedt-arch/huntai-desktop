@@ -963,7 +963,9 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   };
 
   const onSubmit = (data: FormData) => {
+    console.log("🔄 Client: Form submitted - about to convert data");
     const formData = convertFormDataForServer(data);
+    console.log("🔄 Client: Submitting form data to server:", formData);
     createInvitationMutation.mutate(formData as any);
   };
 
@@ -983,6 +985,8 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     // Convert radio type from form display value to database value
     const radioTypeForDb = data.radioType ? RADIO_TYPE_MAP[data.radioType as keyof typeof RADIO_TYPE_MAP] : undefined;
     
+    console.log("🔄 Client: Converting form data for server - current huntDayConfigs:", huntDayConfigs);
+    
     const converted = {
       ...data,
       huntDate: huntDateConverted,
@@ -999,6 +1003,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       ...(mapsUrl && { mapsUrl }),
     };
     
+    console.log("🔄 Client: Final converted data with huntDayConfigs:", converted.huntDayConfigs);
     return converted;
   };
 
