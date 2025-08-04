@@ -76,9 +76,10 @@ const RADIO_TYPE_REVERSE_MAP = {
 interface HuntInvitationFormProps {
   onSuccess?: () => void;
   initialData?: any;
+  forceFullMode?: boolean; // Force full invitation mode (no save-the-date option)
 }
 
-export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvitationFormProps) {
+export default function HuntInvitationForm({ onSuccess, initialData, forceFullMode = false }: HuntInvitationFormProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -132,7 +133,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const [locationInput, setLocationInput] = useState(initialData?.googleMapsAddress || "");
   const [mapsUrl, setMapsUrl] = useState(initialData?.mapsUrl || "");
   const [isDragOver, setIsDragOver] = useState(false);
-  const [invitationType, setInvitationType] = useState<'save-the-date' | 'full'>('save-the-date');
+  // Determine if we should force full mode based on status or prop
+  const shouldForceFullMode = forceFullMode || (initialData?.status === 'active' || initialData?.status === 'aktiv');
+  const [invitationType, setInvitationType] = useState<'save-the-date' | 'full'>(shouldForceFullMode ? 'full' : 'save-the-date');
   
   // Mode-specific content storage
   const [modeSpecificContent, setModeSpecificContent] = useState({
@@ -1095,22 +1098,24 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      {/* Toggle Section */}
-      <div className="flex justify-end">
-        <div className="flex items-center space-x-3 bg-white rounded-lg border p-3">
-          <span className={`text-sm font-medium ${invitationType === 'save-the-date' ? 'text-orange-600' : 'text-gray-600'}`}>
-            Save the date
-          </span>
-          <Switch
-            checked={invitationType === 'full'}
-            onCheckedChange={(checked) => handleModeSwitch(checked ? 'full' : 'save-the-date')}
-            className="data-[state=checked]:bg-orange-500"
-          />
-          <span className={`text-sm font-medium ${invitationType === 'full' ? 'text-orange-600' : 'text-gray-600'}`}>
-            Fullständig jaktinbjudan
-          </span>
+      {/* Toggle Section - only show if not in force full mode */}
+      {!shouldForceFullMode && (
+        <div className="flex justify-end">
+          <div className="flex items-center space-x-3 bg-white rounded-lg border p-3">
+            <span className={`text-sm font-medium ${invitationType === 'save-the-date' ? 'text-orange-600' : 'text-gray-600'}`}>
+              Save the date
+            </span>
+            <Switch
+              checked={invitationType === 'full'}
+              onCheckedChange={(checked) => handleModeSwitch(checked ? 'full' : 'save-the-date')}
+              className="data-[state=checked]:bg-orange-500"
+            />
+            <span className={`text-sm font-medium ${invitationType === 'full' ? 'text-orange-600' : 'text-gray-600'}`}>
+              Fullständig jaktinbjudan
+            </span>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Header Image Section */}
       <Card>
