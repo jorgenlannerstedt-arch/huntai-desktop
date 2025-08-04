@@ -2422,7 +2422,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                 </div>
                 
                 <p className="text-xs text-gray-600 mt-2">
-                  CSV-format: email,förnamn,efternamn,telefon,roll (en kontakt per rad). Efternamn, telefon och roll är valfritt.
+                  CSV-format: email,förnamn,efternamn,telefon,roll (en kontakt per rad).
                 </p>
                 
                 <input
