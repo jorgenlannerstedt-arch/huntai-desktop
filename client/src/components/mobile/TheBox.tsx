@@ -175,8 +175,8 @@ export default function TheBox({
                     {(() => {
                       const briefingLocation = localStorage.getItem('briefingGatheringLocation');
                       return briefingLocation ? (
-                        <div className="text-yellow-300 text-lg flex items-center gap-2" style={{ marginTop: '15px' }}>
-                          <span className="material-symbols-outlined" style={{ transform: 'translateY(-5px)' }}>navigation</span>
+                        <div className="text-yellow-300 text-lg flex items-center gap-2" style={{ marginTop: '20px' }}>
+                          <span className="material-symbols-outlined" style={{ transform: 'translateY(-3px)' }}>navigation</span>
                           <span>Hitta till: {briefingLocation}</span>
                         </div>
                       ) : null;
