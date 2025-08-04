@@ -181,9 +181,25 @@ export default function HuntLeaderAdmin() {
   }, [allowedWildlife]);
 
   const handleHuntStatusChange = (newStatus: 'waiting' | 'genomgang' | 'navigera' | 'active' | 'ended') => {
-    console.log(`🔧 Hunt day status change: ${huntStatus} → ${newStatus}`);
+    console.log(`🔧 Hunt leader admin: ${huntStatus} → ${newStatus}`);
     
-    // When briefing starts, the hunt day officially begins
+    // Enforce sequential progression: waiting → genomgang → navigera → active → ended
+    const phaseOrder: ('waiting' | 'genomgang' | 'navigera' | 'active' | 'ended')[] = ['waiting', 'genomgang', 'navigera', 'active', 'ended'];
+    const currentIndex = phaseOrder.indexOf(huntStatus);
+    const targetIndex = phaseOrder.indexOf(newStatus);
+    
+    // Only allow progression to next phase in sequence, or same phase (re-click)
+    if (targetIndex > currentIndex + 1) {
+      alert(`Måste följa ordningen: briefing → navigering → aktiv jakt → avslut`);
+      return;
+    }
+    
+    // Allow going back to previous phases for corrections
+    if (targetIndex < currentIndex && targetIndex >= 0) {
+      console.log(`🔄 Hunt leader correcting phase: ${huntStatus} → ${newStatus}`);
+    }
+    
+    // When briefing starts from waiting, the hunt day officially begins
     if (newStatus === 'genomgang' && huntStatus === 'waiting') {
       console.log('🏁 Hunt day officially started with briefing');
     }
