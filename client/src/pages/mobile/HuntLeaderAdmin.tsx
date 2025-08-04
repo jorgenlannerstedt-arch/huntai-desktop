@@ -181,18 +181,37 @@ export default function HuntLeaderAdmin() {
   }, [allowedWildlife]);
 
   const handleHuntStatusChange = (newStatus: 'waiting' | 'genomgang' | 'navigera' | 'active' | 'ended') => {
-    console.log(`🔧 DEMO: Setting status directly to: ${newStatus}`);
+    console.log(`🔧 Hunt day status change: ${huntStatus} → ${newStatus}`);
     
-    // SUPER SIMPLE: Just set whatever button was clicked
+    // When briefing starts, the hunt day officially begins
+    if (newStatus === 'genomgang' && huntStatus === 'waiting') {
+      console.log('🏁 Hunt day officially started with briefing');
+    }
+    
+    // Set the new status
     setHuntStatus(newStatus);
     
     // If ending hunt, show gathering field
     if (newStatus === 'ended') {
       setShowGatheringField(true);
-      console.log('🔄 Showing gathering location field');
+      console.log('🔄 Showing gathering location field for hunt end');
     } else {
       setShowGatheringField(false);
     }
+    
+    // Send phase update to mobile hunters via localStorage
+    const participants = ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström'];
+    participants.forEach(participant => {
+      const phaseKey = `huntPhase_${participant}`;
+      localStorage.setItem(phaseKey, JSON.stringify({
+        huntStatus: newStatus,
+        timestamp: new Date().toISOString(),
+        session: currentSession,
+        totalSessions: totalSessions,
+        huntDayActive: newStatus !== 'waiting' // Hunt day is active when not in waiting mode
+      }));
+      console.log(`📡 Phase update sent to ${participant}: ${newStatus}`);
+    });
   };
 
   const confirmHuntEnd = () => {
@@ -269,8 +288,8 @@ export default function HuntLeaderAdmin() {
   const getStatusText = (status: string) => {
     switch (status) {
       case 'waiting': return 'Ej jaktdag';
-      case 'genomgang': return 'Briefing pågår';
-      case 'navigera': return 'Navigera till pass';
+      case 'genomgang': return 'Genomgång pågår';
+      case 'navigera': return 'Navigering till pass';
       case 'active': return 'Aktiv jakt';
       case 'ended': 
         return currentSession >= totalSessions ? 'Alla såt klara' : 'Avslutad';
@@ -581,7 +600,9 @@ export default function HuntLeaderAdmin() {
             
             {/* Current/active session status */}
             <div className="flex items-center justify-between p-3 bg-gray-100 rounded-lg">
-              <span className="text-sm font-medium text-gray-700">Nuvarande status för såt {currentSession}/{totalSessions}:</span>
+              <span className="text-sm font-medium text-gray-700">
+                {huntStatus === 'waiting' ? 'Jaktdag status:' : `Nuvarande status för såt ${currentSession}/${totalSessions}:`}
+              </span>
               <div className="flex items-center space-x-2">
                 <div className={`w-3 h-3 rounded-full ${getStatusColor(huntStatus)}`} />
                 <span className="text-sm font-medium text-gray-800">
