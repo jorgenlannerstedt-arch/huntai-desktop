@@ -1,0 +1,186 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=5onpyNpoUbp4' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=5onpyNpoUbp4
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 449)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 450)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 451)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 452)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 348)
+[Log] Router component rendered (App.tsx, line 62)
+[Log] useAuth - user: – undefined – "isLoading:" – true – "error:" – null (useAuth.ts, line 12)
+[Error] Failed to load resource: the server responded with a status of 403 () (css2, line 0)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] 🔄 Client: Checking initialData for huntDayConfigs: – Object (hunt-invitation-form.tsx, line 152)
+Object
+[Log] 🔄 Client: initialData?.huntDayConfigs: – Array (0) (hunt-invitation-form.tsx, line 153)
+Array (0)
+[Log] 🔄 Client: typeof huntDayConfigs: – "object" (hunt-invitation-form.tsx, line 154)
+[Log] 🔄 Client: Array.isArray(huntDayConfigs): – true (hunt-invitation-form.tsx, line 155)
+[Log] 🔄 Client: Initializing huntDayConfigs from initialData: – Array (0) (hunt-invitation-form.tsx, line 157)
+Array (0)
+[Warning] Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}. (chunk-VJ3UOMAK.js, line 337)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 200)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 204)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 200)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 204)
+Array (2)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 200)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 204)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 200)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 204)
+Array (2)
+[Log] 🔄 Client: handleSaveDraft called - starting save process (hunt-invitation-form.tsx, line 852)
+[Log] 🔄 Client: Form values before conversion: – Object (hunt-invitation-form.tsx, line 854)
+Object
+[Log] 🔄 Client: Converting form data for server - current huntDayConfigs: – Array (2) (hunt-invitation-form.tsx, line 829)
+Array (2)
+[Log] 🔄 Client: Final converted data with huntDayConfigs: – Array (2) (hunt-invitation-form.tsx, line 848)
+Array (2)
+[Log] 🔄 Client: About to save draft with huntDayConfigs: – Array (2) (hunt-invitation-form.tsx, line 861)
+Array (2)
+[Log] 🔄 Client: saveDraftMutation starting with data: – Object (hunt-invitation-form.tsx, line 326)
+Object
+[Log] 🔄 Client: huntDayConfigs in mutation: – Array (2) (hunt-invitation-form.tsx, line 327)
+Array (2)
+[Log] 🔄 Client: Preserving invitation status: – "skickad" (hunt-invitation-form.tsx, line 329)
+[Log] 🔄 Client: Final mutation data with status: – "skickad" – "and huntDayConfigs:" – Array (2) (hunt-invitation-form.tsx, line 331)
+Array (2)
+[Log] 🔄 Client: About to make API call - initialData?.id: – 28 (hunt-invitation-form.tsx, line 332)
+[Log] 🔄 Client: API call data: – Object (hunt-invitation-form.tsx, line 333)
+Object
+[Log] 🔄 Client: Making PUT request to update invitation – 28 (hunt-invitation-form.tsx, line 336)
+[Log] 🔄 Client: PUT URL: – "/api/hunt-invitations/28" (hunt-invitation-form.tsx, line 337)
+[Log] 🔄 Client: PUT method: PUT (hunt-invitation-form.tsx, line 338)
+[Log] 🔄 Client: PUT data keys: – Array (31) (hunt-invitation-form.tsx, line 339)
+Array (31)
+[Log] 🔄 Client: PUT response: – Object (hunt-invitation-form.tsx, line 341)
+Object
+[Log] 🔄 Client: Save successful - huntDayConfigs saved to invitation: – 28 (hunt-invitation-form.tsx, line 383)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] 🔄 Client: Checking initialData for huntDayConfigs: – Object (hunt-invitation-form.tsx, line 152)
+Object
+[Log] 🔄 Client: initialData?.huntDayConfigs: – Array (0) (hunt-invitation-form.tsx, line 153)
+Array (0)
+[Log] 🔄 Client: typeof huntDayConfigs: – "object" (hunt-invitation-form.tsx, line 154)
+[Log] 🔄 Client: Array.isArray(huntDayConfigs): – true (hunt-invitation-form.tsx, line 155)
+[Log] 🔄 Client: Initializing huntDayConfigs from initialData: – Array (0) (hunt-invitation-form.tsx, line 157)
+Array (0)
+[Warning] Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}. (chunk-VJ3UOMAK.js, line 337)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 200)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 204)
+Array (2)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
