@@ -395,12 +395,15 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
 
   const saveDraftMutation = useMutation({
     mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
+      console.log("🔄 Client: saveDraftMutation starting with data:", data);
+      console.log("🔄 Client: huntDayConfigs in mutation:", data.huntDayConfigs);
+      
       // Preserve existing status if editing, otherwise set to "utkast"
       // BUT: If current status is "utkast", make sure it stays "utkast" when saving
       const currentStatus = initialData?.status || "utkast";
       const draftData = { ...data, status: currentStatus };
       
-
+      console.log("🔄 Client: Final mutation data with status:", currentStatus, "and huntDayConfigs:", draftData.huntDayConfigs);
       
       // Save the invitation first
       let invitation: any;
@@ -433,10 +436,15 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       return invitation;
     },
     onSuccess: (savedInvitation) => {
+      // Show appropriate message based on invitation status
+      const isActiveInvitation = initialData?.status === 'active' || initialData?.status === 'aktiv';
+      
       toast({
-        title: "Utkast sparat",
-        description: "Ditt utkast har sparats framgångsrikt!",
+        title: isActiveInvitation ? "Jaktinbjudan uppdaterad" : "Utkast sparat",
+        description: isActiveInvitation ? "Jaktinbjudan har uppdaterats framgångsrikt!" : "Ditt utkast har sparats framgångsrikt!",
       });
+      
+      console.log("🔄 Client: Save successful - huntDayConfigs saved to invitation:", savedInvitation?.id);
       
       // Invalidate queries to refresh the data
       queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
