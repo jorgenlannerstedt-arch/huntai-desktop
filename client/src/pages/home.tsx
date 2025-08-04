@@ -143,7 +143,7 @@ export default function Home() {
                   <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
                 </svg>
                 <h3 className="text-lg font-medium text-gray-900 mb-2">Inga jakter registrerade än</h3>
-                <p className="text-gray-500 mb-4">Börja bygga din trofévägg genom att lägga till din första jakt</p>
+                <p className="text-gray-500 mb-4">Börja bygga din jaktsamling genom att lägga till ditt första vilt</p>
                 <a 
                   href="/add-hunt"
                   className="inline-flex items-center px-4 py-2 bg-forest text-white rounded-lg hover:bg-hunter transition-colors"
