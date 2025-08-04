@@ -4238,6 +4238,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         status: updateData.status
       });
       
+      console.log("🔍 DETAILED huntDayConfigs:", JSON.stringify(updateData.huntDayConfigs, null, 2));
+      
 
 
       // Function to safely convert date values

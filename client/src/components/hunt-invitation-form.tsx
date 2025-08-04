@@ -180,6 +180,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     
     if (initialData?.huntDayConfigs && Array.isArray(initialData.huntDayConfigs)) {
       console.log("🔄 Client: Initializing huntDayConfigs from initialData:", initialData.huntDayConfigs);
+      console.log("🔄 Client: DETAILED huntDayConfigs:", JSON.stringify(initialData.huntDayConfigs, null, 2));
       return initialData.huntDayConfigs.map(config => ({
         ...config,
         sameAsAbove: false // Ensure this field exists
@@ -1516,7 +1517,10 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                           type="button"
                           variant={dayConfig.isArrivalDay ? "default" : "outline"}
                           size="sm"
-                          onClick={() => updateHuntDayConfig(index, 'isArrivalDay', !dayConfig.isArrivalDay)}
+                          onClick={() => {
+                            console.log("🔧 Client: Socialt button clicked - current state:", dayConfig.isArrivalDay);
+                            updateHuntDayConfig(index, 'isArrivalDay', !dayConfig.isArrivalDay);
+                          }}
                           className={dayConfig.isArrivalDay ? "bg-blue-600 hover:bg-blue-700" : ""}
                         >
                           <UtensilsCrossed className="h-4 w-4 mr-2" />
@@ -1526,7 +1530,10 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                           type="button"
                           variant={dayConfig.isHuntDay ? "default" : "outline"}
                           size="sm"
-                          onClick={() => updateHuntDayConfig(index, 'isHuntDay', !dayConfig.isHuntDay)}
+                          onClick={() => {
+                            console.log("🔧 Client: Jaktdag button clicked - current state:", dayConfig.isHuntDay);
+                            updateHuntDayConfig(index, 'isHuntDay', !dayConfig.isHuntDay);
+                          }}
                           className={dayConfig.isHuntDay ? "bg-green-600 hover:bg-green-700" : ""}
                         >
                           <Trees className="h-4 w-4 mr-2" />
