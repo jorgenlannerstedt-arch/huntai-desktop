@@ -153,6 +153,69 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     }
     return [{ firstName: "", lastName: "", phone: "", email: "", isPrimaryContact: true }];
   });
+  
+  // Hunt day configurations for the new date-based list system
+  const [huntDayConfigs, setHuntDayConfigs] = useState<Array<{
+    date: string;
+    time: string;
+    endTime: string;
+    isHuntDay: boolean;
+    meetingPoint: string;
+    googleMapsAddress: string;
+    mapsUrl: string;
+    drivingInstructions: string;
+    sameAsAbove: boolean;
+  }>>([]);
+  
+  // Generate hunt days from date range
+  const generateHuntDaysFromRange = (startDate: string, endDate: string) => {
+    if (!startDate) return [];
+    
+    const start = new Date(startDate);
+    const end = endDate ? new Date(endDate) : start;
+    const days = [];
+    
+    for (let date = new Date(start); date <= end; date.setDate(date.getDate() + 1)) {
+      days.push({
+        date: date.toISOString().split('T')[0],
+        time: form.getValues("huntTime") || "",
+        endTime: form.getValues("endTime") || "",
+        isHuntDay: false,
+        meetingPoint: form.getValues("meetingPoint") || "",
+        googleMapsAddress: locationInput || "",
+        mapsUrl: mapsUrl || "",
+        drivingInstructions: form.getValues("drivingInstructions") || "",
+        sameAsAbove: false
+      });
+    }
+    
+    return days;
+  };
+  
+  // Update hunt day configurations when dates change
+  const updateHuntDayConfig = (index: number, field: string, value: any) => {
+    setHuntDayConfigs(prev => {
+      const updated = [...prev];
+      updated[index] = { ...updated[index], [field]: value };
+      
+      // Handle "same as above" logic
+      if (field === 'sameAsAbove' && value && index > 0) {
+        const previousDay = updated[index - 1];
+        updated[index] = {
+          ...updated[index],
+          time: previousDay.time,
+          endTime: previousDay.endTime,
+          meetingPoint: previousDay.meetingPoint,
+          googleMapsAddress: previousDay.googleMapsAddress,
+          mapsUrl: previousDay.mapsUrl,
+          drivingInstructions: previousDay.drivingInstructions,
+          sameAsAbove: true
+        };
+      }
+      
+      return updated;
+    });
+  };
 
 
 
@@ -290,6 +353,17 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       });
     }
   }, [initialData]);
+  
+  // Watch for date changes and update hunt day configurations
+  const huntDate = useWatch({ control: form.control, name: "huntDate" });
+  const huntEndDate = useWatch({ control: form.control, name: "huntEndDate" });
+  
+  useEffect(() => {
+    if (huntDate) {
+      const newDays = generateHuntDaysFromRange(huntDate, huntEndDate || "");
+      setHuntDayConfigs(newDays);
+    }
+  }, [huntDate, huntEndDate]);
 
   // Debug form values
   useEffect(() => {
@@ -899,6 +973,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       allowedAnimals, // Sync with animalQuotas
       animalQuotas,
       huntHosts,
+      huntDayConfigs, // Include hunt day configurations
       radioType: radioTypeForDb, // Convert to database format
       ...(headerImage && { headerImageUrl: headerImage }),
       ...(mapsUrl && { mapsUrl }),
@@ -1349,8 +1424,150 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </CardContent>
           </Card>
 
-          {/* Location and Meeting - Only show in full invitation mode */}
-          {invitationType === 'full' && (
+          {/* Hunt Days Configuration - Only show in full invitation mode */}
+          {invitationType === 'full' && huntDayConfigs.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-3">
+                <MapPin className="h-5 w-5 -mt-1.5" />
+                Jaktdagar och samlingsplatser
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {huntDayConfigs.map((dayConfig, index) => {
+                const date = new Date(dayConfig.date).toLocaleDateString('sv-SE', {
+                  weekday: 'long',
+                  day: 'numeric',
+                  month: 'long'
+                });
+                
+                return (
+                  <div key={index} className="border rounded-lg p-4 space-y-4">
+                    {/* Hunt Day Toggle */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <Button
+                          type="button"
+                          variant={dayConfig.isHuntDay ? "default" : "outline"}
+                          size="sm"
+                          onClick={() => updateHuntDayConfig(index, 'isHuntDay', !dayConfig.isHuntDay)}
+                          className={dayConfig.isHuntDay ? "bg-green-600 hover:bg-green-700" : ""}
+                        >
+                          Jaktdag
+                        </Button>
+                        <div>
+                          <p className="font-medium capitalize">{date}</p>
+                          <p className="text-sm text-gray-600">{dayConfig.date}</p>
+                        </div>
+                      </div>
+                      
+                      {/* Same as above toggle for subsequent days */}
+                      {index > 0 && dayConfig.isHuntDay && (
+                        <div className="flex items-center gap-2">
+                          <Checkbox
+                            checked={dayConfig.sameAsAbove}
+                            onCheckedChange={(checked) => updateHuntDayConfig(index, 'sameAsAbove', checked)}
+                          />
+                          <label className="text-sm font-medium">Samma som ovan</label>
+                        </div>
+                      )}
+                    </div>
+                    
+                    {/* Hunt Day Configuration Fields */}
+                    {dayConfig.isHuntDay && !dayConfig.sameAsAbove && (
+                      <div className="space-y-4 pl-4 border-l-2 border-green-200">
+                        {/* Time */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <label className="text-sm font-medium">Tid *</label>
+                            <Input
+                              type="time"
+                              value={dayConfig.time}
+                              onChange={(e) => updateHuntDayConfig(index, 'time', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-sm font-medium">Sluttid</label>
+                            <Input
+                              type="time"
+                              value={dayConfig.endTime}
+                              onChange={(e) => updateHuntDayConfig(index, 'endTime', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                        </div>
+
+                        {/* Meeting Point and Navigation on same line */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <label className="text-sm font-medium">Samlingsplats</label>
+                            <Input
+                              placeholder="T.ex. Bergsvik skjutbana, parkering"
+                              value={dayConfig.meetingPoint}
+                              onChange={(e) => updateHuntDayConfig(index, 'meetingPoint', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-sm font-medium">Navigering med OpenStreetMap</label>
+                            <Input
+                              placeholder="Ange adress eller koordinater"
+                              value={dayConfig.googleMapsAddress}
+                              onChange={(e) => {
+                                updateHuntDayConfig(index, 'googleMapsAddress', e.target.value);
+                                // Generate maps URL for this specific day
+                                const url = generateMapsUrl(e.target.value);
+                                updateHuntDayConfig(index, 'mapsUrl', url);
+                              }}
+                              className="mt-1"
+                            />
+                            {dayConfig.mapsUrl && (
+                              <div className="flex items-center gap-2 mt-2 p-2 bg-blue-50 rounded">
+                                <MapPin className="h-3 w-3 text-blue-600" />
+                                <a 
+                                  href={dayConfig.mapsUrl} 
+                                  target="_blank" 
+                                  rel="noopener noreferrer"
+                                  className="text-blue-600 hover:text-blue-800 text-sm underline"
+                                >
+                                  Testa länk
+                                </a>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Driving Instructions */}
+                        <div>
+                          <label className="text-sm font-medium">Körbeskrivning</label>
+                          <Textarea 
+                            placeholder="Detaljerad beskrivning av hur man tar sig till platsen..."
+                            className="min-h-[80px] mt-1"
+                            value={dayConfig.drivingInstructions}
+                            onChange={(e) => updateHuntDayConfig(index, 'drivingInstructions', e.target.value)}
+                          />
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Show abbreviated info for "same as above" days */}
+                    {dayConfig.isHuntDay && dayConfig.sameAsAbove && index > 0 && (
+                      <div className="pl-4 border-l-2 border-gray-200">
+                        <p className="text-sm text-gray-600 italic">
+                          Använder samma inställningar som {new Date(huntDayConfigs[index-1].date).toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long' })}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </CardContent>
+          </Card>
+          )}
+          
+          {/* Fallback for old format when no hunt days configured yet */}
+          {invitationType === 'full' && huntDayConfigs.length === 0 && (
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
@@ -1359,71 +1576,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <FormField
-                control={form.control}
-                name="meetingPoint"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Samlingsplats</FormLabel>
-                    <FormControl>
-                      <Input placeholder="T.ex. Bergsvik skjutbana, parkering" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              {/* Navigation Integration */}
-              <div className="space-y-3">
-                <label className="text-sm font-medium">Navigering med OpenStreetMap</label>
-                <div className="space-y-2">
-                  <Input
-                    placeholder="Ange adress eller koordinater (t.ex. 59.3293, 18.0686)"
-                    value={locationInput}
-                    onChange={(e) => handleLocationChange(e.target.value)}
-                  />
-                  <p className="text-xs text-gray-600">
-                    Skriv in en adress eller koordinater. 
-                    Detta genererar automatiskt en navigeringslänk för deltagarna.
-                  </p>
-                  
-                  {mapsUrl && (
-                    <div className="flex items-center gap-2 p-3 bg-blue-50 rounded-lg">
-                      <MapPin className="h-4 w-4 text-blue-600" />
-                      <span className="text-sm text-blue-700">Navigeringslänk skapad</span>
-                      <a 
-                        href={mapsUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-800 text-sm underline"
-                      >
-                        Testa länk
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <FormField
-                control={form.control}
-                name="drivingInstructions"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Körbeskrivning</FormLabel>
-                    <FormControl>
-                      <Textarea 
-                        placeholder="Detaljerad beskrivning av hur man tar sig till platsen..."
-                        className="min-h-[100px]"
-                        {...field} 
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      Ytterligare instruktioner som komplement till Google Maps länken ovan.
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <p className="text-sm text-gray-600">
+                Fyll i datum ovan för att konfigurera jaktdagar och samlingsplatser.
+              </p>
             </CardContent>
           </Card>
           )}
