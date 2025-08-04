@@ -24,6 +24,8 @@ interface TheBoxProps {
   isFinalDayComplete?: boolean;
   huntingDayStatus?: {[dayIndex: number]: 'active' | 'inactive'};
   currentDayStatus?: 'active' | 'inactive';
+  currentDayMeetingPoint?: string;
+  currentDayNavigationUrl?: string;
 }
 
 export default function TheBox({
@@ -47,7 +49,9 @@ export default function TheBox({
   isStartingNewDay = false,
   isFinalDayComplete = false,
   huntingDayStatus = {},
-  currentDayStatus = 'active'
+  currentDayStatus = 'active',
+  currentDayMeetingPoint,
+  currentDayNavigationUrl
 }: TheBoxProps) {
   const [isMinimized, setIsMinimized] = useState(false);
   const [hasPlayedHorn, setHasPlayedHorn] = useState(false);
@@ -173,11 +177,20 @@ export default function TheBox({
                   <div>
                     <span className="text-white text-base">Jaktgenomgång om: {countdown}</span>
                     {(() => {
-                      const briefingLocation = localStorage.getItem('briefingGatheringLocation');
-                      return briefingLocation ? (
-                        <div className="text-yellow-300 text-lg flex items-center gap-2" style={{ marginTop: '20px' }}>
+                      // Use hunt day meeting point from invitation data instead of localStorage
+                      const meetingPoint = currentDayMeetingPoint || localStorage.getItem('briefingGatheringLocation');
+                      return meetingPoint ? (
+                        <div 
+                          className="text-yellow-300 text-lg flex items-center gap-2 cursor-pointer hover:text-yellow-200" 
+                          style={{ marginTop: '20px' }}
+                          onClick={() => {
+                            // Use navigation URL from hunt day config if available, otherwise generate OpenStreetMap URL
+                            const navigationUrl = currentDayNavigationUrl || `https://www.openstreetmap.org/search?query=${encodeURIComponent(meetingPoint)}`;
+                            window.open(navigationUrl, '_blank');
+                          }}
+                        >
                           <span className="material-symbols-outlined" style={{ transform: 'translateY(-3px)' }}>navigation</span>
-                          <span>Hitta till: {briefingLocation}</span>
+                          <span>Hitta till: {meetingPoint}</span>
                         </div>
                       ) : null;
                     })()}

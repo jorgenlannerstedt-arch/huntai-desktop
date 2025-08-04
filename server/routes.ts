@@ -2058,6 +2058,34 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
 
       const [invitationData] = invitation;
       
+      // Parse hunt day configurations to include meeting points and navigation URLs
+      let huntDayConfigs = [];
+      try {
+        if (invitationData.hunt_invitations.huntDayConfigs) {
+          huntDayConfigs = JSON.parse(invitationData.hunt_invitations.huntDayConfigs);
+        }
+      } catch (error) {
+        console.log('Error parsing hunt day configs:', error);
+        huntDayConfigs = [];
+      }
+
+      // Find current day's meeting point and navigation URL
+      let currentDayMeetingPoint = '';
+      let currentDayNavigationUrl = '';
+      
+      if (huntDayConfigs.length > 0) {
+        const today = new Date().toISOString().split('T')[0];
+        const currentDayConfig = huntDayConfigs.find(config => 
+          config.date === today || 
+          (config.isHuntDay || config.isArrivalDay)
+        );
+        
+        if (currentDayConfig) {
+          currentDayMeetingPoint = currentDayConfig.meetingPoint || '';
+          currentDayNavigationUrl = currentDayConfig.mapsUrl || '';
+        }
+      }
+      
       res.json({
         id: invitationData.hunt_invitations.id,
         title: invitationData.hunt_invitations.title,
@@ -2068,6 +2096,9 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
           id: invitationData.hunting_properties.id,
           name: invitationData.hunting_properties.name,
         } : null,
+        huntDayConfigs: huntDayConfigs,
+        currentDayMeetingPoint: currentDayMeetingPoint,
+        currentDayNavigationUrl: currentDayNavigationUrl,
       });
     } catch (error) {
       console.error("Error fetching mobile hunt:", error);
