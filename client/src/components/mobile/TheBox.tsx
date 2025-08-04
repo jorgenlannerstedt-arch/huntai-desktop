@@ -124,10 +124,20 @@ export default function TheBox({
                 {huntMode === 'waiting' ? (
                   <span className="text-orange-300 text-lg">Välkommen {userName}</span>
                 ) : huntMode === 'briefing' ? (
-                  <span className="text-yellow-300 text-lg flex items-center gap-2">
-                    <span className="material-symbols-outlined">schedule</span>
-                    <span className="mt-1">Genomgång pågår</span>
-                  </span>
+                  <div className="space-y-1">
+                    <span className="text-yellow-300 text-lg flex items-center gap-2">
+                      <span className="material-symbols-outlined">schedule</span>
+                      <span className="mt-1">Genomgång pågår</span>
+                    </span>
+                    {(() => {
+                      const briefingLocation = localStorage.getItem('briefingGatheringLocation');
+                      return briefingLocation ? (
+                        <div className="text-gray-300 text-sm">
+                          Samlingsplats: {briefingLocation}
+                        </div>
+                      ) : null;
+                    })()}
+                  </div>
                 ) : (
                   <>
                     {userName} • Dag {currentDay}/{totalDays}
