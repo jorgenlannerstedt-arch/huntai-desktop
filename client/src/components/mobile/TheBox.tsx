@@ -52,6 +52,7 @@ export default function TheBox({
   const [isMinimized, setIsMinimized] = useState(false);
   const [hasPlayedHorn, setHasPlayedHorn] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [countdown, setCountdown] = useState<string>('');
   const prevContentRef = useRef<string>('');
 
   const toggleMinimize = () => {
@@ -61,6 +62,51 @@ export default function TheBox({
   // Create a content identifier to detect changes
   const currentContent = `${huntMode}-${currentDayStatus}-${isNavigatingToPass}`;
   
+  // Countdown timer for briefing
+  useEffect(() => {
+    if (huntMode === 'briefing') {
+      // For now, let's assume briefing starts at 07:00 AM
+      // This will be replaced with actual hunt time from invitation data
+      const briefingTime = '07:00';
+      
+      const updateCountdown = () => {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const [hours, minutes] = briefingTime.split(':').map(Number);
+        const briefingDateTime = new Date(today.getTime() + hours * 60 * 60 * 1000 + minutes * 60 * 1000);
+        
+        // If briefing time has passed today, assume it's tomorrow
+        if (briefingDateTime <= now) {
+          briefingDateTime.setDate(briefingDateTime.getDate() + 1);
+        }
+        
+        const timeDiff = briefingDateTime.getTime() - now.getTime();
+        
+        if (timeDiff <= 0) {
+          setCountdown('Nu!');
+          return;
+        }
+        
+        const hoursLeft = Math.floor(timeDiff / (1000 * 60 * 60));
+        const minutesLeft = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+        const secondsLeft = Math.floor((timeDiff % (1000 * 60)) / 1000);
+        
+        if (hoursLeft > 0) {
+          setCountdown(`${hoursLeft}h ${minutesLeft}m`);
+        } else if (minutesLeft > 0) {
+          setCountdown(`${minutesLeft}m ${secondsLeft}s`);
+        } else {
+          setCountdown(`${secondsLeft}s`);
+        }
+      };
+      
+      updateCountdown();
+      const interval = setInterval(updateCountdown, 1000);
+      
+      return () => clearInterval(interval);
+    }
+  }, [huntMode]);
+
   // Trigger animation when content changes
   useEffect(() => {
     if (prevContentRef.current && prevContentRef.current !== currentContent && !isMinimized) {
@@ -125,7 +171,7 @@ export default function TheBox({
                   <span className="text-orange-300 text-lg">Välkommen {userName}</span>
                 ) : huntMode === 'briefing' ? (
                   <div className="space-y-1">
-                    <span className="text-white text-base">Jaktgenomgång: [time]</span>
+                    <span className="text-white text-base">Jaktgenomgång om: {countdown}</span>
                     {(() => {
                       const briefingLocation = localStorage.getItem('briefingGatheringLocation');
                       return briefingLocation ? (
