@@ -1008,7 +1008,9 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   };
 
   const handleSaveDraft = async () => {
+    console.log("🔄 Client: handleSaveDraft called - starting save process");
     const data = form.getValues();
+    console.log("🔄 Client: Form values before conversion:", data);
     const convertedData = convertFormDataForServer(data);
     
     // Preserve existing status if editing, otherwise set to "utkast"
@@ -1018,6 +1020,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       status: currentStatus
     };
     
+    console.log("🔄 Client: About to save draft with huntDayConfigs:", formData.huntDayConfigs);
     saveDraftMutation.mutate(formData as any);
   };
 
