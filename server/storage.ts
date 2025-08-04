@@ -1904,6 +1904,7 @@ export class DatabaseStorage implements IStorage {
         hi.status,
         hi.header_image_url,
         hi.send_reminder_one_week_before,
+        hi.hunt_day_configs,
         hp.name as property_name
       FROM hunt_invitations hi
       LEFT JOIN hunting_properties hp ON hi.property_id = hp.id
@@ -1956,6 +1957,7 @@ export class DatabaseStorage implements IStorage {
         status: invitation.status as string,
         headerImageUrl: invitation.header_image_url as string,
         sendReminderOneWeekBefore: invitation.send_reminder_one_week_before as boolean,
+        huntDayConfigs: invitation.hunt_day_configs as any,
         recipients,
         property: invitation.property_name ? { name: invitation.property_name } : undefined
       } as any;

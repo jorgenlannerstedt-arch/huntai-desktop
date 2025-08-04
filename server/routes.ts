@@ -4132,8 +4132,6 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const userId = req.user.claims.sub;
       const invitations = await storage.getHuntInvitations(userId);
       
-
-      
       // Serialize dates properly for JSON response
       const serializedInvitations = invitations.map(invitation => ({
         ...invitation,
@@ -4164,7 +4162,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
   app.get("/api/hunt-invitations/:id", isAuthenticated, async (req: any, res) => {
     try {
       const invitationId = parseInt(req.params.id);
-      console.log("🔍 Server: Fetching hunt invitation ID:", invitationId);
+
       const invitation = await storage.getHuntInvitation(invitationId);
       
       if (!invitation) {
