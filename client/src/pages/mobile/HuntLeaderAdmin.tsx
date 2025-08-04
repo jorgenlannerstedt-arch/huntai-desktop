@@ -149,6 +149,12 @@ export default function HuntLeaderAdmin() {
   const totalHunters = currentSessionData.totalHunters;
   const allHuntersReady = huntersReady === totalHunters;
 
+  // Fetch hunt invitation data for date validation
+  const { data: huntInvitation } = useQuery({
+    queryKey: ['/api/hunt-invitations/18'],
+    staleTime: 30000,
+  });
+
   // Fetch allowed wildlife data
   const { data: allowedWildlife, isLoading } = useQuery({
     queryKey: ['/api/mobile-hunt/18/allowed-wildlife'],
@@ -308,9 +314,26 @@ export default function HuntLeaderAdmin() {
     }
   };
 
+  // Check if today is within hunt dates
+  const isHuntDay = () => {
+    if (!huntInvitation) return false;
+    
+    const today = new Date();
+    const huntStartDate = new Date(huntInvitation.huntDate);
+    const huntEndDate = new Date(huntInvitation.huntEndDate || huntInvitation.huntDate);
+    
+    // Set time to start of day for accurate date comparison
+    today.setHours(0, 0, 0, 0);
+    huntStartDate.setHours(0, 0, 0, 0);
+    huntEndDate.setHours(23, 59, 59, 999);
+    
+    return today >= huntStartDate && today <= huntEndDate;
+  };
+
   const getStatusText = (status: string) => {
     switch (status) {
-      case 'waiting': return 'Inväntar att du Aktiverar jakt';
+      case 'waiting': 
+        return isHuntDay() ? 'Inväntar att du Aktiverar jakt' : 'Ej jaktdag';
       case 'genomgang': return 'Genomgång pågår';
       case 'navigera': return 'Navigering till pass';
       case 'active': return 'Aktiv jakt';
@@ -636,11 +659,14 @@ export default function HuntLeaderAdmin() {
             
             <div className="grid grid-cols-4 gap-2">
               <button
-                onClick={() => handleHuntStatusChange('genomgang')}
+                onClick={() => isHuntDay() && handleHuntStatusChange('genomgang')}
+                disabled={!isHuntDay()}
                 className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 relative ${
-                  huntStatus === 'genomgang' 
-                    ? 'bg-purple-600 text-white border-purple-600' 
-                    : 'bg-purple-50 text-purple-800 border-purple-300 hover:bg-purple-100'
+                  !isHuntDay() 
+                    ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
+                    : huntStatus === 'genomgang' 
+                      ? 'bg-purple-600 text-white border-purple-600' 
+                      : 'bg-purple-50 text-purple-800 border-purple-300 hover:bg-purple-100'
                 }`}
                 style={{ minHeight: '64px' }}
               >
@@ -657,11 +683,14 @@ export default function HuntLeaderAdmin() {
               </button>
               
               <button
-                onClick={() => handleHuntStatusChange('navigera')}
+                onClick={() => isHuntDay() && handleHuntStatusChange('navigera')}
+                disabled={!isHuntDay()}
                 className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 relative ${
-                  huntStatus === 'navigera' 
-                    ? 'bg-yellow-600 text-white border-yellow-600' 
-                    : 'bg-yellow-50 text-yellow-800 border-yellow-300 hover:bg-yellow-100'
+                  !isHuntDay() 
+                    ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
+                    : huntStatus === 'navigera' 
+                      ? 'bg-yellow-600 text-white border-yellow-600' 
+                      : 'bg-yellow-50 text-yellow-800 border-yellow-300 hover:bg-yellow-100'
                 }`}
                 style={{ minHeight: '64px' }}
               >
@@ -678,11 +707,14 @@ export default function HuntLeaderAdmin() {
               </button>
               
               <button
-                onClick={() => handleHuntStatusChange('active')}
+                onClick={() => isHuntDay() && handleHuntStatusChange('active')}
+                disabled={!isHuntDay()}
                 className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 relative ${
-                  huntStatus === 'active' 
-                    ? 'bg-green-600 text-white border-green-600' 
-                    : 'bg-green-50 text-green-800 border-green-300 hover:bg-green-100'
+                  !isHuntDay() 
+                    ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
+                    : huntStatus === 'active' 
+                      ? 'bg-green-600 text-white border-green-600' 
+                      : 'bg-green-50 text-green-800 border-green-300 hover:bg-green-100'
                 }`}
                 style={{ minHeight: '64px' }}
               >
@@ -699,11 +731,14 @@ export default function HuntLeaderAdmin() {
               </button>
               
               <button
-                onClick={() => handleHuntStatusChange('ended')}
+                onClick={() => isHuntDay() && handleHuntStatusChange('ended')}
+                disabled={!isHuntDay()}
                 className={`py-4 px-2 rounded-lg text-sm font-medium transition-colors border-2 relative ${
-                  huntStatus === 'ended' 
-                    ? 'bg-red-600 text-white border-red-600' 
-                    : 'bg-red-50 text-red-800 border-red-300 hover:bg-red-100'
+                  !isHuntDay() 
+                    ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
+                    : huntStatus === 'ended' 
+                      ? 'bg-red-600 text-white border-red-600' 
+                      : 'bg-red-50 text-red-800 border-red-300 hover:bg-red-100'
                 }`}
                 style={{ minHeight: '64px' }}
               >
