@@ -203,13 +203,11 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       const updated = [...prev];
       updated[index] = { ...updated[index], [field]: value };
       
-      // Handle "same as above" logic
+      // Handle "same as above" logic - only copy address-related fields
       if (field === 'sameAsAbove' && value && index > 0) {
         const previousDay = updated[index - 1];
         updated[index] = {
           ...updated[index],
-          time: previousDay.time,
-          endTime: previousDay.endTime,
           meetingPoint: previousDay.meetingPoint,
           googleMapsAddress: previousDay.googleMapsAddress,
           mapsUrl: previousDay.mapsUrl,
@@ -1486,7 +1484,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                             checked={dayConfig.sameAsAbove}
                             onCheckedChange={(checked) => updateHuntDayConfig(index, 'sameAsAbove', checked)}
                           />
-                          <label className="text-sm font-medium">Samma som ovan</label>
+                          <label className="text-sm font-medium">Samma adress som ovan</label>
                         </div>
                       )}
                     </div>
