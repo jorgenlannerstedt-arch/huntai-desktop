@@ -1125,6 +1125,7 @@ export const huntInvitations = pgTable("hunt_invitations", {
   showParticipantsToAll: boolean("show_participants_to_all").default(true),
   status: varchar("status").default("utkast"), // utkast, aktiv, arkiverad
   sendReminderOneWeekBefore: boolean("send_reminder_one_week_before").default(false),
+  huntDayConfigs: jsonb("hunt_day_configs"), // Array of hunt day configuration objects with dates, times, meeting points
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
