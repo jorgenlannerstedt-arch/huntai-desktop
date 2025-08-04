@@ -2586,11 +2586,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               // 1. Waiting (Välkommen) -> 2. Briefing (Genomgång pågår) -> 3. Navigation to pass
               let nextMode: 'briefing' | 'waiting' | 'started';
               if (huntMode === 'briefing') {
-                nextMode = 'started'; // From briefing (Genomgång) to navigation/hunting phase
+                // Simulate hunt leader pressing "Navigera till pass" - trigger navigation phase
+                nextMode = 'started';
+                setIsNavigatingToPass(true); // Show navigation interface with compass and arrow
+                setActiveMode(false); // Keep in navigation mode, not active hunting yet
+                setSleepMode(false);
+                setShowModeSelection(false);
+                console.log('🔧 DEV: Simulating hunt leader "Navigera till pass" - showing navigation screen');
               } else if (huntMode === 'waiting') {
                 nextMode = 'briefing'; // From waiting (Välkommen) to briefing (Genomgång)
               } else {
                 nextMode = 'waiting'; // Reset to waiting (Välkommen)
+                setIsNavigatingToPass(false); // Reset navigation state
               }
               
               console.log(`🔧 DEV BUTTON: Cycling from ${huntMode} to ${nextMode}`);
@@ -2599,12 +2606,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               console.log(`🔧 TheBox should show: ${!activeMode}`);
               console.log(`🔧 Dev mode active: ${devModeActive} -> true`);
               
-              // Reset modes that might interfere
-              setActiveMode(false);
-              setSleepMode(false);
-              setIsNavigatingToPass(false);
-              setSelectedMode(null);
-              setShowModeSelection(false);
+              // Reset modes that might interfere (except when going to navigation phase)
+              if (nextMode !== 'started' || huntMode !== 'briefing') {
+                setActiveMode(false);
+                setSleepMode(false);
+                setIsNavigatingToPass(false);
+                setSelectedMode(null);
+                setShowModeSelection(false);
+              }
               
               // Set up proper Day 2/2 scenario with S2 pass assignment
               setCurrentHunt(prev => ({
@@ -2638,7 +2647,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             }}
             className="bg-red-600 hover:bg-red-700 text-white py-3 px-6 rounded-lg font-bold text-base shadow-xl border-2 border-white"
           >
-            Next Phase ({huntMode === 'waiting' ? 'Start Genomgång' : huntMode === 'briefing' ? 'Start Navigation' : 'Reset to Välkommen'})
+            Next Phase ({huntMode === 'waiting' ? 'Start Genomgång' : huntMode === 'briefing' ? 'Navigera till pass' : 'Reset to Välkommen'})
           </button>
       </div>
     </div>
