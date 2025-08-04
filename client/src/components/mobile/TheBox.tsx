@@ -102,9 +102,9 @@ export default function TheBox({
               <h2 className="text-lg font-bold">{huntName}</h2>
               <p className="text-sm text-gray-300">
                 {huntMode === 'waiting' ? (
-                  <span className="text-orange-300 font-medium">Välkommen {userName}</span>
+                  <span className="text-orange-300 font-bold text-lg">Välkommen {userName}</span>
                 ) : huntMode === 'briefing' ? (
-                  <span className="text-purple-300 font-medium">Genomgång pågår</span>
+                  <span className="text-yellow-300 font-bold text-lg">Genomgång pågår</span>
                 ) : (
                   <>
                     {userName} • Dag {currentDay}/{totalDays}
