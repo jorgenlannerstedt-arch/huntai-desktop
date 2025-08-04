@@ -1988,6 +1988,7 @@ export class DatabaseStorage implements IStorage {
     console.log("🔍 Storage: Raw invitation data:", invitation.invitation);
     console.log("🔍 Storage: huntDate from DB:", invitation.invitation.huntDate, "Type:", typeof invitation.invitation.huntDate);
     console.log("🔍 Storage: huntEndDate from DB:", invitation.invitation.huntEndDate, "Type:", typeof invitation.invitation.huntEndDate);
+    console.log("🔍 Storage: huntDayConfigs from DB:", invitation.invitation.huntDayConfigs, "Type:", typeof invitation.invitation.huntDayConfigs);
     console.log("🔍 Storage: invitation ID:", id);
 
     // Fix date parsing issues - handle Invalid Date objects from database
@@ -2002,6 +2003,8 @@ export class DatabaseStorage implements IStorage {
       rsvpDeadline: invitation.invitation.rsvpDeadline && invitation.invitation.rsvpDeadline !== 'Invalid Date' && !isNaN(new Date(invitation.invitation.rsvpDeadline).getTime()) 
         ? new Date(invitation.invitation.rsvpDeadline) 
         : null,
+      // Ensure huntDayConfigs is properly included
+      huntDayConfigs: invitation.invitation.huntDayConfigs || [],
     };
 
     console.log("🔧 Fixed invitation dates:");

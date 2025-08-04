@@ -214,6 +214,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   
   // Update hunt day configurations when dates change
   const updateHuntDayConfig = (index: number, field: string, value: any) => {
+    console.log("🔧 Client: Updating hunt day config:", { index, field, value });
     setHuntDayConfigs(prev => {
       const updated = [...prev];
       updated[index] = { ...updated[index], [field]: value };
@@ -231,6 +232,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
         };
       }
       
+      console.log("🔧 Client: Updated hunt day configs:", updated);
       return updated;
     });
   };
