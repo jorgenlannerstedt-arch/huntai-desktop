@@ -205,7 +205,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
         googleMapsAddress: locationInput || "",
         mapsUrl: mapsUrl || "",
         drivingInstructions: form.getValues("drivingInstructions") || "",
-        sameAsAbove: false
+
       });
     }
     
@@ -219,18 +219,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       const updated = [...prev];
       updated[index] = { ...updated[index], [field]: value };
       
-      // Handle "same as above" logic - only copy address-related fields
-      if (field === 'sameAsAbove' && value && index > 0) {
-        const previousDay = updated[index - 1];
-        updated[index] = {
-          ...updated[index],
-          meetingPoint: previousDay.meetingPoint,
-          googleMapsAddress: previousDay.googleMapsAddress,
-          mapsUrl: previousDay.mapsUrl,
-          drivingInstructions: previousDay.drivingInstructions,
-          sameAsAbove: true
-        };
-      }
+
       
       console.log("🔧 Client: Updated hunt day configs:", updated);
       return updated;
@@ -1496,37 +1485,24 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         </div>
                       </div>
                       
-                      <div className="flex items-center gap-2">
-                        {/* Same as above toggle for subsequent days */}
-                        {index > 0 && (dayConfig.isHuntDay || dayConfig.isArrivalDay) && (
-                          <div className="flex items-center gap-2">
-                            <Checkbox
-                              checked={dayConfig.sameAsAbove}
-                              onCheckedChange={(checked) => updateHuntDayConfig(index, 'sameAsAbove', checked)}
-                            />
-                            <label className="text-sm font-medium">Samma adress som ovan</label>
-                          </div>
+                      {/* Chevron toggle button */}
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => toggleDayCollapse(index)}
+                        className="p-1 h-8 w-8"
+                      >
+                        {isCollapsed ? (
+                          <ChevronDown className="h-4 w-4" />
+                        ) : (
+                          <ChevronUp className="h-4 w-4" />
                         )}
-                        
-                        {/* Chevron toggle button */}
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => toggleDayCollapse(index)}
-                          className="p-1 h-8 w-8"
-                        >
-                          {isCollapsed ? (
-                            <ChevronDown className="h-4 w-4" />
-                          ) : (
-                            <ChevronUp className="h-4 w-4" />
-                          )}
-                        </Button>
-                      </div>
+                      </Button>
                     </div>
                     
                     {/* Hunt Day Configuration Fields */}
-                    {!isCollapsed && (dayConfig.isHuntDay || dayConfig.isArrivalDay) && !dayConfig.sameAsAbove && (
+                    {!isCollapsed && (dayConfig.isHuntDay || dayConfig.isArrivalDay) && (
                       <div className="space-y-4 pl-4 border-l-2 border-green-200">
                         {/* Time */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1603,14 +1579,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                       </div>
                     )}
                     
-                    {/* Show abbreviated info for "same as above" days */}
-                    {!isCollapsed && (dayConfig.isHuntDay || dayConfig.isArrivalDay) && dayConfig.sameAsAbove && index > 0 && (
-                      <div className="pl-4 border-l-2 border-gray-200">
-                        <p className="text-sm text-gray-600 italic">
-                          Använder samma inställningar som {new Date(huntDayConfigs[index-1].date).toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long' })}
-                        </p>
-                      </div>
-                    )}
+
                   </div>
                 );
               })}
