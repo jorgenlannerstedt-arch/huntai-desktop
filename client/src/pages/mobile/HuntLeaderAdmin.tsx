@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 export default function HuntLeaderAdmin() {
-  const [huntStatus, setHuntStatus] = useState<'genomgang' | 'navigera' | 'active' | 'ended'>('genomgang');
+  const [huntStatus, setHuntStatus] = useState<'waiting' | 'genomgang' | 'navigera' | 'active' | 'ended'>('waiting');
   const [currentSession, setCurrentSession] = useState(1); // Track current såt session
   const [totalSessions] = useState(2); // Total number of såt sessions for the day
   const [wildlifeStatus, setWildlifeStatus] = useState<{[key: string]: boolean}>({});
@@ -180,7 +180,7 @@ export default function HuntLeaderAdmin() {
     }
   }, [allowedWildlife]);
 
-  const handleHuntStatusChange = (newStatus: 'genomgang' | 'navigera' | 'active' | 'ended') => {
+  const handleHuntStatusChange = (newStatus: 'waiting' | 'genomgang' | 'navigera' | 'active' | 'ended') => {
     console.log(`🔧 DEMO: Setting status directly to: ${newStatus}`);
     
     // SUPER SIMPLE: Just set whatever button was clicked
@@ -257,6 +257,7 @@ export default function HuntLeaderAdmin() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
+      case 'waiting': return 'bg-gray-500';
       case 'genomgang': return 'bg-purple-500';
       case 'navigera': return 'bg-yellow-500';
       case 'active': return 'bg-green-500';
@@ -267,6 +268,7 @@ export default function HuntLeaderAdmin() {
 
   const getStatusText = (status: string) => {
     switch (status) {
+      case 'waiting': return 'Ej jaktdag';
       case 'genomgang': return 'Briefing pågår';
       case 'navigera': return 'Navigera till pass';
       case 'active': return 'Aktiv jakt';
