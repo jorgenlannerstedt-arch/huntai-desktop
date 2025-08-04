@@ -171,6 +171,11 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     sameAsAbove: boolean;
   }>>(() => {
     // Initialize from initialData if available
+    console.log("🔄 Client: Checking initialData for huntDayConfigs:", initialData);
+    console.log("🔄 Client: initialData?.huntDayConfigs:", initialData?.huntDayConfigs);
+    console.log("🔄 Client: typeof huntDayConfigs:", typeof initialData?.huntDayConfigs);
+    console.log("🔄 Client: Array.isArray(huntDayConfigs):", Array.isArray(initialData?.huntDayConfigs));
+    
     if (initialData?.huntDayConfigs && Array.isArray(initialData.huntDayConfigs)) {
       console.log("🔄 Client: Initializing huntDayConfigs from initialData:", initialData.huntDayConfigs);
       return initialData.huntDayConfigs.map(config => ({
