@@ -91,7 +91,7 @@ export default function TheBox({
         style={{
           backgroundColor: '#452f19', // Brown background color
           paddingTop: '48px', // Safe spacing from dynamic island
-          minHeight: isNavigatingToPass ? '100px' : '180px' // Consistent height for all non-navigation states
+          minHeight: isNavigatingToPass ? '100px' : (huntMode === 'waiting' || huntMode === 'briefing' ? '140px' : '180px') // Reduced height for waiting/briefing states
         }}
       >
         {/* Top bar with minimize button */}
@@ -102,9 +102,9 @@ export default function TheBox({
               <h2 className="text-lg font-bold">{huntName}</h2>
               <p className="text-sm text-gray-300">
                 {huntMode === 'waiting' ? (
-                  <span className="text-orange-300 font-bold text-lg">Välkommen {userName}</span>
+                  <span className="text-orange-300 text-lg">Välkommen {userName}</span>
                 ) : huntMode === 'briefing' ? (
-                  <span className="text-yellow-300 font-bold text-lg">Genomgång pågår</span>
+                  <span className="text-yellow-300 text-lg">Genomgång pågår</span>
                 ) : (
                   <>
                     {userName} • Dag {currentDay}/{totalDays}
