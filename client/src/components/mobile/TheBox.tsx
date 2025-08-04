@@ -126,7 +126,7 @@ export default function TheBox({
                 ) : huntMode === 'briefing' ? (
                   <span className="text-yellow-300 text-lg flex items-center gap-2">
                     <span className="material-symbols-outlined">schedule</span>
-                    Genomgång pågår
+                    <span className="mt-1">Genomgång pågår</span>
                   </span>
                 ) : (
                   <>
