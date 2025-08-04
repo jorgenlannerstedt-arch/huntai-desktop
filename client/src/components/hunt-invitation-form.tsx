@@ -14,7 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye, Settings, Globe, CheckCircle, XCircle, Clock4, Trees, UtensilsCrossed, ChevronDown, ChevronUp } from "lucide-react";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye, Settings, Globe, CheckCircle, XCircle, Clock4, Trees, UtensilsCrossed } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
@@ -189,20 +189,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     return [];
   });
   
-  const [collapsedDays, setCollapsedDays] = useState<Set<number>>(new Set());
-  
-  // Toggle collapse state for a specific day
-  const toggleDayCollapse = (index: number) => {
-    setCollapsedDays(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(index)) {
-        newSet.delete(index);
-      } else {
-        newSet.add(index);
-      }
-      return newSet;
-    });
-  };
+
   
   // Generate hunt days from date range
   const generateHuntDaysFromRange = (startDate: string, endDate: string) => {
@@ -1514,7 +1501,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                   month: 'long'
                 });
                 
-                const isCollapsed = collapsedDays.has(index);
+
                 
                 return (
                   <div key={index} className="border rounded-lg p-4 space-y-4">
@@ -1547,24 +1534,11 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         </div>
                       </div>
                       
-                      {/* Chevron toggle button */}
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => toggleDayCollapse(index)}
-                        className="p-1 h-8 w-8"
-                      >
-                        {isCollapsed ? (
-                          <ChevronDown className="h-4 w-4" />
-                        ) : (
-                          <ChevronUp className="h-4 w-4" />
-                        )}
-                      </Button>
+
                     </div>
                     
                     {/* Hunt Day Configuration Fields */}
-                    {!isCollapsed && (dayConfig.isHuntDay || dayConfig.isArrivalDay) && (
+                    {(dayConfig.isHuntDay || dayConfig.isArrivalDay) && (
                       <div className="space-y-4 pl-4 border-l-2 border-green-200">
                         {/* Time */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

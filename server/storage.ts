@@ -2023,8 +2023,8 @@ export class DatabaseStorage implements IStorage {
 
   async updateHuntInvitation(id: number, updates: Partial<HuntInvitation>): Promise<HuntInvitation> {
     console.log("🔍 Storage updateHuntInvitation: ID:", id);
-    console.log("🔍 Storage updateHuntInvitation: Updates:", updates);
-    console.log("🔍 Storage updateHuntInvitation: huntDayConfigs:", updates.huntDayConfigs);
+    console.log("🔍 Storage updateHuntInvitation: Updates keys:", Object.keys(updates));
+    console.log("🔍 Storage updateHuntInvitation: huntDayConfigs:", JSON.stringify(updates.huntDayConfigs, null, 2));
     
     const [updated] = await db
       .update(huntInvitations)
@@ -2032,8 +2032,7 @@ export class DatabaseStorage implements IStorage {
       .where(eq(huntInvitations.id, id))
       .returning();
     
-    console.log("🔍 Storage updateHuntInvitation: Updated result:", updated);
-    console.log("🔍 Storage updateHuntInvitation: Updated huntDayConfigs:", updated.huntDayConfigs);
+    console.log("🔍 Storage updateHuntInvitation: Updated result huntDayConfigs:", JSON.stringify(updated.huntDayConfigs, null, 2));
     
     return updated;
   }
