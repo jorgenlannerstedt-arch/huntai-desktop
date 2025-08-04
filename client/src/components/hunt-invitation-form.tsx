@@ -1508,6 +1508,10 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                     {/* Hunt Day Toggle */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
+                        <div>
+                          <p className="font-medium capitalize">{date}</p>
+                          <p className="text-sm text-gray-600">{dayConfig.date}</p>
+                        </div>
                         <Button
                           type="button"
                           variant={dayConfig.isArrivalDay ? "default" : "outline"}
@@ -1528,10 +1532,6 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                           <Trees className="h-4 w-4 mr-2" />
                           Jaktdag
                         </Button>
-                        <div>
-                          <p className="font-medium capitalize">{date}</p>
-                          <p className="text-sm text-gray-600">{dayConfig.date}</p>
-                        </div>
                       </div>
                       
 
