@@ -38,7 +38,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Remove debug logging to reduce console spam
   const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
-  const [huntMode, setHuntMode] = useState<'genomgang' | 'navigera' | 'active' | 'terminated'>('genomgang');
+  const [huntMode, setHuntMode] = useState<'briefing' | 'waiting' | 'started'>('waiting');
   const [devModeActive, setDevModeActive] = useState(false);
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
   const [activeMode, setActiveMode] = useState(false);
@@ -207,7 +207,42 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         try {
           const phase = JSON.parse(phaseData);
           console.log('🔄 Hunt phase update received from hunt leader:', phase.huntStatus);
-          setHuntMode(phase.huntStatus);
+          
+          // Map hunt leader phases to internal hunt modes
+          let internalMode: 'briefing' | 'waiting' | 'started';
+          switch (phase.huntStatus) {
+            case 'waiting':
+              internalMode = 'waiting';
+              console.log('🔧 Hunt leader set to waiting - showing welcome screen');
+              break;
+            case 'genomgang':
+              internalMode = 'briefing';
+              console.log('🔧 Hunt leader started briefing - showing genomgång screen');
+              break;
+            case 'navigera':
+              internalMode = 'started';
+              console.log('🔧 Hunt leader set to navigation phase');
+              break;
+            case 'active':
+              internalMode = 'started';
+              console.log('🔧 Hunt leader set to active hunt phase');
+              break;
+            case 'ended':
+              internalMode = 'started'; // Keep hunting interface active until termination
+              console.log('🔧 Hunt leader ended session');
+              break;
+            default:
+              internalMode = 'waiting';
+              console.log('🔧 Unknown hunt leader phase - defaulting to waiting');
+          }
+          
+          setHuntMode(internalMode);
+          
+          // Update hunt day status based on phase
+          setCurrentHunt(prev => ({
+            ...prev,
+            currentDayStatus: phase.huntDayActive ? 'active' : 'inactive'
+          }));
         } catch (error) {
           console.error('Error parsing hunt phase data:', error);
         }
@@ -476,6 +511,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     totalPasses: 3, // Magnus has 3 assigned passes: S2, S12, T5
     passName: "S2", // First assigned pass
     huntType: "älgjakt",
+    currentDayStatus: 'inactive' as 'active' | 'inactive', // Start as inactive (waiting for hunt leader)
     assignedStands: [
       { standName: "S2", description: "Såt 1", day: 1 },
       { standName: "S12", description: "Såt 2", day: 1 },
@@ -1607,7 +1643,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           onConfirmArrival={handleConfirmArrival}
           showModeSelection={showModeSelection}
           huntingDayStatus={huntingDayStatus?.huntingDayStatus || {}}
-          currentDayStatus={huntingDayStatus?.currentDayStatus || 'active'}
+          currentDayStatus={currentHunt.currentDayStatus}
           isStartingNewDay={(() => {
             // Check if we're about to start a new day (current pass is first pass of day > 1)
             const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentHunt.currentDay);
