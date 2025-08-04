@@ -1,0 +1,220 @@
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔧 Client: Updating hunt day config: – Object (hunt-invitation-form.tsx, line 196)
+Object
+[Log] 🔧 Client: Updated hunt day configs: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔄 Client: handleSaveDraft called - starting save process (hunt-invitation-form.tsx, line 823)
+[Log] 🔄 Client: Form values before conversion: – Object (hunt-invitation-form.tsx, line 825)
+Object
+[Log] 🔄 Client: Converting form data for server - current huntDayConfigs: – Array (2) (hunt-invitation-form.tsx, line 800)
+Array (2)
+[Log] 🔄 Client: Final converted data with huntDayConfigs: – Array (2) (hunt-invitation-form.tsx, line 819)
+Array (2)
+[Log] 🔄 Client: About to save draft with huntDayConfigs: – Array (2) (hunt-invitation-form.tsx, line 832)
+Array (2)
+[Log] 🔄 Client: saveDraftMutation starting with data: – Object (hunt-invitation-form.tsx, line 322)
+Object
+[Log] 🔄 Client: huntDayConfigs in mutation: – Array (2) (hunt-invitation-form.tsx, line 323)
+Array (2)
+[Log] 🔄 Client: Final mutation data with status: – "active" – "and huntDayConfigs:" – Array (2) (hunt-invitation-form.tsx, line 326)
+Array (2)
+[Log] 🔄 Client: Save successful - huntDayConfigs saved to invitation: – 18 (hunt-invitation-form.tsx, line 354)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] 🔄 Client: No huntDayConfigs in initialData, starting with empty array (hunt-invitation-form.tsx, line 160)
+[Warning] Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}. (chunk-VJ3UOMAK.js, line 337)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null

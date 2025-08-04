@@ -406,11 +406,18 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       console.log("🔄 Client: Final mutation data with status:", currentStatus, "and huntDayConfigs:", draftData.huntDayConfigs);
       
       // Save the invitation first
+      console.log("🔄 Client: About to make API call - initialData?.id:", initialData?.id);
+      console.log("🔄 Client: API call data:", draftData);
+      
       let invitation: any;
       if (initialData?.id) {
+        console.log("🔄 Client: Making PUT request to update invitation", initialData.id);
         invitation = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
+        console.log("🔄 Client: PUT response:", invitation);
       } else {
+        console.log("🔄 Client: Making POST request to create new invitation");
         invitation = await apiRequest("/api/hunt-invitations", "POST", draftData);
+        console.log("🔄 Client: POST response:", invitation);
       }
       
       // Now save recipients if we have an invitation ID
