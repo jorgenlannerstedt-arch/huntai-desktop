@@ -23,6 +23,8 @@ export default function HuntLeaderAdmin() {
   const [sunsetTime, setSunsetTime] = useState<string>('');
   const [showGatheringField, setShowGatheringField] = useState(false);
   const [gatheringLocation, setGatheringLocation] = useState('');
+  const [showBriefingGatheringField, setShowBriefingGatheringField] = useState(false);
+  const [briefingGatheringLocation, setBriefingGatheringLocation] = useState('');
   
   // Calculate sunset time for Bergvik location (59.276111, 18.385556)
   const calculateSunsetTime = () => {
@@ -202,6 +204,14 @@ export default function HuntLeaderAdmin() {
     // When briefing starts from waiting, the hunt day officially begins
     if (newStatus === 'genomgang' && huntStatus === 'waiting') {
       console.log('🏁 Hunt day officially started with briefing');
+      setShowBriefingGatheringField(true);
+      // Pre-populate with invitation gathering point if available
+      const invitationGatheringPoint = localStorage.getItem('invitationGatheringPoint');
+      if (invitationGatheringPoint) {
+        setBriefingGatheringLocation(invitationGatheringPoint);
+      }
+    } else {
+      setShowBriefingGatheringField(false);
     }
     
     // Set the new status
@@ -712,6 +722,47 @@ export default function HuntLeaderAdmin() {
                 Avsluta jakt
               </button>
             </div>
+            
+            {/* Briefing Gathering Point Interface */}
+            {showBriefingGatheringField && (
+              <div className="mt-4 p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Samlingsplats:
+                </label>
+                <textarea
+                  value={briefingGatheringLocation}
+                  onChange={(e) => setBriefingGatheringLocation(e.target.value)}
+                  placeholder="Beskriv var alla ska samlas för genomgången (valfritt)..."
+                  className="w-full p-3 border border-gray-300 rounded-lg resize-none"
+                  rows={3}
+                />
+                <div className="flex space-x-2 mt-3">
+                  <button
+                    onClick={() => {
+                      // Store briefing gathering location for mobile hunters
+                      if (briefingGatheringLocation.trim()) {
+                        localStorage.setItem('briefingGatheringLocation', briefingGatheringLocation.trim());
+                      }
+                      setShowBriefingGatheringField(false);
+                      console.log('✅ Briefing gathering point set:', briefingGatheringLocation);
+                    }}
+                    className="flex-1 py-2 px-4 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-medium"
+                  >
+                    Starta briefing
+                  </button>
+                  <button
+                    onClick={() => {
+                      setShowBriefingGatheringField(false);
+                      setHuntStatus('waiting'); // Reset back to waiting
+                      setBriefingGatheringLocation(''); // Clear the field
+                    }}
+                    className="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400"
+                  >
+                    Avbryt
+                  </button>
+                </div>
+              </div>
+            )}
             
             {/* Gathering Location Field - Fold-down when ending hunt */}
             {showGatheringField && (
