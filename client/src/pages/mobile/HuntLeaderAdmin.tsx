@@ -181,37 +181,24 @@ export default function HuntLeaderAdmin() {
   }, [allowedWildlife]);
 
   const handleHuntStatusChange = (newStatus: 'genomgang' | 'navigera' | 'active' | 'ended') => {
-    // Implement sequential phase progression
+    // Hardcoded progression for demo - each button advances to next phase
     const phaseOrder = ['genomgang', 'navigera', 'active', 'ended'] as const;
     const currentIndex = phaseOrder.indexOf(huntStatus);
-    const targetIndex = phaseOrder.indexOf(newStatus);
     
-    // Only allow progression to next phase or current phase (no skipping phases)
-    if (targetIndex > currentIndex + 1) {
-      alert(`Måste följa ordningen: ${phaseOrder.join(' → ')}`);
-      return;
-    }
+    // Auto-advance to next phase when any button is clicked
+    const nextPhase = phaseOrder[currentIndex + 1] || 'ended';
+    const targetStatus = newStatus === huntStatus ? nextPhase : newStatus;
     
-    // Check if trying to start hunt without all hunters ready
-    if (newStatus === 'active' && !allHuntersReady) {
-      const notReadyHunters = allParticipants
-        .filter(p => !p.isReady)
-        .map(p => `${p.name} (${p.pass})`);
-      
-      setHuntStartWarning({
-        show: true,
-        notReadyHunters
-      });
-      return; // Don't proceed with status change
-    }
+    // Skip validation for demo
     
     // Special handling for ending hunt - show gathering location field first
-    if (newStatus === 'ended') {
+    if (targetStatus === 'ended') {
       setShowGatheringField(true);
+      setHuntStatus('ended');
       return; // Don't change status yet, wait for gathering location input
     }
     
-    setHuntStatus(newStatus);
+    setHuntStatus(targetStatus);
     
     // Send hunt phase update to all hunters via localStorage
     const participants = ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström'];
@@ -224,8 +211,8 @@ export default function HuntLeaderAdmin() {
     
     participants.forEach(participant => {
       const phaseKey = `huntPhase_${participant}`;
-      localStorage.setItem(phaseKey, JSON.stringify(phaseData));
-      console.log(`🔄 Hunt phase update sent to ${participant}: ${newStatus}`);
+      localStorage.setItem(phaseKey, JSON.stringify({...phaseData, huntStatus: targetStatus}));
+      console.log(`🔄 Hunt phase update sent to ${participant}: ${targetStatus}`);
     });
   };
 
