@@ -2579,15 +2579,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setHuntTerminated(false);
               localStorage.removeItem('huntTerminated_Magnus Svensson');
               
+              // Clear any hunt leader phase data that might auto-trigger briefing
+              localStorage.removeItem('huntPhase_Magnus Svensson');
+              
               // Cycle through proper hunt sequence:
-              // 1. Day 1/2 (Ej jaktdag) -> 2. Genomgång Day 2/2 -> 3. Navigation to pass
+              // 1. Waiting (Välkommen) -> 2. Briefing (Genomgång pågår) -> 3. Navigation to pass
               let nextMode: 'briefing' | 'waiting' | 'started';
               if (huntMode === 'briefing') {
-                nextMode = 'waiting'; // From briefing (Genomgång) to waiting for hunt leader
+                nextMode = 'started'; // From briefing (Genomgång) to navigation/hunting phase
               } else if (huntMode === 'waiting') {
-                nextMode = 'started'; // From waiting to navigation/hunting phase
+                nextMode = 'briefing'; // From waiting (Välkommen) to briefing (Genomgång)
               } else {
-                nextMode = 'briefing'; // Reset to briefing (Genomgång)
+                nextMode = 'waiting'; // Reset to waiting (Välkommen)
               }
               
               console.log(`🔧 DEV BUTTON: Cycling from ${huntMode} to ${nextMode}`);
@@ -2635,7 +2638,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             }}
             className="bg-red-600 hover:bg-red-700 text-white py-3 px-6 rounded-lg font-bold text-base shadow-xl border-2 border-white"
           >
-            Next Phase ({huntMode === 'briefing' ? 'Day 2 Genomgång' : huntMode === 'waiting' ? 'Väntar på jaktledare' : 'Navigera till pass'})
+            Next Phase ({huntMode === 'waiting' ? 'Start Genomgång' : huntMode === 'briefing' ? 'Start Navigation' : 'Reset to Välkommen'})
           </button>
       </div>
     </div>
