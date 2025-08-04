@@ -164,7 +164,6 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   const [huntDayConfigs, setHuntDayConfigs] = useState<Array<{
     date: string;
     time: string;
-    endTime: string;
     isHuntDay: boolean;
     isArrivalDay: boolean;
     meetingPoint: string;
@@ -217,14 +216,13 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       days.push({
         date: date.toISOString().split('T')[0],
         time: form.getValues("huntTime") || "",
-        endTime: form.getValues("endTime") || "",
         isHuntDay: false,
         isArrivalDay: false,
         meetingPoint: form.getValues("meetingPoint") || "",
         googleMapsAddress: locationInput || "",
         mapsUrl: mapsUrl || "",
         drivingInstructions: form.getValues("drivingInstructions") || "",
-
+        sameAsAbove: false
       });
     }
     
@@ -1576,15 +1574,6 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                               type="time"
                               value={dayConfig.time}
                               onChange={(e) => updateHuntDayConfig(index, 'time', e.target.value)}
-                              className="mt-1"
-                            />
-                          </div>
-                          <div>
-                            <label className="text-sm font-medium">Sluttid</label>
-                            <Input
-                              type="time"
-                              value={dayConfig.endTime}
-                              onChange={(e) => updateHuntDayConfig(index, 'endTime', e.target.value)}
                               className="mt-1"
                             />
                           </div>
