@@ -421,6 +421,9 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       let invitation: any;
       if (initialData?.id) {
         console.log("🔄 Client: Making PUT request to update invitation", initialData.id);
+        console.log("🔄 Client: PUT URL:", `/api/hunt-invitations/${initialData.id}`);
+        console.log("🔄 Client: PUT method: PUT");
+        console.log("🔄 Client: PUT data keys:", Object.keys(draftData));
         invitation = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
         console.log("🔄 Client: PUT response:", invitation);
       } else {
