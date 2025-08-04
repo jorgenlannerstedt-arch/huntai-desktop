@@ -181,39 +181,18 @@ export default function HuntLeaderAdmin() {
   }, [allowedWildlife]);
 
   const handleHuntStatusChange = (newStatus: 'genomgang' | 'navigera' | 'active' | 'ended') => {
-    // Hardcoded progression for demo - each button advances to next phase
-    const phaseOrder = ['genomgang', 'navigera', 'active', 'ended'] as const;
-    const currentIndex = phaseOrder.indexOf(huntStatus);
+    console.log(`🔧 DEMO: Setting status directly to: ${newStatus}`);
     
-    // Auto-advance to next phase when any button is clicked
-    const nextPhase = phaseOrder[currentIndex + 1] || 'ended';
-    const targetStatus = newStatus === huntStatus ? nextPhase : newStatus;
+    // SUPER SIMPLE: Just set whatever button was clicked
+    setHuntStatus(newStatus);
     
-    // Skip validation for demo
-    
-    // Special handling for ending hunt - show gathering location field first
-    if (targetStatus === 'ended') {
+    // If ending hunt, show gathering field
+    if (newStatus === 'ended') {
       setShowGatheringField(true);
-      setHuntStatus('ended');
-      return; // Don't change status yet, wait for gathering location input
+      console.log('🔄 Showing gathering location field');
+    } else {
+      setShowGatheringField(false);
     }
-    
-    setHuntStatus(targetStatus);
-    
-    // Send hunt phase update to all hunters via localStorage
-    const participants = ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström'];
-    const phaseData = {
-      huntStatus: newStatus,
-      timestamp: new Date().toISOString(),
-      session: currentSession,
-      totalSessions: totalSessions
-    };
-    
-    participants.forEach(participant => {
-      const phaseKey = `huntPhase_${participant}`;
-      localStorage.setItem(phaseKey, JSON.stringify({...phaseData, huntStatus: targetStatus}));
-      console.log(`🔄 Hunt phase update sent to ${participant}: ${targetStatus}`);
-    });
   };
 
   const confirmHuntEnd = () => {
