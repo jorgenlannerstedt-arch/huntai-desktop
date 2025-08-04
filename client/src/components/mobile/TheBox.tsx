@@ -124,7 +124,7 @@ export default function TheBox({
                 {huntMode === 'waiting' ? (
                   <span className="text-orange-300 text-lg">Välkommen {userName}</span>
                 ) : huntMode === 'briefing' ? (
-                  <span className="text-yellow-300 text-lg">Genomgång pågår</span>
+                  <span className="text-yellow-300 text-lg font-schedule">Genomgång pågår</span>
                 ) : (
                   <>
                     {userName} • Dag {currentDay}/{totalDays}

@@ -1,6 +1,7 @@
 /* All imports must come first */
 @import 'leaflet/dist/leaflet.css';
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0');
+@import url('https://fonts.googleapis.com/css2?family=Schedule:wght@300;400;500;600;700&display=swap');
 
 /* Ensure hunting stand markers are clickable */
 .hunting-stand-marker {
@@ -42,6 +43,11 @@
 
 .pulse-opacity {
   animation: pulse-opacity 2s ease-in-out infinite;
+}
+
+/* Google Font Schedule utility class */
+.font-schedule {
+  font-family: 'Schedule', serif;
 }
 
 /* Orange frame blinking animation for Hundförare warnings */
