@@ -68,6 +68,23 @@
   animation: orange-frame-blink 0.8s ease-in-out;
 }
 
+/* TheBox slide up and down animation */
+@keyframes slide-up-down {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up-down {
+  animation: slide-up-down 0.4s ease-in-out;
+}
+
 /* Slide in from left animation for pass stripe */
 @keyframes slide-in-left {
   0% {

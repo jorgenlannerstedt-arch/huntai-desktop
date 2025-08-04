@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronUp, Moon, Activity, Navigation } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import warHornAudio from '@assets/Figma/WAR HORN 4.wav';
 
 interface TheBoxProps {
@@ -51,10 +51,28 @@ export default function TheBox({
 }: TheBoxProps) {
   const [isMinimized, setIsMinimized] = useState(false);
   const [hasPlayedHorn, setHasPlayedHorn] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const prevContentRef = useRef<string>('');
 
   const toggleMinimize = () => {
     setIsMinimized(!isMinimized);
   };
+
+  // Create a content identifier to detect changes
+  const currentContent = `${huntMode}-${currentDayStatus}-${isNavigatingToPass}`;
+  
+  // Trigger animation when content changes
+  useEffect(() => {
+    if (prevContentRef.current && prevContentRef.current !== currentContent && !isMinimized) {
+      setIsAnimating(true);
+      const timer = setTimeout(() => {
+        setIsAnimating(false);
+      }, 400); // Animation duration
+      
+      return () => clearTimeout(timer);
+    }
+    prevContentRef.current = currentContent;
+  }, [currentContent, isMinimized]);
 
   // Play war horn when hunt is completed
   useEffect(() => {
@@ -87,7 +105,9 @@ export default function TheBox({
     <div className="absolute top-0 left-0 right-0 z-40">
       {/* Full-width box that spans edge to edge */}
       <div 
-        className="w-full text-white transition-all duration-300"
+        className={`w-full text-white transition-all duration-300 ${
+          isAnimating ? 'animate-slide-up-down' : ''
+        }`}
         style={{
           backgroundColor: '#452f19', // Brown background color
           paddingTop: '48px', // Safe spacing from dynamic island
