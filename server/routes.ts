@@ -4237,6 +4237,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         huntDayConfigsType: typeof updateData.huntDayConfigs,
         status: updateData.status
       });
+      
+      console.log("🔍 HUNT DAY CONFIGS DETAILED:", JSON.stringify(updateData.huntDayConfigs, null, 2));
 
       // Function to safely convert date values
       const validateDate = (dateValue: any, fieldName: string): Date | null => {
