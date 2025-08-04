@@ -1455,16 +1455,6 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                       <div className="flex items-center gap-3">
                         <Button
                           type="button"
-                          variant={dayConfig.isHuntDay ? "default" : "outline"}
-                          size="sm"
-                          onClick={() => updateHuntDayConfig(index, 'isHuntDay', !dayConfig.isHuntDay)}
-                          className={dayConfig.isHuntDay ? "bg-green-600 hover:bg-green-700" : ""}
-                        >
-                          <Trees className="h-4 w-4 mr-2" />
-                          Jaktdag
-                        </Button>
-                        <Button
-                          type="button"
                           variant={dayConfig.isArrivalDay ? "default" : "outline"}
                           size="sm"
                           onClick={() => updateHuntDayConfig(index, 'isArrivalDay', !dayConfig.isArrivalDay)}
@@ -1472,6 +1462,16 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         >
                           <UtensilsCrossed className="h-4 w-4 mr-2" />
                           Ankomst
+                        </Button>
+                        <Button
+                          type="button"
+                          variant={dayConfig.isHuntDay ? "default" : "outline"}
+                          size="sm"
+                          onClick={() => updateHuntDayConfig(index, 'isHuntDay', !dayConfig.isHuntDay)}
+                          className={dayConfig.isHuntDay ? "bg-green-600 hover:bg-green-700" : ""}
+                        >
+                          <Trees className="h-4 w-4 mr-2" />
+                          Jaktdag
                         </Button>
                         <div>
                           <p className="font-medium capitalize">{date}</p>
