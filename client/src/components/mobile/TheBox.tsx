@@ -179,13 +179,14 @@ export default function TheBox({
                     {(() => {
                       // Use hunt day meeting point from invitation data instead of localStorage
                       const meetingPoint = currentDayMeetingPoint || localStorage.getItem('briefingGatheringLocation');
+                      console.log('🔍 TheBox meeting point debug:', { currentDayMeetingPoint, localStorage: localStorage.getItem('briefingGatheringLocation'), finalMeetingPoint: meetingPoint });
                       return meetingPoint ? (
                         <div 
                           className="text-yellow-300 text-lg flex items-center gap-2 cursor-pointer hover:text-yellow-200" 
                           style={{ marginTop: '20px' }}
                           onClick={() => {
-                            // Use navigation URL from hunt day config if available, otherwise generate OpenStreetMap URL
-                            const navigationUrl = currentDayNavigationUrl || `https://www.openstreetmap.org/search?query=${encodeURIComponent(meetingPoint)}`;
+                            // Use navigation URL from hunt day config if available, otherwise generate Google Maps URL
+                            const navigationUrl = currentDayNavigationUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meetingPoint)}`;
                             window.open(navigationUrl, '_blank');
                           }}
                         >
