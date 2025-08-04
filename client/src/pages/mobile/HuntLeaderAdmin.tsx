@@ -310,7 +310,7 @@ export default function HuntLeaderAdmin() {
 
   const getStatusText = (status: string) => {
     switch (status) {
-      case 'waiting': return 'Ej jaktdag';
+      case 'waiting': return 'Inväntar att du Aktiverar jakt';
       case 'genomgang': return 'Genomgång pågår';
       case 'navigera': return 'Navigering till pass';
       case 'active': return 'Aktiv jakt';
