@@ -1516,7 +1516,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                           className={dayConfig.isArrivalDay ? "bg-blue-600 hover:bg-blue-700" : ""}
                         >
                           <UtensilsCrossed className="h-4 w-4 mr-2" />
-                          Ankomst
+                          Socialt
                         </Button>
                         <Button
                           type="button"
