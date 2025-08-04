@@ -186,14 +186,7 @@ export default function TheBox({
             </div>
           )}
 
-          {/* Briefing state - waiting for hunt leader */}
-          {huntMode === 'briefing' && !isNavigatingToPass && currentDayStatus === 'active' && (
-            <div className="text-center space-y-3">
-              <h3 className="text-xl font-bold text-yellow-300">📋 Samling</h3>
-              <p className="text-gray-300">Inväntar jaktledarens instruktioner...</p>
-              <p className="text-sm text-gray-400">Kartan visar endast områdesöversikt</p>
-            </div>
-          )}
+
 
           {/* Distance display with chevron on same line when navigating and hunt not started, or hunt started but mode selection not shown yet */}
           {isNavigatingToPass && (huntMode === 'waiting' || huntMode === 'briefing' || (huntMode === 'started' && !showModeSelection)) && (
