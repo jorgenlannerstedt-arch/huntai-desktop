@@ -55,7 +55,7 @@ export default function Navigation() {
     enabled: !!user,
   });
 
-  const isHuntbaseAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
+  const isHuntbaseAdmin = user?.email === "jorgen.lannerstedt@huntbase.se";
   const hasActiveHunt = !!activeHunt;
   const canConnectToHunt = huntEligibilityMutation.data?.canConnect || false;
 
@@ -375,7 +375,7 @@ export default function Navigation() {
                 )}
 
                 {/* Mobile Shot Fired Button - Show for admin in all modes, others only when hunt is active */}
-                {(hasActiveHunt || isHuntbookAdmin) && (
+                {(hasActiveHunt || isHuntbaseAdmin) && (
                   <Button
                     onClick={() => {
                       handleShotFired();

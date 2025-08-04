@@ -447,7 +447,7 @@ export default function MobileApp() {
   if (currentScreen === 'hunt-verification') {
     const demoUser = {
       id: "43466662",
-      email: "jorgen.lannerstedt@gmail.com",
+      email: "jorgen.lannerstedt@huntbase.se",
       firstName: "Jörgen",
       lastName: "Lannerstedt"
     };
