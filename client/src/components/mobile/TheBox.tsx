@@ -91,7 +91,7 @@ export default function TheBox({
         style={{
           backgroundColor: '#452f19', // Brown background color
           paddingTop: '48px', // Safe spacing from dynamic island
-          minHeight: isNavigatingToPass ? '100px' : (currentDayStatus === 'inactive' ? '120px' : '180px') // More compact when no navigation button
+          minHeight: isNavigatingToPass ? '100px' : '180px' // Consistent height for all non-navigation states
         }}
       >
         {/* Top bar with minimize button */}
