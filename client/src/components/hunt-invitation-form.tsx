@@ -134,7 +134,10 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   const [mapsUrl, setMapsUrl] = useState(initialData?.mapsUrl || "");
   const [isDragOver, setIsDragOver] = useState(false);
   // Determine if we should force full mode based on status or prop
-  const shouldForceFullMode = forceFullMode || (initialData?.status === 'active' || initialData?.status === 'aktiv');
+  // Phase 2 (sent/skickad) and Phase 3 (active/aktiv) should only show full invitations
+  const shouldForceFullMode = forceFullMode || 
+    (initialData?.status === 'active' || initialData?.status === 'aktiv') ||
+    (initialData?.status === 'sent' || initialData?.status === 'skickad');
   const [invitationType, setInvitationType] = useState<'save-the-date' | 'full'>(shouldForceFullMode ? 'full' : 'save-the-date');
   
   // Mode-specific content storage
