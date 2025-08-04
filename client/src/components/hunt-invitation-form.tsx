@@ -169,7 +169,18 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     mapsUrl: string;
     drivingInstructions: string;
     sameAsAbove: boolean;
-  }>>([]);
+  }>>(() => {
+    // Initialize from initialData if available
+    if (initialData?.huntDayConfigs && Array.isArray(initialData.huntDayConfigs)) {
+      console.log("🔄 Client: Initializing huntDayConfigs from initialData:", initialData.huntDayConfigs);
+      return initialData.huntDayConfigs.map(config => ({
+        ...config,
+        sameAsAbove: false // Ensure this field exists
+      }));
+    }
+    console.log("🔄 Client: No huntDayConfigs in initialData, starting with empty array");
+    return [];
+  });
   
   const [collapsedDays, setCollapsedDays] = useState<Set<number>>(new Set());
   
