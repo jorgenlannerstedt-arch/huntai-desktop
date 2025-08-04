@@ -4220,8 +4220,10 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
         huntDate: updateData.huntDate,
         huntEndDate: updateData.huntEndDate,
         rsvpDeadline: updateData.rsvpDeadline,
+        huntDayConfigs: updateData.huntDayConfigs,
         huntDateType: typeof updateData.huntDate,
-        rsvpDeadlineType: typeof updateData.rsvpDeadline
+        rsvpDeadlineType: typeof updateData.rsvpDeadline,
+        huntDayConfigsType: typeof updateData.huntDayConfigs
       });
 
       // Function to safely convert date values
