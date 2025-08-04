@@ -4150,6 +4150,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           name: r.recipientName || `${r.recipientFirstName || ''} ${r.recipientLastName || ''}`.trim() || ''
         })),
         property: invitation.property || null,
+        // Explicitly include huntDayConfigs
+        huntDayConfigs: invitation.huntDayConfigs || [],
       }));
       
       res.json(serializedInvitations);
@@ -4171,6 +4173,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       }
       
       console.log("✅ Server: Found invitation, property:", invitation.property?.name, "recipients:", invitation.recipients?.length);
+      console.log("🔍 Server: huntDayConfigs from storage:", invitation.huntDayConfigs, "Type:", typeof invitation.huntDayConfigs);
       console.log("🔍 Server: huntDate from storage:", invitation.huntDate, "Type:", typeof invitation.huntDate);
       console.log("🔍 Server: huntEndDate from storage:", invitation.huntEndDate, "Type:", typeof invitation.huntEndDate);
       console.log("🔍 Server: huntDate as Date:", new Date(invitation.huntDate), "Valid?", !isNaN(new Date(invitation.huntDate).getTime()));
@@ -4192,9 +4195,12 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           name: r.recipientName || `${r.recipientFirstName || ''} ${r.recipientLastName || ''}`.trim() || ''
         })),
         property: invitation.property || null,
+        // Explicitly include huntDayConfigs
+        huntDayConfigs: invitation.huntDayConfigs || [],
       };
       
       console.log("📤 Server: Sending serialized invitation with property:", serializedInvitation.property?.name);
+      console.log("📤 Server: huntDayConfigs in response:", serializedInvitation.huntDayConfigs);
       res.json(serializedInvitation);
     } catch (error) {
       console.error("Error fetching hunt invitation:", error);
