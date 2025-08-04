@@ -1,0 +1,188 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=lUOS9JP6cRsq' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=lUOS9JP6cRsq
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 449)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 450)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 451)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 452)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Error] Failed to load resource: the server responded with a status of 403 () (css2, line 0)
+[Log] App component rendered (App.tsx, line 348)
+[Log] Router component rendered (App.tsx, line 62)
+[Log] useAuth - user: – undefined – "isLoading:" – true – "error:" – null (useAuth.ts, line 12)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] 🔄 Client: Checking initialData for huntDayConfigs: – {id: 28, creatorId: "43466662", propertyId: 54, …} (hunt-invitation-form.tsx, line 152)
+{id: 28, creatorId: "43466662", propertyId: 54, title: "Klövviltsjakt på Bergvik ", description: "Vi hoppas att få se dig på som gäst på klövviltsja…bjuds på lunch.↵↵Varmt välkommen!↵Fredrik & Marie", …}Object
+[Log] 🔄 Client: initialData?.huntDayConfigs: – [] (0) (hunt-invitation-form.tsx, line 153)
+[Log] 🔄 Client: typeof huntDayConfigs: – "object" (hunt-invitation-form.tsx, line 154)
+[Log] 🔄 Client: Array.isArray(huntDayConfigs): – true (hunt-invitation-form.tsx, line 155)
+[Log] 🔄 Client: Initializing huntDayConfigs from initialData: – [] (0) (hunt-invitation-form.tsx, line 157)
+[Warning] Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}. (chunk-VJ3UOMAK.js, line 337)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] 🔧 Client: Updating hunt day config: – {index: 0, field: "isArrivalDay", value: true} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 0, field: "time", value: "18:00"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 0, field: "meetingPoint", value: "B"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 0, field: "meetingPoint", value: "Be"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 0, field: "meetingPoint", value: "Ber"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 0, field: "meetingPoint", value: "Berg"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 0, field: "meetingPoint", value: "Bergv"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 0, field: "meetingPoint", value: "Bergvi"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 0, field: "meetingPoint", value: "Bergvik"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] 🔧 Client: Updating hunt day config: – {index: 1, field: "isHuntDay", value: true} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 1, field: "time", value: "08:00"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 1, field: "meetingPoint", value: "Stalle"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 1, field: "meetingPoint", value: "Stall"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 1, field: "meetingPoint", value: "Stallp"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 1, field: "meetingPoint", value: "Stallpl"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 1, field: "meetingPoint", value: "Stallpla"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔧 Client: Updating hunt day config: – {index: 1, field: "meetingPoint", value: "Stallplan"} (hunt-invitation-form.tsx, line 200)
+[Log] 🔧 Client: Updated hunt day configs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 204)
+[Object, Object]Array (2)
+[Log] 🔄 Client: handleSaveDraft called - starting save process (hunt-invitation-form.tsx, line 852)
+[Log] 🔄 Client: Form values before conversion: – {title: "Klövviltsjakt på Bergvik ", description: "Vi hoppas att få se dig på som gäst på klövviltsja…bjuds på lunch.↵↵Varmt välkommen!↵Fredrik & Marie", huntForareDescription: "Tag gärna med hundar. På lördag jagar vi klövvilt … därefter fortsätter vi med ytterligare ett såt.↵", …} (hunt-invitation-form.tsx, line 854)
+{title: "Klövviltsjakt på Bergvik ", description: "Vi hoppas att få se dig på som gäst på klövviltsja…bjuds på lunch.↵↵Varmt välkommen!↵Fredrik & Marie", huntForareDescription: "Tag gärna med hundar. På lördag jagar vi klövvilt … därefter fortsätter vi med ytterligare ett såt.↵", huntDate: "2025-08-08", huntEndDate: "2025-08-09", …}Object
+[Log] 🔄 Client: Converting form data for server - current huntDayConfigs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 829)
+[Object, Object]Array (2)
+[Log] 🔄 Client: Final converted data with huntDayConfigs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 848)
+[Object, Object]Array (2)
+[Log] 🔄 Client: About to save draft with huntDayConfigs: – [Object, Object] (2) (hunt-invitation-form.tsx, line 861)
+[Object, Object]Array (2)
+[Log] 🔄 Client: saveDraftMutation starting with data: – {title: "Klövviltsjakt på Bergvik ", description: "Vi hoppas att få se dig på som gäst på klövviltsja…bjuds på lunch.↵↵Varmt välkommen!↵Fredrik & Marie", huntForareDescription: "Tag gärna med hundar. På lördag jagar vi klövvilt … därefter fortsätter vi med ytterligare ett såt.↵", …} (hunt-invitation-form.tsx, line 326)
+{title: "Klövviltsjakt på Bergvik ", description: "Vi hoppas att få se dig på som gäst på klövviltsja…bjuds på lunch.↵↵Varmt välkommen!↵Fredrik & Marie", huntForareDescription: "Tag gärna med hundar. På lördag jagar vi klövvilt … därefter fortsätter vi med ytterligare ett såt.↵", huntDate: "2025-08-08T00:00:00.000Z", huntEndDate: "2025-08-09T00:00:00.000Z", …}Object
+[Log] 🔄 Client: huntDayConfigs in mutation: – [Object, Object] (2) (hunt-invitation-form.tsx, line 327)
+[Object, Object]Array (2)
+[Log] 🔄 Client: Preserving invitation status: – "skickad" (hunt-invitation-form.tsx, line 329)
+[Log] 🔄 Client: Final mutation data with status: – "skickad" – "and huntDayConfigs:" – [Object, Object] (2) (hunt-invitation-form.tsx, line 331)
+[Object, Object]Array (2)
+[Log] 🔄 Client: About to make API call - initialData?.id: – 28 (hunt-invitation-form.tsx, line 332)
+[Log] 🔄 Client: API call data: – {title: "Klövviltsjakt på Bergvik ", description: "Vi hoppas att få se dig på som gäst på klövviltsja…bjuds på lunch.↵↵Varmt välkommen!↵Fredrik & Marie", huntForareDescription: "Tag gärna med hundar. På lördag jagar vi klövvilt … därefter fortsätter vi med ytterligare ett såt.↵", …} (hunt-invitation-form.tsx, line 333)
+{title: "Klövviltsjakt på Bergvik ", description: "Vi hoppas att få se dig på som gäst på klövviltsja…bjuds på lunch.↵↵Varmt välkommen!↵Fredrik & Marie", huntForareDescription: "Tag gärna med hundar. På lördag jagar vi klövvilt … därefter fortsätter vi med ytterligare ett såt.↵", huntDate: "2025-08-08T00:00:00.000Z", huntEndDate: "2025-08-09T00:00:00.000Z", …}Object
+[Log] 🔄 Client: Making PUT request to update invitation – 28 (hunt-invitation-form.tsx, line 336)
+[Log] 🔄 Client: PUT URL: – "/api/hunt-invitations/28" (hunt-invitation-form.tsx, line 337)
+[Log] 🔄 Client: PUT method: PUT (hunt-invitation-form.tsx, line 338)
+[Log] 🔄 Client: PUT data keys: – ["title", "description", "huntForareDescription", …] (31) (hunt-invitation-form.tsx, line 339)
+["title", "description", "huntForareDescription", "huntDate", "huntEndDate", "huntTime", "endTime", "meetingPoint", "googleMapsAddress", "allowedAnimals", …]Array (31)
+[Log] 🔄 Client: PUT response: – {id: 28, creatorId: "43466662", propertyId: 54, …} (hunt-invitation-form.tsx, line 341)
+{id: 28, creatorId: "43466662", propertyId: 54, title: "Klövviltsjakt på Bergvik ", description: "Vi hoppas att få se dig på som gäst på klövviltsja…bjuds på lunch.↵↵Varmt välkommen!↵Fredrik & Marie", …}Object
+[Log] 🔄 Client: Save successful - huntDayConfigs saved to invitation: – 28 (hunt-invitation-form.tsx, line 383)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null

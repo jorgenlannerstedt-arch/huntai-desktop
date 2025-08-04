@@ -4205,13 +4205,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       console.log("📤 Server: huntDayConfigs type and length:", typeof serializedInvitation.huntDayConfigs, Array.isArray(serializedInvitation.huntDayConfigs) ? serializedInvitation.huntDayConfigs.length : 'not array');
       console.log("📤 Server: JSON.stringify(huntDayConfigs):", JSON.stringify(serializedInvitation.huntDayConfigs));
       
-      const responseToSend = {
-        ...serializedInvitation,
-        huntDayConfigs: invitation.huntDayConfigs || []
-      };
-      console.log("📤 Server: Final response huntDayConfigs:", responseToSend.huntDayConfigs);
-      
-      res.json(responseToSend);
+      res.json(serializedInvitation);
     } catch (error) {
       console.error("Error fetching hunt invitation:", error);
       res.status(500).json({ message: "Failed to fetch hunt invitation" });
