@@ -407,8 +407,9 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       console.log("🔄 Client: huntDayConfigs in mutation:", data.huntDayConfigs);
       
       // Preserve existing status if editing, otherwise set to "utkast"
-      // BUT: If current status is "utkast", make sure it stays "utkast" when saving
+      // Phase 2 (sent/skickad) and Phase 3 (active/aktiv) should preserve their status
       const currentStatus = initialData?.status || "utkast";
+      console.log("🔄 Client: Preserving invitation status:", currentStatus);
       const draftData = { ...data, status: currentStatus };
       
       console.log("🔄 Client: Final mutation data with status:", currentStatus, "and huntDayConfigs:", draftData.huntDayConfigs);
