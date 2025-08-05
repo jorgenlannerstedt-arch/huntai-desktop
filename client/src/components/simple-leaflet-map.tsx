@@ -31,8 +31,8 @@ export default function SimpleLeafletMap({
   const [position, setPosition] = useState<Position>(initialPosition || { lat: 59.3293, lng: 18.0686 });
   const [shotPosition, setShotPosition] = useState<Position>(() => {
     if (initialShotPosition) return initialShotPosition;
-    if (initialPosition) return { lat: initialPosition.lat + 0.002, lng: initialPosition.lng + 0.002 };
-    return { lat: 59.3293 + 0.002, lng: 18.0686 + 0.002 };
+    if (initialPosition) return { lat: initialPosition.lat + 0.001, lng: initialPosition.lng + 0.001 };
+    return { lat: 59.3293 + 0.001, lng: 18.0686 + 0.001 };
   });
   
   // Update positions when props change
@@ -43,8 +43,8 @@ export default function SimpleLeafletMap({
       // Only reset shot position if no specific shot position was provided
       if (!initialShotPosition) {
         setShotPosition({
-          lat: initialPosition.lat + 0.002,
-          lng: initialPosition.lng + 0.002
+          lat: initialPosition.lat + 0.001,
+          lng: initialPosition.lng + 0.001
         });
       }
     }
@@ -63,19 +63,11 @@ export default function SimpleLeafletMap({
     } else if (initialPosition && !initialShotPosition) {
       // Auto-calculate shot position based on hunt position when no explicit shot position provided
       const autoShotPosition = {
-        lat: initialPosition.lat + 0.002,
-        lng: initialPosition.lng + 0.002
+        lat: initialPosition.lat + 0.001,
+        lng: initialPosition.lng + 0.001
       };
-      console.log('🗺️ MAP: Checking auto shot position:', {
-        autoShotPosition,
-        currentShotPosition: shotPosition,
-        needsUpdate: autoShotPosition.lat !== shotPosition.lat || autoShotPosition.lng !== shotPosition.lng
-      });
-      
-      if (autoShotPosition.lat !== shotPosition.lat || autoShotPosition.lng !== shotPosition.lng) {
-        console.log('🗺️ MAP: Auto-updating shot position to:', autoShotPosition);
-        setShotPosition(autoShotPosition);
-      }
+      console.log('🗺️ MAP: Setting shot position for property:', autoShotPosition);
+      setShotPosition(autoShotPosition);
     }
   }, [initialShotPosition, initialPosition]);
   const [isGettingLocation, setIsGettingLocation] = useState(false);
