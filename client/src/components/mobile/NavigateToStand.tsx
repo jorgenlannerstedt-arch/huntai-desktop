@@ -19,6 +19,21 @@ interface NavigateToStandProps {
   onMenuOpen?: () => void;
 }
 
+interface ActiveHuntData {
+  id: string;
+  name: string;
+  currentSat: number;
+  totalSats: number;
+  assignedPass: string;
+}
+
+interface UserProfile {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+}
+
 export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   console.log('🔧 NavigateToStand component starting to render');
   
@@ -74,14 +89,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   } | null>(null);
 
   // Real hunt data from API - no more hardcoded data
-  const { data: activeHunt, isLoading: huntLoading } = useQuery({
+  const { data: activeHunt, isLoading: huntLoading, error: huntError } = useQuery<ActiveHuntData>({
     queryKey: ['/api/active-hunt'],
-    enabled: true
+    enabled: true,
+    retry: 1,
+    staleTime: 5000
   });
 
-  const { data: userProfile } = useQuery({
+  const { data: userProfile, isLoading: userLoading, error: userError } = useQuery<UserProfile>({
     queryKey: ['/api/auth/user'],
-    enabled: true
+    enabled: true,
+    retry: 1,
+    staleTime: 5000
   });
 
   // Calculate hunt info from real data
@@ -225,13 +244,47 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   };
 
+  // Handle authentication errors - redirect to login
+  if (userError && userError.message?.includes('401') || huntError && huntError.message?.includes('401')) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-gray-900">
+        <div className="text-white text-center">
+          <p className="text-orange-400 mb-4">Du måste logga in för att komma åt jakten</p>
+          <button 
+            onClick={() => window.location.href = '/mobile-app'} 
+            className="bg-orange-600 text-white px-6 py-3 rounded-lg font-medium"
+          >
+            Gå till inloggning
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   // Loading state
-  if (huntLoading || !currentHunt) {
+  if ((huntLoading || userLoading)) {
     return (
       <div className="flex items-center justify-center h-screen bg-gray-900">
         <div className="text-white text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
           <p>Laddar jaktinformation...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // No hunt data available
+  if (!currentHunt) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-gray-900">
+        <div className="text-white text-center">
+          <p className="text-orange-400 mb-4">Ingen aktiv jakt hittades</p>
+          <button 
+            onClick={() => window.location.href = '/mobile-app'} 
+            className="bg-orange-600 text-white px-6 py-3 rounded-lg font-medium"
+          >
+            Tillbaka till meny
+          </button>
         </div>
       </div>
     );
@@ -262,9 +315,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           deviceHeading={deviceHeading}
           mapInstance={mapInstance}
           showRings={true}
-          targetLocation={targetPassLocation}
-          distanceToTarget={distanceToPass}
-          directionToTarget={directionToPass}
         />
       )}
 
@@ -294,7 +344,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             )}
             className="bg-black bg-opacity-50 text-white p-3 rounded-full"
           >
-            {mapStyleType === 'satellite' ? <Satellite className="w-6 h-6" /> : <Map className="w-6 h-6" />}
+            {mapStyleType === 'satellite' ? <Satellite className="w-6 h-6" /> : <MapPin className="w-6 h-6" />}
           </button>
 
           {/* Center on user */}
@@ -357,26 +407,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       </div>
 
       {/* TheBox overlay for hunt management */}
-      <TheBox
-        huntName={currentHunt.name}
-        passName={currentHunt.passName}
-        userName={currentHunt.userName}
-        distanceToPass={distanceToPass}
-        isNavigatingToPass={isNavigatingToPass}
-        onNavigateToPass={() => setIsNavigatingToPass(true)}
-        huntMode={huntMode}
-        selectedMode={selectedMode}
-        onModeSelect={handleModeSelection}
-        currentDay={1}
-        totalDays={1}
-        currentSat={currentHunt.currentSat}
-        totalSats={currentHunt.totalSats}
-        hasConfirmedArrival={hasConfirmedArrival}
-        isNearPass={isNearPass}
-        onConfirmArrival={handleConfirmArrival}
-        showModeSelection={showModeSelection}
-        currentDayStatus="active"
-      />
+      {currentHunt && (
+        <TheBox
+          huntName={currentHunt.name}
+          passName={currentHunt.passName}
+          userName={currentHunt.userName}
+          distanceToPass={distanceToPass}
+          isNavigatingToPass={isNavigatingToPass}
+          onNavigateToPass={() => setIsNavigatingToPass(true)}
+          huntMode={huntMode}
+          selectedMode={selectedMode}
+          onModeSelect={handleModeSelection}
+          currentDay={1}
+          totalDays={1}
+          currentSat={currentHunt.currentSat}
+          totalSats={currentHunt.totalSats}
+          hasConfirmedArrival={hasConfirmedArrival}
+          isNearPass={isNearPass}
+          onConfirmArrival={handleConfirmArrival}
+          showModeSelection={showModeSelection}
+          currentDayStatus="active"
+        />
+      )}
 
       {/* Wildlife alert popup */}
       {wildlifeAlert && (
@@ -415,8 +467,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Dog tracking overlay */}
       {showDogTracking && (
         <DogTrackingOverlay
-          onClose={() => setShowDogTracking(false)}
-          huntId={activeHunt?.id}
+          huntId={activeHunt?.id || 'fallback-hunt'}
         />
       )}
     </div>
