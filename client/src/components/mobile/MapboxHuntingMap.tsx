@@ -1156,6 +1156,24 @@ export default function MapboxHuntingMap({
   const updateAllPassMarkers = useCallback(() => {
     if (!map.current || !mapLoaded) return;
 
+    // CRITICAL: Don't show ANY markers during briefing mode
+    if (huntMode === 'briefing') {
+      console.log('🎯 BRIEFING MODE: Hiding all pass markers');
+      // Clean up all existing markers
+      const allExistingMarkers = document.querySelectorAll('.assigned-pass-marker, .pass-marker, .pass-label, .target-pass-marker');
+      allExistingMarkers.forEach(marker => {
+        let element = marker as Element;
+        while (element && !element.classList.contains('mapboxgl-marker')) {
+          element = element.parentElement!;
+        }
+        if (element) {
+          element.remove();
+        }
+      });
+      markersRef.current.clear();
+      return;
+    }
+
     // ALWAYS clean up all existing markers first to prevent duplicates
     const allExistingMarkers = document.querySelectorAll('.assigned-pass-marker, .pass-marker, .pass-label, .target-pass-marker');
     console.log('🧹 Cleaning up all existing markers:', allExistingMarkers.length);
