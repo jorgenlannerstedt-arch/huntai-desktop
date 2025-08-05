@@ -871,14 +871,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       const magnusStartLocation = { lat: 59.290707, lng: 18.388554 }; // Magnus at Bergvik center
       setUserLocation(magnusStartLocation);
       
-      // Calculate distance and direction to fixed target from Magnus's starting position
-      const targetLocation = targetPassLocation || getCurrentPassLocation();
-      if (targetLocation) {
-        const distance = calculateDistance(magnusStartLocation, targetLocation);
-        const bearing = calculateBearing(magnusStartLocation, targetLocation);
-        setDistanceToPass(distance);
-        setDirectionToPass(bearing);
-        console.log(`🎯 Distance from Magnus (starting position) to ${currentHunt.passName}: ${Math.round(distance)}m`);
+      // Only calculate distance to pass when not in briefing mode
+      if (huntMode !== 'briefing') {
+        const targetLocation = targetPassLocation || getCurrentPassLocation();
+        if (targetLocation) {
+          const distance = calculateDistance(magnusStartLocation, targetLocation);
+          const bearing = calculateBearing(magnusStartLocation, targetLocation);
+          setDistanceToPass(distance);
+          setDirectionToPass(bearing);
+          console.log(`🎯 Distance from Magnus (starting position) to ${currentHunt.passName}: ${Math.round(distance)}m`);
+        }
       }
       
       // Center map on starting location if requested
@@ -907,17 +909,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           const newLocation = { lat, lng };
           setUserLocation(newLocation);
           
-          // Calculate distance and direction to fixed target
-          const targetLocation = targetPassLocation || getCurrentPassLocation();
-          if (targetLocation) {
-            const distance = calculateDistance(newLocation, targetLocation);
-            const bearing = calculateBearing(newLocation, targetLocation);
-            setDistanceToPass(distance);
-            setDirectionToPass(bearing);
-            
-            // Check if near pass (within 50m)
-            if (distance <= 50) {
-              setIsNearPass(true);
+          // Only calculate distance to pass when not in briefing mode
+          if (huntMode !== 'briefing') {
+            const targetLocation = targetPassLocation || getCurrentPassLocation();
+            if (targetLocation) {
+              const distance = calculateDistance(newLocation, targetLocation);
+              const bearing = calculateBearing(newLocation, targetLocation);
+              setDistanceToPass(distance);
+              setDirectionToPass(bearing);
+              
+              // Check if near pass (within 50m)
+              if (distance <= 50) {
+                setIsNearPass(true);
+              }
             }
           }
           
@@ -949,14 +953,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         
         setUserLocation(fallbackLocation);
         
-        // Calculate distance and direction to fixed target from fallback position
-        const targetLocation = targetPassLocation || getCurrentPassLocation();
-        if (targetLocation) {
-          const distance = calculateDistance(fallbackLocation, targetLocation);
-          const bearing = calculateBearing(fallbackLocation, targetLocation);
-          setDistanceToPass(distance);
-          setDirectionToPass(bearing);
-          console.log(`🎯 GPS fallback (${isMobileDevice ? 'mobile' : 'laptop'}) - Distance from Magnus to ${currentHunt.passName}: ${Math.round(distance)}m`);
+        // Only calculate distance to pass when not in briefing mode
+        if (huntMode !== 'briefing') {
+          const targetLocation = targetPassLocation || getCurrentPassLocation();
+          if (targetLocation) {
+            const distance = calculateDistance(fallbackLocation, targetLocation);
+            const bearing = calculateBearing(fallbackLocation, targetLocation);
+            setDistanceToPass(distance);
+            setDirectionToPass(bearing);
+            console.log(`🎯 GPS fallback (${isMobileDevice ? 'mobile' : 'laptop'}) - Distance from Magnus to ${currentHunt.passName}: ${Math.round(distance)}m`);
+          }
         }
         
         // Center map on fallback location if requested
@@ -977,7 +983,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         maximumAge: 300000 
       }
     );
-  }, [mapInstance, sleepMode, currentHunt.passName]);
+  }, [mapInstance, sleepMode, currentHunt.passName, huntMode]);
 
   // Calculate distance between two points
   const calculateDistance = (point1: {lat: number, lng: number}, point2: {lat: number, lng: number}) => {
