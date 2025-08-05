@@ -2711,7 +2711,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 setIsNavigatingToPass(true); // Show navigation interface with compass and arrow
                 setActiveMode(false); // Keep in navigation mode, not active hunting yet
                 setSleepMode(false);
-                setShowModeSelection(false);
+                setShowModeSelection(false); // Will be set to true by useEffect after delay
+                setHasConfirmedArrival(true); // CRITICAL: This enables mode selection buttons
                 console.log('🔧 DEV: Simulating hunt leader "Navigera till pass" - showing navigation screen');
               } else if (huntMode === 'waiting') {
                 nextMode = 'briefing'; // From waiting (Välkommen) to briefing (Genomgång)
