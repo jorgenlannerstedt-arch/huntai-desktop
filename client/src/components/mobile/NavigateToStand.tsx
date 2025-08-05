@@ -582,7 +582,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Update hunt data when assignments are loaded
   useEffect(() => {
-    if (huntAssignments && (huntAssignments as any).assignedStands && Array.isArray((huntAssignments as any).assignedStands) && (huntAssignments as any).assignedStands.length > 0 && !devModeActive) {
+    if (huntAssignments && (huntAssignments as any).assignedStands && Array.isArray((huntAssignments as any).assignedStands) && (huntAssignments as any).assignedStands.length > 0) {
       const stands = (huntAssignments as any).assignedStands;
       const uniqueDays = Array.from(new Set(stands.map((s: any) => s.day || 1)));
       const currentDay = 1; // Always start with day 1
@@ -627,8 +627,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log('✅ Magnus\'s assignments for Day 1:', passesForCurrentDay);
       console.log("✅ Loaded authentic hunt assignments:", stands);
       console.log(`✅ Day ${currentDay}: ${passesForCurrentDay.length} passes assigned`);
+      console.log('🎯 CRITICAL: Hunt assignments loaded from API, setting passName to:', selectedPassName);
     }
-  }, [huntAssignments, devModeActive]);
+  }, [huntAssignments]);
 
   // Update pass locations when hunting stands are loaded
   useEffect(() => {
