@@ -48,10 +48,10 @@ export default function HuntNavigation({
   const [hasArrived, setHasArrived] = useState(true); // Show as arrived for demo
   const [arrivalTime, setArrivalTime] = useState<Date | null>(new Date());
   const [mapType, setMapType] = useState<'leaflet' | 'mapbox'>('leaflet');
-  const [huntStarted, setHuntStarted] = useState(false);
-  const [huntOfficiallyStarted, setHuntOfficiallyStarted] = useState(false);
-  const [showPassConfirmation, setShowPassConfirmation] = useState(true); // Show dialog immediately for demo
-  const [passConfirmed, setPassConfirmed] = useState(false);
+  const [huntStarted, setHuntStarted] = useState(true); // Set to true for demo - hunt has started
+  const [huntOfficiallyStarted, setHuntOfficiallyStarted] = useState(true); // Set to true for demo - hunt officially started
+  const [showPassConfirmation, setShowPassConfirmation] = useState(false); // Hide confirmation dialog since hunt started
+  const [passConfirmed, setPassConfirmed] = useState(true); // Set to true - pass already confirmed
   const [showHuntbaseOptions, setShowHuntbaseOptions] = useState(false);
   const [dialogSlideOut, setDialogSlideOut] = useState(false);
   const [huntbaseMode, setHuntbaseMode] = useState<'none' | 'minimal' | 'full'>('none');
@@ -1461,8 +1461,8 @@ export default function HuntNavigation({
                         </div>
                       )}
                       
-                      {/* Show Huntbase question only after pass confirmation, but only if no mode chosen */}
-                      {!showPassConfirmation && passConfirmed && huntbaseMode === 'none' && (
+                      {/* Show Huntbase question after pass confirmation and hunt started, allow re-selection */}
+                      {!showPassConfirmation && passConfirmed && huntOfficiallyStarted && (
                         <div className="transition-all duration-300 ease-in-out transform translate-x-0 opacity-100 animate-in slide-in-from-right">
                           <div className="text-center mt-2">
                             <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
