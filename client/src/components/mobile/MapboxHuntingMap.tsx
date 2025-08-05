@@ -349,6 +349,7 @@ interface MapboxHuntingMapProps {
   targetPassName?: string | null;
   selectedPassName?: string;
   selectedAreaName?: string | null;
+  huntMode?: 'briefing' | 'waiting' | 'started';
 }
 
 export default function MapboxHuntingMap({ 
@@ -373,7 +374,8 @@ export default function MapboxHuntingMap({
   hideCurrentStand: propsHideCurrentStand = false,
   targetPassName: propsTargetPassName = null,
   selectedPassName = "",
-  selectedAreaName = null
+  selectedAreaName = null,
+  huntMode = 'waiting'
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -982,8 +984,8 @@ export default function MapboxHuntingMap({
     
     console.log('🎯 Showing entire jaktområde for 3 seconds...');
     
-    // After showing entire area, zoom to specific pass if available
-    if (passLocation) {
+    // After showing entire area, zoom to specific pass if available - BUT NOT during briefing
+    if (passLocation && huntMode !== 'briefing') {
       setTimeout(() => {
         if (map.current) {
           console.log('🎯 Now transitioning to specific pass:', passLocation);
@@ -1219,8 +1221,8 @@ export default function MapboxHuntingMap({
     if (allHuntingStands && allHuntingStands.length > 0) {
       // Filter to show hunting stands intelligently - performance optimized
       const standsToShow = allHuntingStands.filter(stand => {
-        // ALWAYS show current user's assigned pass for navigation (regardless of showLabels)
-        if (stand.name === passName) return true;
+        // ALWAYS show current user's assigned pass for navigation (regardless of showLabels) - BUT NOT during briefing
+        if (stand.name === passName && huntMode !== 'briefing') return true;
         
         // Show other markers only when eye button is enabled
         if (!showLabels) return false;

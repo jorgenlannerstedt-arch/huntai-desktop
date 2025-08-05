@@ -1540,7 +1540,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           isNavigatingToPass={isNavigatingToPass}
           hideCurrentStand={false}
           targetPassName={targetPassName}
+          huntMode={huntMode}
           passLocation={(() => {
+            // Don't pass pass location during briefing mode to prevent auto-zoom
+            if (huntMode === 'briefing') return undefined;
+            
             // Use targetPassLocation if set (for "Visa pass" navigation), otherwise current pass location
             const location = targetPassLocation || getCurrentPassLocation();
             console.log('🔧 PASSING passLocation to MapboxHuntingMap:', location, 'for pass:', targetPassLocation ? 'target pass' : currentHunt.passName);
