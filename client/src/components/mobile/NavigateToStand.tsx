@@ -499,11 +499,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Check for selected pass from localStorage on component mount and when storage changes
   useEffect(() => {
     const savedPass = localStorage.getItem('selectedPass');
+    console.log('🎯 STARTUP: Checking localStorage for selectedPass:', savedPass);
     if (savedPass) {
       try {
         const passData = JSON.parse(savedPass);
-        console.log('📋 Found localStorage pass data:', passData.name);
-        // Don't immediately apply it - wait for API assignments to validate it
+        console.log('🎯 STARTUP: Found localStorage pass data:', passData.name);
+        console.log('🎯 STARTUP: Clearing localStorage to prevent S2 override');
+        localStorage.removeItem('selectedPass');
       } catch (error) {
         console.error('Error parsing selected pass from localStorage:', error);
         localStorage.removeItem('selectedPass');
@@ -582,6 +584,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Update hunt data when assignments are loaded
   useEffect(() => {
+    console.log('🎯 CRITICAL DEBUG: Hunt assignments effect triggered');
+    console.log('🎯 huntAssignments:', huntAssignments);
+    console.log('🎯 huntAssignments type:', typeof huntAssignments);
+    console.log('🎯 assignedStands:', (huntAssignments as any)?.assignedStands);
+    
     if (huntAssignments && (huntAssignments as any).assignedStands && Array.isArray((huntAssignments as any).assignedStands) && (huntAssignments as any).assignedStands.length > 0) {
       const stands = (huntAssignments as any).assignedStands;
       const uniqueDays = Array.from(new Set(stands.map((s: any) => s.day || 1)));
@@ -593,25 +600,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Always use the first assigned pass from API, not localStorage
       let selectedPassName = passesForCurrentDay[0]?.standName || "";
       
-      // Clear any old localStorage data that might conflict with API assignments
-      const savedPass = localStorage.getItem('selectedPass');
-      if (savedPass) {
-        try {
-          const passData = JSON.parse(savedPass);
-          const isValidAssignment = passesForCurrentDay.some(p => p.standName === passData.name);
-          
-          if (isValidAssignment) {
-            selectedPassName = passData.name;
-            console.log('📋 Using valid selected pass from localStorage:', selectedPassName);
-          } else {
-            console.log('📋 Clearing invalid localStorage pass data (old assignment):', passData.name);
-            localStorage.removeItem('selectedPass');
-          }
-        } catch (error) {
-          console.error('Error parsing selected pass, clearing localStorage:', error);
-          localStorage.removeItem('selectedPass');
-        }
-      }
+      console.log('🎯 CRITICAL: First assigned pass from API:', selectedPassName);
+      
+      // FORCE clear ALL localStorage pass-related data to prevent S2 override
+      localStorage.removeItem('selectedPass');
+      localStorage.removeItem('viewPassOnMap');
+      console.log('🎯 CRITICAL: Cleared ALL localStorage pass data');
       
       setCurrentHunt(prev => ({
         ...prev,
@@ -623,11 +617,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         currentPassIndex: 0 // Reset to first pass
       }));
       
-      console.log('✅ Hunt updated - currentPassIndex:', 0, 'passName:', selectedPassName);
-      console.log('✅ Magnus\'s assignments for Day 1:', passesForCurrentDay);
-      console.log("✅ Loaded authentic hunt assignments:", stands);
-      console.log(`✅ Day ${currentDay}: ${passesForCurrentDay.length} passes assigned`);
+      console.log('🎯 CRITICAL: Hunt updated - currentPassIndex:', 0, 'passName:', selectedPassName);
+      console.log('🎯 CRITICAL: Magnus\'s assignments for Day 1:', passesForCurrentDay);
+      console.log("🎯 CRITICAL: Loaded authentic hunt assignments:", stands);
+      console.log(`🎯 CRITICAL: Day ${currentDay}: ${passesForCurrentDay.length} passes assigned`);
       console.log('🎯 CRITICAL: Hunt assignments loaded from API, setting passName to:', selectedPassName);
+    } else {
+      console.log('🎯 CRITICAL: Hunt assignments NOT loaded - missing or invalid data');
+      console.log('🎯 Has huntAssignments:', !!huntAssignments);
+      console.log('🎯 Has assignedStands:', !!(huntAssignments as any)?.assignedStands);
+      console.log('🎯 Is array:', Array.isArray((huntAssignments as any)?.assignedStands));
+      console.log('🎯 Array length:', (huntAssignments as any)?.assignedStands?.length);
     }
   }, [huntAssignments]);
 

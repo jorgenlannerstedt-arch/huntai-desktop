@@ -1,0 +1,285 @@
+[Warning] 2320 console messages are not shown.
+[Log] ✅ Added location for – "Övrigt" – "→" – Object (NavigateToStand.tsx, line 522)
+Object
+[Log] ✅ FINAL passLocations object: – Object (NavigateToStand.tsx, line 539)
+Object
+[Log] ✅ Available pass names: – Array (211) (NavigateToStand.tsx, line 540)
+Array (211)
+[Log] 🎯 AUTO-RECALCULATED: Distance to S2: 2225m, Bearing: 159° (NavigateToStand.tsx, line 547)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🎯 ALL ASSIGNED PASSES WITH COORDS: – 1 – "passes ready for map" (NavigateToStand.tsx, line 594)
+[Log]   S2: lat 59.27206, lng 18.402761 (NavigateToStand.tsx, line 596)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1127)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1128)
+Object
+[Log] 🔧 Current hunt mode in render: – "started" (NavigateToStand.tsx, line 1129)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 602)
+[Log] 🎯 Available passLocations: – Array (211) (NavigateToStand.tsx, line 603)
+Array (211)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 604)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – Object (NavigateToStand.tsx, line 606)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (211) (NavigateToStand.tsx, line 607)
+Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 608)
+[Log] 🔧 HUNT STARTED - PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1187)
+Object
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1196)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 602)
+[Log] 🎯 Available passLocations: – Array (211) (NavigateToStand.tsx, line 603)
+Array (211)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 604)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – Object (NavigateToStand.tsx, line 606)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (211) (NavigateToStand.tsx, line 607)
+Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 608)
+[Log] 🧹 Cleaning up all existing markers: – 250 (MapboxHuntingMap.tsx, line 1116)
+[Log] 🎯 All hunting stands processed - total markers added: – 250 (MapboxHuntingMap.tsx, line 1347)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+158.72833338330656
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 175)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 127, x2)
