@@ -254,20 +254,37 @@ export default function HuntForm() {
 
   const createHuntMutation = useMutation({
     mutationFn: async (data: FormData) => {
-      console.log('🚀 MUTATION: Starting hunt creation with data:', data);
+      // console.log('🚀 MUTATION: Starting hunt creation with data:', data); // Cleaned up debug logging
+      // Handle coordinate objects properly
+      let latitude = undefined;
+      let longitude = undefined;
+      
+      if (data.latitude) {
+        if (typeof data.latitude === 'object' && 'lat' in data.latitude) {
+          latitude = data.latitude.lat;
+        } else if (typeof data.latitude === 'number') {
+          latitude = data.latitude;
+        }
+      }
+      
+      if (data.longitude) {
+        if (typeof data.longitude === 'object' && 'lng' in data.longitude) {
+          longitude = data.longitude.lng;
+        } else if (typeof data.longitude === 'number') {
+          longitude = data.longitude;
+        }
+      }
+
       const huntData = {
         ...data,
         huntDate: data.huntDate,
         huntImageUrl: null,
         shootingDistance: data.shootingDistance ? Number(data.shootingDistance) : undefined,
-        latitude: data.latitude ? Number(data.latitude) : undefined,
-        longitude: data.longitude ? Number(data.longitude) : undefined,
+        latitude,
+        longitude,
       };
       
-      console.log('🚀 MUTATION: Processed hunt data:', huntData);
-      console.log('🚀 MUTATION: Making API request to /api/hunts');
       const hunt = await apiRequest("/api/hunts", "POST", huntData);
-      console.log('🚀 MUTATION: API response:', hunt);
       
       if (huntImages.length > 0) {
         for (const file of huntImages) {
@@ -285,7 +302,6 @@ export default function HuntForm() {
       return hunt;
     },
     onSuccess: (hunt) => {
-      console.log('✅ SUCCESS: Hunt created successfully:', hunt);
       // Invalidate all hunt-related queries
       queryClient.invalidateQueries({ queryKey: ['/api/hunts'] });
       
@@ -305,8 +321,7 @@ export default function HuntForm() {
       setShotLocation(null);
     },
     onError: (error) => {
-      console.error('❌ ERROR: Hunt creation failed:', error);
-      console.error('❌ ERROR: Error details:', JSON.stringify(error, null, 2));
+      console.error('Hunt creation failed:', error);
       toast({
         title: "Fel",
         description: "Kunde inte spara jaktminnet. Försök igen.",
@@ -316,9 +331,6 @@ export default function HuntForm() {
   });
 
   const onSubmit = (data: FormData) => {
-    console.log('🔥 SUBMIT: Form data being submitted:', data);
-    console.log('🔥 SUBMIT: Form validation errors:', form.formState.errors);
-    console.log('🔥 SUBMIT: Is form valid?', form.formState.isValid);
     createHuntMutation.mutate(data);
   };
 
@@ -326,46 +338,7 @@ export default function HuntForm() {
     <Card className="w-full">
       <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
-          <form 
-            onSubmit={(e) => {
-              console.log('🟡 FORM: Form onSubmit event triggered');
-              console.log('🟡 FORM: Event details:', e);
-              console.log('🟡 FORM: Form isValid:', form.formState.isValid);
-              console.log('🟡 FORM: Form isDirty:', form.formState.isDirty);
-              console.log('🟡 FORM: Form isSubmitted:', form.formState.isSubmitted);
-              console.log('🟡 FORM: Form errors before handleSubmit:', form.formState.errors);
-              console.log('🟡 FORM: All form values:', form.getValues());
-              console.log('🟡 FORM: Form validation schema:', form.formState);
-              
-              // Fix the latitude/longitude format issue before validation
-              const formValues = form.getValues();
-              console.log('🟡 FORM: Raw form values before fix:', formValues);
-              
-              // Convert latitude/longitude object to numbers if needed
-              if (formValues.latitude && typeof formValues.latitude === 'object' && 'lat' in formValues.latitude) {
-                console.log('🔧 FORM: Converting latitude object to number:', formValues.latitude);
-                form.setValue('latitude', formValues.latitude.lat);
-              }
-              if (formValues.longitude && typeof formValues.longitude === 'object' && 'lng' in formValues.longitude) {
-                console.log('🔧 FORM: Converting longitude object to number:', formValues.longitude);
-                form.setValue('longitude', formValues.longitude.lng);
-              }
-              
-              // Force validation and try again
-              form.trigger().then(isValid => {
-                console.log('🟡 FORM: After manual trigger, isValid:', isValid);
-                if (isValid) {
-                  console.log('🔥 SUBMIT: Calling onSubmit after validation passed');
-                  onSubmit(form.getValues());
-                } else {
-                  console.log('🟡 FORM: Validation failed, errors:', form.formState.errors);
-                }
-              });
-              
-              e.preventDefault(); // Prevent normal form submission while debugging
-              return false;
-            }}
-          >
+          <form onSubmit={form.handleSubmit(onSubmit)}>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Left Column - Form Fields */}
               <div className="space-y-4">
