@@ -6,7 +6,7 @@ Huntbase is a full-stack hunting management application for hunting property man
 ## Recent Changes (January 2025)
 - **RESOLVED**: Red marker positioning issue in hunt creation form - markers now correctly appear within selected property boundaries
 - **Database Integrity**: Completed systematic cleanup of all duplicate hunting stands using alphabetical suffixes (250 stands, 0 duplicates)
-- **Authentication Display**: Fixed regression showing proper user name "Jörgen Lännerstedt" instead of generic "Huntbase Admin"
+- **Authentication Display**: Fixed regression showing proper user name "Jörgen Lannrstedt" instead of generic "Huntbase Admin"
 - **Production Readiness**: Created comprehensive deployment checklist covering hardcoded elements, authentication, and security
 
 ## User Preferences
