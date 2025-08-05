@@ -1461,6 +1461,11 @@ export default function HuntNavigation({
                         </div>
                       )}
                       
+                      {/* DEBUG: Show state values */}
+                      <div className="text-xs text-white/50 mb-2" style={{ fontFamily: 'monospace' }}>
+                        DEBUG: showPass={showPassConfirmation ? 'true' : 'false'}, confirmed={passConfirmed ? 'true' : 'false'}, huntStarted={huntOfficiallyStarted ? 'true' : 'false'}, mode={huntbaseMode}
+                      </div>
+                      
                       {/* Show Huntbase question after pass confirmation and hunt started, allow re-selection */}
                       {!showPassConfirmation && passConfirmed && huntOfficiallyStarted && (
                         <div className="transition-all duration-300 ease-in-out transform translate-x-0 opacity-100 animate-in slide-in-from-right">
