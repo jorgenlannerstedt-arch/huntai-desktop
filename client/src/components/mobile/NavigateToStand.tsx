@@ -1749,6 +1749,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             }
             return undefined;
           })()}
+          firstEventMeetingPoint={(() => {
+            // Extract meeting point from first event (arrival day or first chronological event)
+            const huntDayConfigs = (huntData as any)?.huntDayConfigs;
+            if (huntDayConfigs && Array.isArray(huntDayConfigs)) {
+              // Sort configs by date to find the first event
+              const sortedConfigs = [...huntDayConfigs].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+              const firstEvent = sortedConfigs[0];
+              return firstEvent?.meetingPoint;
+            }
+            return undefined;
+          })()}
+          firstEventNavigationUrl={(() => {
+            // Extract navigation URL from first event
+            const huntDayConfigs = (huntData as any)?.huntDayConfigs;
+            if (huntDayConfigs && Array.isArray(huntDayConfigs)) {
+              // Sort configs by date to find the first event
+              const sortedConfigs = [...huntDayConfigs].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+              const firstEvent = sortedConfigs[0];
+              return firstEvent?.mapsUrl;
+            }
+            return undefined;
+          })()}
           currentDayTime={(() => {
             // Get current day's hunt time from huntDayConfigs
             const huntDayConfigs = (huntData as any)?.huntDayConfigs;

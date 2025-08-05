@@ -28,6 +28,8 @@ interface TheBoxProps {
   currentDayNavigationUrl?: string;
   currentDayTime?: string;
   nextPass?: { standName: string; description: string; isNextDay?: boolean } | null;
+  firstEventMeetingPoint?: string;
+  firstEventNavigationUrl?: string;
 }
 
 export default function TheBox({
@@ -55,7 +57,9 @@ export default function TheBox({
   currentDayMeetingPoint,
   currentDayNavigationUrl,
   currentDayTime,
-  nextPass
+  nextPass,
+  firstEventMeetingPoint,
+  firstEventNavigationUrl
 }: TheBoxProps) {
   const [isMinimized, setIsMinimized] = useState(false);
   const [hasPlayedHorn, setHasPlayedHorn] = useState(false);
@@ -173,7 +177,28 @@ export default function TheBox({
               <h2 className="text-lg font-bold">{huntName}</h2>
               <p className="text-sm text-gray-300">
                 {huntMode === 'waiting' ? (
-                  <span className="text-orange-300 text-lg">Välkommen {userName}</span>
+                  <div>
+                    <span className="text-orange-300 text-lg">Välkommen {userName}</span>
+                    {(() => {
+                      // Show navigation to first event (social event) in waiting mode
+                      const meetingPoint = firstEventMeetingPoint;
+                      
+                      return meetingPoint ? (
+                        <div 
+                          className="text-yellow-300 text-lg flex items-center gap-2 cursor-pointer hover:text-yellow-200" 
+                          style={{ marginTop: '12px' }}
+                          onClick={() => {
+                            // Use navigation URL from first event config if available, otherwise generate Google Maps URL
+                            const navigationUrl = firstEventNavigationUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meetingPoint)}`;
+                            window.open(navigationUrl, '_blank');
+                          }}
+                        >
+                          <span className="material-symbols-outlined" style={{ transform: 'translateY(-3px)' }}>navigation</span>
+                          <span>Hitta till: {meetingPoint}</span>
+                        </div>
+                      ) : null;
+                    })()}
+                  </div>
                 ) : huntMode === 'waiting-for-leader' ? (
                   <span className="text-yellow-300 text-lg">Väntar på jaktledaren...</span>
                 ) : huntMode === 'briefing' ? (
