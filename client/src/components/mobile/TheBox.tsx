@@ -26,6 +26,7 @@ interface TheBoxProps {
   currentDayStatus?: 'active' | 'inactive';
   currentDayMeetingPoint?: string;
   currentDayNavigationUrl?: string;
+  currentDayTime?: string;
 }
 
 export default function TheBox({
@@ -51,7 +52,8 @@ export default function TheBox({
   huntingDayStatus = {},
   currentDayStatus = 'active',
   currentDayMeetingPoint,
-  currentDayNavigationUrl
+  currentDayNavigationUrl,
+  currentDayTime
 }: TheBoxProps) {
   const [isMinimized, setIsMinimized] = useState(false);
   const [hasPlayedHorn, setHasPlayedHorn] = useState(false);
@@ -69,9 +71,8 @@ export default function TheBox({
   // Countdown timer for briefing
   useEffect(() => {
     if (huntMode === 'briefing') {
-      // For now, let's assume briefing starts at 07:00 AM
-      // This will be replaced with actual hunt time from invitation data
-      const briefingTime = '07:00';
+      // Use actual hunt time from invitation data, fallback to 07:00
+      const briefingTime = currentDayTime || '07:00';
       
       const updateCountdown = () => {
         const now = new Date();
@@ -109,7 +110,7 @@ export default function TheBox({
       
       return () => clearInterval(interval);
     }
-  }, [huntMode]);
+  }, [huntMode, currentDayTime]);
 
   // Trigger animation when content changes
   useEffect(() => {

@@ -1655,6 +1655,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           currentDayStatus={currentHunt.currentDayStatus}
           currentDayMeetingPoint={(huntData as any)?.currentDayMeetingPoint}
           currentDayNavigationUrl={(huntData as any)?.currentDayNavigationUrl}
+          currentDayTime={(() => {
+            // Get current day's hunt time from huntDayConfigs
+            const huntDayConfigs = (huntData as any)?.huntDayConfigs;
+            if (huntDayConfigs && Array.isArray(huntDayConfigs)) {
+              const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
+              const currentDayConfig = huntDayConfigs.find((config: any) => config.date === today);
+              return currentDayConfig?.time || '07:00';
+            }
+            return '07:00';
+          })()}
           isStartingNewDay={(() => {
             // Check if we're about to start a new day (current pass is first pass of day > 1)
             const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentHunt.currentDay);
