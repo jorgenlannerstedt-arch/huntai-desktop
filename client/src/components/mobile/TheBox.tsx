@@ -178,7 +178,7 @@ export default function TheBox({
               <p className="text-sm text-gray-300">
                 {huntMode === 'waiting' ? (
                   <div>
-                    <span className="text-orange-300 text-lg">Välkommen {userName}</span>
+                    <span className="text-orange-300 text-base">Välkommen {userName}</span>
                     {(() => {
                       // Show navigation to first event (social event) in waiting mode
                       const meetingPoint = firstEventMeetingPoint;
