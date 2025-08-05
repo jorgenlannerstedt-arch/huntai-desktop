@@ -1673,7 +1673,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {!activeMode && (
         <TheBox 
           huntName={currentHunt.name}
-          passName={currentHunt.passName}
+          passName={huntMode === 'briefing' ? '' : currentHunt.passName}
           userName={currentHunt.userName}
           currentDay={huntingDayStatus?.currentDay || currentHunt.currentDay}
           totalDays={huntingDayStatus?.totalDays || currentHunt.totalDays}
