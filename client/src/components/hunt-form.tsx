@@ -177,7 +177,11 @@ export default function HuntForm() {
   // Navigate map to selected property
   useEffect(() => {
     if (selectedPropertyDetails && selectedPropertyDetails.centerLatitude && selectedPropertyDetails.centerLongitude) {
-      console.log('Navigating map to property:', selectedPropertyDetails.name);
+      console.log('🏞️ HUNT-FORM: Navigating map to property:', selectedPropertyDetails.name);
+      console.log('🏞️ HUNT-FORM: Property coordinates:', { 
+        lat: selectedPropertyDetails.centerLatitude, 
+        lng: selectedPropertyDetails.centerLongitude 
+      });
       setSelectedLocation({
         lat: selectedPropertyDetails.centerLatitude,
         lng: selectedPropertyDetails.centerLongitude,

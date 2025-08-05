@@ -34,6 +34,7 @@ export default function SimpleLeafletMap({
   // Update positions when props change
   useEffect(() => {
     if (initialPosition) {
+      console.log('🗺️ MAP: Updating position to', initialPosition);
       setPosition(initialPosition);
       // Only reset shot position if no specific shot position was provided
       if (!initialShotPosition) {
