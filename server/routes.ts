@@ -2207,7 +2207,7 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
           // Get pass assignments from hunt invitation state
           const huntState = await db.select()
             .from(huntInvitationStates)
-            .where(eq(huntInvitationStates.invitation_id, 18))
+            .where(eq(huntInvitationStates.invitationId, 18))
             .limit(1);
 
           if (huntState.length > 0) {

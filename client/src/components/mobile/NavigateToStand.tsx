@@ -502,13 +502,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     if (savedPass) {
       try {
         const passData = JSON.parse(savedPass);
-        console.log('📋 Using selected pass from localStorage:', passData.name);
-        setCurrentHunt(prev => ({
-          ...prev,
-          passName: passData.name
-        }));
+        console.log('📋 Found localStorage pass data:', passData.name);
+        // Don't immediately apply it - wait for API assignments to validate it
       } catch (error) {
         console.error('Error parsing selected pass from localStorage:', error);
+        localStorage.removeItem('selectedPass');
       }
     }
   }, []);
@@ -592,17 +590,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Count passes for current day only
       const passesForCurrentDay = stands.filter((s: any) => (s.day || 1) === currentDay);
       
-      // Check if there's a selected pass from localStorage to preserve
-      const savedPass = localStorage.getItem('selectedPass');
+      // Always use the first assigned pass from API, not localStorage
       let selectedPassName = passesForCurrentDay[0]?.standName || "";
       
+      // Clear any old localStorage data that might conflict with API assignments
+      const savedPass = localStorage.getItem('selectedPass');
       if (savedPass) {
         try {
           const passData = JSON.parse(savedPass);
-          selectedPassName = passData.name;
-          console.log('📋 Preserving selected pass from menu:', selectedPassName);
+          const isValidAssignment = passesForCurrentDay.some(p => p.standName === passData.name);
+          
+          if (isValidAssignment) {
+            selectedPassName = passData.name;
+            console.log('📋 Using valid selected pass from localStorage:', selectedPassName);
+          } else {
+            console.log('📋 Clearing invalid localStorage pass data (old assignment):', passData.name);
+            localStorage.removeItem('selectedPass');
+          }
         } catch (error) {
-          console.error('Error parsing selected pass:', error);
+          console.error('Error parsing selected pass, clearing localStorage:', error);
+          localStorage.removeItem('selectedPass');
         }
       }
       
@@ -611,7 +618,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         assignedStands: stands,
         totalPasses: passesForCurrentDay.length, // Passes for current day, not total
         totalDays: uniqueDays.length,
-        passName: selectedPassName, // Use selected pass or first pass for day 1
+        passName: selectedPassName, // Use validated pass or first pass for day 1
         currentDay: currentDay,
         currentPassIndex: 0 // Reset to first pass
       }));
