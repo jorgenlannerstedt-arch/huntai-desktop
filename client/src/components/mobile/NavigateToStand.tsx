@@ -2723,7 +2723,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 nextMode = 'started';
                 setHasConfirmedArrival(true); // Hunter confirms arrival
                 setShowModeSelection(false); // Will be set to true by useEffect after delay
-                console.log('🔧 DEV: Simulating hunter arrival confirmation and hunt start');
+                console.log('🔧 DEV: Simulating hunter arrival confirmation and hunt start - hasConfirmedArrival set to TRUE');
               } else if (huntMode === 'waiting') {
                 nextMode = 'briefing'; // From waiting (Välkommen) to briefing (Genomgång)
               } else {
