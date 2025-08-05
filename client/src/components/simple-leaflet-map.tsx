@@ -36,19 +36,27 @@ export default function SimpleLeafletMap({
   });
   
   // Update positions when props change (but not during dragging)
+  const lastInitialPositionRef = useRef<Position | null>(null);
+  
   useEffect(() => {
-    if (!isDraggingRef.current && initialPosition && (initialPosition.lat !== position.lat || initialPosition.lng !== position.lng)) {
-      console.log('🗺️ MAP: Updating position to', initialPosition);
-      setPosition(initialPosition);
-      // Only reset shot position if no specific shot position was provided
-      if (!initialShotPosition) {
-        setShotPosition({
-          lat: initialPosition.lat + 0.001,
-          lng: initialPosition.lng + 0.001
-        });
+    if (!isDraggingRef.current && initialPosition) {
+      // Only update if initialPosition actually changed
+      const lastPos = lastInitialPositionRef.current;
+      if (!lastPos || lastPos.lat !== initialPosition.lat || lastPos.lng !== initialPosition.lng) {
+        console.log('🗺️ MAP: Updating position to', initialPosition);
+        setPosition(initialPosition);
+        lastInitialPositionRef.current = initialPosition;
+        
+        // Only reset shot position if no specific shot position was provided
+        if (!initialShotPosition) {
+          setShotPosition({
+            lat: initialPosition.lat + 0.001,
+            lng: initialPosition.lng + 0.001
+          });
+        }
       }
     }
-  }, [initialPosition, position.lat, position.lng]);
+  }, [initialPosition, initialShotPosition]);
   
   useEffect(() => {
     console.log('🗺️ MAP: Shot position effect triggered:', {
@@ -211,21 +219,25 @@ export default function SimpleLeafletMap({
 
         // Add drag events with drag state tracking
         huntMarker.on('dragstart', () => {
+          console.log('🟢 HUNT MARKER: Drag started');
           isDraggingRef.current = true;
         });
         
         huntMarker.on('dragend', () => {
           const newPos = huntMarker.getLatLng();
+          console.log('🟢 HUNT MARKER: Drag ended at:', { lat: newPos.lat, lng: newPos.lng });
           setPosition({ lat: newPos.lat, lng: newPos.lng });
           isDraggingRef.current = false;
         });
 
         shotMarker.on('dragstart', () => {
+          console.log('🔴 SHOT MARKER: Drag started');
           isDraggingRef.current = true;
         });
         
         shotMarker.on('dragend', () => {
           const newPos = shotMarker.getLatLng();
+          console.log('🔴 SHOT MARKER: Drag ended at:', { lat: newPos.lat, lng: newPos.lng });
           setShotPosition({ lat: newPos.lat, lng: newPos.lng });
           isDraggingRef.current = false;
         });
