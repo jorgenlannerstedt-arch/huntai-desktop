@@ -18,7 +18,7 @@ export function useAuth() {
     refetchOnWindowFocus: true, // Refetch when window gains focus
   });
 
-  console.log('useAuth - user:', user, 'isLoading:', isLoading, 'error:', error);
+  // console.log('useAuth - user:', user, 'isLoading:', isLoading, 'error:', error); // Disabled to reduce console spam
 
   return {
     user,
