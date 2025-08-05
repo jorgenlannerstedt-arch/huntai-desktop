@@ -138,7 +138,7 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
         sub: "43466662",
         email: "jorgen.lannerstedt@huntbase.se",
         first_name: "Jörgen",
-        last_name: "Lännerstedt"
+        last_name: "Lannerstedt"
       }
     };
     return next();

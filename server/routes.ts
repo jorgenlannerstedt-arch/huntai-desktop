@@ -44,7 +44,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           id: "43466662",
           email: "jorgen.lannerstedt@gmail.com",
           firstName: "Jörgen",
-          lastName: "Lännerstedt",
+          lastName: "Lannerstedt",
           username: "Huntbase Admin",
           profileImageUrl: null,
           createdAt: new Date(),
