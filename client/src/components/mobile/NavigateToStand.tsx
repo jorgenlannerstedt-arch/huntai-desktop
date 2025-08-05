@@ -2703,22 +2703,29 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               localStorage.removeItem('huntPhase_Magnus Svensson');
               
               // Cycle through proper hunt sequence:
-              // 1. Waiting (Välkommen) -> 2. Briefing (Genomgång pågår) -> 3. Navigation to pass
-              let nextMode: 'briefing' | 'waiting' | 'started';
+              // 1. Waiting (Välkommen) -> 2. Briefing (Genomgång pågår) -> 3. Navigation to pass -> 4. Hunt started
+              let nextMode: 'briefing' | 'waiting' | 'started' | 'waiting-for-leader';
               if (huntMode === 'briefing') {
                 // Simulate hunt leader pressing "Navigera till pass" - trigger navigation phase
-                nextMode = 'started';
+                nextMode = 'waiting-for-leader'; // First go to navigation phase, not directly to started
                 setIsNavigatingToPass(true); // Show navigation interface with compass and arrow
                 setActiveMode(false); // Keep in navigation mode, not active hunting yet
                 setSleepMode(false);
-                setShowModeSelection(false); // Will be set to true by useEffect after delay
-                setHasConfirmedArrival(true); // CRITICAL: This enables mode selection buttons
+                setShowModeSelection(false); // Navigation phase - no mode selection yet
+                setHasConfirmedArrival(false); // Hunter hasn't arrived yet
                 console.log('🔧 DEV: Simulating hunt leader "Navigera till pass" - showing navigation screen');
+              } else if (huntMode === 'waiting-for-leader') {
+                // Simulate hunter arriving at pass and confirming arrival, then hunt starts
+                nextMode = 'started';
+                setHasConfirmedArrival(true); // Hunter confirms arrival
+                setShowModeSelection(false); // Will be set to true by useEffect after delay
+                console.log('🔧 DEV: Simulating hunter arrival confirmation and hunt start');
               } else if (huntMode === 'waiting') {
                 nextMode = 'briefing'; // From waiting (Välkommen) to briefing (Genomgång)
               } else {
                 nextMode = 'waiting'; // Reset to waiting (Välkommen)
                 setIsNavigatingToPass(false); // Reset navigation state
+                setHasConfirmedArrival(false); // Reset arrival state
               }
               
               console.log(`🔧 DEV BUTTON: Cycling from ${huntMode} to ${nextMode}`);
@@ -2727,13 +2734,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               console.log(`🔧 TheBox should show: ${!activeMode}`);
               console.log(`🔧 Dev mode active: ${devModeActive} -> true`);
               
-              // Reset modes that might interfere (except when going to navigation phase)
-              if (nextMode !== 'started' || huntMode !== 'briefing') {
+              // Reset modes that might interfere (except when going to navigation or started phase)
+              if (nextMode !== 'started' && nextMode !== 'waiting-for-leader') {
                 setActiveMode(false);
                 setSleepMode(false);
                 setIsNavigatingToPass(false);
                 setSelectedMode(null);
                 setShowModeSelection(false);
+                setHasConfirmedArrival(false);
               }
               
               // Set up proper Day 2/2 scenario with S2 pass assignment
