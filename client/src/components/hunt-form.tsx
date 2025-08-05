@@ -20,8 +20,8 @@ import { useAuth } from '@/hooks/useAuth';
 
 const formSchema = z.object({
   species: z.string().min(1, 'Art är obligatoriskt'),
-  huntDate: z.string(),
-  location: z.string(),
+  huntDate: z.string().optional(),
+  location: z.string().optional(),
   pass: z.string().optional(),
   latitude: z.number().optional(),
   longitude: z.number().optional(),
@@ -145,7 +145,7 @@ export default function HuntForm() {
         animalAge: animalAge || undefined 
       });
       
-      const data = await response.json();
+      const data = response; // apiRequest already returns parsed JSON
       console.log('Weight estimation response:', data);
       if (data.estimatedWeight) {
         setWeightEstimation(`AI estimering ${data.estimatedWeight} kg`);
@@ -165,8 +165,7 @@ export default function HuntForm() {
   useEffect(() => {
     const [species, animalType, animalAge] = watchedValues;
     
-    console.log('Form values changed:', { species, animalType, animalAge });
-    
+    // Reduce console spam - only log when values actually change meaningfully
     if (species && species !== '') {
       estimateWeight(species, animalType, animalAge);
     } else {
@@ -689,6 +688,13 @@ export default function HuntForm() {
                     type="submit" 
                     className="bg-forest hover:bg-orange-500 text-white font-medium px-8 py-3"
                     disabled={createHuntMutation.isPending}
+                    onClick={(e) => {
+                      console.log('🔴 BUTTON CLICKED: Submit button was clicked');
+                      console.log('🔴 BUTTON: Form validation state:', form.formState);
+                      console.log('🔴 BUTTON: Form errors:', form.formState.errors);
+                      console.log('🔴 BUTTON: Form values:', form.getValues());
+                      // Don't prevent default - let form handle submission
+                    }}
                   >
                     {createHuntMutation.isPending ? (
                       <>

@@ -1,0 +1,2982 @@
+[Warning] 8930 console messages are not shown.
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined)
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined)
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – Object (hunt-form.tsx, line 158)
+Object
+[Log] Estimating weight for: – Object (hunt-form.tsx, line 137)
+Object
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Error] Weight estimation failed: – TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+TypeError: response.json is not a function. (In 'response.json()', 'response.json' is undefined) — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…whc.spock.replit.dev/src/components/hunt-form.tsx:142
+	(anonym funktion) (hunt-form.tsx:151)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] Estimating weight for: – {species: "älg", animalType: "ko", animalAge: undefined} (hunt-form.tsx, line 137)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@huntbase.se", firstName: "Jörgen", lastName: "Lännerstedt", profileImageUrl: null, …}
+"isLoading:"
+false
+"error:"
+null
