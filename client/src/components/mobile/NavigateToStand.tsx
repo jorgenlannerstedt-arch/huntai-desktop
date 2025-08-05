@@ -1411,18 +1411,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Show mode selection after hunt start blink animation
   useEffect(() => {
-    console.log('🔍 Mode selection useEffect triggered:', { huntMode, hasConfirmedArrival, showModeSelection });
     if (huntMode === 'started' && hasConfirmedArrival) {
-      console.log('✅ Conditions met for mode selection - setting timer for 1.5s delay');
       // Only show mode selection when hunt leader has activated (huntMode back to 'started')
       // Wait for blink animation to complete (3 blinks = 1.5 seconds)
       const timer = setTimeout(() => {
-        console.log('⏰ Timer finished - setting showModeSelection to true');
         setShowModeSelection(true);
       }, 1500);
       return () => clearTimeout(timer);
     } else {
-      console.log('❌ Conditions NOT met for mode selection:', { huntMode, hasConfirmedArrival });
       setShowModeSelection(false);
     }
   }, [huntMode, hasConfirmedArrival]);
@@ -2723,7 +2719,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 nextMode = 'started';
                 setHasConfirmedArrival(true); // Hunter confirms arrival
                 setShowModeSelection(false); // Will be set to true by useEffect after delay
-                console.log('🔧 DEV: Simulating hunter arrival confirmation and hunt start - hasConfirmedArrival set to TRUE');
+                // CRITICAL: Set current day status to active for mode selection buttons
+                setCurrentHunt(prev => ({
+                  ...prev,
+                  currentDayStatus: 'active' as 'active' | 'inactive'
+                }));
+                console.log('🔧 DEV: Simulating hunter arrival confirmation and hunt start - hasConfirmedArrival set to TRUE, currentDayStatus set to ACTIVE');
               } else if (huntMode === 'waiting') {
                 nextMode = 'briefing'; // From waiting (Välkommen) to briefing (Genomgång)
               } else {
