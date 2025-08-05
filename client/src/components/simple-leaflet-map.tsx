@@ -29,7 +29,11 @@ export default function SimpleLeafletMap({
   className = ""
 }: SimpleLeafletMapProps) {
   const [position, setPosition] = useState<Position>(initialPosition || { lat: 59.3293, lng: 18.0686 });
-  const [shotPosition, setShotPosition] = useState<Position>(initialShotPosition || { lat: 59.3293, lng: 18.0686 });
+  const [shotPosition, setShotPosition] = useState<Position>(() => {
+    if (initialShotPosition) return initialShotPosition;
+    if (initialPosition) return { lat: initialPosition.lat + 0.002, lng: initialPosition.lng + 0.002 };
+    return { lat: 59.3293 + 0.002, lng: 18.0686 + 0.002 };
+  });
   
   // Update positions when props change
   useEffect(() => {
@@ -152,7 +156,8 @@ export default function SimpleLeafletMap({
         mapInstanceRef.current = map;
 
         // Add markers
-        const huntMarker = window.L.marker([position.lat + 0.001, position.lng + 0.001], {
+        console.log('🗺️ MAP INIT: Creating hunt marker at:', position);
+        const huntMarker = window.L.marker([position.lat, position.lng], {
           icon: window.L.divIcon({
             className: 'custom-marker',
             html: '<div style="background-color: #16a34a; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>',
@@ -162,7 +167,8 @@ export default function SimpleLeafletMap({
           draggable: true
         }).addTo(map);
 
-        const shotMarker = window.L.marker([shotPosition.lat - 0.001, shotPosition.lng - 0.001], {
+        console.log('🗺️ MAP INIT: Creating shot marker at:', shotPosition);
+        const shotMarker = window.L.marker([shotPosition.lat, shotPosition.lng], {
           icon: window.L.divIcon({
             className: 'custom-marker',
             html: '<div style="background-color: #dc2626; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>',
