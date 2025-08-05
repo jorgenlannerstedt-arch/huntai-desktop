@@ -708,6 +708,33 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     return indexInDay + 1;
   };
 
+  // Helper function to get next assigned pass
+  const getNextPass = () => {
+    if (!currentHunt.assignedStands.length) return null;
+    
+    const currentDay = currentHunt.currentDay;
+    const passesForDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentDay);
+    const currentPassName = currentHunt.passName;
+    
+    // Find current pass index within the day
+    const currentIndexInDay = passesForDay.findIndex(s => s.standName === currentPassName);
+    
+    // If there's a next pass in the same day
+    if (currentIndexInDay !== -1 && currentIndexInDay < passesForDay.length - 1) {
+      return passesForDay[currentIndexInDay + 1];
+    }
+    
+    // If this is the last pass of the day, check if there's a next day
+    if (currentDay < currentHunt.totalDays) {
+      const nextDayPasses = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentDay + 1);
+      if (nextDayPasses.length > 0) {
+        return { ...nextDayPasses[0], isNextDay: true };
+      }
+    }
+    
+    return null; // No more passes
+  };
+
   // Check if this is a bird hunt - disable shot alerts for bird hunts
   const isBirdHunt = currentHunt.huntType?.toLowerCase().includes('fågel') || 
                     currentHunt.huntType?.toLowerCase().includes('bird') ||
@@ -1665,6 +1692,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             }
             return '07:00';
           })()}
+          nextPass={getNextPass()}
           isStartingNewDay={(() => {
             // Check if we're about to start a new day (current pass is first pass of day > 1)
             const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentHunt.currentDay);
