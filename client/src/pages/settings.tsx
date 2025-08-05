@@ -153,6 +153,17 @@ export default function Settings() {
           <p className="text-gray-600">Anpassa din Huntbase-upplevelse</p>
         </div>
 
+        {/* Display User's Real Name */}
+        <div className="mb-8">
+          <div className="bg-white rounded-xl shadow-lg p-6">
+            <h2 className="text-xl font-semibold text-charcoal mb-2">Ditt namn</h2>
+            <p className="text-2xl font-bold text-charcoal">
+              {user?.firstName} {user?.lastName}
+            </p>
+            <p className="text-gray-600 text-sm mt-1">{user?.email}</p>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
             <h2 className="text-xl font-semibold text-charcoal mb-4">Profilbild</h2>
@@ -160,16 +171,16 @@ export default function Settings() {
           </div>
           
           <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Användarnamn</h2>
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Visningsnamn</h2>
             <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
               <div>
-                <Label htmlFor="username">Användarnamn</Label>
+                <Label htmlFor="username">Visningsnamn (för andra jägare)</Label>
                 <div className="relative">
                   <Input
                     id="username"
                     value={username}
                     onChange={(e) => handleUsernameChange(e.target.value)}
-                    placeholder="Välj ett användarnamn"
+                    placeholder="Välj ett visningsnamn"
                     className="pr-10"
                   />
                   <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
@@ -185,10 +196,10 @@ export default function Settings() {
                   </div>
                 </div>
                 {usernameAvailable === false && (
-                  <p className="text-sm text-red-500 mt-1">Detta användarnamn är upptaget</p>
+                  <p className="text-sm text-red-500 mt-1">Detta visningsnamn är upptaget</p>
                 )}
                 {usernameAvailable === true && (
-                  <p className="text-sm text-green-500 mt-1">Användarnamnet är tillgängligt</p>
+                  <p className="text-sm text-green-500 mt-1">Visningsnamnet är tillgängligt</p>
                 )}
                 
                 {username && username.trim() && username !== (user as any)?.username && (
@@ -199,13 +210,13 @@ export default function Settings() {
                     className="mt-3 w-full"
                     size="sm"
                   >
-                    {updateProfileMutation.isPending ? "Sparar..." : "Spara användarnamn"}
+                    {updateProfileMutation.isPending ? "Sparar..." : "Spara visningsnamn"}
                   </Button>
                 )}
                 
                 {!username && (
                   <p className="text-sm text-gray-500 mt-2">
-                    Användarnamn används för att identifiera dig för andra jägare
+                    Visningsnamn används för att identifiera dig för andra jägare
                   </p>
                 )}
                 
