@@ -1156,22 +1156,10 @@ export default function MapboxHuntingMap({
   const updateAllPassMarkers = useCallback(() => {
     if (!map.current || !mapLoaded) return;
 
-    // CRITICAL: Don't show ANY markers during briefing mode
-    if (huntMode === 'briefing') {
-      console.log('🎯 BRIEFING MODE: Hiding all pass markers');
-      // Clean up all existing markers
-      const allExistingMarkers = document.querySelectorAll('.assigned-pass-marker, .pass-marker, .pass-label, .target-pass-marker');
-      allExistingMarkers.forEach(marker => {
-        let element = marker as Element;
-        while (element && !element.classList.contains('mapboxgl-marker')) {
-          element = element.parentElement!;
-        }
-        if (element) {
-          element.remove();
-        }
-      });
-      markersRef.current.clear();
-      return;
+    // BRIEFING MODE: Show other passes but NOT the user's assigned pass
+    const isBriefingMode = huntMode === 'briefing';
+    if (isBriefingMode) {
+      console.log('🎯 BRIEFING MODE: Showing other passes but hiding user assigned pass:', passName);
     }
 
     // ALWAYS clean up all existing markers first to prevent duplicates
@@ -1239,6 +1227,13 @@ export default function MapboxHuntingMap({
     if (allHuntingStands && allHuntingStands.length > 0) {
       // Filter to show hunting stands intelligently - performance optimized
       const standsToShow = allHuntingStands.filter(stand => {
+        // During briefing: HIDE user's assigned pass but show everything else
+        if (isBriefingMode) {
+          if (stand.name === passName) return false; // Hide user's assigned pass
+          // Show all other hunting stands during briefing for situational awareness
+          return true;
+        }
+        
         // ALWAYS show current user's assigned pass for navigation (regardless of showLabels) - BUT NOT during briefing
         if (stand.name === passName && huntMode !== 'briefing') return true;
         
