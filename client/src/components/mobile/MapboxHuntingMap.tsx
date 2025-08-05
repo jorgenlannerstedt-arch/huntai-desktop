@@ -614,9 +614,9 @@ export default function MapboxHuntingMap({
     userMarkerDomElement.style.zIndex = '8'; // Highest marker but well below interface elements
   }, [userLocation]);
 
-  // Zoom to selected area when selectedAreaName changes - BUT NOT during briefing
+  // Zoom to selected area when selectedAreaName changes - BUT NOT during briefing or waiting
   useEffect(() => {
-    if (!map.current || !mapLoaded || !selectedAreaName || huntMode === 'briefing') return;
+    if (!map.current || !mapLoaded || !selectedAreaName || huntMode === 'briefing' || huntMode === 'waiting') return;
 
     // Find the selected area in bergvikProperty huntingAreas
     const selectedArea = bergvikProperty.huntingAreas.find((area: any) => area.name === selectedAreaName);
@@ -954,8 +954,8 @@ export default function MapboxHuntingMap({
     const coordinates = bergvikProperty.boundaries;
     if (!coordinates || !Array.isArray(coordinates) || coordinates.length === 0) {
       console.log('🎯 No boundary coordinates - using S2 center point for mobile');
-      // Use S2 coordinates as fallback center point with appropriate zoom - BUT NOT during briefing
-      if (passLocation && huntMode !== 'briefing') {
+      // Use S2 coordinates as fallback center point with appropriate zoom - BUT NOT during briefing or waiting
+      if (passLocation && huntMode !== 'briefing' && huntMode !== 'waiting') {
         map.current.jumpTo({
           center: [passLocation.lng, passLocation.lat],
           zoom: 15
@@ -985,11 +985,11 @@ export default function MapboxHuntingMap({
     
     console.log('🎯 Showing entire jaktområde for 3 seconds...');
     
-    // After showing entire area, zoom to specific pass if available - BUT NOT during briefing
-    if (passLocation && huntMode !== 'briefing') {
+    // After showing entire area, zoom to specific pass if available - BUT NOT during briefing or waiting
+    if (passLocation && huntMode !== 'briefing' && huntMode !== 'waiting') {
       setTimeout(() => {
-        // CRITICAL: Re-check huntMode inside timeout to prevent delayed zoom during briefing
-        if (map.current && huntMode !== 'briefing' && passLocation) {
+        // CRITICAL: Re-check huntMode inside timeout to prevent delayed zoom during briefing or waiting
+        if (map.current && huntMode !== 'briefing' && huntMode !== 'waiting' && passLocation) {
           console.log('🎯 Now transitioning to specific pass:', passLocation);
           map.current.flyTo({
             center: [passLocation.lng, passLocation.lat],
@@ -1542,8 +1542,8 @@ export default function MapboxHuntingMap({
             }
         });
 
-        // Fit map to boundary only on initial load, not on style changes - BUT NOT during briefing
-        if ((!map.current.getZoom() || map.current.getZoom() < 10) && huntMode !== 'briefing') {
+        // Fit map to boundary only on initial load, not on style changes - BUT NOT during briefing or waiting
+        if ((!map.current.getZoom() || map.current.getZoom() < 10) && huntMode !== 'briefing' && huntMode !== 'waiting') {
           const bounds = coordinates.reduce((bounds: mapboxgl.LngLatBounds, coord: [number, number]) => bounds.extend(coord), new mapboxgl.LngLatBounds());
           map.current.fitBounds(bounds, { padding: 50 });
         }

@@ -1542,15 +1542,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           targetPassName={targetPassName}
           huntMode={huntMode}
           passLocation={(() => {
-            // Don't pass pass location during briefing mode to prevent auto-zoom
-            if (huntMode === 'briefing') {
-              console.log('🎯 BRIEFING MODE - NOT passing passLocation to MapboxHuntingMap');
+            // Don't pass pass location during briefing mode OR waiting mode to prevent auto-zoom
+            if (huntMode === 'briefing' || huntMode === 'waiting') {
+              console.log('🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode:', huntMode);
               return undefined;
             }
             
-            // Use targetPassLocation if set (for "Visa pass" navigation), otherwise current pass location
+            // Only pass location when hunt has actually started (huntMode === 'started')
             const location = targetPassLocation || getCurrentPassLocation();
-            console.log('🔧 PASSING passLocation to MapboxHuntingMap:', location, 'for pass:', targetPassLocation ? 'target pass' : currentHunt.passName);
+            console.log('🔧 HUNT STARTED - PASSING passLocation to MapboxHuntingMap:', location, 'for pass:', targetPassLocation ? 'target pass' : currentHunt.passName);
             return location || undefined;
           })()}
           distanceToPass={distanceToPass}
