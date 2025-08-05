@@ -268,16 +268,16 @@ export default function HuntForm() {
       let longitude = undefined;
       
       if (data.latitude) {
-        if (typeof data.latitude === 'object' && 'lat' in data.latitude) {
-          latitude = data.latitude.lat;
+        if (typeof data.latitude === 'object' && data.latitude && 'lat' in data.latitude) {
+          latitude = (data.latitude as any).lat;
         } else if (typeof data.latitude === 'number') {
           latitude = data.latitude;
         }
       }
       
       if (data.longitude) {
-        if (typeof data.longitude === 'object' && 'lng' in data.longitude) {
-          longitude = data.longitude.lng;
+        if (typeof data.longitude === 'object' && data.longitude && 'lng' in data.longitude) {
+          longitude = (data.longitude as any).lng;
         } else if (typeof data.longitude === 'number') {
           longitude = data.longitude;
         }
@@ -483,7 +483,7 @@ export default function HuntForm() {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              {getSortedHuntingStands().map((stand, index) => {
+                              {getSortedHuntingStands().map((stand: any, index: number) => {
                                 const distance = selectedLocation 
                                   ? Math.round(calculateDistance(
                                       selectedLocation.lat, 
