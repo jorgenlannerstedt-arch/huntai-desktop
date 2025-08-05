@@ -187,6 +187,8 @@ export default function HuntForm() {
         lat: selectedPropertyDetails.centerLatitude,
         lng: selectedPropertyDetails.centerLongitude,
       });
+      // CLEAR shot location when property changes to force new calculation
+      setShotLocation(null);
       setMapKey(prev => prev + 1); // Force map re-render to update center
     }
   }, [selectedPropertyDetails]);

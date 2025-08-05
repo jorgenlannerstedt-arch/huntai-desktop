@@ -182,12 +182,12 @@ export default function SimpleLeafletMap({
           draggable: true
         }).addTo(map);
 
-        // Force shot position to be near hunt position if no explicit shot position provided
-        const finalShotPosition = initialShotPosition || {
+        // ALWAYS use current map position for shot marker to ensure it appears in the correct area
+        const finalShotPosition = {
           lat: position.lat + 0.001,
           lng: position.lng + 0.001
         };
-        console.log('🗺️ MAP INIT: Creating shot marker at:', finalShotPosition);
+        console.log('🗺️ MAP INIT: FORCING shot marker to current map area:', finalShotPosition);
         const shotMarker = window.L.marker([finalShotPosition.lat, finalShotPosition.lng], {
           icon: window.L.divIcon({
             className: 'custom-marker',
@@ -201,10 +201,8 @@ export default function SimpleLeafletMap({
         huntMarkerRef.current = huntMarker;
         shotMarkerRef.current = shotMarker;
         
-        // Update shot position state to match the actual marker position
-        if (!initialShotPosition) {
-          setShotPosition(finalShotPosition);
-        }
+        // ALWAYS update shot position state to match the actual marker position
+        setShotPosition(finalShotPosition);
 
         // Add drag events
         huntMarker.on('dragend', () => {
