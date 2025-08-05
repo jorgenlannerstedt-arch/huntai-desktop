@@ -51,6 +51,12 @@ export default function SimpleLeafletMap({
   }, [initialPosition, position.lat, position.lng]);
   
   useEffect(() => {
+    console.log('🗺️ MAP: Shot position effect triggered:', {
+      initialShotPosition,
+      initialPosition,
+      currentShotPosition: shotPosition
+    });
+    
     if (initialShotPosition && (initialShotPosition.lat !== shotPosition.lat || initialShotPosition.lng !== shotPosition.lng)) {
       console.log('🗺️ MAP: Updating shot position to explicit:', initialShotPosition);
       setShotPosition(initialShotPosition);
@@ -60,12 +66,18 @@ export default function SimpleLeafletMap({
         lat: initialPosition.lat + 0.002,
         lng: initialPosition.lng + 0.002
       };
+      console.log('🗺️ MAP: Checking auto shot position:', {
+        autoShotPosition,
+        currentShotPosition: shotPosition,
+        needsUpdate: autoShotPosition.lat !== shotPosition.lat || autoShotPosition.lng !== shotPosition.lng
+      });
+      
       if (autoShotPosition.lat !== shotPosition.lat || autoShotPosition.lng !== shotPosition.lng) {
         console.log('🗺️ MAP: Auto-updating shot position to:', autoShotPosition);
         setShotPosition(autoShotPosition);
       }
     }
-  }, [initialShotPosition, initialPosition, shotPosition.lat, shotPosition.lng]);
+  }, [initialShotPosition, initialPosition]);
   const [isGettingLocation, setIsGettingLocation] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [distance, setDistance] = useState<number | null>(null);
