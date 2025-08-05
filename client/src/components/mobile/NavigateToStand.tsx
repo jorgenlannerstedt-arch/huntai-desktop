@@ -1650,25 +1650,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           showModeSelection={showModeSelection}
           huntingDayStatus={huntingDayStatus?.huntingDayStatus || {}}
           currentDayStatus={currentHunt.currentDayStatus}
-          currentDayMeetingPoint={(() => {
-            // Extract meeting point for current day from hunt day configurations
-            const currentDayIndex = (huntingDayStatus?.currentDay || currentHunt.currentDay) - 1;
-            const huntDayConfigs = huntData?.huntDayConfigs;
-
-            if (huntDayConfigs && huntDayConfigs[currentDayIndex]) {
-              return huntDayConfigs[currentDayIndex].meetingPoint;
-            }
-            return undefined;
-          })()}
-          currentDayNavigationUrl={(() => {
-            // Extract navigation URL for current day from hunt day configurations
-            const currentDayIndex = (huntingDayStatus?.currentDay || currentHunt.currentDay) - 1;
-            const huntDayConfigs = huntData?.huntDayConfigs;
-            if (huntDayConfigs && huntDayConfigs[currentDayIndex]) {
-              return huntDayConfigs[currentDayIndex].mapsUrl || huntDayConfigs[currentDayIndex].navigationUrl;
-            }
-            return undefined;
-          })()}
+          currentDayMeetingPoint={huntData?.currentDayMeetingPoint}
+          currentDayNavigationUrl={huntData?.currentDayNavigationUrl}
           isStartingNewDay={(() => {
             // Check if we're about to start a new day (current pass is first pass of day > 1)
             const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentHunt.currentDay);
