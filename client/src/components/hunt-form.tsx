@@ -162,16 +162,17 @@ export default function HuntForm() {
   const watchedValues = form.watch(['species', 'animalType', 'animalAge']);
   
   // Auto-estimate weight when species, animal type, or age changes
-  useEffect(() => {
-    const [species, animalType, animalAge] = watchedValues;
-    
-    // Reduce console spam - only log when values actually change meaningfully
-    if (species && species !== '') {
-      estimateWeight(species, animalType, animalAge);
-    } else {
-      setWeightEstimation("");
-    }
-  }, [watchedValues, estimateWeight]);
+  // TEMPORARILY DISABLED to reduce console spam during debugging
+  // useEffect(() => {
+  //   const [species, animalType, animalAge] = watchedValues;
+  //   
+  //   // Reduce console spam - only log when values actually change meaningfully
+  //   if (species && species !== '') {
+  //     estimateWeight(species, animalType, animalAge);
+  //   } else {
+  //     setWeightEstimation("");
+  //   }
+  // }, [watchedValues, estimateWeight]);
 
   // Navigate map to selected property
   useEffect(() => {
@@ -325,7 +326,15 @@ export default function HuntForm() {
     <Card className="w-full">
       <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
+          <form 
+            onSubmit={(e) => {
+              console.log('🟡 FORM: Form onSubmit event triggered');
+              console.log('🟡 FORM: Event details:', e);
+              console.log('🟡 FORM: Form isValid:', form.formState.isValid);
+              console.log('🟡 FORM: Form errors before handleSubmit:', form.formState.errors);
+              return form.handleSubmit(onSubmit)(e);
+            }}
+          >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Left Column - Form Fields */}
               <div className="space-y-4">
