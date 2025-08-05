@@ -83,7 +83,7 @@ export async function parseGPXContent(gpxContent: string): Promise<GPXData> {
         }
 
         // Parse waypoints (hunting stands, passes, sub areas, gathering places)
-        const nameCounter: {[key: string]: number} = {};
+        // REMOVED: Automatic duplicate renaming to force user awareness of duplicates
         
         if (gpx.wpt && Array.isArray(gpx.wpt)) {
           for (const waypoint of gpx.wpt) {
@@ -96,17 +96,9 @@ export async function parseGPXContent(gpxContent: string): Promise<GPXData> {
               const gpxType = waypoint.type?.[0]; // Raw type from GPX
               const type = categorizeWaypoint(originalName, description, gpxType);
 
-              // Handle duplicate names by adding a number suffix
-              let name = originalName;
-              if (nameCounter[originalName]) {
-                nameCounter[originalName]++;
-                name = `${originalName} ${nameCounter[originalName]}`;
-              } else {
-                nameCounter[originalName] = 1;
-              }
-
+              // Use original name without automatic suffix - duplicates will be caught in the route handler
               waypoints.push({
-                name,
+                name: originalName,
                 lat,
                 lon,
                 description,

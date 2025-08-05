@@ -3441,6 +3441,46 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         }
       }
 
+      // CRITICAL: Check for duplicate stand names before import
+      const existingStands = await storage.getHuntingStands(propertyId);
+      const existingStandNames = new Set(existingStands.map(stand => stand.name.toLowerCase()));
+      
+      // Analyze duplicates in GPX file and with existing database
+      const duplicateWarnings = [];
+      const gpxStandNames = new Set();
+      const internalDuplicates = [];
+      
+      if (gpxData.waypoints && gpxData.waypoints.length > 0) {
+        // First pass: Check for internal duplicates and database conflicts
+        for (const waypoint of gpxData.waypoints) {
+          const normalizedName = waypoint.name.toLowerCase();
+          
+          // Check for duplicates within the GPX file itself
+          if (gpxStandNames.has(normalizedName)) {
+            internalDuplicates.push(waypoint.name);
+          }
+          gpxStandNames.add(normalizedName);
+          
+          // Check for conflicts with existing database stands
+          if (existingStandNames.has(normalizedName)) {
+            duplicateWarnings.push(`Pass "${waypoint.name}" finns redan i databasen`);
+          }
+        }
+      }
+      
+      // If duplicates found, return error with detailed information
+      if (duplicateWarnings.length > 0 || internalDuplicates.length > 0) {
+        const errorDetails = {
+          message: "Duplicerade passnamn upptäckta",
+          databaseConflicts: duplicateWarnings,
+          internalDuplicates: internalDuplicates.length > 0 ? `Duplicerade namn i GPX-filen: ${[...new Set(internalDuplicates)].join(', ')}` : null,
+          totalConflicts: duplicateWarnings.length + internalDuplicates.length,
+          recommendation: "Redigera GPX-filen för att ta bort duplicerade namn, eller använd unika namn för alla pass innan import."
+        };
+        
+        return res.status(400).json(errorDetails);
+      }
+
       // Import waypoints as hunting stands with proper type categorization
       const createdStands = [];
       if (gpxData.waypoints && gpxData.waypoints.length > 0) {
@@ -3483,6 +3523,10 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         areas: createdAreas,
         stands: createdStands,
         weHuntData: weHuntData,
+        duplicateCheck: {
+          passedValidation: true,
+          message: "Inga duplicerade passnamn upptäcktes - alla pass importerade säkert"
+        },
         metadata: {
           originalName: gpxData.name,
           description: gpxData.description,
@@ -3571,6 +3615,35 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         } catch (error) {
           console.error(`Failed to create hunting area ${areaData.name}:`, error);
         }
+      }
+
+      // CRITICAL: Check for duplicate stand names in GPX file for new property creation
+      const duplicateWarnings = [];
+      const gpxStandNames = new Set();
+      const internalDuplicates = [];
+      
+      if (gpxData.waypoints && gpxData.waypoints.length > 0) {
+        // Check for internal duplicates within the GPX file
+        for (const waypoint of gpxData.waypoints) {
+          const normalizedName = waypoint.name.toLowerCase();
+          
+          if (gpxStandNames.has(normalizedName)) {
+            internalDuplicates.push(waypoint.name);
+          }
+          gpxStandNames.add(normalizedName);
+        }
+      }
+      
+      // If internal duplicates found, return error
+      if (internalDuplicates.length > 0) {
+        const errorDetails = {
+          message: "Duplicerade passnamn upptäckta i GPX-filen",
+          internalDuplicates: `Duplicerade namn: ${[...new Set(internalDuplicates)].join(', ')}`,
+          totalConflicts: internalDuplicates.length,
+          recommendation: "Redigera GPX-filen för att ta bort duplicerade namn innan skapande av ny jaktmark."
+        };
+        
+        return res.status(400).json(errorDetails);
       }
 
       // Import waypoints as hunting stands with proper type categorization
