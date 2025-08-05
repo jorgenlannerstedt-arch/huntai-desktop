@@ -86,7 +86,7 @@ export default function HuntList() {
           <div className="mb-6">
           <BackButton text="Tillbaka till Hem" />
           <h1 className="text-3xl font-bold text-charcoal mb-2">
-            {species ? speciesDisplayName : "Alla Jaktminnen"}
+            {species ? speciesDisplayName : "Jaktminnen"}
           </h1>
           <p className="text-gray-600">
             {species ? `Alla registrerade jakter för ${speciesDisplayName}` : "Alla dina registrerade jakter"}
@@ -146,7 +146,7 @@ export default function HuntList() {
                               </div>
                               {/* Animal type tooltip */}
                               <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
-                                {(hunt.animalType || hunt.species || 'Okänd').charAt(0).toUpperCase() + (hunt.animalType || hunt.species || 'Okänd').slice(1)}
+                                {(hunt.animalType || hunt.species || 'Vilt').charAt(0).toUpperCase() + (hunt.animalType || hunt.species || 'Vilt').slice(1)}
                               </div>
                             </div>
                           </div>
