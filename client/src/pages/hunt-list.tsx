@@ -20,6 +20,11 @@ export default function HuntList() {
   // Get species from URL query parameters
   const urlParams = new URLSearchParams(location.split('?')[1] || '');
   const species = urlParams.get('species');
+  
+  // Debug logging
+  console.log('Current location:', location);
+  console.log('URL params:', urlParams.toString());
+  console.log('Species parameter:', species);
 
   // Redirect to home if not authenticated
   useEffect(() => {
