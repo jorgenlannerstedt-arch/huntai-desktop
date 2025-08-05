@@ -1411,14 +1411,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Show mode selection after hunt start blink animation
   useEffect(() => {
+    console.log('🔍 Mode selection useEffect triggered:', { huntMode, hasConfirmedArrival, showModeSelection });
     if (huntMode === 'started' && hasConfirmedArrival) {
+      console.log('✅ Conditions met for mode selection - setting timer for 1.5s delay');
       // Only show mode selection when hunt leader has activated (huntMode back to 'started')
       // Wait for blink animation to complete (3 blinks = 1.5 seconds)
       const timer = setTimeout(() => {
+        console.log('⏰ Timer finished - setting showModeSelection to true');
         setShowModeSelection(true);
       }, 1500);
       return () => clearTimeout(timer);
     } else {
+      console.log('❌ Conditions NOT met for mode selection:', { huntMode, hasConfirmedArrival });
       setShowModeSelection(false);
     }
   }, [huntMode, hasConfirmedArrival]);
