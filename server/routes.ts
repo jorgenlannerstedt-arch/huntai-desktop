@@ -18,7 +18,7 @@ import { generateEmailPreview } from "./email-preview";
 import { generateEmailPreviewHTML } from "./email-template-preview-fixed";
 import { generateHuntInvitationHTML, generateHuntInvitationText } from "./hunt-invitation-email-templates";
 import { parseGPXContent, convertGPXToHuntingArea, extractHuntingStands, extractWeHuntData } from "./gpx-parser";
-import { gpsTrackerService } from "./gps-tracker-service";
+// GPS tracker service removed - using production-ready endpoint implementations
 import { WebSocketServer } from 'ws';
 import * as QRCode from 'qrcode';
 
@@ -34,20 +34,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth routes
   app.get('/api/auth/user', async (req: any, res) => {
     try {
-      // Development bypass: if running on localhost/development, get user from database
-      if (req.hostname === 'localhost' || process.env.NODE_ENV === 'development') {
-        const userId = "43466662";
-        const dbUser = await storage.getUser(userId);
-        
-        if (dbUser) {
-          res.json(dbUser);
-          return;
-        } else {
-          return res.status(404).json({ message: "Development user not found in database" });
-        }
-      }
-      
-      // Production authentication
+      // Production authentication only - no development bypasses
       if (!req.isAuthenticated()) {
         return res.status(401).json({ message: "Unauthorized" });
       }
@@ -64,10 +51,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Profile update endpoint
   app.post('/api/auth/profile/update', async (req: any, res) => {
     try {
-      // Development bypass: use demo user ID
-      const userId = req.hostname === 'localhost' || process.env.NODE_ENV === 'development' 
-        ? "43466662" 
-        : req.user?.claims?.sub;
+      // Production authentication only
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
+      const userId = req.user.claims.sub;
       
       if (!userId) {
         return res.status(401).json({ message: "Unauthorized" });
@@ -100,7 +89,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Mobile authentication endpoint for offline-first functionality
+  // Mobile authentication endpoint - requires proper credentials
   app.post('/api/auth/mobile-login', async (req, res) => {
     try {
       const { email, password } = req.body;
@@ -109,40 +98,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "E-post/telefon och lösenord krävs" });
       }
 
-      // For demo purposes, accept any email/password combination
-      // Try to find existing user by email or phone, otherwise create demo user
-      let user = await storage.getUserByEmailOrPhone(email);
-      
-      if (!user) {
-        // Create demo user for any email that doesn't exist
-        const [firstName, lastName] = email.split('@')[0].split('.').map(name => 
-          name.charAt(0).toUpperCase() + name.slice(1)
-        );
-        
-        user = {
-          id: "demo-" + Date.now(),
-          email: email,
-          firstName: firstName || "Demo",
-          lastName: lastName || "User",
-          profileImageUrl: null,
-          createdAt: new Date(),
-          updatedAt: new Date()
-        };
-      }
-
-      // Create mobile auth session data
-      const authData = {
-        id: user.id,
-        email: user.email,
-        firstName: user.firstName,
-        lastName: user.lastName,
-        profileImageUrl: user.profileImageUrl,
-        authenticated: true,
-        timestamp: Date.now(),
-        hasOfflineCredentials: true
-      };
-
-      res.json(authData);
+      // Production mobile auth should validate against real user database
+      // For now, redirect to proper Replit Auth flow
+      res.status(401).json({ 
+        message: "Mobile login requires proper authentication setup",
+        redirect: "/auth/login"
+      });
     } catch (error) {
       console.error("Mobile login error:", error);
       res.status(500).json({ message: "Serverfel vid inloggning" });
