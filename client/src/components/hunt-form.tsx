@@ -254,6 +254,7 @@ export default function HuntForm() {
 
   const createHuntMutation = useMutation({
     mutationFn: async (data: FormData) => {
+      console.log('🚀 MUTATION: Starting hunt creation with data:', data);
       const huntData = {
         ...data,
         huntDate: data.huntDate,
@@ -263,7 +264,10 @@ export default function HuntForm() {
         longitude: data.longitude ? Number(data.longitude) : undefined,
       };
       
+      console.log('🚀 MUTATION: Processed hunt data:', huntData);
+      console.log('🚀 MUTATION: Making API request to /api/hunts');
       const hunt = await apiRequest("/api/hunts", "POST", huntData);
+      console.log('🚀 MUTATION: API response:', hunt);
       
       if (huntImages.length > 0) {
         for (const file of huntImages) {
@@ -281,6 +285,7 @@ export default function HuntForm() {
       return hunt;
     },
     onSuccess: (hunt) => {
+      console.log('✅ SUCCESS: Hunt created successfully:', hunt);
       // Invalidate all hunt-related queries
       queryClient.invalidateQueries({ queryKey: ['/api/hunts'] });
       
@@ -300,7 +305,8 @@ export default function HuntForm() {
       setShotLocation(null);
     },
     onError: (error) => {
-      console.error('Hunt creation error:', error);
+      console.error('❌ ERROR: Hunt creation failed:', error);
+      console.error('❌ ERROR: Error details:', JSON.stringify(error, null, 2));
       toast({
         title: "Fel",
         description: "Kunde inte spara jaktminnet. Försök igen.",
@@ -310,6 +316,9 @@ export default function HuntForm() {
   });
 
   const onSubmit = (data: FormData) => {
+    console.log('🔥 SUBMIT: Form data being submitted:', data);
+    console.log('🔥 SUBMIT: Form validation errors:', form.formState.errors);
+    console.log('🔥 SUBMIT: Is form valid?', form.formState.isValid);
     createHuntMutation.mutate(data);
   };
 
