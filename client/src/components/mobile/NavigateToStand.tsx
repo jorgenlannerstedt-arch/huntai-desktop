@@ -1697,6 +1697,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       )}
 
       {/* TheBox - only show when not in active mode */}
+      {/* DEBUG INFO: */}
+      {console.log('DEBUG RENDER: activeMode=', activeMode, 'selectedMode=', selectedMode, 'huntMode=', huntMode, 'showModeSelection=', showModeSelection)}
       {!activeMode && (
         <TheBox 
           huntName={currentHunt.name}
@@ -1761,13 +1763,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                    !isNavigatingToPass;
           })()}
           onModeSelect={(mode: 'sleep' | 'active') => {
+            console.log('DEBUG: Mode selected:', mode);
             setSelectedMode(mode);
             if (mode === 'sleep') {
               setSleepMode(true);
+              console.log('DEBUG: Sleep mode activated');
             } else if (mode === 'active') {
               setSleepMode(false);
               setActiveMode(true);
               setMapStyleType('outdoors');
+              console.log('DEBUG: Active mode activated - TheBox should be hidden now');
             }
           }}
         />
