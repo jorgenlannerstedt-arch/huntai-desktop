@@ -35,9 +35,9 @@ export default function SimpleLeafletMap({
     return { lat: 59.3293 + 0.001, lng: 18.0686 + 0.001 };
   });
   
-  // Update positions when props change
+  // Update positions when props change (but not during dragging)
   useEffect(() => {
-    if (initialPosition && (initialPosition.lat !== position.lat || initialPosition.lng !== position.lng)) {
+    if (!isDraggingRef.current && initialPosition && (initialPosition.lat !== position.lat || initialPosition.lng !== position.lng)) {
       console.log('🗺️ MAP: Updating position to', initialPosition);
       setPosition(initialPosition);
       // Only reset shot position if no specific shot position was provided
@@ -54,8 +54,12 @@ export default function SimpleLeafletMap({
     console.log('🗺️ MAP: Shot position effect triggered:', {
       initialShotPosition,
       initialPosition,
-      currentShotPosition: shotPosition
+      currentShotPosition: shotPosition,
+      isDragging: isDraggingRef.current
     });
+    
+    // Don't update positions during dragging
+    if (isDraggingRef.current) return;
     
     if (initialShotPosition && (initialShotPosition.lat !== shotPosition.lat || initialShotPosition.lng !== shotPosition.lng)) {
       console.log('🗺️ MAP: Updating shot position to explicit:', initialShotPosition);
@@ -258,7 +262,8 @@ export default function SimpleLeafletMap({
     if (huntMarkerRef.current && mapInstanceRef.current && !isDraggingRef.current) {
       console.log('🗺️ MAP: Moving hunt marker to:', position);
       huntMarkerRef.current.setLatLng([position.lat, position.lng]);
-      mapInstanceRef.current.setView([position.lat, position.lng], mapInstanceRef.current.getZoom());
+      // Don't auto-center map view during normal position updates to prevent interference
+      // mapInstanceRef.current.setView([position.lat, position.lng], mapInstanceRef.current.getZoom());
     }
   }, [position]);
 
