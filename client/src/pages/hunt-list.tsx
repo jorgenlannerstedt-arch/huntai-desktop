@@ -200,29 +200,12 @@ export default function HuntList() {
                         </span>
                       </div>
                       <div className="text-xs text-gray-600">
-                        <p>
-                          {(() => {
-                            const location = hunt.location || 'Okänd plats';
-                            // Get remaining part of address after first part, excluding zip codes
-                            const parts = location.split(',');
-                            if (parts.length > 1) {
-                              const remaining = parts.slice(1).join(',').trim();
-                              // More aggressive zip code removal - remove any segment containing digits
-                              const withoutZip = remaining.split(',')
-                                .map(part => part.trim())
-                                .filter(part => !part.match(/\d/) && part.length > 0)
-                                .join(', ');
-                              return withoutZip;
-                            }
-                            const spaceParts = location.split(' ');
-                            if (spaceParts.length > 1) {
-                              const remaining = spaceParts.slice(1).join(' ');
-                              // Remove any parts containing digits
-                              return remaining.split(' ').filter(part => !part.match(/\d/)).join(' ').trim();
-                            }
-                            return '';
-                          })()}
-                        </p>
+                        {/* Show hunting ground name in rounded box */}
+                        {hunt.propertyName && (
+                          <div className="inline-block bg-gray-100 px-2 py-1 rounded-md border">
+                            <span className="font-medium text-gray-700">{hunt.propertyName}</span>
+                          </div>
+                        )}
                       </div>
                     </div>
                     

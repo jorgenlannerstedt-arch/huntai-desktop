@@ -920,6 +920,7 @@ export type HuntWithUser = Hunt & {
 // Hunt with primary image URL for list views
 export type HuntWithPrimaryImage = Hunt & {
   primaryImageUrl?: string | null;
+  propertyName?: string | null;
 };
 
 // Swedish hunting species organized by categories according to Jägarnas Riksförbund

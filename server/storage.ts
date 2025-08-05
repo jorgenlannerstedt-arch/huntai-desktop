@@ -74,7 +74,7 @@ import {
   type InsertMapDownloadRequest,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, or, sql, count, ne, isNull, gte } from "drizzle-orm";
+import { eq, desc, and, or, sql, count, ne, isNull, gte, getTableColumns } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -307,11 +307,17 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getUserHunts(userId: string): Promise<Hunt[]> {
-    return await db
-      .select()
+    const results = await db
+      .select({
+        ...getTableColumns(hunts),
+        propertyName: huntingProperties.name,
+      })
       .from(hunts)
+      .leftJoin(huntingProperties, eq(hunts.propertyId, huntingProperties.id))
       .where(eq(hunts.userId, userId))
       .orderBy(desc(hunts.huntDate));
+    
+    return results as Hunt[];
   }
 
   async getHunt(id: number): Promise<Hunt | undefined> {
