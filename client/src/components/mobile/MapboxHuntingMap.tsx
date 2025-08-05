@@ -953,15 +953,15 @@ export default function MapboxHuntingMap({
     const coordinates = bergvikProperty.boundaries;
     if (!coordinates || !Array.isArray(coordinates) || coordinates.length === 0) {
       console.log('🎯 No boundary coordinates - using S2 center point for mobile');
-      // Use S2 coordinates as fallback center point with appropriate zoom
-      if (passLocation) {
+      // Use S2 coordinates as fallback center point with appropriate zoom - BUT NOT during briefing
+      if (passLocation && huntMode !== 'briefing') {
         map.current.jumpTo({
           center: [passLocation.lng, passLocation.lat],
           zoom: 15
         });
         console.log('🎯 Centered on pass location for mobile');
       } else {
-        // Use known Bergvik center coordinates
+        // Use known Bergvik center coordinates (default for briefing mode and when no pass location)
         map.current.jumpTo({
           center: [18.385824, 59.2788], // S2 coordinates as center
           zoom: 14
