@@ -337,6 +337,20 @@ export default function HuntForm() {
               console.log('🟡 FORM: All form values:', form.getValues());
               console.log('🟡 FORM: Form validation schema:', form.formState);
               
+              // Fix the latitude/longitude format issue before validation
+              const formValues = form.getValues();
+              console.log('🟡 FORM: Raw form values before fix:', formValues);
+              
+              // Convert latitude/longitude object to numbers if needed
+              if (formValues.latitude && typeof formValues.latitude === 'object' && 'lat' in formValues.latitude) {
+                console.log('🔧 FORM: Converting latitude object to number:', formValues.latitude);
+                form.setValue('latitude', formValues.latitude.lat);
+              }
+              if (formValues.longitude && typeof formValues.longitude === 'object' && 'lng' in formValues.longitude) {
+                console.log('🔧 FORM: Converting longitude object to number:', formValues.longitude);
+                form.setValue('longitude', formValues.longitude.lng);
+              }
+              
               // Force validation and try again
               form.trigger().then(isValid => {
                 console.log('🟡 FORM: After manual trigger, isValid:', isValid);
