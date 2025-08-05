@@ -51,3 +51,57 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 - **OpenWeather API**: For weather data.
 - **GPS Dog Trackers**: Support for various manufacturers (e.g., Tractive, MiniFinder Rex, Tracker Artemis, Garmin Alpha, EasyHunt eTrack Pro).
 - **GPX Import**: For importing hunting boundaries.
+
+## Production Deployment Checklist
+
+### Critical Pre-Production Tasks (MUST COMPLETE BEFORE LIVE)
+
+#### 1. Hardcoded Elements Cleanup
+- **Authentication System**: Remove hardcoded demo user (ID: 43466662) from `/api/auth/user` endpoint
+- **Development Bypasses**: Remove all `req.hostname === 'localhost'` and `process.env.NODE_ENV === 'development'` bypasses
+- **Mobile Authentication**: Update mobile login endpoint to use real authentication instead of accepting any email/password
+- **Demo Data**: Remove hardcoded hunt data, user profiles, and property information
+- **URLs & Domains**: Update all localhost references to production domains (www.huntbase.se)
+- **Email Templates**: Replace placeholder content with final production text
+- **Database Seeds**: Remove development data and ensure clean production database
+
+#### 2. Security & Authentication
+- **Production OIDC**: Configure proper Replit Auth for production environment
+- **Session Management**: Verify secure session configuration for production
+- **API Keys**: Ensure all external service keys are production-ready
+- **Environment Variables**: Audit all secrets and remove development keys
+- **CORS Settings**: Configure proper CORS for www.huntbase.se domain
+- **HTTPS**: Ensure all endpoints use HTTPS in production
+
+#### 3. Mobile App Preparation
+- **Universal Links**: Configure deep linking for huntbase.se domain
+- **App Store Compliance**: Review privacy policies and data handling
+- **Push Notifications**: Set up production notification services
+- **Offline Functionality**: Verify offline-first features work without development data
+- **Native Integration**: Test QR code scanning and GPS features on real devices
+
+#### 4. Database & Performance
+- **Production Database**: Migrate to production PostgreSQL instance
+- **Data Migration**: Transfer essential reference data (no personal/development data)
+- **Performance Testing**: Load test with realistic user scenarios
+- **Backup Strategy**: Implement automated database backups
+- **Monitoring**: Set up application and database monitoring
+
+#### 5. External Services Configuration
+- **Email Services**: Configure production email settings (SendGrid/Resend)
+- **Maps Integration**: Set up production Mapbox/Google Maps API keys
+- **Weather API**: Configure OpenWeather for production usage
+- **AI Services**: Set up production OpenAI API access
+
+#### 6. Final Testing
+- **Cross-Platform Testing**: Test on multiple iOS/Android devices
+- **Real Hunt Scenarios**: Test complete hunt workflows end-to-end
+- **QR Code Integration**: Verify guest hunter invitations work properly
+- **GPS Tracking**: Test real-time location features
+- **Communication**: Test chat, notifications, and email delivery
+
+### Post-Deployment Monitoring
+- **User Registration**: Monitor new account creation flow
+- **Hunt Creation**: Track successful hunt setup and completion
+- **Performance Metrics**: Monitor response times and error rates
+- **User Feedback**: Collect and respond to initial user feedback
