@@ -79,6 +79,7 @@ export default function HuntForm() {
 
   // Fetch property details when property is selected
   const selectedPropertyId = form.watch('propertyId');
+  console.log('🏞️ HUNT-FORM: Watching propertyId:', selectedPropertyId);
   const { data: selectedPropertyDetails } = useQuery({
     queryKey: ['/api/properties', selectedPropertyId],
     queryFn: () => fetch(`/api/properties/${selectedPropertyId}`).then(res => {
@@ -417,7 +418,10 @@ export default function HuntForm() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-charcoal font-medium">Jaktmark</FormLabel>
-                      <Select onValueChange={(value) => field.onChange(value ? Number(value) : undefined)} value={field.value?.toString() || ""}>
+                      <Select onValueChange={(value) => {
+                        console.log('🏞️ HUNT-FORM: Property selected:', value);
+                        field.onChange(value ? Number(value) : undefined);
+                      }} value={field.value?.toString() || ""}>
                         <FormControl>
                           <SelectTrigger className="focus:ring-forest">
                             <SelectValue placeholder="Välj jaktmark (valfritt)" />

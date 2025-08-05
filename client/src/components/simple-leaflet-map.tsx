@@ -33,7 +33,7 @@ export default function SimpleLeafletMap({
   
   // Update positions when props change
   useEffect(() => {
-    if (initialPosition) {
+    if (initialPosition && (initialPosition.lat !== position.lat || initialPosition.lng !== position.lng)) {
       console.log('🗺️ MAP: Updating position to', initialPosition);
       setPosition(initialPosition);
       // Only reset shot position if no specific shot position was provided
@@ -44,13 +44,13 @@ export default function SimpleLeafletMap({
         });
       }
     }
-  }, [initialPosition]);
+  }, [initialPosition, position.lat, position.lng]);
   
   useEffect(() => {
-    if (initialShotPosition) {
+    if (initialShotPosition && (initialShotPosition.lat !== shotPosition.lat || initialShotPosition.lng !== shotPosition.lng)) {
       setShotPosition(initialShotPosition);
     }
-  }, [initialShotPosition]);
+  }, [initialShotPosition, shotPosition.lat, shotPosition.lng]);
   const [isGettingLocation, setIsGettingLocation] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [distance, setDistance] = useState<number | null>(null);
