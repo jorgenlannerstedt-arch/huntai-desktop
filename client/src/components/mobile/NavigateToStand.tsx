@@ -1237,6 +1237,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       setSelectedMode(null); // Reset mode selection to show buttons
       setActiveMode(false); // Don't skip to active mode
       setMapStyleType('light'); // Keep light map until mode selected
+      // CRITICAL: Set current day status to active for mode selection buttons
+      setCurrentHunt(prev => ({
+        ...prev,
+        currentDayStatus: 'active' as 'active' | 'inactive'
+      }));
       console.log('DEV: Hunt leader activated the hunt - showing mode selection');
     } else {
       // Fallback: Complete workflow for testing
@@ -1256,6 +1261,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       setSelectedMode(null); // Reset mode selection to show buttons
       setActiveMode(false); // Don't skip to active mode
       setMapStyleType('light'); // Keep light map until mode selected
+      // CRITICAL: Set current day status to active for mode selection buttons
+      setCurrentHunt(prev => ({
+        ...prev,
+        currentDayStatus: 'active' as 'active' | 'inactive'
+      }));
       
       // Update map to show new location
       if (mapInstance) {
