@@ -179,7 +179,7 @@ export default function TheBox({
                     {(() => {
                       // Use hunt day meeting point from invitation data instead of localStorage
                       const meetingPoint = currentDayMeetingPoint || localStorage.getItem('briefingGatheringLocation');
-                      console.log('🔍 TheBox meeting point debug:', { currentDayMeetingPoint, localStorage: localStorage.getItem('briefingGatheringLocation'), finalMeetingPoint: meetingPoint });
+
                       return meetingPoint ? (
                         <div 
                           className="text-yellow-300 text-lg flex items-center gap-2 cursor-pointer hover:text-yellow-200" 

@@ -2058,11 +2058,32 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
 
       const [invitationData] = invitation;
       
+
+      
       // Parse hunt day configurations to include meeting points and navigation URLs
       let huntDayConfigs = [];
       try {
-        if (invitationData.hunt_invitations.huntDayConfigs) {
-          huntDayConfigs = JSON.parse(invitationData.hunt_invitations.huntDayConfigs);
+        const huntDayConfigsField = invitationData.hunt_invitations?.huntDayConfigs || invitationData.huntDayConfigs;
+
+        
+        if (huntDayConfigsField) {
+          const configData = huntDayConfigsField;
+          if (typeof configData === 'string') {
+            huntDayConfigs = JSON.parse(configData);
+          } else if (Array.isArray(configData)) {
+            huntDayConfigs = configData;
+          } else {
+
+          }
+        } else {
+          // Try to fetch directly from database
+          const directQuery = await db.select().from(huntInvitations).where(eq(huntInvitations.id, parseInt(huntId))).limit(1);
+          if (directQuery.length > 0) {
+            const directData = directQuery[0];
+            if (directData.huntDayConfigs) {
+              huntDayConfigs = Array.isArray(directData.huntDayConfigs) ? directData.huntDayConfigs : JSON.parse(directData.huntDayConfigs);
+            }
+          }
         }
       } catch (error) {
         console.log('Error parsing hunt day configs:', error);
@@ -2075,10 +2096,14 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       
       if (huntDayConfigs.length > 0) {
         const today = new Date().toISOString().split('T')[0];
-        const currentDayConfig = huntDayConfigs.find(config => 
-          config.date === today || 
-          (config.isHuntDay || config.isArrivalDay)
-        );
+        
+        // Try to find today's config first, then fall back to hunt day config
+        let currentDayConfig = huntDayConfigs.find(config => config.date === today);
+        
+        if (!currentDayConfig) {
+          // Fall back to the hunt day (not arrival day)
+          currentDayConfig = huntDayConfigs.find(config => config.isHuntDay);
+        }
         
         if (currentDayConfig) {
           currentDayMeetingPoint = currentDayConfig.meetingPoint || '';

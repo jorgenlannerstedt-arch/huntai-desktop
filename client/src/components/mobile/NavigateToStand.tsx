@@ -1654,12 +1654,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             // Extract meeting point for current day from hunt day configurations
             const currentDayIndex = (huntingDayStatus?.currentDay || currentHunt.currentDay) - 1;
             const huntDayConfigs = huntData?.huntDayConfigs;
-            console.log('🔍 NavigateToStand meeting point debug:', { 
-              currentDayIndex, 
-              huntDayConfigs, 
-              currentDay: huntingDayStatus?.currentDay || currentHunt.currentDay,
-              meetingPoint: huntDayConfigs?.[currentDayIndex]?.meetingPoint 
-            });
+
             if (huntDayConfigs && huntDayConfigs[currentDayIndex]) {
               return huntDayConfigs[currentDayIndex].meetingPoint;
             }
