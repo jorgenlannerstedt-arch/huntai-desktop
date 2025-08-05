@@ -399,6 +399,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     enabled: true
   });
 
+  // DEBUG: Log hunt assignments when they change
+  useEffect(() => {
+    console.log('🎯 HUNT ASSIGNMENTS CHANGED:', huntAssignments);
+    console.log('🎯 Assignment loading state:', assignmentsLoading);
+  }, [huntAssignments, assignmentsLoading]);
+
   // Load hunt data with hunt day configurations for meeting points
   const { data: huntData, isLoading: huntDataLoading, error: huntDataError } = useQuery({
     queryKey: ['/api/mobile-hunt/18'],
