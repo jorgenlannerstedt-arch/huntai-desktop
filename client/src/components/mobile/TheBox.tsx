@@ -280,8 +280,8 @@ export default function TheBox({
 
 
 
-          {/* Distance display with chevron on same line when navigating and hunt not started, or hunt started but mode selection not shown yet */}
-          {isNavigatingToPass && (huntMode === 'waiting' || huntMode === 'briefing' || (huntMode === 'started' && !showModeSelection)) && (
+          {/* Distance display with chevron on same line when navigating and hunt not started, or hunt started but mode selection not shown yet - but NEVER during briefing */}
+          {isNavigatingToPass && (huntMode === 'waiting' || (huntMode === 'started' && !showModeSelection)) && (
             <div className="space-y-3">
               <div className="flex items-center justify-between pt-2">
                 <div className="flex items-baseline space-x-2">
