@@ -157,37 +157,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     };
   }, [wildlifeAlert]);
 
-  // Quota alert listener - checks for automatic species unavailability notifications
+  // Quota alert listener - temporarily disabled due to CORS issues
   useEffect(() => {
-    let quotaCheckInterval: NodeJS.Timeout;
-    
-    const checkForQuotaAlerts = async () => {
-      try {
-        const response = await fetch('/api/mobile-hunt/18/quota-alerts');
-        if (response.ok) {
-          const data = await response.json();
-          if (data.alert && !quotaAlert) {
-            console.log('🎯 Quota alert received:', data.alert);
-            
-            // Trigger strong vibration for quota fulfilled notification
-            if (navigator.vibrate) {
-              navigator.vibrate([1000, 200, 1000, 200, 1000]); // Strong pattern for critical alert
-            }
-            
-            setQuotaAlert(data.alert);
-          }
-        }
-      } catch (error) {
-        console.error('Error checking quota alerts:', error);
-      }
-    };
-    
-    // Check for quota alerts every 3 seconds
-    quotaCheckInterval = setInterval(checkForQuotaAlerts, 3000);
-    
-    return () => {
-      if (quotaCheckInterval) clearInterval(quotaCheckInterval);
-    };
+    // Quota alerts temporarily disabled
+    console.log('🔧 Quota alerts temporarily disabled');
   }, [quotaAlert]);
 
   // Hunt phase listener - checks localStorage for hunt leader phase updates
@@ -427,7 +400,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   });
 
   // Load hunt data with hunt day configurations for meeting points
-  const { data: huntData } = useQuery({
+  const { data: huntData, isLoading: huntDataLoading, error: huntDataError } = useQuery({
     queryKey: ['/api/mobile-hunt/18'],
     staleTime: 30000,
   });
@@ -1490,6 +1463,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   console.log('🔧 NavigateToStand component reaching return statement');
   console.log('🔧 Current hunt state in render:', currentHunt);
   console.log('🔧 Current hunt mode in render:', huntMode);
+  
+  // Show loading state while hunt data is being fetched
+  if (huntDataLoading || assignmentsLoading || standsLoading) {
+    console.log('🔧 Showing loading state - huntDataLoading:', huntDataLoading, 'assignmentsLoading:', assignmentsLoading, 'standsLoading:', standsLoading);
+    return (
+      <div className="relative w-full h-screen bg-gray-900 flex items-center justify-center">
+        <div className="text-white text-xl">Laddar jaktdata...</div>
+      </div>
+    );
+  }
+
+  // Show error state if hunt data failed to load
+  if (huntDataError) {
+    console.log('🔧 Hunt data error:', huntDataError);
+    return (
+      <div className="relative w-full h-screen bg-gray-900 flex items-center justify-center">
+        <div className="text-white text-xl">Kunde inte ladda jaktdata</div>
+      </div>
+    );
+  }
   
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
