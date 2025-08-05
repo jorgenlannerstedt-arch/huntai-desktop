@@ -487,15 +487,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     currentDay: 1,
     totalDays: 2, // Based on real hunt invitation data
     currentPassIndex: 0, // Index in assigned stands array
-    totalPasses: 3, // Magnus has 3 assigned passes: S2, S12, T5
-    passName: "S2", // First assigned pass
+    totalPasses: 1, // Will be updated from real assignments
+    passName: "Gryt", // Magnus's actual assigned pass from database
     huntType: "älgjakt",
     currentDayStatus: 'inactive' as 'active' | 'inactive', // Start as inactive (waiting for hunt leader)
     assignedStands: [
-      { standName: "S2", description: "Såt 1", day: 1 },
-      { standName: "S12", description: "Såt 2", day: 1 },
-      { standName: "T5", description: "Såt 3", day: 2 }
-    ] as Array<{ standName: string; description: string; day?: number }> // From hunt invitation
+      { standName: "Gryt", description: "Norra skogsdungen", day: 1 }
+    ] as Array<{ standName: string; description: string; day?: number }> // Will be updated from hunt invitation
   });
 
   // Check for selected pass from localStorage on component mount and when storage changes

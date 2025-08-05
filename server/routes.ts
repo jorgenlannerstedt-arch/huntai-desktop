@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertShotLocationSchema, insertMapDownloadRequestSchema } from "@shared/schema";
 import { db } from "./db";
-import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations } from "@shared/schema";
+import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates } from "@shared/schema";
 import { and, sql, eq, desc } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
@@ -2201,12 +2201,54 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const { huntId } = req.params;
       const userId = 'demo-user'; // For mobile demo, use demo-user
 
-      // For demo purposes, return mock assignments for hunt 18
+      // For hunt 18, fetch actual pass assignments from hunt invitation state
       if (huntId === "18") {
+        try {
+          // Get pass assignments from hunt invitation state
+          const huntState = await db.select()
+            .from(huntInvitationStates)
+            .where(eq(huntInvitationStates.invitation_id, 18))
+            .limit(1);
+
+          if (huntState.length > 0) {
+            const state = huntState[0];
+            let passAssignments = [];
+            
+            // Parse pass_fields JSON to get actual assignments
+            if (state.pass_fields) {
+              try {
+                const passFields = typeof state.pass_fields === 'string' ? 
+                  JSON.parse(state.pass_fields) : state.pass_fields;
+                
+                passAssignments = passFields.map((assignment: any) => ({
+                  standName: assignment.passName,
+                  description: `Såt ${assignment.sessionIndex + 1}`,
+                  day: assignment.dayIndex + 1
+                }));
+                
+                console.log('🎯 Real pass assignments for Magnus Svensson:', passAssignments);
+              } catch (parseError) {
+                console.error('Error parsing pass_fields:', parseError);
+              }
+            }
+            
+            // Return real assignments if found, otherwise fall back to default
+            if (passAssignments.length > 0) {
+              return res.json({ 
+                assignedStands: passAssignments,
+                recipientName: "Magnus Svensson",
+                recipientRole: "Skytt"
+              });
+            }
+          }
+        } catch (dbError) {
+          console.error('Error fetching hunt invitation state:', dbError);
+        }
+        
+        // Fallback to hardcoded data if database query fails
         return res.json({ 
           assignedStands: [
-            { standName: "Pass 3", description: "Norra skogsdungen", day: 1 },
-            { standName: "Pass 7", description: "Vid gamla stugan", day: 2 }
+            { standName: "Gryt", description: "Norra skogsdungen", day: 1 }
           ],
           recipientName: "Magnus Svensson",
           recipientRole: "Skytt"
