@@ -614,9 +614,9 @@ export default function MapboxHuntingMap({
     userMarkerDomElement.style.zIndex = '8'; // Highest marker but well below interface elements
   }, [userLocation]);
 
-  // Zoom to selected area when selectedAreaName changes
+  // Zoom to selected area when selectedAreaName changes - BUT NOT during briefing
   useEffect(() => {
-    if (!map.current || !mapLoaded || !selectedAreaName) return;
+    if (!map.current || !mapLoaded || !selectedAreaName || huntMode === 'briefing') return;
 
     // Find the selected area in bergvikProperty huntingAreas
     const selectedArea = bergvikProperty.huntingAreas.find((area: any) => area.name === selectedAreaName);
@@ -639,7 +639,7 @@ export default function MapboxHuntingMap({
       duration: 1500,
       maxZoom: 16
     });
-  }, [selectedAreaName, mapLoaded]);
+  }, [selectedAreaName, mapLoaded, huntMode]);
 
   // Actual Bergvik property data from database (complete boundary)
   const bergvikProperty = {
@@ -947,6 +947,7 @@ export default function MapboxHuntingMap({
     if (!map.current) return;
     
     console.log('🎯 Starting zoom sequence: showing entire hunting area first');
+    console.log('🎯 ZOOM SAFETY CHECK - huntMode:', huntMode, 'passLocation:', passLocation);
     console.log('🎯 ZOOM SAFETY CHECK - bergvikProperty.boundaries:', bergvikProperty.boundaries);
     
     // Calculate bounds of entire Bergvik property using boundary coordinates
@@ -1538,8 +1539,8 @@ export default function MapboxHuntingMap({
             }
         });
 
-        // Fit map to boundary only on initial load, not on style changes
-        if (!map.current.getZoom() || map.current.getZoom() < 10) {
+        // Fit map to boundary only on initial load, not on style changes - BUT NOT during briefing
+        if ((!map.current.getZoom() || map.current.getZoom() < 10) && huntMode !== 'briefing') {
           const bounds = coordinates.reduce((bounds: mapboxgl.LngLatBounds, coord: [number, number]) => bounds.extend(coord), new mapboxgl.LngLatBounds());
           map.current.fitBounds(bounds, { padding: 50 });
         }
