@@ -988,13 +988,16 @@ export default function MapboxHuntingMap({
     // After showing entire area, zoom to specific pass if available - BUT NOT during briefing
     if (passLocation && huntMode !== 'briefing') {
       setTimeout(() => {
-        if (map.current) {
+        // CRITICAL: Re-check huntMode inside timeout to prevent delayed zoom during briefing
+        if (map.current && huntMode !== 'briefing' && passLocation) {
           console.log('🎯 Now transitioning to specific pass:', passLocation);
           map.current.flyTo({
             center: [passLocation.lng, passLocation.lat],
             zoom: 15,
             duration: 2000 // 2 second transition to specific pass
           });
+        } else {
+          console.log('🎯 Skipping delayed zoom - huntMode:', huntMode, 'passLocation:', passLocation);
         }
       }, 3000); // Wait 3 seconds to show entire area first
     }
