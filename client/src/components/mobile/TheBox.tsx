@@ -100,10 +100,8 @@ export default function TheBox({
         
         if (hoursLeft > 0) {
           setCountdown(`${hoursLeft}h ${minutesLeft}m`);
-        } else if (minutesLeft > 0) {
-          setCountdown(`${minutesLeft}m ${secondsLeft}s`);
         } else {
-          setCountdown(`${secondsLeft}s`);
+          setCountdown(`${minutesLeft}m`);
         }
       };
       
@@ -205,15 +203,7 @@ export default function TheBox({
                     {currentDayStatus === 'inactive' ? (
                       <span className="text-orange-300 font-medium"> (Ej jaktdag)</span>
                     ) : (
-                      <>
-                        <> • Pass {currentSat}/{totalSats} • <span className="font-bold">{passName}</span></>
-                        {nextPass && (
-                          <div className="text-xs text-gray-300 mt-1">
-                            Nästa: <span className="font-semibold text-orange-300">{nextPass.standName}</span>
-                            {nextPass.isNextDay && <span className="text-yellow-400 ml-1">(Dag {currentDay + 1})</span>}
-                          </div>
-                        )}
-                      </>
+                      <></>
                     )}
                   </>
                 )}
