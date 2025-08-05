@@ -1483,6 +1483,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       </div>
     );
   }
+
+  // Show loading state if hunt data is empty/incomplete
+  if (!huntData || !(huntData as any)?.currentDayMeetingPoint) {
+    console.log('🔧 Hunt data incomplete, showing loading state. huntData:', huntData);
+    return (
+      <div className="relative w-full h-screen bg-gray-900 flex items-center justify-center">
+        <div className="text-white text-xl">Laddar jaktdata...</div>
+      </div>
+    );
+  }
   
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
@@ -1641,10 +1651,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           hasConfirmedArrival={hasConfirmedArrival}
           onConfirmArrival={handleConfirmArrival}
           showModeSelection={showModeSelection}
-          huntingDayStatus={huntingDayStatus?.huntingDayStatus || {}}
+          huntingDayStatus={(huntingDayStatus as any)?.huntingDayStatus || {}}
           currentDayStatus={currentHunt.currentDayStatus}
-          currentDayMeetingPoint={huntData?.currentDayMeetingPoint}
-          currentDayNavigationUrl={huntData?.currentDayNavigationUrl}
+          currentDayMeetingPoint={(huntData as any)?.currentDayMeetingPoint}
+          currentDayNavigationUrl={(huntData as any)?.currentDayNavigationUrl}
           isStartingNewDay={(() => {
             // Check if we're about to start a new day (current pass is first pass of day > 1)
             const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentHunt.currentDay);

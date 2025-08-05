@@ -1,0 +1,1465 @@
+[Warning] 10150 console messages are not shown.
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 606)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – Object (NavigateToStand.tsx, line 608)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (211) (NavigateToStand.tsx, line 609)
+Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+Object
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – Array (211) (NavigateToStand.tsx, line 605)
+Array (211)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 606)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – Object (NavigateToStand.tsx, line 608)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (211) (NavigateToStand.tsx, line 609)
+Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1124)
+Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – Array (211) (NavigateToStand.tsx, line 605)
+Array (211)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 606)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – Object (NavigateToStand.tsx, line 608)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (211) (NavigateToStand.tsx, line 609)
+Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+Object
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – Array (211) (NavigateToStand.tsx, line 605)
+Array (211)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 606)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – Object (NavigateToStand.tsx, line 608)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (211) (NavigateToStand.tsx, line 609)
+Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1124)
+Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – Array (211) (NavigateToStand.tsx, line 605)
+Array (211)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 606)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – Object (NavigateToStand.tsx, line 608)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (211) (NavigateToStand.tsx, line 609)
+Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+Object
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – Array (211) (NavigateToStand.tsx, line 605)
+Array (211)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 606)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – Object (NavigateToStand.tsx, line 608)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (211) (NavigateToStand.tsx, line 609)
+Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Error] Fetch API cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/api/mobile-hunt/18/quota-alerts due to access control checks.
+	(anonym funktion) (NavigateToStand.tsx:125)
+	checkForQuotaAlerts (NavigateToStand.tsx:123)
+[Error] Error checking quota alerts: – TypeError: Load failed
+TypeError: Load failed
+	(anonym funktion) (NavigateToStand.tsx:137)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1124)
+Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – Array (211) (NavigateToStand.tsx, line 605)
+Array (211)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 606)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – Object (NavigateToStand.tsx, line 608)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (211) (NavigateToStand.tsx, line 609)
+Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+Object
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – Array (211) (NavigateToStand.tsx, line 605)
+Array (211)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 606)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – Object (NavigateToStand.tsx, line 608)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (211) (NavigateToStand.tsx, line 609)
+Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1124)
+Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – Array (211) (NavigateToStand.tsx, line 605)
+Array (211)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 606)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – Object (NavigateToStand.tsx, line 608)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (211) (NavigateToStand.tsx, line 609)
+Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+Object
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – Array (211) (NavigateToStand.tsx, line 605)
+Array (211)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 606)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – Object (NavigateToStand.tsx, line 608)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (211) (NavigateToStand.tsx, line 609)
+Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/react-leaflet.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/recharts.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-QI2Q2645.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/react-dom_client.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/lucide-react.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-QCHXOAYK.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/react_jsx-dev-runtime.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-switch.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-slider.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@hookform_resolvers_zod.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/mapbox-gl.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-KO3EV6KN.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-select.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tabs.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/leaflet__heat.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/drizzle-zod.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-KBTYAULA.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-U7P2NEEE.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-label.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-EQGEA3QH.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-WGQNECLP.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-alert-dialog.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-4RO2SXZU.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-43G6IMPT.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/class-variance-authority.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BOL2CCOG.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-WOOG5QLI.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-RPCDYKBN.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-4PI3B2OT.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-R5YVGTHA.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-6ZMM2PAV.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-toast.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-7WPAJ6XX.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-avatar.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-TNHZ2EFL.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-JQURRHX6.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-VNHO7UCP.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-VJ3UOMAK.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-RCJRLP7A.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/drizzle-orm_pg-core.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/tailwind-merge.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-EVLBUYTV.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-4BFJKWC4.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-KSDPB6MD.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-FQZB52Q7.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-checkbox.js.map due to access control checks.
+[Error] Cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-E7IAXTU4.js.map due to access control checks.
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Error] Fetch API cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/api/mobile-hunt/18/quota-alerts due to access control checks.
+	(anonym funktion) (NavigateToStand.tsx:125)
+	checkForQuotaAlerts (NavigateToStand.tsx:123)
+[Error] Error checking quota alerts: – TypeError: Load failed
+TypeError: Load failed
+	(anonym funktion) (NavigateToStand.tsx:137)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Error] Fetch API cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/api/mobile-hunt/18/quota-alerts due to access control checks.
+	(anonym funktion) (NavigateToStand.tsx:125)
+	checkForQuotaAlerts (NavigateToStand.tsx:123)
+[Error] Error checking quota alerts: – TypeError: Load failed
+TypeError: Load failed
+	(anonym funktion) (NavigateToStand.tsx:137)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Error] Fetch API cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/api/mobile-hunt/18/quota-alerts due to access control checks.
+	(anonym funktion) (NavigateToStand.tsx:125)
+	checkForQuotaAlerts (NavigateToStand.tsx:123)
+[Error] Error checking quota alerts: – TypeError: Load failed
+TypeError: Load failed
+	(anonym funktion) (NavigateToStand.tsx:137)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Error] Fetch API cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/api/mobile-hunt/18/quota-alerts due to access control checks.
+	(anonym funktion) (NavigateToStand.tsx:125)
+	checkForQuotaAlerts (NavigateToStand.tsx:123)
+[Error] Error checking quota alerts: – TypeError: Load failed
+TypeError: Load failed
+	(anonym funktion) (NavigateToStand.tsx:137)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Error] Fetch API cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/api/mobile-hunt/18/quota-alerts due to access control checks.
+	(anonym funktion) (NavigateToStand.tsx:125)
+	checkForQuotaAlerts (NavigateToStand.tsx:123)
+[Error] Error checking quota alerts: – TypeError: Load failed
+TypeError: Load failed
+	(anonym funktion) (NavigateToStand.tsx:137)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Error] Fetch API cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/api/mobile-hunt/18/quota-alerts due to access control checks.
+	(anonym funktion) (NavigateToStand.tsx:125)
+	checkForQuotaAlerts (NavigateToStand.tsx:123)
+[Error] Error checking quota alerts: – TypeError: Load failed
+TypeError: Load failed
+	(anonym funktion) (NavigateToStand.tsx:137)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Error] Fetch API cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/api/mobile-hunt/18/quota-alerts due to access control checks.
+	(anonym funktion) (NavigateToStand.tsx:125)
+	checkForQuotaAlerts (NavigateToStand.tsx:123)
+[Error] Error checking quota alerts: – TypeError: Load failed
+TypeError: Load failed
+	(anonym funktion) (NavigateToStand.tsx:137)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Error] Fetch API cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/api/mobile-hunt/18/quota-alerts due to access control checks.
+	(anonym funktion) (NavigateToStand.tsx:125)
+	checkForQuotaAlerts (NavigateToStand.tsx:123)
+[Error] Error checking quota alerts: – TypeError: Load failed
+TypeError: Load failed
+	(anonym funktion) (NavigateToStand.tsx:137)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: (NavigateToStand.tsx, line 606)
+Object
+
+1: {lat: 59.279972, lng: 18.385609}
+
+2: {lat: 59.2788, lng: 18.385824}
+
+4: {lat: 59.28011, lng: 18.386948}
+
+5: {lat: 59.28143, lng: 18.387901}
+
+6: {lat: 59.28424, lng: 18.389093}
+
+6B: {lat: 59.283726, lng: 18.387178}
+
+7: {lat: 59.28571, lng: 18.388224}
+
+8: {lat: 59.284092, lng: 18.37435}
+
+9: {lat: 59.28285, lng: 18.3728}
+
+10: {lat: 59.28334, lng: 18.37184}
+
+11: {lat: 59.2866, lng: 18.368017}
+
+11b: {lat: 59.291233, lng: 18.414963}
+
+12: {lat: 59.285393, lng: 18.366592}
+
+12b: {lat: 59.284874, lng: 18.36928}
+
+13: {lat: 59.284763, lng: 18.36533}
+
+13b: {lat: 59.29531, lng: 18.412378}
+
+14: {lat: 59.284004, lng: 18.36357}
+
+15: {lat: 59.29439, lng: 18.407093}
+
+16: {lat: 59.293392, lng: 18.406109}
+
+16b: {lat: 59.293438, lng: 18.406477}
+
+17: {lat: 59.277252, lng: 18.372673}
+
+18: {lat: 59.277134, lng: 18.375168}
+
+18b: {lat: 59.29219, lng: 18.404074}
+
+19: {lat: 59.29157, lng: 18.401459}
+
+20: {lat: 59.29449, lng: 18.40553}
+
+20A: {lat: 59.279255, lng: 18.383636}
+
+20B: {lat: 59.278713, lng: 18.384129}
+
+21: {lat: 59.294064, lng: 18.40276}
+
+22: {lat: 59.293896, lng: 18.399738}
+
+23: {lat: 59.293667, lng: 18.397102}
+
+24: {lat: 59.293495, lng: 18.394358}
+
+25: {lat: 59.29546, lng: 18.403683}
+
+26: {lat: 59.28725, lng: 18.39297}
+
+26a: {lat: 59.287148, lng: 18.39245}
+
+27: {lat: 59.28544, lng: 18.395054}
+
+28: {lat: 59.297318, lng: 18.41246}
+
+28b: {lat: 59.297585, lng: 18.41285}
+
+29: {lat: 59.274307, lng: 18.404491}
+
+30: {lat: 59.29897, lng: 18.40849}
+
+30Ä: {lat: 59.27151, lng: 18.408234}
+
+31: {lat: 59.29955, lng: 18.409258}
+
+32: {lat: 59.29953, lng: 18.411543}
+
+33: {lat: 59.275856, lng: 18.422132}
+
+34: {lat: 59.272213, lng: 18.410328}
+
+35: {lat: 59.270374, lng: 18.416208}
+
+35b: {lat: 59.302483, lng: 18.411222}
+
+35c: {lat: 59.30193, lng: 18.410467}
+
+35d: {lat: 59.302105, lng: 18.409384}
+
+36: {lat: 59.271824, lng: 18.41628}
+
+37: {lat: 59.28397, lng: 18.396368}
+
+38: {lat: 59.302105, lng: 18.406084}
+
+39: {lat: 59.30098, lng: 18.406462}
+
+39b: {lat: 59.300926, lng: 18.407484}
+
+40: {lat: 59.270676, lng: 18.41024}
+
+41: {lat: 59.273167, lng: 18.401648}
+
+42: {lat: 59.296772, lng: 18.400175}
+
+42rå: {lat: 59.282356, lng: 18.402758}
+
+43: {lat: 59.296436, lng: 18.398117}
+
+44: {lat: 59.281033, lng: 18.389498}
+
+45: {lat: 59.281193, lng: 18.391022}
+
+46: {lat: 59.277416, lng: 18.37795}
+
+47: {lat: 59.277954, lng: 18.377174}
+
+48: {lat: 59.278473, lng: 18.38082}
+
+55: {lat: 59.29386, lng: 18.384542}
+
+60: {lat: 59.29601, lng: 18.368801}
+
+72: {lat: 59.29738, lng: 18.360968}
+
+73: {lat: 59.296947, lng: 18.366274}
+
+73b: {lat: 59.29744, lng: 18.366123}
+
+74: {lat: 59.297245, lng: 18.367588}
+
+81: {lat: 59.299774, lng: 18.365297}
+
+84: {lat: 59.300655, lng: 18.364496}
+
+90 R: {lat: 59.30161, lng: 18.361753}
+
+91: {lat: 59.30144, lng: 18.359097}
+
+92: {lat: 59.301018, lng: 18.357115}
+
+93: {lat: 59.300385, lng: 18.35542}
+
+B1: {lat: 59.275818, lng: 18.393099}
+
+B2: {lat: 59.27556, lng: 18.39096}
+
+B3: {lat: 59.275166, lng: 18.388039}
+
+B4: {lat: 59.2781, lng: 18.392315}
+
+B5: {lat: 59.279255, lng: 18.392265}
+
+B6: {lat: 59.279743, lng: 18.390762}
+
+B7: {lat: 59.281822, lng: 18.39259}
+
+B8: {lat: 59.283188, lng: 18.393946}
+
+B9: {lat: 59.284405, lng: 18.394712}
+
+B10: {lat: 59.286003, lng: 18.395493}
+
+B11: {lat: 59.280296, lng: 18.388031}
+
+B12: {lat: 59.27792, lng: 18.381739}
+
+Beatelundsvägen: {lat: 59.294697, lng: 18.388607}
+
+Brasan: {lat: 59.299152, lng: 18.365463}
+
+Burrow: {lat: 59.286057, lng: 18.393341}
+
+Eken: {lat: 59.283825, lng: 18.37231}
+
+Erik Pass: {lat: 59.3009, lng: 18.388231}
+
+F1: {lat: 59.279167, lng: 18.397305}
+
+F2: {lat: 59.277325, lng: 18.39611}
+
+Flaggstången: {lat: 59.27622, lng: 18.380749}
+
+Foderplats: {lat: 59.279408, lng: 18.399}
+
+Generalpasset: {lat: 59.279957, lng: 18.389534}
+
+Grind: {lat: 59.293022, lng: 18.36173}
+
+Grindhålet: {lat: 59.29402, lng: 18.36171}
+
+Gryt: {lat: 59.27492, lng: 18.401072}
+
+Gryt 2: {lat: 59.28016, lng: 18.376}
+
+Gryt 3: {lat: 59.279774, lng: 18.4026}
+
+H1: {lat: 59.29437, lng: 18.427794}
+
+H2: {lat: 59.29421, lng: 18.427385}
+
+H3: {lat: 59.294773, lng: 18.426525}
+
+H4: {lat: 59.294327, lng: 18.432076}
+
+H5: {lat: 59.295578, lng: 18.431383}
+
+H6: {lat: 59.29483, lng: 18.429379}
+
+H7: {lat: 59.294815, lng: 18.433933}
+
+H8: {lat: 59.294796, lng: 18.435608}
+
+H9: {lat: 59.293877, lng: 18.430183}
+
+HD1: {lat: 59.27343, lng: 18.376886}
+
+HD2: {lat: 59.274345, lng: 18.377157}
+
+HD3: {lat: 59.275234, lng: 18.381649}
+
+HD4: {lat: 59.276943, lng: 18.379602}
+
+HD5: {lat: 59.27729, lng: 18.37851}
+
+HD6: {lat: 59.2776, lng: 18.377512}
+
+HD7: {lat: 59.27803, lng: 18.375563}
+
+HD8: {lat: 59.27769, lng: 18.374792}
+
+HD9: {lat: 59.277462, lng: 18.374075}
+
+HD10: {lat: 59.27749, lng: 18.372719}
+
+HD11: {lat: 59.277164, lng: 18.371927}
+
+HD12: {lat: 59.276524, lng: 18.372253}
+
+Hangaren: {lat: 59.279713, lng: 18.38733}
+
+Har-Pass: {lat: 59.280003, lng: 18.393618}
+
+Infart camping: {lat: 59.292446, lng: 18.417786}
+
+Kamera: {lat: 59.294285, lng: 18.352234}
+
+Kolström 1: {lat: 59.29289, lng: 18.396843}
+
+L1: {lat: 59.300022, lng: 18.406769}
+
+L2: {lat: 59.30143, lng: 18.405119}
+
+L3: {lat: 59.301834, lng: 18.404985}
+
+L4: {lat: 59.301796, lng: 18.402712}
+
+L5: {lat: 59.302174, lng: 18.401873}
+
+L6: {lat: 59.30242, lng: 18.400993}
+
+L7: {lat: 59.302853, lng: 18.400415}
+
+L8: {lat: 59.303474, lng: 18.400038}
+
+L9: {lat: 59.304073, lng: 18.399769}
+
+L10: {lat: 59.30426, lng: 18.399155}
+
+L11: {lat: 59.301212, lng: 18.391668}
+
+L12: {lat: 59.301456, lng: 18.392303}
+
+L13: {lat: 59.300503, lng: 18.39593}
+
+L14: {lat: 59.299603, lng: 18.397877}
+
+Lusthuset: {lat: 59.278625, lng: 18.396439}
+
+Mathias: {lat: 59.294838, lng: 18.376797}
+
+Mogges Pass: {lat: 59.279762, lng: 18.376818}
+
+Munken: {lat: 59.274334, lng: 18.406263}
+
+Parking: {lat: 59.29895, lng: 18.408186}
+
+Pass: {lat: 59.2905, lng: 18.397188}
+
+Pass 1: {lat: 59.29495, lng: 18.352692}
+
+Pass 2: {lat: 59.29498, lng: 18.357714}
+
+Pass 3: {lat: 59.29548, lng: 18.359}
+
+Pass 4: {lat: 59.29431, lng: 18.357471}
+
+Pass 5: {lat: 59.29288, lng: 18.359356}
+
+Pass 6: {lat: 59.292828, lng: 18.360737}
+
+Pass 7: {lat: 59.29319, lng: 18.361395}
+
+Pass 8: {lat: 59.294308, lng: 18.36223}
+
+Pass 9: {lat: 59.295376, lng: 18.361525}
+
+Pass 131: {lat: 59.30253, lng: 18.36318}
+
+Pass 132: {lat: 59.30309, lng: 18.37052}
+
+Pass 133: {lat: 59.296284, lng: 18.36256}
+
+Pass 134: {lat: 59.295944, lng: 18.360964}
+
+Pass 135: {lat: 59.29941, lng: 18.371614}
+
+Pass (eller högre upp): {lat: 59.280643, lng: 18.4005}
+
+Pass Tillfälligt: {lat: 59.293163, lng: 18.365623}
+
+Pass alt: {lat: 59.279152, lng: 18.387142}
+
+Pass mot myren: {lat: 59.275536, lng: 18.416494}
+
+Pass tillfälligt Tomas: {lat: 59.281826, lng: 18.385914}
+
+Pelles Pass: {lat: 59.272915, lng: 18.40069}
+
+Per pass 10 (rifle): {lat: 59.295097, lng: 18.368492}
+
+Rhododendrondalen: {lat: 59.27851, lng: 18.393593}
+
+S1: {lat: 59.27276, lng: 18.402145}
+
+S2: {lat: 59.27206, lng: 18.402761}
+
+S3: {lat: 59.27142, lng: 18.403477}
+
+S4: {lat: 59.26981, lng: 18.404306}
+
+S5: {lat: 59.27288, lng: 18.406002}
+
+S6: {lat: 59.27479, lng: 18.405935}
+
+S7: {lat: 59.274918, lng: 18.403906}
+
+S8: {lat: 59.275085, lng: 18.40262}
+
+S9: {lat: 59.274662, lng: 18.401617}
+
+S10: {lat: 59.27406, lng: 18.401281}
+
+S11: {lat: 59.27337, lng: 18.401604}
+
+S12: {lat: 59.277313, lng: 18.402704}
+
+S13: {lat: 59.27878, lng: 18.403454}
+
+S14: {lat: 59.27938, lng: 18.400211}
+
+S15: {lat: 59.28165, lng: 18.401632}
+
+Samlingsplats Västerängs gård: {lat: 59.27895, lng: 18.381596}
+
+Skogskorridor: {lat: 59.28811, lng: 18.381561}
+
+Soptunnorna: {lat: 59.279427, lng: 18.386341}
+
+Stall 2: {lat: 59.280903, lng: 18.395405}
+
+Stall 3: {lat: 59.281055, lng: 18.396078}
+
+Stall 4: {lat: 59.279335, lng: 18.39466}
+
+Stallbacken: {lat: 59.279575, lng: 18.395145}
+
+Stallet: {lat: 59.29734, lng: 18.357603}
+
+Stigkors: {lat: 59.292984, lng: 18.360443}
+
+Stora Huset: {lat: 59.278286, lng: 18.395678}
+
+Telestation: {lat: 59.287666, lng: 18.392464}
+
+Tillf Pass: {lat: 59.284927, lng: 18.39148}
+
+Tillf. Pass: {lat: 59.29079, lng: 18.415016}
+
+Tillfälligt Pass: {lat: 59.29327, lng: 18.368315}
+
+Tillfälligt älgPass: {lat: 59.282883, lng: 18.382656}
+
+Tillfälligt älgpass: {lat: 59.287647, lng: 18.398655}
+
+V1: {lat: 59.282467, lng: 18.383686}
+
+V2: {lat: 59.28308, lng: 18.385605}
+
+V3: {lat: 59.282715, lng: 18.387388}
+
+V3a: {lat: 59.28245, lng: 18.386497}
+
+V4: {lat: 59.288876, lng: 18.388794}
+
+V5: {lat: 59.28702, lng: 18.37039}
+
+Vedboden: {lat: 59.27822, lng: 18.39484}
+
+Västeräng: {lat: 59.278896, lng: 18.381763}
+
+ÄlgPass: {lat: 59.295944, lng: 18.376791}
+
+Övrigt: {lat: 59.297813, lng: 18.38928}
+
+Object-prototyp
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Error] Fetch API cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/api/mobile-hunt/18/quota-alerts due to access control checks.
+	(anonym funktion) (NavigateToStand.tsx:125)
+	checkForQuotaAlerts (NavigateToStand.tsx:123)
+[Error] Error checking quota alerts: – TypeError: Load failed
+TypeError: Load failed
+	(anonym funktion) (NavigateToStand.tsx:137)
+[Log] 🔄 Hunt phase update received from hunt leader: – "genomgang" (NavigateToStand.tsx, line 157)
+[Log] 🔧 Hunt leader started briefing - showing genomgång screen (NavigateToStand.tsx, line 166)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 34)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1123)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, …} (NavigateToStand.tsx, line 1124)
+{name: "Morgonjakten vid Bergvik", userName: "Magnus Svensson", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "briefing" (NavigateToStand.tsx, line 1125)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
+[Log] 🔧 PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1142)
+{lat: 59.27206, lng: 18.402761}
+"for pass:"
+"S2"
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "S2" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1151)
+[Log] 🎯 getCurrentPassLocation called for: – "S2" (NavigateToStand.tsx, line 604)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 605)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 606)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.2866, lng: 18.368017}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"S2\"" – "→" – {lat: 59.27206, lng: 18.402761} (NavigateToStand.tsx, line 608)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (211) (NavigateToStand.tsx, line 609)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (211)
+[Log] 🎯 passLocations object has – 211 – "entries" (NavigateToStand.tsx, line 610)
