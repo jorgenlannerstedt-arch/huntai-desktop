@@ -1160,10 +1160,10 @@ export default function MapboxHuntingMap({
   const updateAllPassMarkers = useCallback(() => {
     if (!map.current || !mapLoaded) return;
 
-    // BRIEFING MODE: Show other passes but NOT the user's assigned pass
-    const isBriefingMode = huntMode === 'briefing';
+    // BRIEFING/WAITING MODE: Show other passes but NOT the user's assigned pass
+    const isBriefingMode = huntMode === 'briefing' || huntMode === 'waiting';
     if (isBriefingMode) {
-      console.log('🎯 BRIEFING MODE: Showing other passes but hiding user assigned pass:', passName);
+      console.log('🎯 BRIEFING/WAITING MODE: Showing other passes but hiding user assigned pass:', passName, 'huntMode:', huntMode);
     }
 
     // ALWAYS clean up all existing markers first to prevent duplicates
@@ -1231,15 +1231,15 @@ export default function MapboxHuntingMap({
     if (allHuntingStands && allHuntingStands.length > 0) {
       // Filter to show hunting stands intelligently - performance optimized
       const standsToShow = allHuntingStands.filter(stand => {
-        // During briefing: HIDE user's assigned pass but show everything else
+        // During briefing/waiting: HIDE user's assigned pass but show everything else
         if (isBriefingMode) {
           if (stand.name === passName) return false; // Hide user's assigned pass
-          // Show all other hunting stands during briefing for situational awareness
+          // Show all other hunting stands during briefing/waiting for situational awareness
           return true;
         }
         
-        // ALWAYS show current user's assigned pass for navigation (regardless of showLabels) - BUT NOT during briefing
-        if (stand.name === passName && huntMode !== 'briefing') return true;
+        // ALWAYS show current user's assigned pass for navigation (regardless of showLabels) - BUT NOT during briefing/waiting
+        if (stand.name === passName && huntMode !== 'briefing' && huntMode !== 'waiting') return true;
         
         // Show other markers only when eye button is enabled
         if (!showLabels) return false;
