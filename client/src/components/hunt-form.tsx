@@ -331,8 +331,25 @@ export default function HuntForm() {
               console.log('🟡 FORM: Form onSubmit event triggered');
               console.log('🟡 FORM: Event details:', e);
               console.log('🟡 FORM: Form isValid:', form.formState.isValid);
+              console.log('🟡 FORM: Form isDirty:', form.formState.isDirty);
+              console.log('🟡 FORM: Form isSubmitted:', form.formState.isSubmitted);
               console.log('🟡 FORM: Form errors before handleSubmit:', form.formState.errors);
-              return form.handleSubmit(onSubmit)(e);
+              console.log('🟡 FORM: All form values:', form.getValues());
+              console.log('🟡 FORM: Form validation schema:', form.formState);
+              
+              // Force validation and try again
+              form.trigger().then(isValid => {
+                console.log('🟡 FORM: After manual trigger, isValid:', isValid);
+                if (isValid) {
+                  console.log('🔥 SUBMIT: Calling onSubmit after validation passed');
+                  onSubmit(form.getValues());
+                } else {
+                  console.log('🟡 FORM: Validation failed, errors:', form.formState.errors);
+                }
+              });
+              
+              e.preventDefault(); // Prevent normal form submission while debugging
+              return false;
             }}
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
