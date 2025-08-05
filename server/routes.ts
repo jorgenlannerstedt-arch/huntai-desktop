@@ -2010,6 +2010,62 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  // Active hunt endpoint for mobile navigation
+  app.get("/api/active-hunt", async (req: any, res) => {
+    try {
+      // Find the most recent active hunt
+      const activeHuntQuery = await db.select()
+        .from(huntInvitations)
+        .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
+        .where(eq(huntInvitations.status, 'active'))
+        .orderBy(huntInvitations.huntDate)
+        .limit(1);
+
+      if (!activeHuntQuery.length) {
+        return res.status(404).json({ message: "No active hunt found" });
+      }
+
+      const [huntData] = activeHuntQuery;
+      const invitation = huntData.hunt_invitations;
+      const property = huntData.hunting_properties;
+
+      // Parse hunt day configurations
+      let huntDayConfigs = [];
+      try {
+        if (invitation.huntDayConfigs) {
+          huntDayConfigs = Array.isArray(invitation.huntDayConfigs) 
+            ? invitation.huntDayConfigs 
+            : JSON.parse(invitation.huntDayConfigs);
+        }
+      } catch (error) {
+        console.log('Error parsing hunt day configs:', error);
+        huntDayConfigs = [];
+      }
+
+      // Find hunt day config for navigation
+      const huntDayConfig = huntDayConfigs.find(config => config.isHuntDay);
+
+      res.json({
+        id: invitation.id,
+        name: invitation.title,
+        currentSat: 1,
+        totalSats: 2, 
+        assignedPass: "S2", // Default pass for testing
+        property: property ? {
+          id: property.id,
+          name: property.name
+        } : null,
+        huntDate: invitation.huntDate,
+        status: invitation.status,
+        meetingPoint: huntDayConfig?.meetingPoint || '',
+        navigationUrl: huntDayConfig?.mapsUrl || ''
+      });
+    } catch (error) {
+      console.error("Error fetching active hunt:", error);
+      res.status(500).json({ message: "Server error" });
+    }
+  });
+
   // Mobile authentication check middleware for hunt endpoints
   const isMobileAuthenticated = async (req: any, res: any, next: any) => {
     // For mobile hunt endpoints, we'll use a simpler authentication check
@@ -2022,7 +2078,7 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     
     // For demo/development: allow access to mobile hunt endpoints
     // In production, this would check a mobile token or simplified auth
-    if (req.originalUrl.includes('/mobile-hunt/') || req.originalUrl.includes('/mobile-map-download/')) {
+    if (req.originalUrl.includes('/mobile-hunt/') || req.originalUrl.includes('/mobile-map-download/') || req.originalUrl.includes('/active-hunt')) {
       // Create a demo user context for mobile hunt access
       req.user = {
         claims: {
