@@ -36,11 +36,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       // Development bypass: if running on localhost/development, use demo user
       if (req.hostname === 'localhost' || process.env.NODE_ENV === 'development') {
-        const demoUser = {
+        // Try to get user from database first
+        const userId = "43466662";
+        const dbUser = await storage.getUser(userId);
+        
+        const demoUser = dbUser || {
           id: "43466662",
-          email: "jorgen.lannerstedt@huntbase.se",
+          email: "jorgen.lannerstedt@gmail.com",
           firstName: "Jörgen",
           lastName: "Lännerstedt",
+          username: "Huntbase Admin",
           profileImageUrl: null,
           createdAt: new Date(),
           updatedAt: new Date()
@@ -60,6 +65,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Misslyckades att hämta användare" });
+    }
+  });
+
+  // Profile update endpoint
+  app.post('/api/auth/profile/update', async (req: any, res) => {
+    try {
+      // Development bypass: use demo user ID
+      const userId = req.hostname === 'localhost' || process.env.NODE_ENV === 'development' 
+        ? "43466662" 
+        : req.user?.claims?.sub;
+      
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+
+      const { username, country, profileImageUrl } = req.body;
+      
+      const updates: any = {};
+      if (username !== undefined) updates.username = username;
+      if (country !== undefined) updates.country = country;
+      if (profileImageUrl !== undefined) updates.profileImageUrl = profileImageUrl;
+
+      const updatedUser = await storage.updateUserProfile(userId, updates);
+      res.json(updatedUser);
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      res.status(500).json({ message: "Failed to update profile" });
+    }
+  });
+
+  // Username availability check endpoint
+  app.get('/api/user/check-username/:username', async (req, res) => {
+    try {
+      const { username } = req.params;
+      const available = await storage.checkUsernameAvailability(username);
+      res.json({ available });
+    } catch (error) {
+      console.error("Error checking username availability:", error);
+      res.status(500).json({ message: "Failed to check username availability" });
     }
   });
 
