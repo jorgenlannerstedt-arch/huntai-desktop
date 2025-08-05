@@ -45,7 +45,7 @@ export default function HuntList() {
   // Filter hunts by species if specified
   const hunts = useMemo(() => {
     if (!allHunts || !species) return allHunts || [];
-    return allHunts.filter(hunt => hunt.animalType?.toLowerCase() === species.toLowerCase());
+    return allHunts.filter(hunt => hunt.species?.toLowerCase() === species.toLowerCase());
   }, [allHunts, species]);
 
   // Get custom background for hunt list
@@ -146,7 +146,7 @@ export default function HuntList() {
                               </div>
                               {/* Animal type tooltip */}
                               <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
-                                {(hunt.animalType || hunt.species || 'Vilt').charAt(0).toUpperCase() + (hunt.animalType || hunt.species || 'Vilt').slice(1)}
+                                {(hunt.species || 'Vilt').charAt(0).toUpperCase() + (hunt.species || 'Vilt').slice(1)}
                               </div>
                             </div>
                           </div>
@@ -177,7 +177,7 @@ export default function HuntList() {
                       <div className="flex items-baseline gap-1 mb-1">
                         <h3 className="font-bold text-sm text-charcoal truncate">
                           {(() => {
-                            const species = hunt.animalType || hunt.species;
+                            const species = hunt.species; // Use main species, not animalType subtype
                             if (species) {
                               return `${species.charAt(0).toUpperCase() + species.slice(1)} –`;
                             }
