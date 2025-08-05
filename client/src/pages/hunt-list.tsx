@@ -86,7 +86,7 @@ export default function HuntList() {
           <div className="mb-6">
           <BackButton text="Tillbaka till Hem" />
           <h1 className="text-3xl font-bold text-charcoal mb-2">
-            {species ? speciesDisplayName : "Jaktminnen"}
+            {species ? `Jaktminnen – ${speciesDisplayName}` : "Jaktminnen"}
           </h1>
           <p className="text-gray-600">
             {species ? `Alla registrerade jakter för ${speciesDisplayName}` : "Alla dina registrerade jakter"}
@@ -177,6 +177,10 @@ export default function HuntList() {
                       <div className="flex items-baseline gap-1 mb-1">
                         <h3 className="font-bold text-sm text-charcoal truncate">
                           {(() => {
+                            const species = hunt.animalType || hunt.species;
+                            if (species) {
+                              return `${species.charAt(0).toUpperCase() + species.slice(1)} –`;
+                            }
                             const location = hunt.location || 'Okänd plats';
                             // Split address and take first part (before comma or space)
                             const firstPart = location.split(',')[0].split(' ')[0];
