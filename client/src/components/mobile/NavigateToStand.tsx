@@ -38,7 +38,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Remove debug logging to reduce console spam
   const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
-  const [huntMode, setHuntMode] = useState<'briefing' | 'waiting' | 'started'>('waiting');
+  const [huntMode, setHuntMode] = useState<'briefing' | 'waiting' | 'started' | 'waiting-for-leader'>('waiting');
   const [devModeActive, setDevModeActive] = useState(false);
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
   const [activeMode, setActiveMode] = useState(false);
@@ -1230,39 +1230,50 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   };
 
   const handleDevActiveHunt = () => {
-    // Move user very close to current pass and trigger full hunt workflow
-    const currentPassLocation = getCurrentPassLocation();
-    const nearPassLocation = {
-      lat: currentPassLocation.lat + 0.00005, // About 5m north of current pass
-      lng: currentPassLocation.lng + 0.00002  // About 2m east of current pass
-    };
-    
-    setUserLocation(nearPassLocation);
-    setSimulateNearPass(true);
-    setIsNearPass(true);
-    setHasConfirmedArrival(true); // Auto-confirm arrival
-    setDistanceToPass(5);
-    setHuntMode('started'); // Start the hunt
-    setHuntStartTime(new Date()); // Record hunt start time
-    setSelectedMode(null); // Reset mode selection to show buttons
-    setActiveMode(false); // Don't skip to active mode
-    setMapStyleType('light'); // Keep light map until mode selected
-    
-    // Update map to show new location
-    if (mapInstance) {
-      mapInstance.jumpTo({
-        center: [nearPassLocation.lng, nearPassLocation.lat],
-        zoom: 17
-      });
+    // Simulate hunt leader activating the hunt - this should follow "DEV Near pass" + arrival confirmation
+    if (hasConfirmedArrival && huntMode === 'waiting-for-leader') {
+      setHuntMode('started'); // Hunt leader activates the hunt
+      setHuntStartTime(new Date()); // Record hunt start time
+      setSelectedMode(null); // Reset mode selection to show buttons
+      setActiveMode(false); // Don't skip to active mode
+      setMapStyleType('light'); // Keep light map until mode selected
+      console.log('DEV: Hunt leader activated the hunt - showing mode selection');
+    } else {
+      // Fallback: Complete workflow for testing
+      const currentPassLocation = getCurrentPassLocation();
+      const nearPassLocation = {
+        lat: currentPassLocation.lat + 0.00005, // About 5m north of current pass
+        lng: currentPassLocation.lng + 0.00002  // About 2m east of current pass
+      };
+      
+      setUserLocation(nearPassLocation);
+      setSimulateNearPass(true);
+      setIsNearPass(true);
+      setHasConfirmedArrival(true); // Auto-confirm arrival
+      setDistanceToPass(5);
+      setHuntMode('started'); // Start the hunt
+      setHuntStartTime(new Date()); // Record hunt start time
+      setSelectedMode(null); // Reset mode selection to show buttons
+      setActiveMode(false); // Don't skip to active mode
+      setMapStyleType('light'); // Keep light map until mode selected
+      
+      // Update map to show new location
+      if (mapInstance) {
+        mapInstance.jumpTo({
+          center: [nearPassLocation.lng, nearPassLocation.lat],
+          zoom: 17
+        });
+      }
+      
+      console.log('DEV: Complete hunt workflow activated (fallback)');
     }
-    
-    // console.log(`DEV: Starting hunt workflow for ${currentHunt.passName} with mode selection buttons`);
   };
 
   // Handle arrival confirmation
   const handleConfirmArrival = () => {
     setHasConfirmedArrival(true);
-    console.log('Arrival confirmed by user');
+    setHuntMode('waiting-for-leader'); // New state: waiting for hunt leader to activate
+    console.log('Arrival confirmed by user - now waiting for hunt leader activation');
   };
 
   // Shot detection demo functions for native implementation
@@ -1401,6 +1412,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Show mode selection after hunt start blink animation
   useEffect(() => {
     if (huntMode === 'started' && hasConfirmedArrival) {
+      // Only show mode selection when hunt leader has activated (huntMode back to 'started')
       // Wait for blink animation to complete (3 blinks = 1.5 seconds)
       const timer = setTimeout(() => {
         setShowModeSelection(true);
@@ -1554,8 +1566,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           targetPassName={targetPassName}
           huntMode={huntMode}
           passLocation={(() => {
-            // Don't pass pass location during briefing mode OR waiting mode to prevent auto-zoom
-            if (huntMode === 'briefing' || huntMode === 'waiting') {
+            // Don't pass pass location during briefing mode, waiting mode, or waiting-for-leader to prevent auto-zoom
+            if (huntMode === 'briefing' || huntMode === 'waiting' || huntMode === 'waiting-for-leader') {
               console.log('🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode:', huntMode);
               return undefined;
             }

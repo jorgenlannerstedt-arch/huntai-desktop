@@ -9,7 +9,7 @@ interface TheBoxProps {
   distanceToPass: number;
   isNavigatingToPass: boolean;
   onNavigateToPass: () => void;
-  huntMode: 'briefing' | 'waiting' | 'started';
+  huntMode: 'briefing' | 'waiting' | 'started' | 'waiting-for-leader';
   selectedMode: 'sleep' | 'active' | null;
   onModeSelect: (mode: 'sleep' | 'active') => void;
   currentDay: number;
@@ -174,6 +174,8 @@ export default function TheBox({
               <p className="text-sm text-gray-300">
                 {huntMode === 'waiting' ? (
                   <span className="text-orange-300 text-lg">Välkommen {userName}</span>
+                ) : huntMode === 'waiting-for-leader' ? (
+                  <span className="text-yellow-300 text-lg">Väntar på jaktledaren...</span>
                 ) : huntMode === 'briefing' ? (
                   <div>
                     <span className="text-white text-base">Jaktgenomgång om: {countdown}</span>
@@ -281,7 +283,7 @@ export default function TheBox({
 
 
           {/* Distance display with chevron on same line when navigating and hunt not started, or hunt started but mode selection not shown yet - but NEVER during briefing */}
-          {isNavigatingToPass && (huntMode === 'waiting' || (huntMode === 'started' && !showModeSelection)) && (
+          {isNavigatingToPass && (huntMode === 'waiting' || huntMode === 'waiting-for-leader' || (huntMode === 'started' && !showModeSelection)) && (
             <div className="space-y-3">
               <div className="flex items-center justify-between pt-2">
                 <div className="flex items-baseline space-x-2">
@@ -339,7 +341,7 @@ export default function TheBox({
           )}
 
           {/* Navigation button or farewell message - only show on active hunting days when not in briefing */}
-          {!isNavigatingToPass && currentDayStatus === 'active' && huntMode !== 'briefing' && (
+          {!isNavigatingToPass && currentDayStatus === 'active' && huntMode !== 'briefing' && huntMode !== 'waiting-for-leader' && (
             <>
               {isFinalDayComplete ? (
                 <div className="bg-white/10 backdrop-blur-sm p-4 rounded-lg">
