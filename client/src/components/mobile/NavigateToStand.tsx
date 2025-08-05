@@ -1690,8 +1690,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           showModeSelection={showModeSelection}
           huntingDayStatus={(huntingDayStatus as any)?.huntingDayStatus || {}}
           currentDayStatus={currentHunt.currentDayStatus}
-          currentDayMeetingPoint={(huntData as any)?.currentDayMeetingPoint}
-          currentDayNavigationUrl={(huntData as any)?.currentDayNavigationUrl}
+          currentDayMeetingPoint={(() => {
+            // Extract meeting point from hunt day configs for today
+            const huntDayConfigs = (huntData as any)?.huntDayConfigs;
+            if (huntDayConfigs && Array.isArray(huntDayConfigs)) {
+              const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
+              const currentDayConfig = huntDayConfigs.find((config: any) => config.date === today);
+              return currentDayConfig?.meetingPoint;
+            }
+            return undefined;
+          })()}
+          currentDayNavigationUrl={(() => {
+            // Extract navigation URL from hunt day configs for today
+            const huntDayConfigs = (huntData as any)?.huntDayConfigs;
+            if (huntDayConfigs && Array.isArray(huntDayConfigs)) {
+              const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
+              const currentDayConfig = huntDayConfigs.find((config: any) => config.date === today);
+              return currentDayConfig?.mapsUrl;
+            }
+            return undefined;
+          })()}
           currentDayTime={(() => {
             // Get current day's hunt time from huntDayConfigs
             const huntDayConfigs = (huntData as any)?.huntDayConfigs;
