@@ -228,7 +228,11 @@ export default function TheBox({
         <div className="px-4 pb-4">
           
           {/* Hunt started - Show mode selection after blink completes */}
-          {huntMode === 'started' && hasConfirmedArrival && showModeSelection && currentDayStatus === 'active' && (
+          {(() => {
+            const shouldShow = huntMode === 'started' && hasConfirmedArrival && showModeSelection && currentDayStatus === 'active';
+            console.log('🎯 Mode selection check:', { huntMode, hasConfirmedArrival, showModeSelection, currentDayStatus, shouldShow });
+            return shouldShow;
+          })() && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
