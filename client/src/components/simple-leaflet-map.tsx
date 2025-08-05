@@ -137,6 +137,7 @@ export default function SimpleLeafletMap({
         }
 
         // Create map
+        console.log('🗺️ MAP INIT: Creating map with position:', position);
         const map = window.L.map(mapRef.current, {
           zoomControl: false,
           preferCanvas: false

@@ -748,6 +748,10 @@ export default function HuntForm() {
                   initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
                   initialShotPosition={shotLocation ? { lat: shotLocation.lat, lng: shotLocation.lng } : undefined}
                 />
+                {/* Debug info */}
+                <div className="text-xs text-gray-500 mt-2">
+                  Map Key: {mapKey} | Selected: {selectedLocation ? `${selectedLocation.lat}, ${selectedLocation.lng}` : 'None'}
+                </div>
               </div>
             </div>
           </form>
