@@ -133,6 +133,74 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     findMyLocation();
   }, [findMyLocation]);
 
+  // Hunt phase listener - checks localStorage for hunt leader phase updates
+  useEffect(() => {
+    const checkForHuntPhase = () => {
+      const hunterName = `${userProfile?.firstName} ${userProfile?.lastName}`;
+      if (!hunterName || hunterName === 'undefined undefined') return;
+      
+      const phaseKey = `huntPhase_${hunterName}`;
+      const phaseData = localStorage.getItem(phaseKey);
+      
+      if (phaseData) {
+        try {
+          const phase = JSON.parse(phaseData);
+          console.log('🔄 Hunt phase update received:', phase);
+          
+          // Update hunt mode based on phase
+          switch (phase.huntStatus) {
+            case 'waiting':
+              setHuntMode('waiting');
+              setShowModeSelection(false);
+              break;
+            case 'genomgang':
+              setHuntMode('briefing');
+              setShowModeSelection(false);
+              break;
+            case 'navigera':
+              setHuntMode('waiting-for-leader');
+              setShowModeSelection(false);
+              break;
+            case 'active':
+              setHuntMode('started');
+              // Show mode selection after hunt starts
+              setShowModeSelection(true);
+              setIsNavigatingToPass(true);
+              break;
+            case 'ended':
+              setHuntMode('waiting');
+              setShowModeSelection(false);
+              break;
+          }
+        } catch (error) {
+          console.error('Error parsing hunt phase:', error);
+        }
+      }
+    };
+
+    // Check immediately if user profile is available
+    if (userProfile) {
+      checkForHuntPhase();
+    }
+
+    // Listen for storage changes
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key?.startsWith('huntPhase_') && userProfile) {
+        checkForHuntPhase();
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    
+    // Also check periodically
+    const interval = setInterval(checkForHuntPhase, 2000);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      clearInterval(interval);
+    };
+  }, [userProfile]);
+
   // Handle hunt mode changes
   const handleModeSelection = (mode: 'sleep' | 'active') => {
     setSelectedMode(mode);
@@ -144,6 +212,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       setActiveMode(true);
     }
     setShowModeSelection(false);
+  };
+
+  // Handle arrival confirmation
+  const handleConfirmArrival = () => {
+    setHasConfirmedArrival(true);
+    setShowModeSelection(true);
+    
+    // Trigger vibration for arrival confirmation
+    if (navigator.vibrate) {
+      navigator.vibrate([200, 100, 200]);
+    }
   };
 
   // Loading state
@@ -243,10 +322,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           </button>
         </div>
 
-        {/* Mode selection */}
-        {!selectedMode && (
+        {/* Mode selection - only show when hunt has started and user hasn't selected mode yet */}
+        {huntMode === 'started' && !selectedMode && showModeSelection && (
           <div className="bg-black bg-opacity-75 rounded-lg p-4 mb-4">
-            <p className="text-white text-center mb-3">Välj läge för jakten:</p>
+            <p className="text-white text-center mb-3">Jakten har startat - Välj läge:</p>
             <div className="flex gap-3">
               <button
                 onClick={() => handleModeSelection('sleep')}
@@ -260,7 +339,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 className="flex-1 bg-green-600 text-white py-3 rounded-lg flex items-center justify-center gap-2"
               >
                 <Zap className="w-5 h-5" />
-                Aktiv
+                Visa aktivitet
               </button>
             </div>
           </div>
@@ -276,6 +355,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           </div>
         )}
       </div>
+
+      {/* TheBox overlay for hunt management */}
+      <TheBox
+        huntName={currentHunt.name}
+        passName={currentHunt.passName}
+        userName={currentHunt.userName}
+        distanceToPass={distanceToPass}
+        isNavigatingToPass={isNavigatingToPass}
+        onNavigateToPass={() => setIsNavigatingToPass(true)}
+        huntMode={huntMode}
+        selectedMode={selectedMode}
+        onModeSelect={handleModeSelection}
+        currentDay={1}
+        totalDays={1}
+        currentSat={currentHunt.currentSat}
+        totalSats={currentHunt.totalSats}
+        hasConfirmedArrival={hasConfirmedArrival}
+        isNearPass={isNearPass}
+        onConfirmArrival={handleConfirmArrival}
+        showModeSelection={showModeSelection}
+        currentDayStatus="active"
+      />
 
       {/* Wildlife alert popup */}
       {wildlifeAlert && (
