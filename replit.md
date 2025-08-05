@@ -3,6 +3,12 @@
 ## Overview
 Huntbase is a full-stack hunting management application for hunting property management, guest hunter invitations via QR codes, hunt tracking, social features, and real-time communication. It is built to provide a comprehensive, cross-platform solution (iOS and Android) for hunters. The system aims to transition from a web prototype to a native mobile application, ensuring seamless user experience and critical features like universal QR code deep-linking for hunt access. It addresses the need for robust, privacy-conscious tools in hunting management, including advanced shot detection and real-time communication, aiming for widespread adoption among hunting communities. The ambition is to deliver a production-ready, highly reliable, and user-centric platform that integrates advanced features like AI-assisted species classification, sophisticated dog tracking, and efficient communication, setting a new standard for digital hunting tools.
 
+## Recent Changes (January 2025)
+- **RESOLVED**: Red marker positioning issue in hunt creation form - markers now correctly appear within selected property boundaries
+- **Database Integrity**: Completed systematic cleanup of all duplicate hunting stands using alphabetical suffixes (250 stands, 0 duplicates)
+- **Authentication Display**: Fixed regression showing proper user name "Jörgen Lännerstedt" instead of generic "Huntbase Admin"
+- **Production Readiness**: Created comprehensive deployment checklist covering hardcoded elements, authentication, and security
+
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 Background preferences: No SVG illustrations or fallbacks - use custom uploaded images only for backgrounds.
