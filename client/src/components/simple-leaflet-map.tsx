@@ -35,11 +35,13 @@ export default function SimpleLeafletMap({
   useEffect(() => {
     if (initialPosition) {
       setPosition(initialPosition);
-      // Reset shot position to nearby when hunt position changes
-      setShotPosition({
-        lat: initialPosition.lat + 0.002,
-        lng: initialPosition.lng + 0.002
-      });
+      // Only reset shot position if no specific shot position was provided
+      if (!initialShotPosition) {
+        setShotPosition({
+          lat: initialPosition.lat + 0.002,
+          lng: initialPosition.lng + 0.002
+        });
+      }
     }
   }, [initialPosition]);
   

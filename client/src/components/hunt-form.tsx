@@ -200,6 +200,9 @@ export default function HuntForm() {
       setSelectedLocation({ lat: huntLat, lng: huntLng, address });
       form.setValue('latitude', huntLat);
       form.setValue('longitude', huntLng);
+      
+      // If no shot coordinates provided, default shot location to same as hunt location
+      setShotLocation({ lat: huntLat, lng: huntLng });
     }
     
     if (address) {
