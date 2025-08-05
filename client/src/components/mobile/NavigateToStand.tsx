@@ -2735,8 +2735,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   assignedStands: [
                     {
                       standName: 'Gryt',
-                      day: 2,
-                      session: 1
+                      description: 'Norra skogsdungen', 
+                      day: 2
                     }
                   ]
                 }));
