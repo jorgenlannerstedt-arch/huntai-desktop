@@ -2022,12 +2022,9 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       return next();
     }
     
-    // For mobile hunt endpoints, allow demo user to continue
+    // For demo/development: allow access to mobile hunt endpoints
     // In production, this would check a mobile token or simplified auth
-    const userAgent = req.get('User-Agent') || '';
-    const isMobile = /mobile|android|iphone|ipad/i.test(userAgent);
-    
-    if (isMobile && (req.originalUrl.includes('/mobile-hunt/') || req.originalUrl.includes('/mobile-map-download/'))) {
+    if (req.originalUrl.includes('/mobile-hunt/') || req.originalUrl.includes('/mobile-map-download/')) {
       // Create a demo user context for mobile hunt access
       req.user = {
         claims: {
