@@ -1,5 +1,5 @@
 import { useParams } from "wouter";
-import MobileHuntApp from "@/components/mobile/mobile-hunt-app";
+import NavigateToStand from "@/components/mobile/NavigateToStand";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle, Smartphone } from "lucide-react";
@@ -52,7 +52,7 @@ export default function MobileHunt() {
     );
   }
 
-  // Mobile hunt interface
+  // Mobile hunt interface - use NavigateToStand component (the real mobile interface)
   return (
     <div className="mobile-hunt-container">
       {/* Mobile-optimized meta tags would be added here */}
@@ -61,7 +61,7 @@ export default function MobileHunt() {
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       
-      <MobileHuntApp huntId={huntId} userId={user.id} />
+      <NavigateToStand />
     </div>
   );
 }
