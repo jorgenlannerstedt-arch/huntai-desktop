@@ -12,7 +12,7 @@ interface Position {
 interface SimpleLeafletMapProps {
   initialPosition?: Position;
   initialShotPosition?: Position;
-  onLocationSelect?: (huntPosition: Position, shotPosition: Position) => void;
+  onLocationSelect?: (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => void;
   className?: string;
 }
 
@@ -30,6 +30,24 @@ export default function SimpleLeafletMap({
 }: SimpleLeafletMapProps) {
   const [position, setPosition] = useState<Position>(initialPosition || { lat: 59.3293, lng: 18.0686 });
   const [shotPosition, setShotPosition] = useState<Position>(initialShotPosition || { lat: 59.3293, lng: 18.0686 });
+  
+  // Update positions when props change
+  useEffect(() => {
+    if (initialPosition) {
+      setPosition(initialPosition);
+      // Reset shot position to nearby when hunt position changes
+      setShotPosition({
+        lat: initialPosition.lat + 0.002,
+        lng: initialPosition.lng + 0.002
+      });
+    }
+  }, [initialPosition]);
+  
+  useEffect(() => {
+    if (initialShotPosition) {
+      setShotPosition(initialShotPosition);
+    }
+  }, [initialShotPosition]);
   const [isGettingLocation, setIsGettingLocation] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [distance, setDistance] = useState<number | null>(null);
@@ -67,6 +85,11 @@ export default function SimpleLeafletMap({
       // Calculate and display distance
       const dist = calculateDistance(position.lat, position.lng, shotPosition.lat, shotPosition.lng);
       setDistance(dist);
+      
+      // Notify parent component about the distance measurement
+      if (onLocationSelect) {
+        onLocationSelect(position.lat, position.lng, undefined, shotPosition.lat, shotPosition.lng);
+      }
 
       // Create new line
       const line = window.L.polyline([
@@ -190,11 +213,8 @@ export default function SimpleLeafletMap({
   useEffect(() => {
     if (isInitializedRef.current) {
       updateDistanceLine();
-      if (onLocationSelect) {
-        onLocationSelect(position, shotPosition);
-      }
     }
-  }, [position, shotPosition, onLocationSelect]);
+  }, [position, shotPosition]);
 
   const getCurrentLocation = () => {
     if (!navigator.geolocation) {
