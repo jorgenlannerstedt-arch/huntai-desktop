@@ -52,9 +52,20 @@ export default function SimpleLeafletMap({
   
   useEffect(() => {
     if (initialShotPosition && (initialShotPosition.lat !== shotPosition.lat || initialShotPosition.lng !== shotPosition.lng)) {
+      console.log('🗺️ MAP: Updating shot position to explicit:', initialShotPosition);
       setShotPosition(initialShotPosition);
+    } else if (initialPosition && !initialShotPosition) {
+      // Auto-calculate shot position based on hunt position when no explicit shot position provided
+      const autoShotPosition = {
+        lat: initialPosition.lat + 0.002,
+        lng: initialPosition.lng + 0.002
+      };
+      if (autoShotPosition.lat !== shotPosition.lat || autoShotPosition.lng !== shotPosition.lng) {
+        console.log('🗺️ MAP: Auto-updating shot position to:', autoShotPosition);
+        setShotPosition(autoShotPosition);
+      }
     }
-  }, [initialShotPosition, shotPosition.lat, shotPosition.lng]);
+  }, [initialShotPosition, initialPosition, shotPosition.lat, shotPosition.lng]);
   const [isGettingLocation, setIsGettingLocation] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [distance, setDistance] = useState<number | null>(null);
@@ -218,6 +229,22 @@ export default function SimpleLeafletMap({
       }
     };
   }, []);
+
+  // Update marker positions when state changes
+  useEffect(() => {
+    if (huntMarkerRef.current && mapInstanceRef.current) {
+      console.log('🗺️ MAP: Moving hunt marker to:', position);
+      huntMarkerRef.current.setLatLng([position.lat, position.lng]);
+      mapInstanceRef.current.setView([position.lat, position.lng], mapInstanceRef.current.getZoom());
+    }
+  }, [position]);
+
+  useEffect(() => {
+    if (shotMarkerRef.current && mapInstanceRef.current) {
+      console.log('🗺️ MAP: Moving shot marker to:', shotPosition);
+      shotMarkerRef.current.setLatLng([shotPosition.lat, shotPosition.lng]);
+    }
+  }, [shotPosition]);
 
   // Update distance line when positions change
   useEffect(() => {
