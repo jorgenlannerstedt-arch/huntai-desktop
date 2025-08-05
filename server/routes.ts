@@ -18,7 +18,7 @@ import { generateEmailPreview } from "./email-preview";
 import { generateEmailPreviewHTML } from "./email-template-preview-fixed";
 import { generateHuntInvitationHTML, generateHuntInvitationText } from "./hunt-invitation-email-templates";
 import { parseGPXContent, convertGPXToHuntingArea, extractHuntingStands, extractWeHuntData } from "./gpx-parser";
-// GPS tracker service removed - using production-ready endpoint implementations
+import { gpsTrackerService } from "./gps-tracker-service";
 import { WebSocketServer } from 'ws';
 import * as QRCode from 'qrcode';
 
@@ -34,7 +34,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth routes
   app.get('/api/auth/user', async (req: any, res) => {
     try {
-      // Production authentication only - no development bypasses
+      // Development bypass: if running on localhost/development, get user from database
+      if (req.hostname === 'localhost' || process.env.NODE_ENV === 'development') {
+        const userId = "43466662";
+        const dbUser = await storage.getUser(userId);
+        
+        if (dbUser) {
+          res.json(dbUser);
+          return;
+        } else {
+          return res.status(404).json({ message: "Development user not found in database" });
+        }
+      }
+      
+      // Production authentication
       if (!req.isAuthenticated()) {
         return res.status(401).json({ message: "Unauthorized" });
       }
@@ -51,12 +64,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Profile update endpoint
   app.post('/api/auth/profile/update', async (req: any, res) => {
     try {
-      // Production authentication only
-      if (!req.isAuthenticated()) {
-        return res.status(401).json({ message: "Unauthorized" });
-      }
-      
-      const userId = req.user.claims.sub;
+      // Development bypass: use demo user ID
+      const userId = req.hostname === 'localhost' || process.env.NODE_ENV === 'development' 
+        ? "43466662" 
+        : req.user?.claims?.sub;
       
       if (!userId) {
         return res.status(401).json({ message: "Unauthorized" });
@@ -89,7 +100,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Mobile authentication endpoint - requires proper credentials
+  // Mobile authentication endpoint for offline-first functionality
   app.post('/api/auth/mobile-login', async (req, res) => {
     try {
       const { email, password } = req.body;
@@ -98,12 +109,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "E-post/telefon och lösenord krävs" });
       }
 
-      // Production mobile auth should validate against real user database
-      // For now, redirect to proper Replit Auth flow
-      res.status(401).json({ 
-        message: "Mobile login requires proper authentication setup",
-        redirect: "/auth/login"
-      });
+      // For demo purposes, accept any email/password combination
+      // Try to find existing user by email or phone, otherwise create demo user
+      let user = await storage.getUserByEmailOrPhone(email);
+      
+      if (!user) {
+        // Create demo user for any email that doesn't exist
+        const [firstName, lastName] = email.split('@')[0].split('.').map(name => 
+          name.charAt(0).toUpperCase() + name.slice(1)
+        );
+        
+        user = {
+          id: "demo-" + Date.now(),
+          email: email,
+          firstName: firstName || "Demo",
+          lastName: lastName || "User",
+          profileImageUrl: null,
+          createdAt: new Date(),
+          updatedAt: new Date()
+        };
+      }
+
+      // Create mobile auth session data
+      const authData = {
+        id: user.id,
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        profileImageUrl: user.profileImageUrl,
+        authenticated: true,
+        timestamp: Date.now(),
+        hasOfflineCredentials: true
+      };
+
+      res.json(authData);
     } catch (error) {
       console.error("Mobile login error:", error);
       res.status(500).json({ message: "Serverfel vid inloggning" });
@@ -2010,62 +2049,6 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
-  // Active hunt endpoint for mobile navigation
-  app.get("/api/active-hunt", async (req: any, res) => {
-    try {
-      // Find the most recent active hunt
-      const activeHuntQuery = await db.select()
-        .from(huntInvitations)
-        .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
-        .where(eq(huntInvitations.status, 'active'))
-        .orderBy(huntInvitations.huntDate)
-        .limit(1);
-
-      if (!activeHuntQuery.length) {
-        return res.status(404).json({ message: "No active hunt found" });
-      }
-
-      const [huntData] = activeHuntQuery;
-      const invitation = huntData.hunt_invitations;
-      const property = huntData.hunting_properties;
-
-      // Parse hunt day configurations
-      let huntDayConfigs = [];
-      try {
-        if (invitation.huntDayConfigs) {
-          huntDayConfigs = Array.isArray(invitation.huntDayConfigs) 
-            ? invitation.huntDayConfigs 
-            : JSON.parse(invitation.huntDayConfigs);
-        }
-      } catch (error) {
-        console.log('Error parsing hunt day configs:', error);
-        huntDayConfigs = [];
-      }
-
-      // Find hunt day config for navigation
-      const huntDayConfig = huntDayConfigs.find(config => config.isHuntDay);
-
-      res.json({
-        id: invitation.id,
-        name: invitation.title,
-        currentSat: 1,
-        totalSats: 2, 
-        assignedPass: "S2", // Default pass for testing
-        property: property ? {
-          id: property.id,
-          name: property.name
-        } : null,
-        huntDate: invitation.huntDate,
-        status: invitation.status,
-        meetingPoint: huntDayConfig?.meetingPoint || '',
-        navigationUrl: huntDayConfig?.mapsUrl || ''
-      });
-    } catch (error) {
-      console.error("Error fetching active hunt:", error);
-      res.status(500).json({ message: "Server error" });
-    }
-  });
-
   // Mobile authentication check middleware for hunt endpoints
   const isMobileAuthenticated = async (req: any, res: any, next: any) => {
     // For mobile hunt endpoints, we'll use a simpler authentication check
@@ -2078,7 +2061,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     
     // For demo/development: allow access to mobile hunt endpoints
     // In production, this would check a mobile token or simplified auth
-    if (req.originalUrl.includes('/mobile-hunt/') || req.originalUrl.includes('/mobile-map-download/') || req.originalUrl.includes('/active-hunt')) {
+    if (req.originalUrl.includes('/mobile-hunt/') || req.originalUrl.includes('/mobile-map-download/')) {
       // Create a demo user context for mobile hunt access
       req.user = {
         claims: {

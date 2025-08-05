@@ -34,8 +34,12 @@ import MobileShowcase from "@/pages/mobile-showcase";
 import HuntNavigationTest from "@/pages/hunt-navigation-test";
 import { TestTracking } from "@/components/mobile/test-tracking";
 import SimpleMobileTest from "@/components/mobile/simple-mobile-test";
+import MapboxTest from "@/components/mobile/MapboxTest";
 import MapboxHuntingTest from "@/pages/mapbox-hunting-test";
 import NavigateToStandPage from "@/pages/navigate-to-stand";
+import NavigateToStandTest from "@/components/mobile/NavigateToStandTest";
+import AdvancedDogTest from "@/pages/advanced-dog-test";
+import DemoActiveHunt from "@/pages/demo-active-hunt";
 
 // Mobile menu sub-pages
 import NewPassForm from "@/pages/mobile/NewPassForm";
@@ -62,8 +66,11 @@ function Router() {
         {() => <TestTracking huntId={25} userId="test-user-123" />}
       </Route>
       <Route path="/simple-mobile-test" component={SimpleMobileTest} />
+      <Route path="/mapbox-test" component={MapboxTest} />
       <Route path="/mapbox-hunting-test" component={MapboxHuntingTest} />
       <Route path="/navigate-to-stand" component={NavigateToStandPage} />
+      <Route path="/advanced-dog-test" component={AdvancedDogTest} />
+      <Route path="/demo-active-hunt" component={DemoActiveHunt} />
       
       {/* Mobile menu sub-pages - unauthenticated for direct mobile access */}
       <Route path="/mobile/new-pass" component={NewPassForm} />

@@ -131,8 +131,15 @@ export async function setupAuth(app: Express) {
 
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
   // Development bypass: allow access on localhost with database user ID
-  // Development bypass removed - use proper authentication in all environments
-  // Production code should always use proper Replit Auth
+  if (req.hostname === 'localhost' || process.env.NODE_ENV === 'development') {
+    // Use database user ID for development, remove hardcoded names
+    req.user = {
+      claims: {
+        sub: "43466662"
+      }
+    };
+    return next();
+  }
 
   const user = req.user as any;
 
