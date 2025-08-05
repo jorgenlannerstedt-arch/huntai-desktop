@@ -80,6 +80,7 @@ export default function SimpleLeafletMap({
   const shotMarkerRef = useRef<any>(null);
   const distanceLineRef = useRef<any>(null);
   const isInitializedRef = useRef(false);
+  const isDraggingRef = useRef(false);
 
   // Calculate distance between two points
   const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
@@ -204,15 +205,25 @@ export default function SimpleLeafletMap({
         // ALWAYS update shot position state to match the actual marker position
         setShotPosition(finalShotPosition);
 
-        // Add drag events
+        // Add drag events with drag state tracking
+        huntMarker.on('dragstart', () => {
+          isDraggingRef.current = true;
+        });
+        
         huntMarker.on('dragend', () => {
           const newPos = huntMarker.getLatLng();
           setPosition({ lat: newPos.lat, lng: newPos.lng });
+          isDraggingRef.current = false;
         });
 
+        shotMarker.on('dragstart', () => {
+          isDraggingRef.current = true;
+        });
+        
         shotMarker.on('dragend', () => {
           const newPos = shotMarker.getLatLng();
           setShotPosition({ lat: newPos.lat, lng: newPos.lng });
+          isDraggingRef.current = false;
         });
 
         // Initial distance line
@@ -242,9 +253,9 @@ export default function SimpleLeafletMap({
     };
   }, []);
 
-  // Update marker positions when state changes
+  // Update marker positions when state changes (but not during dragging)
   useEffect(() => {
-    if (huntMarkerRef.current && mapInstanceRef.current) {
+    if (huntMarkerRef.current && mapInstanceRef.current && !isDraggingRef.current) {
       console.log('🗺️ MAP: Moving hunt marker to:', position);
       huntMarkerRef.current.setLatLng([position.lat, position.lng]);
       mapInstanceRef.current.setView([position.lat, position.lng], mapInstanceRef.current.getZoom());
@@ -252,7 +263,7 @@ export default function SimpleLeafletMap({
   }, [position]);
 
   useEffect(() => {
-    if (shotMarkerRef.current && mapInstanceRef.current) {
+    if (shotMarkerRef.current && mapInstanceRef.current && !isDraggingRef.current) {
       console.log('🗺️ MAP: Moving shot marker to:', shotPosition);
       shotMarkerRef.current.setLatLng([shotPosition.lat, shotPosition.lng]);
     }
