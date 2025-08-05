@@ -2095,15 +2095,9 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       let currentDayNavigationUrl = '';
       
       if (huntDayConfigs.length > 0) {
-        const today = new Date().toISOString().split('T')[0];
-        
-        // Try to find today's config first, then fall back to hunt day config
-        let currentDayConfig = huntDayConfigs.find(config => config.date === today);
-        
-        if (!currentDayConfig) {
-          // Fall back to the hunt day (not arrival day)
-          currentDayConfig = huntDayConfigs.find(config => config.isHuntDay);
-        }
+        // For now, always show the hunt day (not arrival day) meeting point
+        // This matches the expectation that users need hunt day location, not arrival day
+        const currentDayConfig = huntDayConfigs.find(config => config.isHuntDay);
         
         if (currentDayConfig) {
           currentDayMeetingPoint = currentDayConfig.meetingPoint || '';
