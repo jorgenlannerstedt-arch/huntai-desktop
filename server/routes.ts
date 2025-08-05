@@ -34,24 +34,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth routes
   app.get('/api/auth/user', async (req: any, res) => {
     try {
-      // Development bypass: if running on localhost/development, use demo user
+      // Development bypass: if running on localhost/development, get user from database
       if (req.hostname === 'localhost' || process.env.NODE_ENV === 'development') {
-        // Try to get user from database first
         const userId = "43466662";
         const dbUser = await storage.getUser(userId);
         
-        const demoUser = dbUser || {
-          id: "43466662",
-          email: "jorgen.lannerstedt@gmail.com",
-          firstName: "Jörgen",
-          lastName: "Lannerstedt",
-          username: "Huntbase Admin",
-          profileImageUrl: null,
-          createdAt: new Date(),
-          updatedAt: new Date()
-        };
-        res.json(demoUser);
-        return;
+        if (dbUser) {
+          res.json(dbUser);
+          return;
+        } else {
+          return res.status(404).json({ message: "Development user not found in database" });
+        }
       }
       
       // Production authentication

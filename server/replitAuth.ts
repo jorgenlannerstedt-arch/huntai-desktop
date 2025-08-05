@@ -130,15 +130,12 @@ export async function setupAuth(app: Express) {
 }
 
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
-  // Development bypass: allow access on localhost
+  // Development bypass: allow access on localhost with database user ID
   if (req.hostname === 'localhost' || process.env.NODE_ENV === 'development') {
-    // Create a mock user session for development
+    // Use database user ID for development, remove hardcoded names
     req.user = {
       claims: {
-        sub: "43466662",
-        email: "jorgen.lannerstedt@huntbase.se",
-        first_name: "Jörgen",
-        last_name: "Lannerstedt"
+        sub: "43466662"
       }
     };
     return next();
