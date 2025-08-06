@@ -208,7 +208,7 @@ export default function TheBox({
                           }}
                         >
                           <span className="material-symbols-outlined" style={{ transform: 'translateY(-1px)' }}>directions</span>
-                          <span>Hitta till: {meetingPoint}</span>
+                          <span>{meetingPoint}</span>
                         </button>
                       ) : null;
                     })()}
