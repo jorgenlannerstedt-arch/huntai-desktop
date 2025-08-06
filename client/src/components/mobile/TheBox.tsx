@@ -185,7 +185,7 @@ export default function TheBox({
                 </button>
               </div>
               {huntMode === 'waiting' && (
-                <div className="mt-1">
+                <div className="mt-0">
                   <span className="text-orange-300 text-base">Välkommen {userName}</span>
                 </div>
               )}
