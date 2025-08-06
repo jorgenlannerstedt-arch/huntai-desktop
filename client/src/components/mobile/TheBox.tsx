@@ -174,7 +174,16 @@ export default function TheBox({
           {/* Show hunt info only when not navigating */}
           {!isNavigatingToPass && (
             <div className="flex-1">
-              <h2 className="text-lg font-bold">{huntName}</h2>
+              <div className="flex items-center justify-between">
+                <h2 className="text-lg font-bold">{huntName}</h2>
+                {/* Minimize button inline with hunt name */}
+                <button
+                  onClick={toggleMinimize}
+                  className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors"
+                >
+                  <ChevronUp className="w-6 h-6" />
+                </button>
+              </div>
               <p className="text-sm text-gray-300">
                 {huntMode === 'waiting' ? (
                   <div>
@@ -238,16 +247,6 @@ export default function TheBox({
                 )}
               </p>
             </div>
-          )}
-          
-          {/* Minimize button - only show when not navigating */}
-          {!isNavigatingToPass && (
-            <button
-              onClick={toggleMinimize}
-              className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors self-center"
-            >
-              <ChevronUp className="w-6 h-6" />
-            </button>
           )}
         </div>
 
