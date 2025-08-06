@@ -193,7 +193,7 @@ export default function TheBox({
                             window.open(navigationUrl, '_blank');
                           }}
                         >
-                          <span className="material-symbols-outlined" style={{ transform: 'translateY(-3px)' }}>navigation</span>
+                          <span className="material-symbols-outlined" style={{ transform: 'translateY(-3px)' }}>directions</span>
                           <span>Hitta till: {meetingPoint}</span>
                         </div>
                       ) : null;
