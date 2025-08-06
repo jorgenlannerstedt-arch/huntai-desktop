@@ -184,10 +184,14 @@ export default function TheBox({
                   <ChevronUp className="w-6 h-6" />
                 </button>
               </div>
+              {huntMode === 'waiting' && (
+                <div className="mt-1">
+                  <span className="text-orange-300 text-base">Välkommen {userName}</span>
+                </div>
+              )}
               <p className="text-sm text-gray-300">
                 {huntMode === 'waiting' ? (
                   <div>
-                    <span className="text-orange-300 text-base">Välkommen {userName}</span>
                     {(() => {
                       // Show navigation to first event (social event) in waiting mode
                       const meetingPoint = firstEventMeetingPoint;
