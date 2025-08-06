@@ -184,17 +184,19 @@ export default function TheBox({
                       const meetingPoint = firstEventMeetingPoint;
                       
                       return meetingPoint ? (
-                        <div 
-                          className="text-yellow-300 text-lg flex items-center gap-2 cursor-pointer hover:text-yellow-200" 
-                          style={{ marginTop: '12px' }}
-                          onClick={() => {
-                            // Use navigation URL from first event config if available, otherwise generate Google Maps URL
-                            const navigationUrl = firstEventNavigationUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meetingPoint)}`;
-                            window.open(navigationUrl, '_blank');
-                          }}
-                        >
-                          <span className="material-symbols-outlined" style={{ transform: 'translateY(-3px)' }}>directions</span>
-                          <span>Hitta till: {meetingPoint}</span>
+                        <div className="flex justify-center" style={{ marginTop: '16px' }}>
+                          <button 
+                            className="text-yellow-300 text-lg flex items-center gap-2 cursor-pointer hover:text-yellow-200 hover:bg-yellow-300 hover:bg-opacity-10 px-4 py-2 rounded-lg transition-colors" 
+                            style={{ border: '0.5px solid rgba(253, 224, 71, 0.5)' }}
+                            onClick={() => {
+                              // Use navigation URL from first event config if available, otherwise generate Google Maps URL
+                              const navigationUrl = firstEventNavigationUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meetingPoint)}`;
+                              window.open(navigationUrl, '_blank');
+                            }}
+                          >
+                            <span className="material-symbols-outlined" style={{ transform: 'translateY(-1px)' }}>directions</span>
+                            <span>Hitta till: {meetingPoint}</span>
+                          </button>
                         </div>
                       ) : null;
                     })()}
