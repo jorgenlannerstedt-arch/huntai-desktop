@@ -200,7 +200,7 @@ export default function TheBox({
                         <button 
                           className="w-full text-yellow-300 text-lg flex items-center justify-center gap-2 cursor-pointer hover:text-yellow-200 hover:bg-yellow-300 hover:bg-opacity-10 px-4 rounded-lg transition-colors" 
                           style={{ 
-                            border: '0.5px solid rgba(253, 224, 71, 0.5)',
+                            border: '1px solid rgba(253, 224, 71, 0.5)',
                             paddingTop: '12px',
                             paddingBottom: '8px',
                             marginTop: '16px'
