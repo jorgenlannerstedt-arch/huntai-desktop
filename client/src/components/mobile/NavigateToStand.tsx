@@ -2619,7 +2619,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               className="text-white text-xs text-center mt-2 opacity-80"
               style={{ fontFamily: 'Rockwell, serif' }}
             >
-              (endast viktiga meddelanden visas)
+              (Endast viktiga meddelanden visas)
             </div>
           </div>
         </div>
