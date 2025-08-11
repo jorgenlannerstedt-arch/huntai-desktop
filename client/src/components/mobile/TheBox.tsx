@@ -227,18 +227,23 @@ export default function TheBox({
                       const meetingPoint = currentDayMeetingPoint || localStorage.getItem('briefingGatheringLocation');
 
                       return meetingPoint ? (
-                        <div 
-                          className="text-yellow-300 text-lg flex items-center gap-2 cursor-pointer hover:text-yellow-200" 
-                          style={{ marginTop: '20px' }}
+                        <button 
+                          className="w-full text-yellow-300 text-lg flex items-center justify-center gap-2 cursor-pointer hover:text-yellow-200 hover:bg-yellow-300 hover:bg-opacity-10 px-4 rounded-lg transition-colors" 
+                          style={{ 
+                            border: '1px solid rgba(253, 224, 71, 0.5)',
+                            paddingTop: '12px',
+                            paddingBottom: '8px',
+                            marginTop: '16px'
+                          }}
                           onClick={() => {
                             // Use navigation URL from hunt day config if available, otherwise generate Google Maps URL
                             const navigationUrl = currentDayNavigationUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meetingPoint)}`;
                             window.open(navigationUrl, '_blank');
                           }}
                         >
-                          <span className="material-symbols-outlined" style={{ transform: 'translateY(-3px)' }}>navigation</span>
+                          <span className="material-symbols-outlined" style={{ transform: 'translateY(-1px)' }}>directions</span>
                           <span>Hitta till: {meetingPoint}</span>
-                        </div>
+                        </button>
                       ) : null;
                     })()}
                   </div>
