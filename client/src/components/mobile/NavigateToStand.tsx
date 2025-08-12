@@ -1708,22 +1708,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           huntingDayStatus={(huntingDayStatus as any)?.huntingDayStatus || {}}
           currentDayStatus={currentHunt.currentDayStatus}
           currentDayMeetingPoint={(() => {
-            // Extract meeting point from hunt day configs for today
+            // Extract meeting point from hunt day configs for current hunt day
             const huntDayConfigs = (huntData as any)?.huntDayConfigs;
             if (huntDayConfigs && Array.isArray(huntDayConfigs)) {
-              const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
-              const currentDayConfig = huntDayConfigs.find((config: any) => config.date === today);
-              return currentDayConfig?.meetingPoint;
+              // For briefing mode, we want the hunt day (not arrival day) meeting point
+              const huntDayConfig = huntDayConfigs.find((config: any) => config.isHuntDay === true);
+              return huntDayConfig?.meetingPoint;
             }
             return undefined;
           })()}
           currentDayNavigationUrl={(() => {
-            // Extract navigation URL from hunt day configs for today
+            // Extract navigation URL from hunt day configs for current hunt day
             const huntDayConfigs = (huntData as any)?.huntDayConfigs;
             if (huntDayConfigs && Array.isArray(huntDayConfigs)) {
-              const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
-              const currentDayConfig = huntDayConfigs.find((config: any) => config.date === today);
-              return currentDayConfig?.mapsUrl;
+              // For briefing mode, we want the hunt day (not arrival day) navigation URL
+              const huntDayConfig = huntDayConfigs.find((config: any) => config.isHuntDay === true);
+              return huntDayConfig?.mapsUrl;
             }
             return undefined;
           })()}
