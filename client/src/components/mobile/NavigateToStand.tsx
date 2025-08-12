@@ -15,7 +15,7 @@ import MenuLogo from '@assets/Figma/hbResurs 3.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 import RestBackground from '@assets/Figma/rest.jpg';
 import EndBackground from '@assets/Figma/end.jpg';
-import WarHornSound from '@assets/Figma/WAR HORN 4.wav';
+
 import DogTrackingOverlay from './DogTrackingOverlay';
 
 
@@ -342,7 +342,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       const isOnLastDay = currentHunt.currentDay === lastDay;
       const isLastPassOfDay = currentHunt.currentPassIndex === passesForLastDay.length - 1;
       
-      console.log('🎺 WAR HORN CHECK:', {
+      console.log('🔧 Last hunt check:', {
         currentDay: currentHunt.currentDay,
         lastDay,
         currentPassIndex: currentHunt.currentPassIndex,
@@ -359,29 +359,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   };
 
-  // Play war horn sound only when the last såt on the last day is terminated
-  useEffect(() => {
-    try {
-      // Skip war horn when in dev mode
-      if (devModeActive) {
-        console.log('🔧 Skipping war horn check - dev mode active');
-        return;
-      }
-      
-      if (huntTerminated && isLastSatOfLastDay()) {
-        console.log('🎺 Playing war horn sound - LAST SÅT OF LAST DAY terminated!');
-        const audio = new Audio(WarHornSound);
-        audio.volume = 0.8; // Set volume to 80%
-        audio.play().catch(error => {
-          console.error('Failed to play war horn sound:', error);
-        });
-      } else if (huntTerminated) {
-        console.log('🎺 Hunt terminated, but not last såt of last day - no war horn');
-      }
-    } catch (error) {
-      console.error('Error in war horn effect:', error);
-    }
-  }, [huntTerminated, devModeActive]);
+
 
   // Check for gathering location when hunt terminates
   useEffect(() => {
