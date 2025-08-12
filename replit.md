@@ -13,6 +13,7 @@ Huntbase is a full-stack hunting management application for hunting property man
 - **Authentication Cleanup**: Removed hardcoded user data - system now uses authentic database information only
 - **User Name Correction**: Fixed spelling to "Jörgen Lannerstedt" (without umlaut) in database and all server code
 - **Production Readiness**: Created comprehensive deployment checklist covering hardcoded elements, authentication, and security
+- **SPECIES UPDATE**: Updated bird species list to 16 curated species: Dalripa, Fasan, Fjällripa, Grågås, Gräsand, Kanadagås, Knipa, Kricka, Kråka, Morkulla, Nötskrika, Orre, Rapphöna, Ringduva, Sädgås, Tjäder (January 2025)
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.

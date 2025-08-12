@@ -133,7 +133,7 @@ export default function HuntForm() {
   // Weight estimation function
   const estimateWeight = useCallback(async (species: string, animalType?: string, animalAge?: number) => {
     // Only estimate for non-bird species
-    if (!species || ['and', 'gås', 'orre', 'tjäder', 'ripor', 'duva', 'kråka', 'skata', 'björktrast', 'koltrast', 'fasan', 'rapphonas', 'morkulla', 'kyrkogrimla'].some(bird => species.toLowerCase().includes(bird))) {
+    if (!species || ['dalripa', 'fasan', 'fjällripa', 'grågås', 'gräsand', 'kanadagås', 'knipa', 'kricka', 'kråka', 'morkulla', 'nötskrika', 'orre', 'rapphöna', 'ringduva', 'sädgås', 'tjäder'].some(bird => species.toLowerCase().includes(bird.toLowerCase()))) {
       setWeightEstimation("");
       return;
     }
