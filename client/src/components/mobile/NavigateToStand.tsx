@@ -1643,17 +1643,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </button>
             )}
             
-            {/* Eye Toggle - Controls pass marker visibility */}
-            <button
-              onClick={() => setShowTextLabels(!showTextLabels)}
-              className="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
-            >
-              {showTextLabels ? (
-                <Eye className="w-7 h-7 text-gray-700" />
-              ) : (
-                <EyeOff className="w-7 h-7 text-gray-700" />
-              )}
-            </button>
+            {/* Eye Toggle - Controls pass marker visibility - Only show during navigation to pass */}
+            {isNavigatingToPass && !huntTerminated && (
+              <button
+                onClick={() => setShowTextLabels(!showTextLabels)}
+                className="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
+              >
+                {showTextLabels ? (
+                  <Eye className="w-7 h-7 text-gray-700" />
+                ) : (
+                  <EyeOff className="w-7 h-7 text-gray-700" />
+                )}
+              </button>
+            )}
 
             {/* Map Style Toggle - Re-enabled with throttling */}
             <button
