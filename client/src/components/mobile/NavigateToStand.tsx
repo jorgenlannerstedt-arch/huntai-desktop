@@ -1897,7 +1897,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <div className={`${shotFromSelf ? 'text-lg font-medium text-center' : 'text-sm'}`}>
               {shotFromOther ? (
                 <div>
-                  <div className="text-lg font-medium text-center mb-2">
+                  <div className="text-lg font-bold text-center mb-2">
                     Skott avlossat
                   </div>
                   <div className="text-center text-lg">
