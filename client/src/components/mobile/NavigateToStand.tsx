@@ -96,6 +96,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [doNotDisturbMode, setDoNotDisturbMode] = useState(false);
   const [fullScreenSleepMode, setFullScreenSleepMode] = useState(false); // Track when activated from fold-up menu
   
+  // Participant data for assignment tracking
+  const [participants, setParticipants] = useState<any[]>([]);
+  
   // Sync doNotDisturbMode with sleepMode state
   useEffect(() => {
     setDoNotDisturbMode(sleepMode);
@@ -394,6 +397,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Query for hunting day status
   const { data: huntingDayStatus } = useQuery({
     queryKey: ['/api/mobile-hunt/18/hunting-day-status'],
+    enabled: true,
+  });
+
+  // Fetch participant assignment data
+  const { data: participantData } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/participants'],
     enabled: true,
   });
 
@@ -1672,8 +1681,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           showCompassElements={showTextLabels}
           hundforareData={hundforareData}
           passName={(() => {
-            const displayName = targetPassName || currentHunt.passName;
-            console.log('DEBUG: Sending passName to MapboxHuntingMap:', displayName, 'currentPassIndex:', currentHunt.currentPassIndex, 'targetPassName:', targetPassName);
+            // Get assigned pass from participant data for demo - show Magnus Svensson's assignment
+            let assignedPassFromParticipants = null;
+            if (participantData?.length > 0) {
+              // Find Magnus Svensson's assignment for demo purposes
+              const magnusAssignment = participantData.find(p => p.name === 'Magnus Svensson');
+              assignedPassFromParticipants = magnusAssignment?.assignedStands?.[0]?.standName;
+              console.log('🎯 Found Magnus assignment:', assignedPassFromParticipants);
+            }
+            
+            const displayName = targetPassName || assignedPassFromParticipants || currentHunt.passName;
+            console.log('DEBUG: Sending passName to MapboxHuntingMap:', displayName, 'currentPassIndex:', currentHunt.currentPassIndex, 'targetPassName:', targetPassName, 'assignedFromParticipants:', assignedPassFromParticipants);
             return displayName;
           })()}
           allAssignedPasses={allAssignedPassesWithCoords}

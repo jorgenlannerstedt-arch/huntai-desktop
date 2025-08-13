@@ -1,0 +1,135 @@
+[Warning] 1370 console messages are not shown.
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+137.2783445146079
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+137.2783445146079
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+137.2783445146079
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+137.2783445146079
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+137.2783445146079
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+137.2783445146079
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+137.2783445146079
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+137.2783445146079
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+137.2783445146079
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1216)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1217)
+Object
+[Log] 🔧 Current hunt mode in render: – "waiting-for-leader" (NavigateToStand.tsx, line 1218)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting-for-leader" (NavigateToStand.tsx, line 1272)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "Gryt" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1285)
+[Log] 🎯 getCurrentPassLocation called for: – "Gryt" (NavigateToStand.tsx, line 588)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 589)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 590)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"Gryt\"" – "→" – Object (NavigateToStand.tsx, line 592)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 593)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 594)
+[Log] 🔍 RENDER STATE: activeMode= – false – "selectedMode=" – null – "huntMode=" – "waiting-for-leader" – "showModeSelection=" – false (NavigateToStand.tsx, line 1510)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2164)
+[Log] 🧹 Cleaning up all existing markers: – 249 (MapboxHuntingMap.tsx, line 1116)
+[Log] 🎯 Showing – 1 – "markers (" – 1 – "navigation," – 1 – "assigned," – 1 – "waypoints," – 0 – "regular)" (MapboxHuntingMap.tsx, line 1178)
+[Log] 🎯 All hunting stands processed - total markers added: – 250 (MapboxHuntingMap.tsx, line 1347)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1216)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1217)
+Object
+[Log] 🔧 Current hunt mode in render: – "waiting-for-leader" (NavigateToStand.tsx, line 1218)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting-for-leader" (NavigateToStand.tsx, line 1272)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "Gryt" – "currentPassIndex:" – 0 – "targetPassName:" – null (NavigateToStand.tsx, line 1285)
+[Log] 🎯 getCurrentPassLocation called for: – "Gryt" (NavigateToStand.tsx, line 588)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 589)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 590)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"Gryt\"" – "→" – Object (NavigateToStand.tsx, line 592)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 593)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 594)
+[Log] 🔍 RENDER STATE: activeMode= – false – "selectedMode=" – null – "huntMode=" – "waiting-for-leader" – "showModeSelection=" – false (NavigateToStand.tsx, line 1510)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2164)
+[Log] 🧹 Cleaning up all existing markers: – 1 (MapboxHuntingMap.tsx, line 1116)
+[Log] 🎯 Showing – 250 – "markers (" – 1 – "navigation," – 1 – "assigned," – 250 – "waypoints," – 0 – "regular)" (MapboxHuntingMap.tsx, line 1178)
+[Log] 🎯 All hunting stands processed - total markers added: – 250 (MapboxHuntingMap.tsx, line 1347)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 176)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 128, x2)
