@@ -1460,17 +1460,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           // Show wounded instructions screen
           console.log('🩸 Showing wounded instructions for Skadeskjutet');
           setShowWoundedInstructions(true);
-        } else {
-          // Show success message for clean miss
-          setShowSavedMessage(true);
-          setTimeout(() => {
-            setShowSavedMessage(false);
-          }, 5000);
         }
+        // For "100% bom", just close - no congratulations message
       } else {
         console.error('Failed to save miss information');
         // Still show the wounded instructions even if save failed
         if (option === 'Skadeskjutet') {
+          console.log('🩸 Showing wounded instructions (API failed)');
           setShowWoundedInstructions(true);
         }
       }
@@ -1478,6 +1474,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.error('Error saving miss information:', error);
       // Still show the wounded instructions even if save failed
       if (option === 'Skadeskjutet') {
+        console.log('🩸 Showing wounded instructions (catch error)');
         setShowWoundedInstructions(true);
       }
     }
@@ -2224,24 +2221,25 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           className="absolute left-4 right-4 z-[99998] animate-slide-in-left" 
           style={{ top: '136px' }}
         >
-          <div className="text-white px-4 py-3 rounded-lg shadow-lg relative" style={{ backgroundColor: '#452f19' }}>
-            {/* Close button */}
-            <button
-              onClick={() => setShowWoundedInstructions(false)}
-              className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-orange-200 hover:text-white hover:bg-orange-900 hover:bg-opacity-50 rounded-full transition-colors"
-            >
-              ×
-            </button>
-            
+          <div className="text-white px-6 py-6 rounded-lg shadow-lg relative" style={{ backgroundColor: '#452f19' }}>
             {/* Instructions */}
-            <div className="text-center pt-2">
-              <div className="text-lg leading-relaxed">
-                Ok, jaktledaren och hundförare är informerade.
-                <br /><br />
-                Memorera viltets riktning efter skottet.
-                <br /><br />
-                Stanna på ditt pass.
+            <div className="text-center mb-6">
+              <h3 className="text-white text-lg font-medium mb-4">
+                Skadeskjutet vilt
+              </h3>
+              <div className="text-base leading-relaxed">
+                Jaktledaren och hundförare är informerade. Memorera viltets riktning efter skottet.
               </div>
+            </div>
+            
+            {/* Close button as main action */}
+            <div className="text-center">
+              <button
+                onClick={() => setShowWoundedInstructions(false)}
+                className="bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white px-8 py-3 rounded-lg font-medium w-full transition-colors"
+              >
+                Jag stannar på passet
+              </button>
             </div>
           </div>
         </div>
