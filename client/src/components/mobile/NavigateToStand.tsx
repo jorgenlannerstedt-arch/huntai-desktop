@@ -1944,11 +1944,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     }}
                   >
                     <option value="">Välj viltslag...</option>
-                    {(allowedWildlife as any)?.allowedAnimals?.map((animalName: string) => (
-                      <option key={animalName} value={animalName}>
-                        {animalName}
-                      </option>
-                    )) || [
+                    {(allowedWildlife as any)?.allowedAnimals?.map((animalName: string) => {
+                      const capitalizedName = animalName.charAt(0).toUpperCase() + animalName.slice(1).toLowerCase();
+                      return (
+                        <option key={animalName} value={capitalizedName}>
+                          {capitalizedName}
+                        </option>
+                      );
+                    }) || [
                       <option key="älg" value="Älg">Älg</option>
                     ]}
                   </select>
