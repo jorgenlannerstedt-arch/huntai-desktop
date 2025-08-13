@@ -908,10 +908,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setDistanceToPass(distance);
               setDirectionToPass(bearing);
               
-              // Check if near pass (within 50m)
-              if (distance <= 50) {
-                setIsNearPass(true);
-              }
+              // Check if near pass (within 50m) - properly handle both true and false states
+              setIsNearPass(distance <= 50);
             }
           }
           
@@ -1091,10 +1089,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setDistanceToPass(distance);
               setDirectionToPass(bearing);
               
-              // Check if near pass (within 50m)
-              if (distance <= 50) {
-                setIsNearPass(true);
-              }
+              // Check if near pass (within 50m) - properly handle both true and false states
+              setIsNearPass(distance <= 50);
             }
           }
         },

@@ -274,7 +274,8 @@ function GPSLockedCompassComponent({
             <div
               className="absolute"
               style={{
-                width: `${Math.min(ring200Size, 200)}px`, // Line extends to 200m or ring size, whichever is smaller
+                // Dynamic arrow length: short when close, long when far
+                width: `${Math.min(distanceToPass < 200 ? Math.max(distanceToPass / 200 * ring200Size, 30) : ring200Size, 200)}px`,
                 height: '6px', // Thicker arrow line
                 backgroundColor: 'rgba(249, 115, 22, 0.8)',
                 borderRadius: '3px',
@@ -287,7 +288,8 @@ function GPSLockedCompassComponent({
             <div
               className="absolute"
               style={{
-                left: `${Math.min(ring200Size, 200) - 12}px`, // Moved back for larger arrow
+                // Position arrowhead at end of dynamic length arrow
+                left: `${Math.min(distanceToPass < 200 ? Math.max(distanceToPass / 200 * ring200Size, 30) : ring200Size, 200) - 12}px`,
                 top: '-9px', // Adjusted for larger arrow
                 width: '0',
                 height: '0',
