@@ -1944,9 +1944,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     }}
                   >
                     <option value="">Välj viltslag...</option>
-                    {(allowedWildlife as any)?.animals?.map((animal: any) => (
-                      <option key={animal.name} value={animal.name}>
-                        {animal.name}
+                    {(allowedWildlife as any)?.allowedAnimals?.map((animalName: string) => (
+                      <option key={animalName} value={animalName}>
+                        {animalName}
                       </option>
                     )) || [
                       <option key="älg" value="Älg">Älg</option>
