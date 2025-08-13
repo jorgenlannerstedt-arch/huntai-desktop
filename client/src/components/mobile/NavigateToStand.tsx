@@ -1426,21 +1426,27 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       }
 
       // Save shot with miss status
+      const shotData = {
+        userId: 'demo-user', // Add required userId
+        huntId: 30, // Use valid hunt ID
+        latitude: userLocation?.lat?.toString() || '0', // Convert to string
+        longitude: userLocation?.lng?.toString() || '0', // Convert to string
+        timestamp: new Date().toISOString(), // Proper ISO string format
+        description: `Shot miss: ${option}`,
+        species: selectedPrey || 'Okänt vilt',
+        animalType: selectedPrey,
+        preyDown: false, // Always false for miss options
+        status: status,
+        location: location,
+        notes: `Miss type: ${option}`
+      };
+
       const response = await fetch('/api/shot-locations', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          huntId: 30, // Use valid hunt ID
-          latitude: userLocation?.lat,
-          longitude: userLocation?.lng,
-          animalType: selectedPrey,
-          preyDown: false, // Always false for miss options
-          status: status,
-          location: location,
-          notes: `Miss type: ${option}`
-        }),
+        body: JSON.stringify(shotData),
       });
 
       if (response.ok) {
@@ -1452,6 +1458,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         
         if (option === 'Skadeskjutet') {
           // Show wounded instructions screen
+          console.log('🩸 Showing wounded instructions for Skadeskjutet');
           setShowWoundedInstructions(true);
         } else {
           // Show success message for clean miss
@@ -1462,9 +1469,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         }
       } else {
         console.error('Failed to save miss information');
+        // Still show the wounded instructions even if save failed
+        if (option === 'Skadeskjutet') {
+          setShowWoundedInstructions(true);
+        }
       }
     } catch (error) {
       console.error('Error saving miss information:', error);
+      // Still show the wounded instructions even if save failed
+      if (option === 'Skadeskjutet') {
+        setShowWoundedInstructions(true);
+      }
     }
   };
 
@@ -2203,6 +2218,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       )}
 
       {/* Wounded Instructions - For Skadeskjutet option */}
+      {console.log('🩸 showWoundedInstructions state:', showWoundedInstructions)}
       {showWoundedInstructions && (
         <div 
           className="absolute left-4 right-4 z-[99998] animate-slide-in-left" 
