@@ -1901,7 +1901,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     Skott avlossat
                   </div>
                   <div className="text-center text-lg">
-                    {shotFromOther.hunterName} på {shotFromOther.pass} har skjutit:
+                    {shotFromOther.hunterName}
+                  </div>
+                  <div className="text-center text-lg">
+                    Pass {shotFromOther.pass} har skjutit:
                   </div>
                   <div className="text-center mt-2 font-bold text-lg">
                     {shotFromOther.animalType || "Okänt viltslag"}
