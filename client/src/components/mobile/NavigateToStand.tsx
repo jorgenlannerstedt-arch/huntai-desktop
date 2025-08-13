@@ -1863,7 +1863,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           className="absolute left-4 right-4 z-[99998] animate-slide-in-left" 
           style={{ top: '136px' }}
         >
-          <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg relative">
+          <div className="text-white px-4 py-3 rounded-lg shadow-lg relative" style={{ backgroundColor: '#452f19' }}>
             {/* Close button in upper right corner */}
             <button
               onClick={() => {
@@ -1904,10 +1904,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     {shotFromOther.hunterName}
                   </div>
                   <div className="text-center text-lg">
-                    Pass {shotFromOther.pass}
+                    Pass: {shotFromOther.pass}
                   </div>
-                  <div className="text-center mt-2 font-bold text-lg">
-                    {shotFromOther.animalType || "Okänt viltslag"}
+                  <div className="text-center mt-2 text-lg">
+                    Har skjutit: <span className="font-bold">{shotFromOther.animalType || "Okänt viltslag"}</span>
                     {shotFromOther.preyDown === false && (
                       <div className="text-base text-gray-200 font-medium mt-2">
                         (Ligger ej)
