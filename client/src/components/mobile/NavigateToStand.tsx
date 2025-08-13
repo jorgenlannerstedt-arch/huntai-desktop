@@ -908,8 +908,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setDistanceToPass(distance);
               setDirectionToPass(bearing);
               
+              // PROXIMITY DEBUG: Detailed logging for troubleshooting (getCurrentPosition)
+              console.log('🎯 PROXIMITY CHECK (getCurrentPosition):');
+              console.log('🎯 Current user location:', newLocation);
+              console.log('🎯 Target pass location:', targetLocation);
+              console.log('🎯 Current pass name:', currentHunt.passName);
+              console.log('🎯 Calculated distance:', Math.round(distance), 'meters');
+              console.log('🎯 Distance <= 10m?', distance <= 10);
+              console.log('🎯 Previous isNearPass:', isNearPass);
+              
               // Check if near pass (within 10m) - properly handle both true and false states
-              setIsNearPass(distance <= 10);
+              const nearPass = distance <= 10;
+              setIsNearPass(nearPass);
+              
+              console.log('🎯 Setting isNearPass to:', nearPass);
+              
+              if (nearPass && !isNearPass) {
+                console.log('🎯 ✅ PROXIMITY TRIGGERED! User arrived at pass within 10m');
+              } else if (!nearPass && isNearPass) {
+                console.log('🎯 ❌ PROXIMITY LOST! User moved away from pass (>10m)');
+              }
             }
           }
           
@@ -1089,8 +1107,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setDistanceToPass(distance);
               setDirectionToPass(bearing);
               
+              // PROXIMITY DEBUG: Detailed logging for troubleshooting (watchPosition)
+              console.log('🎯 PROXIMITY CHECK (watchPosition):');
+              console.log('🎯 Current user location:', newLocation);
+              console.log('🎯 Target pass location:', targetLocation);
+              console.log('🎯 Current pass name:', currentHunt.passName);
+              console.log('🎯 Calculated distance:', Math.round(distance), 'meters');
+              console.log('🎯 Distance <= 10m?', distance <= 10);
+              console.log('🎯 Previous isNearPass:', isNearPass);
+              
               // Check if near pass (within 10m) - properly handle both true and false states
-              setIsNearPass(distance <= 10);
+              const nearPass = distance <= 10;
+              setIsNearPass(nearPass);
+              
+              console.log('🎯 Setting isNearPass to:', nearPass);
+              
+              if (nearPass && !isNearPass) {
+                console.log('🎯 ✅ PROXIMITY TRIGGERED! User arrived at pass within 10m');
+              } else if (!nearPass && isNearPass) {
+                console.log('🎯 ❌ PROXIMITY LOST! User moved away from pass (>10m)');
+              }
             }
           }
         },
