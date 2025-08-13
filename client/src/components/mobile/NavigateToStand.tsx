@@ -1873,7 +1873,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 setSelectedPrey('');
                 setShowShotMissConfirmation(false);
               }}
-              className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-700 rounded-full transition-colors"
+              className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-orange-200 hover:text-white hover:bg-orange-900 hover:bg-opacity-50 rounded-full transition-colors"
             >
               ×
             </button>
