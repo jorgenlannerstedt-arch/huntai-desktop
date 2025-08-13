@@ -1179,7 +1179,19 @@ export default function HuntNavigation({
 
               {/* Show all hunting stands at all times for safety and coordination */}
               {huntData.huntingStands?.map((stand) => {
-                const isUserStand = stand.name === huntData.assignedPass;
+                // Find current user's assignment from participants API data
+                const currentUser = participants.find(p => p.email === 'jorgen.lannerstedt@gmail.com');
+                const userAssignedStand = currentUser?.assignedStands?.find((assignment: any) => 
+                  assignment.standName === stand.name
+                );
+                
+                // For demo: show Magnus Svensson's assignment as current user's pass
+                const magnusAssignment = participants.find(p => p.name === 'Magnus Svensson');
+                const demoAssignment = magnusAssignment?.assignedStands?.find((assignment: any) => 
+                  assignment.standName === stand.name
+                );
+                
+                const isUserStand = !!demoAssignment || !!userAssignedStand;
                 const isUserArrived = isUserStand && hasArrived;
                 
                 // Find if there's a participant assigned to this stand
