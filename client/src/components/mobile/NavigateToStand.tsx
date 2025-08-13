@@ -1364,7 +1364,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         
         const shotData = {
           userId: 'demo-user', // Will be replaced with actual user authentication
-          huntId: 18, // Using actual hunt ID for quota tracking
+          huntId: 30, // Using valid hunt ID from hunts table
           latitude: userLocation.lat.toString(),
           longitude: userLocation.lng.toString(),
           timestamp: new Date(),
