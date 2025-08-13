@@ -323,10 +323,10 @@ export default function TheBox({
           {/* Distance display with chevron on same line when navigating and hunt not started, or hunt started but mode selection not shown yet - but NEVER during briefing */}
           {isNavigatingToPass && (huntMode === 'waiting' || huntMode === 'waiting-for-leader' || (huntMode === 'started' && !showModeSelection)) && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between pt-2">
+              <div className="flex items-center justify-between pt-4">
                 <div className="flex items-baseline space-x-2">
                   <span className="text-sm text-gray-300">Avstånd till pass:</span>
-                  <span className="text-4xl font-bold text-orange-400">
+                  <span className="text-4xl font-bold text-orange-400 leading-tight py-1">
                     {distanceToPass >= 1000 
                       ? `${(distanceToPass / 1000).toFixed(1)} km` 
                       : `${Math.round(distanceToPass)} m`}
