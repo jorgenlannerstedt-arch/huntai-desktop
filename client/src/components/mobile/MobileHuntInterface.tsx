@@ -146,7 +146,7 @@ export default function MobileHuntInterface({
       {showModeChoice && (
         <div className="absolute inset-0 bg-black/60 flex items-center justify-center z-50">
           <div className="bg-white p-8 rounded-lg text-center max-w-sm mx-4">
-            <h3 className="text-lg font-bold mb-6">Välj läge</h3>
+            <h3 className="text-lg font-bold mb-6">Hur vill du använda Huntbase?</h3>
             
             <button
               onClick={() => handleModeChoice('sleep')}

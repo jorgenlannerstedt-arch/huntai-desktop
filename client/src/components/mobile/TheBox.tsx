@@ -270,7 +270,7 @@ export default function TheBox({
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
-                  Välj läge
+                  Hur vill du använda Huntbase?
                 </div>
                 {/* Minimize button */}
                 <button
