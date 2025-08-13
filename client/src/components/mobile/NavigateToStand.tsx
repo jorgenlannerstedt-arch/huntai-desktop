@@ -777,7 +777,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Get current pass location based on currentHunt.passName - ONLY from authentic data
   const getCurrentPassLocation = () => {
-    let passName = currentHunt.passName;
+    // Get assigned pass from participant data for demo - show Magnus Svensson's assignment
+    let assignedPassFromParticipants = null;
+    if (participantData?.length > 0) {
+      // Find Magnus Svensson's assignment for demo purposes
+      const magnusAssignment = participantData.find(p => p.name === 'Magnus Svensson');
+      assignedPassFromParticipants = magnusAssignment?.assignedStands?.[0]?.standName;
+    }
+    
+    let passName = targetPassName || assignedPassFromParticipants || currentHunt.passName;
     
     console.log('🎯 getCurrentPassLocation called for:', passName);
     console.log('🎯 Available passLocations:', Object.keys(passLocations));
