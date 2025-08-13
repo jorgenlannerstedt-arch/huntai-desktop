@@ -1897,14 +1897,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <div className={`${shotFromSelf ? 'text-lg font-medium text-center' : 'text-sm'}`}>
               {shotFromOther ? (
                 <div>
-                  <div className="text-lg font-bold text-center mb-2">
+                  <div className="text-xl font-bold text-center mb-2">
                     Skott avlossat
                   </div>
-                  <div className="text-center text-lg">
+                  <div className="text-center text-lg font-bold">
                     {shotFromOther.hunterName}
                   </div>
                   <div className="text-center text-lg">
-                    Pass {shotFromOther.pass} har skjutit:
+                    Pass {shotFromOther.pass}
                   </div>
                   <div className="text-center mt-2 font-bold text-lg">
                     {shotFromOther.animalType || "Okänt viltslag"}
