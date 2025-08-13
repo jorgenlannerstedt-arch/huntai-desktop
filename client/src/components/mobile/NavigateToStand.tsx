@@ -2975,41 +2975,33 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 setHasConfirmedArrival(false);
               }
               
-              // Set up proper Day 2/2 scenario with S2 pass assignment
-              // Use actual hunt assignments from API instead of hardcoded S2
-              if (huntAssignments && (huntAssignments as any).assignedStands && Array.isArray((huntAssignments as any).assignedStands)) {
-                const apiStands = (huntAssignments as any).assignedStands;
-                const realPassName = apiStands[0]?.standName || 'Gryt'; // Use API data or fallback to Gryt
-                
-                setCurrentHunt(prev => ({
-                  ...prev,
-                  passName: realPassName,
-                  currentDay: 2,
-                  totalDays: 2,
-                  currentPassIndex: 0,
-                  totalPasses: 1,
-                  assignedStands: apiStands
-                }));
-                console.log(`🔧 Set hunt state to Day 2/2 with ${realPassName} pass assignment from API`);
-              } else {
-                // Fallback to Gryt if API data not available
-                setCurrentHunt(prev => ({
-                  ...prev,
-                  passName: 'Gryt',
-                  currentDay: 2,
-                  totalDays: 2,
-                  currentPassIndex: 0,
-                  totalPasses: 1,
-                  assignedStands: [
-                    {
-                      standName: 'Gryt',
-                      description: 'Norra skogsdungen', 
-                      day: 2
-                    }
-                  ]
-                }));
-                console.log('🔧 Set hunt state to Day 2/2 with Gryt pass assignment (API fallback)');
+              // Set up proper Day 2/2 scenario using participant assignment data
+              // Get assigned pass from participant data for demo - show Magnus Svensson's assignment
+              let assignedPassFromParticipants = 'Gryt'; // fallback
+              if (participantData?.length > 0) {
+                // Find Magnus Svensson's assignment for demo purposes
+                const magnusAssignment = participantData.find(p => p.name === 'Magnus Svensson');
+                if (magnusAssignment?.assignedStands?.[0]?.standName) {
+                  assignedPassFromParticipants = magnusAssignment.assignedStands[0].standName;
+                }
               }
+              
+              setCurrentHunt(prev => ({
+                ...prev,
+                passName: assignedPassFromParticipants,
+                currentDay: 2,
+                totalDays: 2,
+                currentPassIndex: 0,
+                totalPasses: 1,
+                assignedStands: [
+                  {
+                    standName: assignedPassFromParticipants,
+                    description: 'Assigned hunting stand', 
+                    day: 2
+                  }
+                ]
+              }));
+              console.log(`🔧 Set hunt state to Day 2/2 with ${assignedPassFromParticipants} pass assignment from participant data`);
               
               setHuntMode(nextMode);
               console.log(`🔧 Set huntMode to: ${nextMode}, activeMode to: false`);
