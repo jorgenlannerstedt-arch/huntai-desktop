@@ -63,6 +63,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [selectedPrey, setSelectedPrey] = useState<string>('');
   const [showSavedMessage, setShowSavedMessage] = useState(false);
   const [showShotMissConfirmation, setShowShotMissConfirmation] = useState(false);
+  const [showMissDialogue, setShowMissDialogue] = useState(false);
+  const [showWoundedInstructions, setShowWoundedInstructions] = useState(false);
   const [showDogTracking, setShowDogTracking] = useState(false);
   const [huntTerminated, setHuntTerminated] = useState(false);
   const [huntStartTime, setHuntStartTime] = useState<Date | null>(null);
@@ -1402,11 +1404,67 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         return; // Don't proceed without prey selection
       }
       
-      // User pressed "Nej" with prey selected - show confirmation screen
-      setShowShotMissConfirmation(true);
+      // User pressed "Nej" with prey selected - show miss dialogue
+      setShowMissDialogue(true);
       // Clear the shot detection dialog but keep states for potential return
       setShotFromSelf(false);
       setShotMessage('');
+    }
+  };
+
+  // Handle miss dialogue options
+  const handleMissOption = async (option: '100% bom' | 'Skadeskjutet') => {
+    try {
+      let status, location;
+      
+      if (option === '100% bom') {
+        status = 'Ej träffat';
+        location = 'Ligger ej';
+      } else {
+        status = 'Skadeskjutet';
+        location = 'Eftersök pågår';
+      }
+
+      // Save shot with miss status
+      const response = await fetch('/api/shot-locations', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          huntId: 30, // Use valid hunt ID
+          latitude: userLocation?.lat,
+          longitude: userLocation?.lng,
+          animalType: selectedPrey,
+          preyDown: false, // Always false for miss options
+          status: status,
+          location: location,
+          notes: `Miss type: ${option}`
+        }),
+      });
+
+      if (response.ok) {
+        console.log(`Shot saved with status: ${status}`);
+        
+        // Clear states
+        setShowMissDialogue(false);
+        setSelectedPrey('');
+        
+        if (option === 'Skadeskjutet') {
+          // Show wounded instructions screen
+          setShowWoundedInstructions(true);
+        } else {
+          // Show success message for clean miss
+          setShowSavedMessage(true);
+          setTimeout(() => {
+            setShowSavedMessage(false);
+          }, 5000);
+        }
+      } else {
+        console.error('Failed to save miss information');
+      }
+    } catch (error) {
+      console.error('Error saving miss information:', error);
     }
   };
 
@@ -2090,6 +2148,84 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </div>
               <div className="text-lg font-bold mb-1">Grattis!</div>
               <div className="text-base">Ditt jaktminne finns sparat när du loggar in på Huntbase.se</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Miss Dialogue - 100% bom or Skadeskjutet options */}
+      {showMissDialogue && (
+        <div 
+          className="absolute left-4 right-4 z-[99998] animate-slide-in-left" 
+          style={{ top: '136px' }}
+        >
+          <div className="text-white px-4 py-3 rounded-lg shadow-lg relative" style={{ backgroundColor: '#452f19' }}>
+            {/* Close button */}
+            <button
+              onClick={() => {
+                setShowMissDialogue(false);
+                setSelectedPrey('');
+              }}
+              className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-orange-200 hover:text-white hover:bg-orange-900 hover:bg-opacity-50 rounded-full transition-colors"
+            >
+              ×
+            </button>
+            
+            {/* Header */}
+            <div className="text-center mb-6 pt-2">
+              <div className="text-xl font-bold mb-2">
+                Du har skjutit på {selectedPrey}
+              </div>
+              <div className="text-lg">
+                Välj ett alternativ
+              </div>
+            </div>
+            
+            {/* 100% bom and Skadeskjutet buttons */}
+            <div className="flex space-x-3">
+              <button
+                onClick={() => handleMissOption('100% bom')}
+                className="flex-1 min-h-[60px] px-8 py-4 bg-gray-500 hover:bg-gray-600 active:bg-gray-700 text-white text-lg font-medium rounded-lg transition-colors"
+                style={{ fontFamily: 'Rockwell, serif', paddingTop: '20px' }}
+              >
+                100% bom
+              </button>
+              <button
+                onClick={() => handleMissOption('Skadeskjutet')}
+                className="flex-1 min-h-[60px] px-8 py-4 bg-gray-500 hover:bg-gray-600 active:bg-gray-700 text-white text-lg font-medium rounded-lg transition-colors"
+                style={{ fontFamily: 'Rockwell, serif', paddingTop: '20px' }}
+              >
+                Skadeskjutet
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Wounded Instructions - For Skadeskjutet option */}
+      {showWoundedInstructions && (
+        <div 
+          className="absolute left-4 right-4 z-[99998] animate-slide-in-left" 
+          style={{ top: '136px' }}
+        >
+          <div className="text-white px-4 py-3 rounded-lg shadow-lg relative" style={{ backgroundColor: '#452f19' }}>
+            {/* Close button */}
+            <button
+              onClick={() => setShowWoundedInstructions(false)}
+              className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-orange-200 hover:text-white hover:bg-orange-900 hover:bg-opacity-50 rounded-full transition-colors"
+            >
+              ×
+            </button>
+            
+            {/* Instructions */}
+            <div className="text-center pt-2">
+              <div className="text-lg leading-relaxed">
+                Ok, jaktledaren och hundförare är informerade.
+                <br /><br />
+                Memorera viltets riktning efter skottet.
+                <br /><br />
+                Stanna på ditt pass.
+              </div>
             </div>
           </div>
         </div>
