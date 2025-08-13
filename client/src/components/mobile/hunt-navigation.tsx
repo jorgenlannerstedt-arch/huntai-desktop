@@ -1201,8 +1201,8 @@ export default function HuntNavigation({
                 
                 const hunterName = isUserStand ? 'Du' : (assignedParticipant?.name || 'Erik Johansson');
                 
-                // Skip user's own marker to prevent compass blocking
-                if (isUserStand) return null;
+                // Don't skip user's own marker - show it as orange for navigation
+                // if (isUserStand) return null; // REMOVED - user needs to see their assigned pass
                 
                 // Check if we have live location for this participant
                 let markerPosition = [stand.latitude, stand.longitude];
