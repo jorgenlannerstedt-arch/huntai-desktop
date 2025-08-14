@@ -386,6 +386,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         
         recognition.onstart = () => {
           console.log('🎤 Voice recognition started successfully');
+          console.log('🎤 Recognition settings - lang:', recognition.lang, 'continuous:', recognition.continuous, 'interimResults:', recognition.interimResults);
           setIsRecording(true);
         };
         
@@ -408,8 +409,38 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         
         recognition.onend = () => {
           console.log('🎤 Voice recognition ended');
+          console.log('🎤 Final state - voiceText captured:', voiceText);
           setIsRecording(false);
           recognitionRef.current = null;
+        };
+        
+        // Add additional event listeners for debugging
+        recognition.onspeechstart = () => {
+          console.log('🎤 Speech input started - microphone detected speech');
+        };
+        
+        recognition.onspeechend = () => {
+          console.log('🎤 Speech input ended - no more speech detected');
+        };
+        
+        recognition.onsoundstart = () => {
+          console.log('🎤 Sound detected - microphone picking up audio');
+        };
+        
+        recognition.onsoundend = () => {
+          console.log('🎤 Sound ended - microphone stopped detecting audio');
+        };
+        
+        recognition.onaudiostart = () => {
+          console.log('🎤 Audio capture started');
+        };
+        
+        recognition.onaudioend = () => {
+          console.log('🎤 Audio capture ended');
+        };
+        
+        recognition.onnomatch = () => {
+          console.log('🎤 No speech match found - speech was detected but not recognized');
         };
         
         recognitionRef.current = recognition;
