@@ -2720,6 +2720,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <button
                 onClick={() => {
                   setShowVoicePopup(false);
+                  setVoiceText(editableText); // Set the voice text to display in the main dialog
                   // Here you would send the report to hunt leader and save to admin interface
                   console.log('Sending voice report to hunt leader:', editableText);
                   // TODO: Implement API call to save report for hunt leader
