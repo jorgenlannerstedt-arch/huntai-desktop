@@ -1230,7 +1230,7 @@ export default function HuntLeaderAdmin() {
                               </div>
                               <button
                                 onClick={() => handleDeleteVoiceObservation(observation.id)}
-                                className="ml-3 p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded transition-colors"
+                                className="ml-3 p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded transition-colors flex items-center justify-center"
                                 title="Ta bort rapport"
                               >
                                 <X className="w-4 h-4" />
