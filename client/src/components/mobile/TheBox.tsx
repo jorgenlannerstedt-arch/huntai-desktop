@@ -670,8 +670,8 @@ export default function TheBox({
                         {/* Debug button - always visible */}
                         <button
                           onClick={() => {
-                            // Simulate a voice report for testing
-                            const testText = "Test rapport från mobil enhet";
+                            // Simulate a voice report for testing with your "2 älgar" report
+                            const testText = "Två älgar observerade vid skogskanten";
                             setVoiceText(testText);
                             setEditableText(testText);
                             setShowVoicePopup(true);
@@ -679,7 +679,7 @@ export default function TheBox({
                           className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded text-xs font-medium transition-colors"
                           style={{ fontFamily: 'Rockwell, serif' }}
                         >
-                          Test rapport (debug)
+                          Test "2 älgar" rapport
                         </button>
                       </div>
                     </div>
