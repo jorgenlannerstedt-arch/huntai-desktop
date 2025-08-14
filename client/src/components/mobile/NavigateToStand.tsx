@@ -2686,8 +2686,82 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   </div>
                 </div>
 
-                {/* Display recognized text */}
-                {voiceText && (
+                {/* Voice Recognition Popup Modal - same as TheBox.tsx */}
+                {showVoicePopup && (
+                  <div className="fixed inset-0 z-[10000] bg-black bg-opacity-60 flex items-center justify-center p-4">
+                    <div className="bg-white rounded-lg p-6 max-w-md w-full shadow-2xl">
+                      <div className="text-center mb-4">
+                        <h3 className="text-lg font-bold text-gray-800 mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
+                          Röstrapport inspelad
+                        </h3>
+                        <div className="bg-gray-100 p-3 rounded border text-gray-700" style={{ fontFamily: 'Rockwell, serif' }}>
+                          "{editableText}"
+                        </div>
+                      </div>
+                      
+                      {/* Buttons */}
+                      <div className="flex space-x-3">
+                        <button
+                          onClick={() => {
+                            setShowVoicePopup(false);
+                            // Open keyboard for editing
+                            const newText = prompt("Redigera rapporten:", editableText);
+                            if (newText !== null) {
+                              setEditableText(newText);
+                              setVoiceText(newText);
+                            }
+                            setShowVoicePopup(true);
+                          }}
+                          className="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 px-4 rounded-lg font-medium transition-colors"
+                          style={{ fontFamily: 'Rockwell, serif' }}
+                        >
+                          Ändra
+                        </button>
+                        <button
+                          onClick={async () => {
+                            console.log('🔄 Starting voice observation submission...');
+                            console.log('📝 editableText:', editableText);
+                            
+                            try {
+                              setShowVoicePopup(false);
+                              
+                              // Send voice observation to API
+                              const huntId = 18;
+                              const userId = "43466662";
+                              
+                              const voiceObservation = {
+                                participantUserId: userId,
+                                transcribedText: editableText,
+                                sessionNumber: currentSat,
+                                huntDate: new Date().toISOString().split('T')[0],
+                                huntInvitationId: huntId
+                              };
+
+                              console.log('📤 Sending voice observation:', voiceObservation);
+                              const response = await apiRequest(`/api/mobile-hunt/${huntId}/voice-observations`, 'POST', voiceObservation);
+                              console.log('📥 Response received:', response);
+                              
+                              // Clear voice states after successful submission
+                              clearVoiceStates();
+                              
+                              console.log('✅ Voice observation submitted successfully');
+                              
+                            } catch (error) {
+                              console.error('❌ Error submitting voice observation:', error);
+                            }
+                          }}
+                          className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
+                          style={{ fontFamily: 'Rockwell, serif' }}
+                        >
+                          OK
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Display recognized text (fallback for when popup is closed) */}
+                {voiceText && !showVoicePopup && (
                   <div className="mt-4 p-3 bg-white/10 rounded border border-white/20">
                     <div 
                       className="text-sm text-gray-300 mb-1"
