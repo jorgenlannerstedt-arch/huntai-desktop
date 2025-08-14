@@ -740,38 +740,44 @@ export default function TheBox({
               </button>
               <button
                 onClick={async () => {
+                  console.log('🔄 Starting voice observation submission...');
+                  console.log('📝 editableText:', editableText);
+                  
                   try {
                     setShowVoicePopup(false);
                     
                     // Send voice observation to API
-                    const huntId = 18; // Using hardcoded huntId as per mobile pattern
-                    const userId = "43466662"; // Using authentic Jörgen Lannerstedt user ID
+                    const huntId = 18;
+                    const userId = "43466662";
                     
                     const voiceObservation = {
                       participantUserId: userId,
                       transcribedText: editableText,
                       sessionNumber: currentSat,
-                      huntDate: new Date().toISOString().split('T')[0], // Today's date in YYYY-MM-DD format
-                      huntInvitationId: huntId // Add required field
+                      huntDate: new Date().toISOString().split('T')[0],
+                      huntInvitationId: huntId
                     };
 
-                    await apiRequest(`/api/mobile-hunt/${huntId}/voice-observations`, 'POST', voiceObservation);
+                    console.log('📤 Sending voice observation:', voiceObservation);
+                    const response = await apiRequest(`/api/mobile-hunt/${huntId}/voice-observations`, 'POST', voiceObservation);
+                    console.log('📥 Response received:', response);
                     
                     toast({
                       title: "Rapport skickad",
                       description: "Din röstrapport har skickats till jaktledaren."
                     });
                     
-                    console.log('✅ Voice observation sent successfully:', voiceObservation);
+                    console.log('✅ Voice observation sent successfully');
                     
                     // Clear voice states after successful submission
                     setVoiceText('');
                     setEditableText('');
                   } catch (error) {
                     console.error('❌ Error sending voice observation:', error);
+                    console.error('❌ Full error details:', JSON.stringify(error, null, 2));
                     toast({
-                      title: "Kunde inte skicka rapport",
-                      description: "Ett fel uppstod när rapporten skulle skickas. Försök igen.",
+                      title: "Kunde inte skicka rapport", 
+                      description: `Ett fel uppstod: ${error}. Försök igen.`,
                       variant: "destructive"
                     });
                   }
