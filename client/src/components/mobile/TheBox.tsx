@@ -194,18 +194,18 @@ export default function TheBox({
         const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
         const recognition = new SpeechRecognition();
         
-        recognition.continuous = false;
-        recognition.interimResults = false;
+        recognition.continuous = true;  // Keep listening for longer phrases
+        recognition.interimResults = true;  // Show interim results while speaking
         recognition.lang = 'sv-SE';
         recognition.maxAlternatives = 1;
         
-        // Add timeout to automatically stop recognition after 10 seconds
+        // Add timeout to automatically stop recognition after 30 seconds (longer for hunting reports)
         const timeoutId = setTimeout(() => {
           if (recognitionRef.current) {
-            console.log('🎤 Voice recognition timeout - stopping after 10 seconds');
+            console.log('🎤 Voice recognition timeout - stopping after 30 seconds');
             recognition.stop();
           }
-        }, 10000);
+        }, 30000);
         
         recognition.onstart = () => {
           console.log('🎤 Voice recognition started successfully');
@@ -216,17 +216,28 @@ export default function TheBox({
         recognition.onresult = (event: any) => {
           console.log('🎤 Voice recognition got result event:', event);
           console.log('🎤 Results length:', event.results.length);
-          const transcript = event.results[0][0].transcript;
-          console.log('🎤 Voice recognition result transcript:', transcript);
-          clearTimeout(timeoutId); // Clear timeout since we got a result
           
-          // Immediately set the states
-          setVoiceText(transcript);
-          setEditableText(transcript);
-          setShowVoicePopup(true);
-          console.log('🎤 States updated - voiceText should be:', transcript);
+          // Build complete transcript from all results
+          let fullTranscript = '';
+          for (let i = 0; i < event.results.length; i++) {
+            if (event.results[i].isFinal) {
+              fullTranscript += event.results[i][0].transcript + ' ';
+            }
+          }
           
-          recognition.stop(); // Stop recognition after getting result
+          // If we have final results, show them
+          if (fullTranscript.trim()) {
+            console.log('🎤 Final voice recognition transcript:', fullTranscript.trim());
+            clearTimeout(timeoutId); // Clear timeout since we got a result
+            
+            // Immediately set the states
+            setVoiceText(fullTranscript.trim());
+            setEditableText(fullTranscript.trim());
+            setShowVoicePopup(true);
+            console.log('🎤 States updated - voiceText should be:', fullTranscript.trim());
+            
+            recognition.stop(); // Stop recognition after getting final result
+          }
         };
         
         recognition.onerror = (event: any) => {
@@ -766,8 +777,20 @@ export default function TheBox({
                     };
 
                     console.log('📤 Sending voice observation:', voiceObservation);
-                    const response = await apiRequest(`/api/mobile-hunt/${huntId}/voice-observations`, 'POST', voiceObservation);
-                    console.log('📥 Response received:', response);
+                    
+                    // Use fetch directly since apiRequest might have issues
+                    const response = await fetch(`/api/mobile-hunt/${huntId}/voice-observations`, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify(voiceObservation)
+                    });
+                    
+                    if (!response.ok) {
+                      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+                    
+                    const result = await response.json();
+                    console.log('📥 Response received:', result);
                     
                     toast({
                       title: "Rapport skickad",
