@@ -77,6 +77,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [voiceText, setVoiceText] = useState('');
   const [isVoiceSupported, setIsVoiceSupported] = useState(false);
   const [showVoicePopup, setShowVoicePopup] = useState(false);
+  const [devVoiceMode, setDevVoiceMode] = useState(false); // For testing voice recognition
   const [editableText, setEditableText] = useState('');
   const recognitionRef = useRef<any>(null);
   
@@ -2570,6 +2571,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 >
                   [DEV] Terminate
                 </button>
+                
+                <button
+                  onClick={() => {
+                    const newVoiceMode = !devVoiceMode;
+                    setDevVoiceMode(newVoiceMode);
+                    console.log('🎤 [DEV] Voice mode toggled:', newVoiceMode ? 'ON' : 'OFF');
+                  }}
+                  className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded text-sm font-bold"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  [DEV] Voice {devVoiceMode ? 'ON' : 'OFF'}
+                </button>
 
               </>
             )}
@@ -2597,8 +2610,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         />
       )}
 
-      {/* Hunt terminated overlay */}
-      {huntTerminated && (
+      {/* Hunt terminated overlay - Also show in dev voice mode for testing */}
+      {(huntTerminated || devVoiceMode) && (
         <div 
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center"
           style={{
@@ -3240,6 +3253,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               // Clear any hunt termination states that might interfere
               setHuntTerminated(false);
               localStorage.removeItem('huntTerminated_Magnus Svensson');
+              
+              // Enable dev voice mode to keep voice recognition visible during testing
+              setDevVoiceMode(true);
               
               // Clear any hunt leader phase data that might auto-trigger briefing
               localStorage.removeItem('huntPhase_Magnus Svensson');
