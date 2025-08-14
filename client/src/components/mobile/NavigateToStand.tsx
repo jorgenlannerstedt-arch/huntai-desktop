@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear, Headphones, Radio, Zap, WifiOff, Search } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear, Headphones, Radio, Zap, WifiOff, Search, Mic, MicOff } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
@@ -71,6 +71,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [huntDurationMinutes, setHuntDurationMinutes] = useState<number>(0);
   const [targetPassName, setTargetPassName] = useState<string | null>(null);
   const [gatheringLocation, setGatheringLocation] = useState<string>('');
+  
+  // Voice recognition states
+  const [isRecording, setIsRecording] = useState(false);
+  const [voiceText, setVoiceText] = useState('');
+  const [isVoiceSupported, setIsVoiceSupported] = useState(false);
+  const recognitionRef = useRef<any>(null);
   
   // Wildlife alert state for hunt leader notifications
   const [wildlifeAlert, setWildlifeAlert] = useState<{
@@ -328,6 +334,64 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       window.removeEventListener('offline', handleOffline);
     };
   }, []);
+
+  // Initialize voice recognition
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        setIsVoiceSupported(true);
+        const recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'sv-SE'; // Swedish language
+        recognition.maxAlternatives = 1;
+        
+        recognition.onstart = () => {
+          setIsRecording(true);
+        };
+        
+        recognition.onresult = (event: any) => {
+          const transcript = event.results[0][0].transcript;
+          setVoiceText(transcript);
+          setIsRecording(false);
+        };
+        
+        recognition.onerror = (event: any) => {
+          console.error('Voice recognition error:', event.error);
+          setIsRecording(false);
+        };
+        
+        recognition.onend = () => {
+          setIsRecording(false);
+        };
+        
+        recognitionRef.current = recognition;
+      }
+    }
+  }, []);
+
+  // Voice recognition functions
+  const startVoiceRecording = () => {
+    if (recognitionRef.current && isVoiceSupported) {
+      setVoiceText('');
+      recognitionRef.current.start();
+    }
+  };
+
+  const stopVoiceRecording = () => {
+    if (recognitionRef.current && isRecording) {
+      recognitionRef.current.stop();
+    }
+  };
+
+  const toggleVoiceRecording = () => {
+    if (isRecording) {
+      stopVoiceRecording();
+    } else {
+      startVoiceRecording();
+    }
+  };
 
   // Helper function to determine if this is the last såt of the last day
   const isLastSatOfLastDay = () => {
@@ -2437,35 +2501,114 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           />
           
           <div className="absolute inset-0 flex flex-col items-center justify-center space-y-8 px-8">
-            {/* Main message */}
-            <div 
-              className="text-white text-center leading-relaxed"
-              style={{ fontFamily: 'Rockwell, serif' }}
-            >
-              <div className="text-3xl font-bold">
-                {(() => {
-                  // Check if this is the last såt of the current day
-                  const currentDay = currentHunt.currentDay;
-                  const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentDay);
-                  const currentPassIndexInDay = passesForCurrentDay.findIndex(s => s.standName === currentHunt.passName);
-                  const isLastSatOfDay = currentPassIndexInDay === passesForCurrentDay.length - 1;
+            <div className="bg-black bg-opacity-40 backdrop-blur-sm p-8 rounded-lg space-y-6 max-w-lg w-full">
+              {/* Hunt completion header */}
+              <div className="text-center">
+                <div 
+                  className="text-2xl text-white font-bold mb-3"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  {(() => {
+                    // Check if this is the last såt of the current day
+                    const currentDay = currentHunt.currentDay;
+                    const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentDay);
+                    const currentPassIndexInDay = passesForCurrentDay.findIndex(s => s.standName === currentHunt.passName);
+                    const isLastSatOfDay = currentPassIndexInDay === passesForCurrentDay.length - 1;
+                    
+                    return isLastSatOfDay ? "Jakten är avslutad, patron ur." : "Såten är avslutad, patron ur.";
+                  })()}
+                </div>
+                <div 
+                  className="text-lg text-white"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  Detta pass varade: {huntDurationMinutes} minuter.
+                </div>
+              </div>
+
+              {/* Voice recognition section */}
+              <div className="bg-white/10 p-4 rounded-lg border border-white/20">
+                <div 
+                  className="text-base text-white text-center mb-4 font-medium"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  Rapportera gärna observationer och fällt vilt
+                </div>
+                
+                {/* Voice recording button */}
+                <div className="flex flex-col items-center space-y-3">
+                  <button
+                    onClick={toggleVoiceRecording}
+                    disabled={!isVoiceSupported}
+                    className={`w-16 h-16 rounded-full flex items-center justify-center transition-all duration-200 ${
+                      isRecording 
+                        ? 'bg-red-600 hover:bg-red-700 animate-pulse' 
+                        : 'bg-orange-600 hover:bg-orange-700'
+                    } ${!isVoiceSupported ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}`}
+                  >
+                    {isRecording ? (
+                      <MicOff className="w-8 h-8 text-white" />
+                    ) : (
+                      <Mic className="w-8 h-8 text-white" />
+                    )}
+                  </button>
                   
-                  return isLastSatOfDay ? "Jakten är avslutad, patron ur." : "Såten är avslutad, patron ur.";
-                })()}
+                  <div 
+                    className="text-sm text-gray-300 text-center max-w-xs"
+                    style={{ fontFamily: 'Rockwell, serif' }}
+                  >
+                    {isVoiceSupported ? (
+                      isRecording ? (
+                        'Lyssnar... Tryck igen för att avsluta.'
+                      ) : (
+                        'Tryck för att aktivera röstigenkänning. Tryck igen för att avsluta.'
+                      )
+                    ) : (
+                      'Röstigenkänning stöds ej i denna webbläsare.'
+                    )}
+                  </div>
+                </div>
+
+                {/* Display recognized text */}
+                {voiceText && (
+                  <div className="mt-4 p-3 bg-white/10 rounded border border-white/20">
+                    <div 
+                      className="text-sm text-gray-300 mb-1"
+                      style={{ fontFamily: 'Rockwell, serif' }}
+                    >
+                      Rapporterat:
+                    </div>
+                    <div 
+                      className="text-white"
+                      style={{ fontFamily: 'Rockwell, serif' }}
+                    >
+                      "{voiceText}"
+                    </div>
+                  </div>
+                )}
               </div>
-              <div className="text-xl mt-4">
-                Detta pass varade: {huntDurationMinutes} minuter.
-              </div>
+
+              {/* Gathering location */}
               {gatheringLocation && (
-                <div className="text-lg mt-6 bg-black bg-opacity-30 p-4 rounded-lg">
-                  <div className="font-semibold text-xl">Återsamlingsplats:</div>
-                  <div className="mt-2">{gatheringLocation}</div>
+                <div className="bg-white/10 p-4 rounded-lg border border-white/20">
+                  <div 
+                    className="font-semibold text-lg text-white mb-2"
+                    style={{ fontFamily: 'Rockwell, serif' }}
+                  >
+                    Återsamlingsplats:
+                  </div>
+                  <div 
+                    className="text-white"
+                    style={{ fontFamily: 'Rockwell, serif' }}
+                  >
+                    {gatheringLocation}
+                  </div>
                 </div>
               )}
-            </div>
-            
-            {/* Confirmation button */}
-            <button
+
+              {/* Confirmation button */}
+              <div className="text-center">
+                <button
               onClick={() => {
                 setHuntTerminated(false);
                 // Clear gathering location from localStorage and state after confirmation
@@ -2532,7 +2675,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               }}
             >
               Jag bekräftar
-            </button>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}
