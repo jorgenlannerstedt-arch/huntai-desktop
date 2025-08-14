@@ -981,73 +981,9 @@ export default function HuntLeaderAdmin() {
               </div>
             </button>
 
-            <button 
-              onClick={() => setShowAllParticipants(!showAllParticipants)}
-              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
-            >
-              <span className="text-sm font-semibold">Visa alla deltagare</span>
-              <div className="flex items-center space-x-2">
-                <Users className="w-4 h-4" />
-                {showAllParticipants ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              </div>
-            </button>
 
-            {/* Collapsible All Participants List */}
-            {showAllParticipants && (
-              <div className="mt-4 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
-                <div className="space-y-2">
-                  {allParticipants.map((participant, index) => (
-                    <div key={index}>
-                      {/* Add divider before first Hundförare */}
-                      {index > 0 && allParticipants[index - 1].role === 'Skytt' && participant.role === 'Hundförare' && (
-                        <div className="border-t border-gray-300 my-2"></div>
-                      )}
-                      <div className="flex items-center justify-between p-2 bg-white rounded border">
-                        <div className="flex items-center space-x-3">
-                          <div className={`w-3 h-3 rounded-full ${
-                            participant.isReady ? 'bg-green-500' : 'bg-yellow-600'
-                          }`} />
-                          <div className="flex flex-col">
-                            <span className="text-sm font-medium text-gray-800">
-                              {participant.name}
-                            </span>
-                            <div className="flex items-center space-x-2">
-                              <span className="text-xs text-gray-600 bg-blue-100 px-2 py-1 rounded">
-                                {participant.role}
-                              </span>
-                              <span className="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded">
-                                {participant.pass}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="flex items-center space-x-3">
-                          <div className="text-sm text-gray-600">
-                            {participant.distance === 0 ? (
-                              <span className="text-green-600 font-medium">På plats</span>
-                            ) : (
-                              <span>{participant.distance}m</span>
-                            )}
-                          </div>
-                          <button
-                            onClick={() => handleSendMessage(participant.name)}
-                            className="relative p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors flex items-center justify-center"
-                            title={`Skicka meddelande till ${participant.name}`}
-                          >
-                            <MessageCircle className="w-4 h-4" />
-                            {unreadMessages[participant.name] > 0 && (
-                              <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
-                                {unreadMessages[participant.name]}
-                              </div>
-                            )}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+
+
 
             {/* Pass Management Interface */}
             {showPassManagement && (
