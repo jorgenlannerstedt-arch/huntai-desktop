@@ -3355,7 +3355,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 nextMode = 'waiting';
                 setHuntTerminated(true); // TRIGGER HUNT TERMINATION OVERLAY WITH VOICE INTERFACE
                 setHasConfirmedArrival(true);
-                console.log('🔧 DEV: Hunt terminated - showing voice interface for observations');
+                console.log('🔧 DEV: HUNT TERMINATED - VOICE INTERFACE NOW ACTIVE');
+                console.log('🎤 Hunt termination overlay with voice recognition should now appear');
               } else if (huntMode === 'waiting') {
                 nextMode = 'briefing'; // From waiting (Välkommen) to briefing (Genomgång)
               } else {
