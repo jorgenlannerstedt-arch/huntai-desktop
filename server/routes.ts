@@ -2090,9 +2090,6 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       // Get property data separately
       const propertyQuery = await db.select().from(huntingProperties).where(eq(huntingProperties.id, invitation.propertyId)).limit(1);
       const property = propertyQuery.length > 0 ? propertyQuery[0] : null;
-      
-
-      
       // Parse hunt day configurations to include meeting points and navigation URLs
       let huntDayConfigs = [];
       try {
