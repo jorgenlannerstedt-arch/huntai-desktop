@@ -379,7 +379,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         const recognition = new SpeechRecognition();
         
         // Enhanced recognition settings for better Swedish speech detection
-        recognition.continuous = false;
+        recognition.continuous = true; // Allow continuous recording without pausing on silence
         recognition.interimResults = true; // Allow interim results for better detection
         recognition.lang = 'sv-SE';
         recognition.maxAlternatives = 3; // Get multiple alternatives
@@ -389,13 +389,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         console.log('  - Interim results: enabled for better detection');
         console.log('  - Max alternatives: 3 for better accuracy');
         
-        // Add timeout to automatically stop recognition after 10 seconds
+        // Add timeout to automatically stop recognition after 30 seconds
         const timeoutId = setTimeout(() => {
           if (recognitionRef.current) {
-            console.log('🎤 Voice recognition timeout - stopping after 10 seconds');
+            console.log('🎤 Voice recognition timeout - stopping after 30 seconds');
             recognition.stop();
           }
-        }, 10000);
+        }, 30000);
         
         recognition.onstart = () => {
           console.log('🎤 Voice recognition started successfully');
