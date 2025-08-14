@@ -1134,6 +1134,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               console.log('🎯 Calculated distance:', Math.round(distance), 'meters');
               console.log('🎯 Distance <= 10m?', distance <= 10);
               console.log('🎯 Previous isNearPass:', isNearPass);
+              console.log('🎯 huntMode:', huntMode);
+              console.log('🎯 isNavigatingToPass:', isNavigatingToPass);
               
               // Check if near pass (within 10m) - properly handle both true and false states
               const nearPass = distance <= 10;
