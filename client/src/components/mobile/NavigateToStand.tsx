@@ -927,25 +927,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setDistanceToPass(distance);
               setDirectionToPass(bearing);
               
-              // PROXIMITY DEBUG: Detailed logging for troubleshooting (getCurrentPosition)
-              console.log('🎯 PROXIMITY CHECK (getCurrentPosition):');
-              console.log('🎯 Current user location:', newLocation);
-              console.log('🎯 Target pass location:', targetLocation);
-              console.log('🎯 Current pass name:', currentHunt.passName);
-              console.log('🎯 Calculated distance:', Math.round(distance), 'meters');
-              console.log('🎯 Distance <= 11m?', distance <= 11);
-              console.log('🎯 Previous isNearPass:', isNearPass);
+              // SIMPLIFIED PROXIMITY: Just check if distance < 11m
+              console.log('🎯 Distance:', Math.round(distance), 'meters - Trigger at <11m');
               
-              // Check if near pass (within 11m) - properly handle both true and false states
-              const nearPass = distance <= 11;
+              // Simple proximity check - just distance under 11m
+              const nearPass = distance < 11;
               setIsNearPass(nearPass);
               
-              console.log('🎯 Setting isNearPass to:', nearPass);
-              
               if (nearPass && !isNearPass) {
-                console.log('🎯 ✅ PROXIMITY TRIGGERED! User arrived at pass within 11m');
-              } else if (!nearPass && isNearPass) {
-                console.log('🎯 ❌ PROXIMITY LOST! User moved away from pass (>11m)');
+                console.log('🎯 ✅ PROXIMITY TRIGGERED! Distance under 11m');
               }
             }
           }
@@ -1126,35 +1116,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setDistanceToPass(distance);
               setDirectionToPass(bearing);
               
-              // PROXIMITY DEBUG: Detailed logging for troubleshooting (watchPosition)
-              console.log('🎯 PROXIMITY CHECK (watchPosition):');
-              console.log('🎯 Current user location:', newLocation);
-              console.log('🎯 Target pass location:', targetLocation);
-              console.log('🎯 Current pass name:', currentHunt.passName);
-              console.log('🎯 Calculated distance:', Math.round(distance), 'meters');
-              console.log('🎯 Distance <= 11m?', distance <= 11);
-              console.log('🎯 Previous isNearPass:', isNearPass);
-              console.log('🎯 huntMode:', huntMode);
-              console.log('🎯 isNavigatingToPass:', isNavigatingToPass);
-              console.log('🎯 simulateNearPass:', simulateNearPass);
-              console.log('🎯 sleepMode:', sleepMode);
-              console.log('🎯 devModeActive:', devModeActive);
+              // SIMPLIFIED PROXIMITY: Just check if distance < 11m
+              console.log('🎯 Distance:', Math.round(distance), 'meters - Trigger at <11m');
               
-              // Check if near pass (within 11m) - automatically trigger arrival detection
-              const nearPass = distance <= 11;
-              
-              // Don't override proximity if simulateNearPass is active (from dev button)
-              if (!simulateNearPass) {
-                setIsNearPass(nearPass);
-                console.log('🎯 Setting isNearPass to:', nearPass, '(real GPS)');
-              } else {
-                console.log('🎯 ⚠️  SIMULATION MODE: simulateNearPass is active, real GPS proximity detection disabled');
-              }
+              // Simple proximity check - just distance under 11m
+              const nearPass = distance < 11;
+              setIsNearPass(nearPass);
               
               if (nearPass && !isNearPass) {
-                console.log('🎯 ✅ PROXIMITY TRIGGERED! User arrived at pass within 11m');
-              } else if (!nearPass && isNearPass) {
-                console.log('🎯 ❌ PROXIMITY LOST! User moved away from pass (>11m)');
+                console.log('🎯 ✅ PROXIMITY TRIGGERED! Distance under 11m');
               }
               
               // Check if proximity UI should be visible
