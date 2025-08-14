@@ -1109,24 +1109,42 @@ export default function HuntLeaderAdmin() {
             {/* Collapsible Observations List */}
             {showObservations && (
               <div className="mt-4 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
-                <div className="space-y-2">
-                  {allParticipants.map((participant, index) => (
-                    <div key={index} className="flex items-start justify-between p-3 bg-white rounded border">
-                      <div className="flex-1">
-                        <div className="flex items-center space-x-3 mb-2">
-                          <span className="text-sm font-medium text-gray-800">
-                            {participant.name}
-                          </span>
-                          <span className="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded">
-                            {participant.pass}
-                          </span>
+                <div className="space-y-4">
+                  {Object.entries(sessionParticipants).map(([sessionNumber, sessionData]) => (
+                    <div key={sessionNumber}>
+                      {/* Session Header - only show if there are multiple sessions */}
+                      {totalSessions > 1 && (
+                        <div className="flex items-center space-x-2 mb-3">
+                          <div className="h-px flex-1 bg-gray-300"></div>
+                          <h4 className="text-xs font-semibold text-gray-600 uppercase tracking-wider px-2">
+                            Såt {sessionNumber}
+                          </h4>
+                          <div className="h-px flex-1 bg-gray-300"></div>
                         </div>
-                        <div className="text-sm text-gray-600">
-                          <span className="text-orange-600 italic">Ej inskickad</span>
-                        </div>
-                      </div>
-                      <div className="ml-3">
-                        <MessageSquare className="w-4 h-4 text-gray-400" />
+                      )}
+                      
+                      {/* Participants for this session */}
+                      <div className="space-y-2">
+                        {sessionData.allParticipants.map((participant, index) => (
+                          <div key={`${sessionNumber}-${index}`} className="flex items-start justify-between p-3 bg-white rounded border">
+                            <div className="flex-1">
+                              <div className="flex items-center space-x-3 mb-2">
+                                <span className="text-sm font-medium text-gray-800">
+                                  {participant.name}
+                                </span>
+                                <span className="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded">
+                                  {participant.pass}
+                                </span>
+                              </div>
+                              <div className="text-sm text-gray-600">
+                                <span className="text-orange-600 italic">Ej inskickad</span>
+                              </div>
+                            </div>
+                            <div className="ml-3">
+                              <MessageSquare className="w-4 h-4 text-gray-400" />
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   ))}
