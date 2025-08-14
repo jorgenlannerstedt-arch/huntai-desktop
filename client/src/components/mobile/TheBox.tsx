@@ -331,8 +331,8 @@ export default function TheBox({
                 </button>
               </div>
               
-              {/* Arrival confirmation section */}
-              {isNearPass && !hasConfirmedArrival && onConfirmArrival && (
+              {/* Arrival confirmation section - PURE DISTANCE CHECK */}
+              {distanceToPass < 11 && !hasConfirmedArrival && onConfirmArrival && (
                 <div className="space-y-2">
                   <div className="text-sm text-gray-300" style={{ fontFamily: 'Rockwell, serif' }}>
                     Bekräfta din ankomst till: {passName}
