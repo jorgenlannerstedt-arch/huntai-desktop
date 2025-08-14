@@ -26,6 +26,16 @@ interface NavigateToStandProps {
 export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   console.log('🔧 NavigateToStand component starting to render');
   
+  // Fetch user and hunt data
+  const { data: user } = useQuery({
+    queryKey: ["/api/auth/user"],
+  });
+
+  const { data: huntInvitationData } = useQuery({
+    queryKey: [`/api/mobile-hunt/18`],
+    enabled: !!user,
+  });
+  
   // State management
   const [, setLocation] = useLocation();
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
@@ -127,7 +137,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Wildlife notification listener - checks localStorage for hunt leader notifications
   useEffect(() => {
     const checkForWildlifeAlerts = () => {
-      const hunterName = 'Magnus Svensson';
+      if (!user?.firstName || !user?.lastName) return;
+      const hunterName = `${user.firstName} ${user.lastName}`;
       const alertKey = `wildlifeAlert_${hunterName}`;
       const alertData = localStorage.getItem(alertKey);
       
@@ -169,7 +180,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       window.removeEventListener('storage', handleStorageChange);
       clearInterval(interval);
     };
-  }, [wildlifeAlert]);
+  }, [wildlifeAlert, user]);
 
   // Quota alert listener - temporarily disabled due to CORS issues
   useEffect(() => {
@@ -185,7 +196,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         return;
       }
       
-      const hunterName = 'Magnus Svensson';
+      if (!user?.firstName || !user?.lastName) return;
+      const hunterName = `${user.firstName} ${user.lastName}`;
       const phaseKey = `huntPhase_${hunterName}`;
       const phaseData = localStorage.getItem(phaseKey);
       
@@ -241,7 +253,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         return;
       }
       
-      const hunterName = 'Magnus Svensson';
+      if (!user?.firstName || !user?.lastName) return;
+      const hunterName = `${user.firstName} ${user.lastName}`;
       const terminationKey = `huntTerminated_${hunterName}`;
       const terminationData = localStorage.getItem(terminationKey);
       
@@ -298,7 +311,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       clearInterval(phaseInterval);
       clearInterval(terminationInterval);
     };
-  }, [huntTerminated, devModeActive]);
+  }, [huntTerminated, devModeActive, user]);
 
   // Force re-check for selected pass when component becomes visible (handles navigation back from pass selection)
   useEffect(() => {
@@ -690,10 +703,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [huntingStands]);
 
-  // Hunt data from real hunt invitation system (Magnus Svensson's authentic assignments)
+  // Hunt data from real hunt invitation system (current user's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
     name: "Morgonjakten vid Bergvik",
-    userName: "Magnus Svensson",
+    userName: user?.firstName && user?.lastName ? `${user.firstName} ${user.lastName}` : "Loading...",
     currentDay: 1,
     totalDays: 2, // Based on real hunt invitation data
     currentPassIndex: 0, // Index in assigned stands array
@@ -992,12 +1005,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Get current pass location based on currentHunt.passName - ONLY from authentic data
   const getCurrentPassLocation = () => {
-    // Get assigned pass from participant data for demo - show Magnus Svensson's assignment
+    // Get assigned pass from participant data - show current user's assignment
     let assignedPassFromParticipants = null;
-    if (participantData && Array.isArray(participantData) && participantData.length > 0) {
-      // Find Magnus Svensson's assignment for demo purposes
-      const magnusAssignment = (participantData as any[]).find((p: any) => p.name === 'Magnus Svensson');
-      assignedPassFromParticipants = magnusAssignment?.assignedStands?.[0]?.standName;
+    if (participantData && Array.isArray(participantData) && participantData.length > 0 && user?.firstName && user?.lastName) {
+      // Find current user's assignment
+      const currentUserName = `${user.firstName} ${user.lastName}`;
+      const userAssignment = (participantData as any[]).find((p: any) => p.name === currentUserName);
+      assignedPassFromParticipants = userAssignment?.assignedStands?.[0]?.standName;
     }
     
     let passName = targetPassName || assignedPassFromParticipants || currentHunt.passName;
@@ -1786,8 +1800,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   useEffect(() => {
     const checkForWildlifeAlert = () => {
       try {
-        // Check for individual hunter alert (in production, this would be from API)
-        const hunterName = 'Magnus Svensson'; // In production, get from authenticated user
+        // Check for individual hunter alert using authenticated user
+        if (!user?.firstName || !user?.lastName) return;
+        const hunterName = `${user.firstName} ${user.lastName}`;
         const alertKey = `wildlifeAlert_${hunterName}`;
         const alertData = localStorage.getItem(alertKey);
         
@@ -1816,7 +1831,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     const interval = setInterval(checkForWildlifeAlert, 2000);
     
     return () => clearInterval(interval);
-  }, []);
+  }, [user]);
   
   // Handle wildlife alert confirmation
   const confirmWildlifeAlert = () => {
@@ -1829,7 +1844,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       }
       
       // Remove the alert for this hunter
-      const hunterName = 'Magnus Svensson';
+      if (!user?.firstName || !user?.lastName) return;
+      const hunterName = `${user.firstName} ${user.lastName}`;
       const alertKey = `wildlifeAlert_${hunterName}`;
       localStorage.removeItem(alertKey);
       
@@ -1905,13 +1921,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           showCompassElements={showTextLabels}
           hundforareData={hundforareData}
           passName={(() => {
-            // Get assigned pass from participant data for demo - show Magnus Svensson's assignment
+            // Get assigned pass from participant data - show current user's assignment
             let assignedPassFromParticipants = null;
-            if (participantData && Array.isArray(participantData) && participantData.length > 0) {
-              // Find Magnus Svensson's assignment for demo purposes
-              const magnusAssignment = (participantData as any[]).find((p: any) => p.name === 'Magnus Svensson');
-              assignedPassFromParticipants = magnusAssignment?.assignedStands?.[0]?.standName;
-              console.log('🎯 Found Magnus assignment:', assignedPassFromParticipants);
+            if (participantData && Array.isArray(participantData) && participantData.length > 0 && user?.firstName && user?.lastName) {
+              // Find current user's assignment
+              const currentUserName = `${user.firstName} ${user.lastName}`;
+              const userAssignment = (participantData as any[]).find((p: any) => p.name === currentUserName);
+              assignedPassFromParticipants = userAssignment?.assignedStands?.[0]?.standName;
+              console.log('🎯 Found user assignment:', assignedPassFromParticipants);
             }
             
             const displayName = targetPassName || assignedPassFromParticipants || currentHunt.passName;
@@ -2763,7 +2780,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                               
                               // Send voice observation to API
                               const huntId = 18;
-                              const userId = "43466662";
+                              const userId = user?.id || '';
                               
                               const voiceObservation = {
                                 participantUserId: userId,
@@ -2955,10 +2972,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
                       body: JSON.stringify({
-                        participantUserId: '43466662', // Current user ID
+                        participantUserId: user?.id || '', // Current user ID
                         transcribedText: editableText,
                         sessionNumber: 1, // Current session number
-                        huntDate: '2025-08-06' // Hunt date
+                        huntDate: huntInvitationData?.huntDate ? new Date(huntInvitationData.huntDate).toISOString().split('T')[0] : '2025-08-06' // Hunt date from invitation
                       })
                     });
 
@@ -3376,13 +3393,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               
               // Clear any hunt termination states that might interfere  
               setHuntTerminated(false);
-              localStorage.removeItem('huntTerminated_Magnus Svensson');
+              if (user?.firstName && user?.lastName) {
+                const hunterName = `${user.firstName} ${user.lastName}`;
+                localStorage.removeItem(`huntTerminated_${hunterName}`);
+              }
               
               // DISABLE dev voice mode completely - it's causing voice interface to appear incorrectly
               setDevVoiceMode(false);
               
               // Clear any hunt leader phase data that might auto-trigger briefing
-              localStorage.removeItem('huntPhase_Magnus Svensson');
+              if (user?.firstName && user?.lastName) {
+                const hunterName = `${user.firstName} ${user.lastName}`;
+                localStorage.removeItem(`huntPhase_${hunterName}`);
+              }
               
               // Cycle through proper hunt sequence:
               // 1. Waiting (Välkommen) -> 2. Briefing (Genomgång pågår) -> 3. Navigation to pass -> 4. Hunt started
@@ -3452,13 +3475,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               }
               
               // Set up proper Day 2/2 scenario using participant assignment data
-              // Get assigned pass from participant data for demo - show Magnus Svensson's assignment
+              // Get assigned pass from participant data - show current user's assignment  
               let assignedPassFromParticipants = 'Gryt'; // fallback
-              if (participantData && Array.isArray(participantData) && participantData.length > 0) {
-                // Find Magnus Svensson's assignment for demo purposes
-                const magnusAssignment = (participantData as any[]).find((p: any) => p.name === 'Magnus Svensson');
-                if (magnusAssignment?.assignedStands?.[0]?.standName) {
-                  assignedPassFromParticipants = magnusAssignment.assignedStands[0].standName;
+              if (participantData && Array.isArray(participantData) && participantData.length > 0 && user?.firstName && user?.lastName) {
+                // Find current user's assignment
+                const currentUserName = `${user.firstName} ${user.lastName}`;
+                const userAssignment = (participantData as any[]).find((p: any) => p.name === currentUserName);
+                if (userAssignment?.assignedStands?.[0]?.standName) {
+                  assignedPassFromParticipants = userAssignment.assignedStands[0].standName;
                 }
               }
               
