@@ -2675,10 +2675,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 paddingBottom: '12px'
               }}
             >
-              <div className="text-center">
-                <div>Jag bekräftar,</div>
-                <div>patron ur</div>
-              </div>
+              Jag bekräftar, patron ur
                 </button>
               </div>
             </div>

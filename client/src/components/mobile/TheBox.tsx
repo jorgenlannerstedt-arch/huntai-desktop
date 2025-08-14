@@ -542,14 +542,7 @@ export default function TheBox({
                       className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-lg font-bold transition-colors"
                       style={{ fontFamily: 'Rockwell, serif' }}
                     >
-                      {isStartingNewDay ? (
-                        `Starta dag ${currentDay}`
-                      ) : (
-                        <div className="text-center">
-                          <div>Jag bekräftar,</div>
-                          <div>patron ur</div>
-                        </div>
-                      )}
+                      {isStartingNewDay ? `Starta dag ${currentDay}` : 'Jag bekräftar, patron ur'}
                     </button>
                   </div>
                 </div>
