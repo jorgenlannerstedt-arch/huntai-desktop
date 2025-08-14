@@ -276,20 +276,37 @@ export default function TheBox({
           console.log('🎤 Final state - voiceText captured:', voiceText);
           console.log('🎤 Final state - editableText captured:', editableText);
           clearTimeout(timeoutId); // Clear the timeout
-          setIsRecording(false);
-          recognitionRef.current = null;
           
-          // ONLY show popup when user initiated AND we have text
-          if (isUserInitiated && ((voiceText && voiceText.trim()) || (editableText && editableText.trim()))) {
-            console.log('🎤 Showing voice popup with transcript because user initiated and we have text:', editableText);
-            setShowVoicePopup(true);
+          // If user is still recording (didn't manually stop), restart recognition to continue
+          if (isRecording && recognitionRef.current && isUserInitiated) {
+            console.log('🎤 Auto-restarting recognition to continue user session...');
+            setTimeout(() => {
+              if (isRecording && recognitionRef.current && isUserInitiated) {
+                try {
+                  recognition.start();
+                } catch (error) {
+                  console.log('🎤 Error restarting recognition:', error);
+                }
+              }
+            }, 100);
           } else {
-            console.log('🎤 NOT showing voice popup - either not user initiated or no text captured');
-            console.log('🎤 isUserInitiated:', isUserInitiated, 'voiceText:', voiceText, 'editableText:', editableText);
+            // Only stop if user manually stopped or no longer recording
+            console.log('🎤 Recognition session complete');
+            setIsRecording(false);
+            recognitionRef.current = null;
+            
+            // ONLY show popup when user initiated AND we have text
+            if (isUserInitiated && ((voiceText && voiceText.trim()) || (editableText && editableText.trim()))) {
+              console.log('🎤 Showing voice popup with transcript because user initiated and we have text:', editableText);
+              setShowVoicePopup(true);
+            } else {
+              console.log('🎤 NOT showing voice popup - either not user initiated or no text captured');
+              console.log('🎤 isUserInitiated:', isUserInitiated, 'voiceText:', voiceText, 'editableText:', editableText);
+            }
+            
+            // Reset user initiated flag
+            setIsUserInitiated(false);
           }
-          
-          // Reset user initiated flag
-          setIsUserInitiated(false);
         };
         
         // Add additional event listeners for debugging
@@ -352,7 +369,8 @@ export default function TheBox({
 
   const stopVoiceRecording = () => {
     if (recognitionRef.current && isRecording) {
-      console.log('🎤 Stopping voice recording...');
+      console.log('🎤 Manually stopping voice recording...');
+      setIsRecording(false); // Set this BEFORE stopping to prevent auto-restart
       recognitionRef.current.stop();
     }
   };
