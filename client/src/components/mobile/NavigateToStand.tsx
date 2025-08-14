@@ -2610,8 +2610,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         />
       )}
 
-      {/* Hunt terminated overlay - Also show in dev voice mode for testing */}
-      {(huntTerminated || devVoiceMode) && (
+      {/* Hunt terminated overlay */}
+      {huntTerminated && (
         <div 
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center"
           style={{
@@ -3095,6 +3095,69 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
             </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Development Voice Recognition Overlay - Only show when devVoiceMode is active */}
+      {devVoiceMode && !huntTerminated && (
+        <div className="fixed bottom-20 right-4 z-[8888] flex flex-col gap-4">
+          {/* Voice Recognition Button */}
+          <button
+            onClick={toggleVoiceRecording}
+            className={`w-20 h-20 rounded-full shadow-xl flex items-center justify-center transition-all duration-300 ${
+              isRecording 
+                ? 'bg-red-500 hover:bg-red-600 animate-pulse' 
+                : 'bg-blue-500 hover:bg-blue-600'
+            }`}
+          >
+            <svg
+              className="w-10 h-10 text-white"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+            </svg>
+          </button>
+          
+          {/* DEV Voice Mode Indicator */}
+          <div className="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-bold text-center">
+            DEV VOICE
+          </div>
+        </div>
+      )}
+
+      {/* Voice Recognition Popup for Dev Mode */}
+      {devVoiceMode && showVoicePopup && (
+        <div className="fixed inset-0 z-[9999] bg-black bg-opacity-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl p-6 w-full max-w-sm shadow-2xl">
+            <h3 className="text-lg font-semibold mb-4 text-center">Redigera din observation</h3>
+            
+            <textarea
+              value={editableText}
+              onChange={(e) => setEditableText(e.target.value)}
+              className="w-full p-3 border rounded-lg resize-none h-24 text-sm"
+              placeholder="Beskriv din observation..."
+            />
+            
+            <div className="flex gap-3 mt-4">
+              <button
+                onClick={() => {
+                  console.log('🎤 [DEV] Voice recording confirmed:', editableText);
+                  clearVoiceStates();
+                }}
+                className="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg font-medium"
+              >
+                Bekräfta
+              </button>
+              
+              <button
+                onClick={clearVoiceStates}
+                className="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg font-medium"
+              >
+                Avbryt
+              </button>
             </div>
           </div>
         </div>
