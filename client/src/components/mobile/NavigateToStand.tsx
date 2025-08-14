@@ -486,10 +486,25 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   };
 
   const stopVoiceRecording = () => {
-    if (recognitionRef.current && isRecording) {
-      console.log('🎤 Stopping voice recording...');
-      recognitionRef.current.stop();
+    console.log('🎤 Stopping voice recording...');
+    
+    if (recognitionRef.current) {
+      try {
+        console.log('🎤 Calling recognition.abort() for force stop...');
+        recognitionRef.current.abort(); // Use abort instead of stop for immediate cleanup
+        console.log('🎤 Recognition aborted successfully');
+      } catch (error) {
+        console.log('🎤 Error aborting recognition:', error);
+      }
+      
+      // Force cleanup
+      recognitionRef.current = null;
+      console.log('🎤 Recognition reference cleared');
     }
+    
+    // Force state cleanup
+    setIsRecording(false);
+    console.log('🎤 Recording state set to false');
   };
 
   const toggleVoiceRecording = () => {
