@@ -40,7 +40,7 @@ export default function ContactHuntLeader() {
   // Chat messages between participant and hunt leader - this should be shared with HuntLeaderAdmin
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>(() => {
     // In production, this would be fetched from API or shared state
-    const savedMessages = localStorage.getItem('huntLeaderChat_Magnus Svensson');
+    const savedMessages = localStorage.getItem('huntLeaderChat_43466662');
     if (savedMessages) {
       return JSON.parse(savedMessages).map((msg: any) => ({
         ...msg,
@@ -52,7 +52,7 @@ export default function ContactHuntLeader() {
 
   // Save messages to localStorage (in production this would be API calls)
   useEffect(() => {
-    localStorage.setItem('huntLeaderChat_Magnus Svensson', JSON.stringify(chatMessages));
+    localStorage.setItem('huntLeaderChat_43466662', JSON.stringify(chatMessages));
     
     // Auto-scroll to bottom of chat history when new messages arrive
     setTimeout(() => {
@@ -65,15 +65,15 @@ export default function ContactHuntLeader() {
 
   // Fetch hunt leader data from hunt invitation
   const { data: huntData } = useQuery({
-    queryKey: ['/api/mobile-hunt/18/my-assignments'],
+    queryKey: ['/api/mobile-hunt/18'],
     enabled: true
   });
 
-  // Static hunt leader data (would come from hunt invitation in real app)
+  // Hunt leader data from real hunt invitation
   const huntLeader: HuntLeaderInfo = {
-    name: 'Lars Andersson',
-    phone: '+46 70 123 45 67',
-    email: 'lars.andersson@huntbase.se',
+    name: huntData?.huntLeaderName || 'Jörgen Lannerstedt',
+    phone: huntData?.huntLeaderPhone || '+46 70 123 45 67',
+    email: huntData?.huntLeaderEmail || 'jorgen.lannerstedt@huntbase.se',
     role: 'Jaktledare',
     status: 'in-hunt'
   };

@@ -414,7 +414,7 @@ export default function MapboxHuntingMap({
     participants: [
       // Don't include Magnus as participant marker - he's only shown when "Find my location" is pressed
       { 
-        name: "Lars Andersson", 
+        name: "Erik Johansson", 
         role: "Hundförare",
         assignedPass: "T1",
         latitude: 59.290029, 

@@ -1072,7 +1072,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const hundforareData = [
     {
       id: 1,
-      name: "Lars Andersson",
+      name: "Erik Johansson",
       lat: 59.285776, // About 70m south of S1 for realistic testing
       lng: 18.395389,
       role: "Hundförare"
@@ -1563,8 +1563,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log('🔕 Vibration not supported on this device');
     }
     
-    setShotFromOther({ hunterName: "Lars Andersson", pass: "S12", animalType: "Älg", preyDown: false }); // Demo: shooter answered "Nej" - using S12 which exists in assigned stands
-    setShotMessage(`Skott från: Lars Andersson, S12`);
+    setShotFromOther({ hunterName: "Erik Johansson", pass: "S12", animalType: "Älg", preyDown: false }); // Demo: shooter answered "Nej" - using S12 which exists in assigned stands
+    setShotMessage(`Skott från: Erik Johansson, S12`);
     // No auto-hide for other hunter shots - only manual dismiss with OK button
   };
 

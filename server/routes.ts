@@ -5315,7 +5315,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         console.log(`🚨 Broadcasting manual quota alert: ${quotaAlert.message}`);
         
         // Store for all hunters to receive via API polling
-        ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström', 'Lars Andersson', 'Per Nilsson'].forEach(hunter => {
+        ['Jörgen Lannerstedt', 'Erik Johansson', 'Anna Lindström', 'Per Nilsson'].forEach(hunter => {
           console.log(`📱 Sending manual quota notification to ${hunter}: ${quotaAlert.message}`);
         });
         
