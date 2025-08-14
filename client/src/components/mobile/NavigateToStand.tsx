@@ -380,10 +380,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
         const recognition = new SpeechRecognition();
         
+        // Enhanced recognition settings for better Swedish speech detection
         recognition.continuous = false;
-        recognition.interimResults = false;
+        recognition.interimResults = true; // Allow interim results for better detection
         recognition.lang = 'sv-SE';
-        recognition.maxAlternatives = 1;
+        recognition.maxAlternatives = 3; // Get multiple alternatives
+        
+        console.log('🎤 Enhanced recognition configured:');
+        console.log('  - Language: sv-SE for Swedish support');
+        console.log('  - Interim results: enabled for better detection');
+        console.log('  - Max alternatives: 3 for better accuracy');
         
         // Add timeout to automatically stop recognition after 10 seconds
         const timeoutId = setTimeout(() => {
@@ -516,18 +522,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log('🎤 Stopping recording...');
       stopVoiceRecording();
       
-      // Show error popup if no voice was captured
+      // Show manual input option if voice failed
       setTimeout(() => {
         if (voiceText === '' && devVoiceMode) {
-          console.log('❌ VOICE ERROR: No speech detected by Web Speech API');
-          console.log('❌ This means the microphone did not pick up your voice');
-          console.log('❌ Possible causes: microphone blocked, speaking too quietly, or browser speech recognition issue');
+          console.log('❌ VOICE ERROR: Web Speech API failed to detect speech');
+          console.log('❌ Offering manual text input as backup solution');
           
-          // Show error message instead of fake data
-          setVoiceText('RÖST MISSLYCKADES - Ingen röst upptäckt');
-          setEditableText('RÖST MISSLYCKADES - Ingen röst upptäckt');
+          // Show manual input option instead of error
+          setVoiceText('');
+          setEditableText('Skriv manuellt... (t.ex. "2 älgar")');
           setShowVoicePopup(true);
-          console.log('❌ Showing error message to user instead of fake data');
+          console.log('✅ Showing manual input fallback for reliable observation reporting');
         }
       }, 2000);
     } else {
