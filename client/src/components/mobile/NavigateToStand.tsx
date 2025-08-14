@@ -182,7 +182,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     const checkForHuntPhase = () => {
       // Skip hunt phase checks when in dev mode
       if (devModeActive) {
-        console.log('🔧 Skipping hunt phase check - dev mode active');
         return;
       }
       
@@ -239,7 +238,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     const checkForHuntTermination = () => {
       // Skip hunt termination checks when in dev mode
       if (devModeActive) {
-        console.log('🔧 Skipping hunt termination check - dev mode active');
         return;
       }
       
