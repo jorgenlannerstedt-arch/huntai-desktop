@@ -49,6 +49,7 @@ import AllowedWildlife from "@/pages/mobile/AllowedWildlife";
 import ContactHuntLeader from "@/pages/mobile/ContactHuntLeader";
 import HuntQRCode from "@/pages/mobile/HuntQRCode";
 import HuntLeaderAdmin from "@/pages/mobile/HuntLeaderAdmin";
+import VoiceRecognitionTest from "@/pages/mobile/VoiceRecognitionTest";
 import HostedHuntInvitation from "@/pages/hosted-hunt-invitation";
 
 function Router() {
@@ -81,6 +82,7 @@ function Router() {
       <Route path="/mobile/hunt-qr-code" component={HuntQRCode} />
       <Route path="/mobile/hunt-leader-admin" component={HuntLeaderAdmin} />
       <Route path="/mobile/contact-hunt-leader" component={ContactHuntLeader} />
+      <Route path="/mobile/voice-test" component={VoiceRecognitionTest} />
       <Route path="/mobile/hunt/:huntId" component={MobileHunt} />
       
       {/* All other routes require authentication */}
