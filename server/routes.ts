@@ -2145,6 +2145,9 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
         huntDate: invitationData.hunt_invitations.huntDate,
         huntTime: invitationData.hunt_invitations.huntTime,
         status: invitationData.hunt_invitations.status,
+        huntLeaderName: invitationData.hunt_invitations.hunt_leader_name,
+        huntLeaderPhone: invitationData.hunt_invitations.hunt_leader_phone,
+        huntLeaderEmail: invitationData.hunt_invitations.hunt_leader_email,
         property: invitationData.hunting_properties ? {
           id: invitationData.hunting_properties.id,
           name: invitationData.hunting_properties.name,
