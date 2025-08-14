@@ -382,7 +382,7 @@ export default function TheBox({
                   >
                     Tack för denna gång! Glöm inte att gå till{' '}
                     <span className="text-orange-300 font-bold">www.huntbase.se</span>{' '}
-                    för att lägga till ditt vilt.
+                    om du vill lägga till ditt vilt.
                   </div>
                 </div>
               ) : (
