@@ -141,7 +141,8 @@ export default function TheBox({
         
         recognition.onresult = (event: any) => {
           const transcript = event.results[0][0].transcript;
-          setVoiceText(transcript);
+          console.log('TheBox voice recognition result:', transcript);
+          // Don't set voiceText here - only set it when user confirms in popup
           setEditableText(transcript);
           setShowVoicePopup(true);
           setIsRecording(false);
@@ -603,8 +604,9 @@ export default function TheBox({
               </button>
               <button
                 onClick={() => {
-                  setShowVoicePopup(false);
+                  console.log('TheBox OK button pressed, setting voiceText to:', editableText);
                   setVoiceText(editableText); // Set the voice text to display in the main dialog
+                  setShowVoicePopup(false);
                   // Send report to hunt leader and save to admin interface
                   console.log('Sending voice report to hunt leader:', editableText);
                   // TODO: Implement API call to save report for hunt leader

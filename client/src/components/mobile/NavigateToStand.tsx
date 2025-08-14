@@ -355,7 +355,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         
         recognition.onresult = (event: any) => {
           const transcript = event.results[0][0].transcript;
-          setVoiceText(transcript);
+          console.log('Voice recognition result:', transcript);
+          // Don't set voiceText here - only set it when user confirms in popup
           setEditableText(transcript);
           setShowVoicePopup(true);
           setIsRecording(false);
@@ -2719,8 +2720,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </button>
               <button
                 onClick={() => {
-                  setShowVoicePopup(false);
+                  console.log('OK button pressed, setting voiceText to:', editableText);
                   setVoiceText(editableText); // Set the voice text to display in the main dialog
+                  setShowVoicePopup(false);
                   // Here you would send the report to hunt leader and save to admin interface
                   console.log('Sending voice report to hunt leader:', editableText);
                   // TODO: Implement API call to save report for hunt leader
