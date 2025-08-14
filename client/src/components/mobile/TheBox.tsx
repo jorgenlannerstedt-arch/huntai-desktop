@@ -215,10 +215,15 @@ export default function TheBox({
           const transcript = event.results[0][0].transcript;
           console.log('🎤 Voice recognition result transcript:', transcript);
           clearTimeout(timeoutId); // Clear timeout since we got a result
-          setVoiceText(transcript);
-          setEditableText(transcript);
-          setShowVoicePopup(true);
-          console.log('🎤 States updated - voiceText should be:', transcript);
+          
+          // Use setTimeout to ensure state updates are processed correctly
+          setTimeout(() => {
+            setVoiceText(transcript);
+            setEditableText(transcript);
+            setShowVoicePopup(true);
+            console.log('🎤 States updated - voiceText should be:', transcript);
+          }, 100);
+          
           recognition.stop(); // Stop recognition after getting result
         };
         
@@ -262,6 +267,19 @@ export default function TheBox({
           clearTimeout(timeoutId); // Clear the timeout
           setIsRecording(false);
           recognitionRef.current = null;
+          
+          // If no result was captured, show a fallback option
+          setTimeout(() => {
+            if (!voiceText) {
+              console.log('🎤 No voice text captured, offering manual input');
+              const manualText = prompt("Talar inte fungerade. Skriv din rapport manuellt:");
+              if (manualText && manualText.trim()) {
+                setVoiceText(manualText);
+                setEditableText(manualText);
+                setShowVoicePopup(true);
+              }
+            }
+          }, 500);
         };
         
         // Add additional event listeners for debugging
@@ -650,24 +668,23 @@ export default function TheBox({
 
                       {/* Manual text input fallback and debug info */}
                       <div className="flex flex-col items-center space-y-2">
-                        {!isVoiceSupported && (
-                          <button
-                            onClick={() => {
-                              const manualText = prompt("Skriv din rapport:");
-                              if (manualText && manualText.trim()) {
-                                setVoiceText(manualText);
-                                setEditableText(manualText);
-                                setShowVoicePopup(true);
-                              }
-                            }}
-                            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
-                            style={{ fontFamily: 'Rockwell, serif' }}
-                          >
-                            Skriv rapport manuellt
-                          </button>
-                        )}
+                        {/* Always show manual input option */}
+                        <button
+                          onClick={() => {
+                            const manualText = prompt("Skriv din rapport manuellt:");
+                            if (manualText && manualText.trim()) {
+                              setVoiceText(manualText);
+                              setEditableText(manualText);
+                              setShowVoicePopup(true);
+                            }
+                          }}
+                          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+                          style={{ fontFamily: 'Rockwell, serif' }}
+                        >
+                          Skriv rapport manuellt
+                        </button>
                         
-                        {/* Debug button - always visible */}
+                        {/* Debug button for testing */}
                         <button
                           onClick={() => {
                             // Simulate Magnus's voice report for testing
