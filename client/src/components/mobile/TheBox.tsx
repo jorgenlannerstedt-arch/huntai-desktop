@@ -590,8 +590,8 @@ export default function TheBox({
             </div>
           )}
 
-          {/* Hunt end screens with voice recognition - only show when hunt is actually started/active */}
-          {!isNavigatingToPass && currentDayStatus === 'active' && huntMode === 'started' && (
+          {/* Hunt end screens with voice recognition - show when hunt is started or completed */}
+          {!isNavigatingToPass && currentDayStatus === 'active' && (huntMode === 'started' || huntMode === 'waiting') && hasConfirmedArrival && (
                 <div className="bg-white/10 backdrop-blur-sm p-6 rounded-lg space-y-6">
                   {/* Hunt completion header */}
                   <div className="text-center">
