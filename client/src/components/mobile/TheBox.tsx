@@ -795,7 +795,7 @@ export default function TheBox({
                     
                     // Send voice observation to API
                     const huntId = 18; // Using hardcoded huntId as per mobile pattern
-                    const userId = "43466662"; // Using demo user ID as per mobile pattern
+                    const userId = "326"; // Magnus Svensson user ID
                     
                     const voiceObservation = {
                       participantUserId: userId,
