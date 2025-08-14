@@ -131,21 +131,11 @@ export default function TheBox({
     }
   }, [huntMode, currentDayTime]);
 
-  // Check voice recognition support
+  // Voice recognition disabled due to Web Speech API browser limitations
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-      const isSupported = !!SpeechRecognition;
-      const isSecure = window.location.protocol === 'https:' || window.location.hostname === 'localhost';
-      
-      console.log('🎤 Voice recognition support check:');
-      console.log('🎤 SpeechRecognition available:', !!SpeechRecognition);
-      console.log('🎤 Is HTTPS or localhost:', isSecure);
-      console.log('🎤 User agent:', navigator.userAgent);
-      console.log('🎤 Final support status:', isSupported && isSecure);
-      
-      setIsVoiceSupported(isSupported && isSecure);
-    }
+    console.log('🎤 Web voice recognition DISABLED - browser API has 2-second timeout limits that cannot be overcome');
+    console.log('🎤 Voice feature will be available in native mobile app with proper implementation');
+    setIsVoiceSupported(false);
   }, []);
 
   // Trigger animation when content changes
@@ -671,40 +661,18 @@ export default function TheBox({
                       Rapportera gärna observationer och fällt vilt
                     </div>
                     
-                    {/* Voice recording button */}
+                    {/* Voice recording disabled - browser limitations */}
                     <div className="flex flex-col items-center space-y-4">
-                      <button
-                        onClick={toggleVoiceRecording}
-                        disabled={!isVoiceSupported}
-                        className={`w-24 h-24 rounded-full flex items-center justify-center transition-all duration-200 ${
-                          isRecording 
-                            ? 'bg-red-600 hover:bg-red-700' 
-                            : 'bg-orange-600 hover:bg-orange-700'
-                        } ${!isVoiceSupported ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}`}
-                        style={{
-                          animation: isRecording ? 'pulse-slow 2s infinite' : 'none'
-                        }}
-                      >
-                        {isRecording ? (
-                          <MicOff className="w-12 h-12 text-white" />
-                        ) : (
-                          <Mic className="w-12 h-12 text-white" />
-                        )}
-                      </button>
+                      <div className="w-24 h-24 rounded-full bg-gray-500 opacity-50 flex items-center justify-center cursor-not-allowed">
+                        <Mic className="w-12 h-12 text-gray-300" />
+                      </div>
                       
                       <div 
-                        className="text-sm text-gray-300 text-center max-w-xs"
+                        className="text-sm text-gray-400 text-center max-w-xs"
                         style={{ fontFamily: 'Rockwell, serif' }}
                       >
-                        {isVoiceSupported ? (
-                          isRecording ? (
-                            'Lyssnar... Tryck igen för att avsluta.'
-                          ) : (
-                            'Tryck för att aktivera röstigenkänning. Tryck igen för att avsluta.'
-                          )
-                        ) : (
-                          'Röstigenkänning stöds ej i denna webbläsare.'
-                        )}
+                        Voice recording är tillfälligt inaktiverad på grund av webbläsarens begränsningar. 
+                        Funktionen kommer att vara tillgänglig i den mobila appen.
                       </div>
 
 
