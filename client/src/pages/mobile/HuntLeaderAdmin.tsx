@@ -191,20 +191,29 @@ export default function HuntLeaderAdmin() {
     // Extract hunt days from invitation
     const huntDays = huntInvitation.huntDayConfigs?.filter((day: any) => day.isHuntDay) || [];
     
+    // Helper function to get assigned stand name from participant
+    const getParticipantPass = (participant: any, sessionIndex = 0) => {
+      if (participant.assignedStands && participant.assignedStands.length > 0) {
+        const standAssignment = participant.assignedStands[sessionIndex] || participant.assignedStands[0];
+        return standAssignment?.standName || standAssignment || 'N/A';
+      }
+      return 'N/A';
+    };
+    
     if (huntDays.length === 0) {
-      // If no hunt days defined, treat as single session
+      // If no hunt days defined, treat as single session with all participants
       return {
         1: {
           hunterData: actualParticipants.map((p: any) => ({
             name: p.name,
-            pass: p.assignedStands?.[0] || 'N/A',
+            pass: getParticipantPass(p),
             distance: Math.floor(Math.random() * 500),
             isReady: Math.random() > 0.4
           })),
           allParticipants: actualParticipants.map((p: any) => ({
             name: p.name,
             role: p.role || 'Skytt',
-            pass: p.assignedStands?.[0] || 'N/A',
+            pass: getParticipantPass(p),
             distance: Math.floor(Math.random() * 500),
             isReady: Math.random() > 0.4
           })),
@@ -222,14 +231,14 @@ export default function HuntLeaderAdmin() {
         huntDay: day,
         hunterData: actualParticipants.map((p: any) => ({
           name: p.name,
-          pass: p.assignedStands?.[index] || p.assignedStands?.[0] || 'N/A',
+          pass: getParticipantPass(p, index),
           distance: Math.floor(Math.random() * 500),
           isReady: Math.random() > 0.4
         })),
         allParticipants: actualParticipants.map((p: any) => ({
           name: p.name,
           role: p.role || 'Skytt',
-          pass: p.assignedStands?.[index] || p.assignedStands?.[0] || 'N/A',
+          pass: getParticipantPass(p, index),
           distance: Math.floor(Math.random() * 500),
           isReady: Math.random() > 0.4
         })),
@@ -249,8 +258,11 @@ export default function HuntLeaderAdmin() {
   console.log('🔍 Admin observations debug:', {
     huntInvitation: !!huntInvitation,
     actualParticipants: actualParticipants?.length || 0,
-    dynamicSessionData: Object.keys(dynamicSessionData),
-    dynamicTotalSessions
+    actualParticipantsData: actualParticipants,
+    dynamicSessionData,
+    dynamicSessionDataKeys: Object.keys(dynamicSessionData),
+    dynamicTotalSessions,
+    huntDayConfigs: huntInvitation?.huntDayConfigs
   });
 
   // Initialize wildlife status from fetched data
@@ -1187,6 +1199,12 @@ export default function HuntLeaderAdmin() {
             {/* Collapsible Observations List */}
             {showObservations && (
               <div className="mt-4 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
+                {/* Debug info */}
+                <div className="mb-4 p-2 bg-yellow-100 rounded text-xs">
+                  <p>Debug: Sessions: {Object.keys(dynamicSessionData).length}</p>
+                  <p>Participants: {actualParticipants?.length || 0}</p>
+                </div>
+                
                 {Object.keys(dynamicSessionData).length === 0 ? (
                   <div className="text-center py-6">
                     <MessageSquare className="w-8 h-8 mx-auto mb-2 text-gray-400" />
