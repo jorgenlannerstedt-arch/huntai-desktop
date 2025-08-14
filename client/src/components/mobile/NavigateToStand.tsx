@@ -353,16 +353,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   };
 
   const startVoiceRecording = () => {
-    if (!isVoiceSupported) return;
+    console.log('🎤 startVoiceRecording called, isVoiceSupported:', isVoiceSupported);
     
-    console.log('Starting voice recording...');
+    if (!isVoiceSupported) {
+      console.log('🎤 Voice recognition not supported, returning');
+      return;
+    }
+    
+    console.log('🎤 Voice recognition supported, proceeding...');
     
     // Cleanup any existing recognition
     if (recognitionRef.current) {
       try {
+        console.log('🎤 Aborting existing recognition...');
         recognitionRef.current.abort();
       } catch (e) {
-        console.log('No active recognition to abort');
+        console.log('🎤 No active recognition to abort:', e);
       }
       recognitionRef.current = null;
     }
@@ -421,13 +427,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   };
 
   const toggleVoiceRecording = () => {
-    console.log('Toggle voice recording - isRecording:', isRecording, 'voiceText:', voiceText);
+    console.log('🎤 BUTTON CLICKED - Toggle voice recording');
+    console.log('🎤 Current state - isRecording:', isRecording, 'voiceText:', voiceText, 'isVoiceSupported:', isVoiceSupported);
+    
     if (isRecording) {
+      console.log('🎤 Stopping recording...');
       stopVoiceRecording();
     } else {
+      console.log('🎤 Starting recording...');
       // Only clear states when starting a completely new recording session
       if (voiceText) {
-        console.log('Clearing previous voice text for new recording');
+        console.log('🎤 Clearing previous voice text for new recording');
         clearVoiceStates();
       }
       startVoiceRecording();

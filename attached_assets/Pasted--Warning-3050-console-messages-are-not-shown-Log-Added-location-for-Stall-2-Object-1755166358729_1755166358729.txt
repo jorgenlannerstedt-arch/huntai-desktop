@@ -1,0 +1,148 @@
+[Warning] 3050 console messages are not shown.
+[Log] ✅ Added location for – "Stall 2" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Stall 3" – "lat:" – 59.281055 – "lng:" – 18.396078 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Stall 3" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Stall 4" – "lat:" – 59.279335 – "lng:" – 18.39466 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Stall 4" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Stallbacken" – "lat:" – 59.279575 – "lng:" – 18.395145 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Stallbacken" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Stallet" – "lat:" – 59.29734 – "lng:" – 18.357603 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Stallet" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Stigkors" – "lat:" – 59.292984 – "lng:" – 18.360443 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Stigkors" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Stora Huset" – "lat:" – 59.278286 – "lng:" – 18.395678 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Stora Huset" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Telestation" – "lat:" – 59.287666 – "lng:" – 18.392464 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Telestation" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Tillf Pass" – "lat:" – 59.284927 – "lng:" – 18.39148 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Tillf Pass" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Tillf. Pass" – "lat:" – 59.29079 – "lng:" – 18.415016 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Tillf. Pass" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Tillfälligt Pass" – "lat:" – 59.272057 – "lng:" – 18.422459 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Tillfälligt Pass" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Tillfälligt Passb" – "lat:" – 59.294144 – "lng:" – 18.36095 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Tillfälligt Passb" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Tillfälligt Passc" – "lat:" – 59.29327 – "lng:" – 18.368315 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Tillfälligt Passc" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Tillfälligt älgPass" – "lat:" – 59.282883 – "lng:" – 18.382656 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Tillfälligt älgPass" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Tillfälligt älgpass" – "lat:" – 59.287647 – "lng:" – 18.398655 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Tillfälligt älgpass" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "V1" – "lat:" – 59.282467 – "lng:" – 18.383686 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "V1" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "V2" – "lat:" – 59.28308 – "lng:" – 18.385605 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "V2" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "V3" – "lat:" – 59.282715 – "lng:" – 18.387388 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "V3" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "V3a" – "lat:" – 59.28245 – "lng:" – 18.386497 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "V3a" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "V4" – "lat:" – 59.288876 – "lng:" – 18.388794 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "V4" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "V5" – "lat:" – 59.28702 – "lng:" – 18.37039 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "V5" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Vedboden" – "lat:" – 59.27822 – "lng:" – 18.39484 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Vedboden" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Västeräng" – "lat:" – 59.278896 – "lng:" – 18.381763 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Västeräng" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "ÄlgPass" – "lat:" – 59.30083 – "lng:" – 18.381777 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "ÄlgPass" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "ÄlgPassb" – "lat:" – 59.294193 – "lng:" – 18.3805 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "ÄlgPassb" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "ÄlgPassc" – "lat:" – 59.294437 – "lng:" – 18.378416 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "ÄlgPassc" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "ÄlgPassd" – "lat:" – 59.300674 – "lng:" – 18.369799 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "ÄlgPassd" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "ÄlgPasse" – "lat:" – 59.295944 – "lng:" – 18.376791 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "ÄlgPasse" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Övrigt" – "lat:" – 59.297813 – "lng:" – 18.38928 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Övrigt" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] 🔧 Processing stand: – "Övrigtb" – "lat:" – 59.296726 – "lng:" – 18.366856 (NavigateToStand.tsx, line 591)
+[Log] ✅ Added location for – "Övrigtb" – "→" – Object (NavigateToStand.tsx, line 597)
+Object
+[Log] ✅ FINAL passLocations object: – Object (NavigateToStand.tsx, line 614)
+Object
+[Log] ✅ Available pass names: – Array (249) (NavigateToStand.tsx, line 615)
+Array (249)
+[Log] 🎯 AUTO-RECALCULATED: Distance to 39b: 1819m, Bearing: 157° (NavigateToStand.tsx, line 622)
+[Log] Checking Hundförare proximity - User location: (3) (NavigateToStand.tsx, line 1256)
+Object
+"Active mode:"
+true
+[Log] Distance to Lars Andersson: – 671.7886785770976 – "meters" (NavigateToStand.tsx, line 1262)
+[Log] Nearby Hundförare: – Array (0) (NavigateToStand.tsx, line 1265)
+Array (0)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🎯 ALL ASSIGNED PASSES WITH COORDS: – 1 – "passes ready for map" (NavigateToStand.tsx, line 669)
+[Log]   39b: lat 59.275677, lng 18.401175 (NavigateToStand.tsx, line 671)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1310)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1311)
+Object
+[Log] 🔧 Current hunt mode in render: – "started" (NavigateToStand.tsx, line 1312)
+[Log] 🎯 getCurrentPassLocation called for: – "39b" (NavigateToStand.tsx, line 682)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 683)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 684)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"39b\"" – "→" – Object (NavigateToStand.tsx, line 686)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 687)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 688)
+[Log] 🔧 HUNT STARTED - PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1370)
+Object
+"for pass:"
+"39b"
+[Log] 🎯 Found Magnus assignment: – "39b" (NavigateToStand.tsx, line 1382)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "39b" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – "39b" (NavigateToStand.tsx, line 1385)
+[Log] 🎯 getCurrentPassLocation called for: – "39b" (NavigateToStand.tsx, line 682)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 683)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 684)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"39b\"" – "→" – Object (NavigateToStand.tsx, line 686)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 687)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 688)
+[Log] 🔍 RENDER STATE: activeMode= – true – "selectedMode=" – "active" – "huntMode=" – "started" – "showModeSelection=" – true (NavigateToStand.tsx, line 1610)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2264)
+[Log] 🧹 Cleaning up all existing markers: – 250 (MapboxHuntingMap.tsx, line 1116)
+[Log] 🎯 All hunting stands processed - total markers added: – 250 (MapboxHuntingMap.tsx, line 1347)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 135)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 183)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 135, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 183)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 135, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 183)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 135, x2)
+[Log] 🔧 Skipping hunt termination check - dev mode active (NavigateToStand.tsx, line 183)
+[Log] 🔧 Skipping hunt phase check - dev mode active (NavigateToStand.tsx, line 135, x2)
