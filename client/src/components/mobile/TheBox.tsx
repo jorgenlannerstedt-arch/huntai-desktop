@@ -618,7 +618,7 @@ export default function TheBox({
                       className="text-lg text-white font-bold mb-2"
                       style={{ fontFamily: 'Rockwell, serif' }}
                     >
-                      Jakten är avslutad, patron ur.
+                      Jakten är avslutad
                     </div>
                   </div>
 
@@ -708,19 +708,7 @@ export default function TheBox({
                     </div>
                   )}
 
-                  {/* Confirmation button */}
-                  <div className="text-center">
-                    <button
-                      onClick={() => {}}
-                      className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-lg font-bold transition-colors"
-                      style={{ fontFamily: 'Rockwell, serif' }}
-                    >
-                      <div className="text-center">
-                        <div>Jag bekräftar,</div>
-                        <div>patron ur</div>
-                      </div>
-                    </button>
-                  </div>
+
                 </div>
           )}
         </div>
