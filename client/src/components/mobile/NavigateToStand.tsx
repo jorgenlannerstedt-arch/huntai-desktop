@@ -2976,7 +2976,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                         participantUserId: user?.id || '', // Current user ID
                         transcribedText: editableText,
                         sessionNumber: 1, // Current session number
-                        standName: currentPass, // Current pass name
+                        standName: currentHunt.passName, // Current pass name
                         huntDate: huntInvitationData?.huntDate ? new Date(huntInvitationData.huntDate).toISOString().split('T')[0] : '2025-08-06', // Hunt date from invitation
                         huntInvitationId: 18 // Hunt invitation ID
                       })
