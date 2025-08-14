@@ -1136,12 +1136,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               console.log('🎯 Previous isNearPass:', isNearPass);
               console.log('🎯 huntMode:', huntMode);
               console.log('🎯 isNavigatingToPass:', isNavigatingToPass);
+              console.log('🎯 simulateNearPass:', simulateNearPass);
+              console.log('🎯 sleepMode:', sleepMode);
+              console.log('🎯 devModeActive:', devModeActive);
               
               // Check if near pass (within 10m) - properly handle both true and false states
               const nearPass = distance <= 10;
-              setIsNearPass(nearPass);
               
-              console.log('🎯 Setting isNearPass to:', nearPass);
+              // Don't override proximity if simulateNearPass is active (from dev button)
+              if (!simulateNearPass) {
+                setIsNearPass(nearPass);
+                console.log('🎯 Setting isNearPass to:', nearPass, '(real GPS)');
+              } else {
+                console.log('🎯 ⚠️  SIMULATION MODE: simulateNearPass is active, real GPS proximity detection disabled');
+              }
               
               if (nearPass && !isNearPass) {
                 console.log('🎯 ✅ PROXIMITY TRIGGERED! User arrived at pass within 10m');
@@ -1257,8 +1265,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       });
     }
     
-    // console.log(`DEV: Moving user near ${currentHunt.passName} pass and simulating arrival`);
+    console.log('Dev: Simulated user near pass at', nearPassLocation);
   };
+
+  // Reset all demo states to allow real GPS testing
+  const handleResetDemoStates = () => {
+    setSimulateNearPass(false);
+    setDevModeActive(false);
+    setIsNearPass(false);
+    setSleepMode(false);
+    console.log('🎯 RESET: All demo states cleared - real GPS proximity detection enabled');
+    
+    // Trigger fresh GPS reading
+    findMyLocation(false);
+  };;
 
   const handleDevActiveHunt = () => {
     // Simulate hunt leader activating the hunt - this should follow "DEV Near pass" + arrival confirmation
@@ -1812,6 +1832,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             >
               <MapPin className="w-7 h-7 text-gray-700" />
             </button>
+
+            {/* Reset Demo States - Debug Button */}
+            {(simulateNearPass || devModeActive || sleepMode) && (
+              <button
+                onClick={handleResetDemoStates}
+                className="w-14 h-14 bg-red-500 rounded-full shadow-lg flex items-center justify-center hover:bg-red-600 transition-colors"
+                title="Reset Demo States"
+              >
+                <Target className="w-7 h-7 text-white" />
+              </button>
+            )}
           </div>
         </div>
       )}
