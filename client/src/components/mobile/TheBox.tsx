@@ -123,41 +123,11 @@ export default function TheBox({
     }
   }, [huntMode, currentDayTime]);
 
-  // Initialize voice recognition
+  // Check voice recognition support
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-      if (SpeechRecognition) {
-        setIsVoiceSupported(true);
-        const recognition = new SpeechRecognition();
-        recognition.continuous = false;
-        recognition.interimResults = false;
-        recognition.lang = 'sv-SE'; // Swedish language
-        recognition.maxAlternatives = 1;
-        
-        recognition.onstart = () => {
-          setIsRecording(true);
-        };
-        
-        recognition.onresult = (event: any) => {
-          const transcript = event.results[0][0].transcript;
-          setVoiceText(transcript);
-          setEditableText(transcript);
-          setShowVoicePopup(true);
-          setIsRecording(false);
-        };
-        
-        recognition.onerror = (event: any) => {
-          console.error('Voice recognition error:', event.error);
-          setIsRecording(false);
-        };
-        
-        recognition.onend = () => {
-          setIsRecording(false);
-        };
-        
-        recognitionRef.current = recognition;
-      }
+      setIsVoiceSupported(!!SpeechRecognition);
     }
   }, []);
 
@@ -176,14 +146,49 @@ export default function TheBox({
 
   // Voice recognition functions
   const startVoiceRecording = () => {
-    if (recognitionRef.current && isVoiceSupported) {
-      // Only clear states if we're starting a completely new recording
-      if (!isRecording) {
-        setVoiceText('');
-        setEditableText('');
-        setShowVoicePopup(false);
-      }
-      recognitionRef.current.start();
+    if (isVoiceSupported) {
+      // Always create a fresh recognition instance
+      const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      const recognition = new SpeechRecognition();
+      
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.lang = 'sv-SE';
+      recognition.maxAlternatives = 1;
+      
+      recognition.onstart = () => {
+        console.log('Voice recognition started');
+        setIsRecording(true);
+      };
+      
+      recognition.onresult = (event: any) => {
+        const transcript = event.results[0][0].transcript;
+        console.log('Voice recognition result:', transcript);
+        setVoiceText(transcript);
+        setEditableText(transcript);
+        setShowVoicePopup(true);
+        setIsRecording(false);
+        console.log('States updated - voiceText should be:', transcript);
+      };
+      
+      recognition.onerror = (event: any) => {
+        console.error('Voice recognition error:', event.error);
+        setIsRecording(false);
+      };
+      
+      recognition.onend = () => {
+        console.log('Voice recognition ended');
+        setIsRecording(false);
+      };
+      
+      // Clear previous states for new recording
+      setVoiceText('');
+      setEditableText('');
+      setShowVoicePopup(false);
+      
+      // Store the new instance and start
+      recognitionRef.current = recognition;
+      recognition.start();
     }
   };
 
