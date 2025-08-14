@@ -591,7 +591,17 @@ export default function TheBox({
           )}
 
           {/* Hunt end screens with voice recognition - show when hunt is started or completed */}
-          {!isNavigatingToPass && currentDayStatus === 'active' && (huntMode === 'started' || huntMode === 'waiting') && hasConfirmedArrival && (
+          {(() => {
+            const shouldShowVoice = !isNavigatingToPass && currentDayStatus === 'active' && (huntMode === 'started' || huntMode === 'waiting') && hasConfirmedArrival;
+            console.log('🎤 VOICE INTERFACE VISIBILITY CHECK:', {
+              isNavigatingToPass,
+              currentDayStatus,
+              huntMode,
+              hasConfirmedArrival,
+              shouldShowVoice
+            });
+            return shouldShowVoice;
+          })() && (
                 <div className="bg-white/10 backdrop-blur-sm p-6 rounded-lg space-y-6">
                   {/* Hunt completion header */}
                   <div className="text-center">
