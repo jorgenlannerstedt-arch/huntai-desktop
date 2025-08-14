@@ -2522,12 +2522,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     return isLastSatOfDay ? "Jakten är avslutad, patron ur." : "Såten är avslutad, patron ur.";
                   })()}
                 </div>
-                <div 
-                  className="text-lg text-white"
-                  style={{ fontFamily: 'Rockwell, serif' }}
-                >
-                  Detta pass varade: {huntDurationMinutes} minuter.
-                </div>
               </div>
 
               {/* Voice recognition section - more spacing around */}

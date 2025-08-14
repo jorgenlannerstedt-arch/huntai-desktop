@@ -449,12 +449,6 @@ export default function TheBox({
                     >
                       Jakten är avslutad, patron ur.
                     </div>
-                    <div 
-                      className="text-base text-white"
-                      style={{ fontFamily: 'Rockwell, serif' }}
-                    >
-                      Detta pass varade: 0 minuter
-                    </div>
                   </div>
 
                   {/* Voice recognition section */}
