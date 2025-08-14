@@ -965,307 +965,798 @@ export default function HuntLeaderAdmin() {
           </div>
           
           <div className="space-y-3">
-            <div>
-              <button 
-                onClick={() => setShowAllParticipants(!showAllParticipants)}
-                className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
-              >
-                <span className="text-sm font-semibold">Visa alla deltagare</span>
-                <div className="flex items-center space-x-2">
-                  <Users className="w-4 h-4" />
-                  {showAllParticipants ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                </div>
-              </button>
+            <button 
+              onClick={() => setShowAllParticipants(!showAllParticipants)}
+              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
+            >
+              <span className="text-sm font-semibold">Visa alla deltagare</span>
+              <div className="flex items-center space-x-2">
+                <Users className="w-4 h-4" />
+                {showAllParticipants ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </div>
+            </button>
 
-              {/* Collapsible All Participants List - directly under its button */}
-              {showAllParticipants && (
-                <div className="mt-3 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
-                  <div className="space-y-2">
-                    {allParticipants.map((participant, index) => (
-                      <div key={index}>
-                        {/* Add divider before first Hundförare */}
-                        {index > 0 && allParticipants[index - 1].role === 'Skytt' && participant.role === 'Hundförare' && (
-                          <div className="border-t border-gray-300 my-2"></div>
-                        )}
-                        <div className="flex items-center justify-between p-2 bg-white rounded border">
-                          <div className="flex items-center space-x-3">
-                            <div className={`w-3 h-3 rounded-full ${
-                              participant.isReady ? 'bg-green-500' : 'bg-yellow-600'
-                            }`} />
-                            <div className="flex flex-col">
-                              <span className="text-sm font-medium text-gray-800">
-                                {participant.name}
-                              </span>
-                              <div className="flex items-center space-x-2">
-                                <span className="text-xs text-gray-600 bg-blue-100 px-2 py-1 rounded">
-                                  {participant.role}
-                                </span>
-                                <span className="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded">
-                                  {participant.pass}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="flex items-center space-x-3">
-                            <div className="text-sm text-gray-600">
-                              {participant.distance === 0 ? (
-                                <span className="text-green-600 font-medium">På plats</span>
-                              ) : (
-                                <span>{participant.distance}m</span>
-                              )}
-                            </div>
-                            <button
-                              onClick={() => handleSendMessage(participant.name)}
-                              className="relative p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors flex items-center justify-center"
-                              title={`Skicka meddelande till ${participant.name}`}
-                            >
-                              <MessageCircle className="w-4 h-4" />
-                              {unreadMessages[participant.name] > 0 && (
-                                <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
-                                  {unreadMessages[participant.name]}
-                                </div>
-                              )}
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+            <button 
+              onClick={() => {
+                if (!showPassManagement) {
+                  initializePassManagement();
+                }
+                setShowPassManagement(!showPassManagement);
+              }}
+              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
+            >
+              <span className="text-sm font-semibold">Hantera passfördelning</span>
+              <div className="flex items-center space-x-2">
+                <MapPin className="w-4 h-4" />
+                {showPassManagement ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </div>
+            </button>
 
-            <div>
-              <button 
-                onClick={() => {
-                  if (!showPassManagement) {
-                    initializePassManagement();
-                  }
-                  setShowPassManagement(!showPassManagement);
-                }}
-                className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
-              >
-                <span className="text-sm font-semibold">Hantera passfördelning</span>
-                <div className="flex items-center space-x-2">
-                  <MapPin className="w-4 h-4" />
-                  {showPassManagement ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                </div>
-              </button>
-
-              {/* Pass Management Interface - directly under its button */}
-              {showPassManagement && (
-                <div className="mt-3 bg-gray-100 rounded-lg">
-                  <div className="p-4 bg-orange-50 border-b border-orange-200">
-                    <h3 className="text-lg font-semibold text-gray-800 mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
-                      Passfördelning - Såt {currentSession}
-                    </h3>
-                    <p className="text-sm text-gray-600">
-                      Klicka på jägare för att ändra pass. Upptagna pass visas genomstrukna.
-                    </p>
-                  </div>
-                  
-                  <div className="p-4 space-y-2">
-                    {allParticipants.map((participant, index) => (
-                      <div key={index} className="bg-white rounded-lg border">
-                        {/* Participant Header - Clickable to expand/collapse */}
-                        <button
-                          onClick={() => setExpandedParticipant(
-                            expandedParticipant === participant.name ? null : participant.name
-                          )}
-                          className="w-full p-3 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                        >
-                          <div className="flex items-center space-x-3">
+            {/* Collapsible All Participants List */}
+            {showAllParticipants && (
+              <div className="mt-4 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
+                <div className="space-y-2">
+                  {allParticipants.map((participant, index) => (
+                    <div key={index}>
+                      {/* Add divider before first Hundförare */}
+                      {index > 0 && allParticipants[index - 1].role === 'Skytt' && participant.role === 'Hundförare' && (
+                        <div className="border-t border-gray-300 my-2"></div>
+                      )}
+                      <div className="flex items-center justify-between p-2 bg-white rounded border">
+                        <div className="flex items-center space-x-3">
+                          <div className={`w-3 h-3 rounded-full ${
+                            participant.isReady ? 'bg-green-500' : 'bg-yellow-600'
+                          }`} />
+                          <div className="flex flex-col">
                             <span className="text-sm font-medium text-gray-800">
                               {participant.name}
                             </span>
-                            <span className="text-xs text-gray-600 bg-blue-100 px-2 py-1 rounded">
-                              {participant.role}
-                            </span>
-                            <span className="text-xs text-gray-500">
-                              Pass: <span className="font-medium">{editingPasses[participant.name] || participant.pass}</span>
-                            </span>
-                            {(editingPasses[participant.name] || participant.pass) !== participant.pass && (
-                              <div className="text-xs px-2 py-1 rounded bg-yellow-100 text-yellow-800">
-                                Ändrad
-                              </div>
-                            )}
+                            <div className="flex items-center space-x-2">
+                              <span className="text-xs text-gray-600 bg-blue-100 px-2 py-1 rounded">
+                                {participant.role}
+                              </span>
+                              <span className="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded">
+                                {participant.pass}
+                              </span>
+                            </div>
                           </div>
-                          <div className="flex items-center space-x-2">
-                            {expandedParticipant === participant.name ? (
-                              <ChevronUp className="w-4 h-4 text-gray-400" />
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <div className="text-sm text-gray-600">
+                            {participant.distance === 0 ? (
+                              <span className="text-green-600 font-medium">På plats</span>
                             ) : (
-                              <ChevronDown className="w-4 h-4 text-gray-400" />
+                              <span>{participant.distance}m</span>
                             )}
                           </div>
-                        </button>
-
-                        {/* Pass Selection Grid - Expandable */}
-                        {expandedParticipant === participant.name && (
-                          <div className="p-3 border-t border-gray-200 bg-gray-50">
-                            <div className="grid grid-cols-4 gap-2">
-                              {huntingStands.map((stand, standIndex) => {
-                                const isOccupied = allParticipants.some(p => 
-                                  p.name !== participant.name && 
-                                  (editingPasses[p.name] || p.pass) === stand.name
-                                );
-                                const isSelected = (editingPasses[participant.name] || participant.pass) === stand.name;
-                                
-                                return (
-                                  <button
-                                    key={standIndex}
-                                    onClick={() => handlePassAssignment(participant.name, stand.name)}
-                                    className={`p-2 text-xs rounded border transition-colors ${
-                                      isSelected
-                                        ? 'bg-blue-500 text-white border-blue-600'
-                                        : isOccupied
-                                        ? 'bg-gray-200 text-gray-400 border-gray-300 cursor-not-allowed line-through'
-                                        : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
-                                    }`}
-                                    disabled={isOccupied}
-                                    title={isOccupied ? 'Pass upptaget' : `Tilldela ${stand.name}`}
-                                  >
-                                    {stand.name}
-                                  </button>
-                                );
-                              })}
-                            </div>
-                            
-                            {/* Action Buttons */}
-                            <div className="flex justify-between items-center mt-3 pt-2 border-t border-gray-200">
-                              <button
-                                onClick={() => handlePassAssignment(participant.name, 'N/A')}
-                                className="px-3 py-1 text-xs bg-gray-300 hover:bg-gray-400 text-gray-700 rounded transition-colors"
-                              >
-                                Ingen pass
-                              </button>
-                              
-                              <div className="flex space-x-2">
-                                <button
-                                  onClick={() => {
-                                    // Cancel changes for this participant
-                                    const newEditing = { ...editingPasses };
-                                    delete newEditing[participant.name];
-                                    setEditingPasses(newEditing);
-                                    setExpandedParticipant(null);
-                                  }}
-                                  className="px-3 py-1 text-xs bg-gray-200 hover:bg-gray-300 text-gray-700 rounded transition-colors"
-                                >
-                                  Avbryt
-                                </button>
-                                
-                                <button
-                                  onClick={savePassAssignments}
-                                  className="px-3 py-1 text-xs bg-green-500 hover:bg-green-600 text-white rounded transition-colors"
-                                  disabled={Object.keys(editingPasses).length === 0}
-                                >
-                                  Spara ändringar
-                                </button>
+                          <button
+                            onClick={() => handleSendMessage(participant.name)}
+                            className="relative p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors flex items-center justify-center"
+                            title={`Skicka meddelande till ${participant.name}`}
+                          >
+                            <MessageCircle className="w-4 h-4" />
+                            {unreadMessages[participant.name] > 0 && (
+                              <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                {unreadMessages[participant.name]}
                               </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-            
-          {/* Voice Observations section */}
-          <div className="bg-white border border-black rounded-lg mb-4">
-            <div className="p-3 border-b border-gray-200">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-2">
-                  <Mic className="w-5 h-5 text-gray-600" />
-                  <h3 className="text-sm font-semibold text-gray-800" style={{ fontFamily: 'Rockwell, serif' }}>
-                    Röstobservationer ({voiceObservations?.length || 0})
-                  </h3>
-                </div>
-              </div>
-            </div>
-            
-            <div className="p-3">
-              <div className="max-h-64 overflow-y-auto space-y-2">
-                {voiceObservations && voiceObservations.length > 0 ? (
-                  voiceObservations.map((obs, index) => (
-                    <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded border">
-                      <div className="flex items-center space-x-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full" />
-                        <span className="text-sm font-medium text-gray-800">
-                          {obs.participantName}
-                        </span>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <span className="text-xs text-gray-600">
-                          {new Date(obs.timestamp).toLocaleTimeString('sv-SE', { 
-                            hour: '2-digit', 
-                            minute: '2-digit' 
-                          })}
-                        </span>
-                        <button
-                          onClick={() => {
-                            const audioBlob = base64ToBlob(obs.audioData, 'audio/webm');
-                            const audioUrl = URL.createObjectURL(audioBlob);
-                            const audio = new Audio(audioUrl);
-                            audio.play();
-                          }}
-                          className="px-2 py-1 bg-blue-500 hover:bg-blue-600 text-white text-xs rounded transition-colors"
-                        >
-                          Spela upp
-                        </button>
+                            )}
+                          </button>
+                        </div>
                       </div>
                     </div>
-                  ))
-                ) : (
-                  <p className="text-sm text-gray-500 text-center py-4">
-                    Inga röstobservationer ännu
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Pass Management Interface */}
+            {showPassManagement && (
+              <div className="mt-4 bg-gray-100 rounded-lg">
+                <div className="p-4 bg-orange-50 border-b border-orange-200">
+                  <h3 className="text-lg font-semibold text-gray-800 mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
+                    Passfördelning - Såt {currentSession}
+                  </h3>
+                  <p className="text-sm text-gray-600">
+                    Klicka på jägare för att ändra pass. Upptagna pass visas genomstrukna.
                   </p>
+                </div>
+                
+                <div className="p-4 space-y-2">
+                  {allParticipants.map((participant, index) => (
+                    <div key={index} className="bg-white rounded-lg border">
+                      {/* Participant Header - Clickable to expand/collapse */}
+                      <button
+                        onClick={() => setExpandedParticipant(
+                          expandedParticipant === participant.name ? null : participant.name
+                        )}
+                        className="w-full p-3 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
+                      >
+                        <div className="flex items-center space-x-3">
+                          <span className="text-sm font-medium text-gray-800">
+                            {participant.name}
+                          </span>
+                          <span className="text-xs text-gray-600 bg-blue-100 px-2 py-1 rounded">
+                            {participant.role}
+                          </span>
+                          <span className="text-xs text-gray-500">
+                            Pass: <span className="font-medium">{editingPasses[participant.name] || participant.pass}</span>
+                          </span>
+                          {(editingPasses[participant.name] || participant.pass) !== participant.pass && (
+                            <div className="text-xs px-2 py-1 rounded bg-yellow-100 text-yellow-800">
+                              Ändrad
+                            </div>
+                          )}
+                        </div>
+                        {expandedParticipant === participant.name ? (
+                          <ChevronUp className="w-4 h-4 text-gray-400" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4 text-gray-400" />
+                        )}
+                      </button>
+                      
+                      {/* Pass Selection Grid - Only shown when expanded */}
+                      {expandedParticipant === participant.name && (
+                        <div className="px-3 pb-3 border-t border-gray-200">
+                          <div className="mt-3 space-y-2">
+                            <div className="text-sm text-gray-600">
+                              <span className="font-bold">Nuvarande pass:</span> <span className="font-bold">{participant.pass}</span>
+                            </div>
+                            
+                            <div className="grid grid-cols-4 gap-2 max-h-40 overflow-y-auto">
+                              {huntingStands && Array.isArray(huntingStands) && huntingStands
+                                .map((stand: any) => stand.name)
+                                .sort()
+                                .map(passName => {
+                                  const isCurrentPass = passName === participant.pass;
+                                  const isSelectedPass = (editingPasses[participant.name] || participant.pass) === passName;
+                                  const isOccupied = isPassTaken(passName, participant.name);
+                                  
+                                  return (
+                                    <button
+                                      key={passName}
+                                      onClick={() => {
+                                        if (!isSelectedPass && (!isOccupied || isCurrentPass)) {
+                                          handlePassChange(participant.name, passName);
+                                        }
+                                      }}
+                                      disabled={isOccupied && !isCurrentPass}
+                                      className={`p-2 text-xs rounded border text-center transition-colors ${
+                                        isSelectedPass 
+                                          ? 'bg-orange-500 text-white border-orange-500' 
+                                          : isOccupied && !isCurrentPass
+                                            ? 'bg-gray-100 text-gray-400 border-gray-300 cursor-not-allowed'
+                                            : isCurrentPass
+                                              ? 'bg-blue-100 text-blue-800 border-blue-300 hover:bg-blue-200'
+                                              : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+                                      }`}
+                                    >
+                                      <span className={isOccupied && !isCurrentPass ? 'line-through' : ''}>
+                                        {passName}
+                                      </span>
+                                    </button>
+                                  );
+                                })
+                              }
+                            </div>
+                            
+                            {/* Conflict Warning */}
+                            {isPassTaken(editingPasses[participant.name] || participant.pass, participant.name) && 
+                             (editingPasses[participant.name] || participant.pass) !== participant.pass && (
+                              <div className="mt-2 p-2 bg-red-50 border border-red-200 rounded text-sm text-red-700">
+                                ⚠️ Detta pass är redan tilldelat en annan jägare
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  
+                  <div className="flex space-x-3 pt-4 border-t border-gray-200">
+                    <button
+                      onClick={() => {
+                        setShowPassManagement(false);
+                        setExpandedParticipant(null);
+                      }}
+                      className="flex-1 py-3 px-4 bg-gray-500 hover:bg-gray-600 text-white rounded-lg font-medium transition-colors"
+                    >
+                      Avbryt
+                    </button>
+                    <button
+                      onClick={handleSavePassChanges}
+                      className="flex-1 py-3 px-4 bg-orange-500 hover:bg-orange-600 text-white rounded-lg font-medium transition-colors"
+                    >
+                      Spara ändringar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <button 
+              onClick={() => setShowObservations(!showObservations)}
+              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
+            >
+              <span className="text-sm font-semibold">Observationer</span>
+              <div className="flex items-center space-x-2">
+                <MessageSquare className="w-4 h-4" />
+                {showObservations ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </div>
+            </button>
+
+            {/* Collapsible Observations List */}
+            {showObservations && (
+              <div className="mt-4 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
+                {voiceObservationsLoading ? (
+                  <div className="text-center py-6">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500 mx-auto"></div>
+                    <p className="text-sm text-gray-600 mt-2">Laddar observationer...</p>
+                  </div>
+                ) : voiceObservations.length === 0 && Object.keys(dynamicSessionData).length === 0 ? (
+                  <div className="text-center py-6">
+                    <MessageSquare className="w-8 h-8 mx-auto mb-2 text-gray-400" />
+                    <p className="text-sm text-gray-600">Inga observationer ännu</p>
+                    <p className="text-xs text-gray-500 mt-1">Väntar på rapporter från jägarna</p>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {/* Voice Observations Section */}
+                    {voiceObservations.length > 0 && (
+                      <div>
+                        <div className="flex items-center space-x-2 mb-3">
+                          <div className="h-px flex-1 bg-green-300"></div>
+                          <h4 className="text-xs font-semibold text-green-700 uppercase tracking-wider px-2">
+                            Röstrapporter
+                          </h4>
+                          <div className="h-px flex-1 bg-green-300"></div>
+                        </div>
+                        
+                        <div className="space-y-2">
+                          {voiceObservations.map((observation: any) => (
+                            <div key={observation.id} className="flex items-start justify-between p-3 bg-green-50 rounded border border-green-200">
+                              <div className="flex-1">
+                                <div className="flex items-center space-x-3 mb-2">
+                                  <div className="flex flex-col">
+                                    <span className="text-sm font-medium text-gray-800">
+                                      {observation.participantName} {observation.participantLastName}
+                                    </span>
+                                    {observation.standName && (
+                                      <span className="text-xs text-blue-600 font-medium">
+                                        {observation.standName}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <span className="text-xs text-gray-600 bg-green-200 px-2 py-1 rounded">
+                                    Såt {observation.sessionNumber}
+                                  </span>
+                                  <span className="text-xs text-gray-500">
+                                    {new Date(observation.submittedAt).toLocaleTimeString('sv-SE', {
+                                      hour: '2-digit',
+                                      minute: '2-digit'
+                                    })}
+                                  </span>
+                                </div>
+                                <div className="text-sm text-gray-700 bg-white p-2 rounded border italic">
+                                  "{observation.transcribedText}"
+                                </div>
+                              </div>
+                              <button
+                                onClick={() => handleDeleteVoiceObservation(observation.id)}
+                                className="ml-3 p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded transition-colors flex items-center justify-center"
+                                title="Ta bort rapport"
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Session Data - show participants who haven't reported yet */}
+                    {Object.keys(dynamicSessionData).length > 0 && (
+                      <div>
+                        {Object.entries(dynamicSessionData).map(([sessionNumber, sessionData]) => (
+                          <div key={sessionNumber}>
+                            <div className="flex items-center space-x-2 mb-3">
+                              <div className="h-px flex-1 bg-gray-300"></div>
+                              <h4 className="text-xs font-semibold text-gray-600 uppercase tracking-wider px-2">
+                                {sessionData.huntDay ? (
+                                  `Jaktdag ${sessionData.huntDay.date} - Såt ${sessionNumber}`
+                                ) : (
+                                  `Såt ${sessionNumber}`
+                                )}
+                              </h4>
+                              <div className="h-px flex-1 bg-gray-300"></div>
+                            </div>
+                            
+                            <div className="space-y-2">
+                              {sessionData.allParticipants && sessionData.allParticipants.length > 0 ? (
+                                sessionData.allParticipants.map((participant, index) => {
+                                  // Check if this participant has submitted voice observations for this session
+                                  const hasVoiceReport = voiceObservations.some((obs: any) => 
+                                    (obs.participantName + ' ' + obs.participantLastName) === participant.name && 
+                                    obs.sessionNumber === parseInt(sessionNumber)
+                                  );
+
+                                  // Only show participants who haven't reported
+                                  if (hasVoiceReport) return null;
+
+                                  return (
+                                    <div key={`${sessionNumber}-${index}`} className="flex items-start justify-between p-3 bg-white rounded border">
+                                      <div className="flex-1">
+                                        <div className="flex items-center space-x-3 mb-2">
+                                          <span className="text-sm font-medium text-gray-800">
+                                            {participant.name}
+                                          </span>
+                                          <span className="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded">
+                                            {participant.pass}
+                                          </span>
+                                        </div>
+                                        <div className="text-sm text-gray-600">
+                                          <span className="text-orange-600 italic">Ej inskickad</span>
+                                        </div>
+                                      </div>
+                                      <div className="ml-3">
+                                        <MessageSquare className="w-4 h-4 text-gray-400" />
+                                      </div>
+                                    </div>
+                                  );
+                                })
+                              ) : (
+                                <div className="text-center py-4 text-gray-500 text-sm">
+                                  Inga deltagare för denna såt
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
+            )}
+
+            {/* Chat Window */}
+            {chatWindow && chatWindow.open && (
+              <div id="chat-window" className="mt-4 bg-white rounded-lg border shadow-sm">
+                <div className="flex items-center justify-between p-4 border-b">
+                  <h3 className="text-lg font-semibold text-gray-800" style={{ fontFamily: 'Rockwell, serif' }}>
+                    Chat med {chatWindow.participant}
+                  </h3>
+                  <button
+                    onClick={() => setChatWindow(null)}
+                    className="p-1 hover:bg-gray-100 rounded-full transition-colors flex items-center justify-center"
+                  >
+                    <X className="w-5 h-5 text-gray-500" />
+                  </button>
+                </div>
+                
+                <div className="h-64 overflow-y-auto p-4 space-y-3">
+                  {(!chatMessages[chatWindow.participant] || chatMessages[chatWindow.participant].length === 0) ? (
+                    <div className="text-center text-gray-500 py-8">
+                      <MessageCircle className="w-8 h-8 mx-auto mb-2 text-gray-300" />
+                      <p className="text-sm">Ingen tidigare konversation</p>
+                      <p className="text-xs text-gray-400">Skriv ett meddelande nedan för att starta chatten</p>
+                    </div>
+                  ) : (
+                    chatMessages[chatWindow.participant].map((msg, index) => (
+                      <div key={index} className={`flex ${msg.sender === 'Jaktledare' ? 'justify-end' : 'justify-start'}`}>
+                        <div className={`max-w-xs px-3 py-2 rounded-lg ${
+                          msg.sender === 'Jaktledare' 
+                            ? 'bg-blue-500 text-white' 
+                            : 'bg-gray-200 text-gray-800'
+                        }`}>
+                          <p className="text-sm">{msg.message}</p>
+                          <p className={`text-xs mt-1 ${
+                            msg.sender === 'Jaktledare' ? 'text-blue-100' : 'text-gray-500'
+                          }`}>
+                            {msg.timestamp.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' })}
+                          </p>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+                
+                <div className="p-4 border-t space-y-3">
+                  <div className="flex space-x-2">
+                    <input
+                      type="text"
+                      placeholder="Skriv ditt meddelande..."
+                      className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          handleSendChatMessage(e.currentTarget.value);
+                          e.currentTarget.value = '';
+                        }
+                      }}
+                    />
+                    <button
+                      onClick={(e) => {
+                        const input = e.currentTarget.parentElement?.querySelector('input') as HTMLInputElement;
+                        if (input) {
+                          handleSendChatMessage(input.value);
+                          input.value = '';
+                        }
+                      }}
+                      className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors flex items-center justify-center"
+                    >
+                      <Send className="w-4 h-4" />
+                    </button>
+                  </div>
+                  
+                  {/* Demo Reply Button - In production this would be handled by mobile app */}
+                  <div className="pt-2 border-t border-gray-200">
+                    <button
+                      onClick={() => {
+                        const demoReplies = [
+                          "Okej, förstått!",
+                          "På väg till passet nu",
+                          "Ser flera älgar i området",
+                          "Radiokontakt fungerar bra",
+                          "Väntar på signalen att starta",
+                          "Klar för jakt!"
+                        ];
+                        const randomReply = demoReplies[Math.floor(Math.random() * demoReplies.length)];
+                        handleReceiveReply(chatWindow.participant, randomReply);
+                      }}
+                      className="w-full px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors text-sm font-medium border"
+                    >
+                      📱 Simulera svar från {chatWindow.participant}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <button 
+              onClick={() => {
+                setGroupChatWindow(!groupChatWindow);
+                // Clear unread messages when opening chat
+                if (!groupChatWindow) {
+                  setUnreadGroupMessages(0);
+                }
+              }}
+              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
+            >
+              <span className="text-sm font-semibold">Skicka meddelande till alla</span>
+              <div className="flex items-center space-x-2">
+                <div className="relative">
+                  <Bell className="w-4 h-4 text-gray-600" />
+                  {unreadGroupMessages > 0 && (
+                    <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
+                      {unreadGroupMessages > 9 ? '9+' : unreadGroupMessages}
+                    </span>
+                  )}
+                </div>
+                <ChevronDown className={`w-4 h-4 text-gray-600 transform transition-transform ${groupChatWindow ? 'rotate-180' : ''}`} />
+              </div>
+            </button>
+
+            {/* Group Chat Fold-Down Panel - Positioned directly under button */}
+            {groupChatWindow && (
+              <div className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden mt-2">
+                {/* Header */}
+                <div className="p-4 bg-gray-50 border-b border-gray-200">
+                  <h3 className="text-lg font-semibold text-gray-800" style={{ fontFamily: 'Rockwell, serif' }}>
+                    Gruppchatt - Alla jägare
+                  </h3>
+                </div>
+                
+                {/* Chat Messages */}
+                <div className="p-4 overflow-y-auto space-y-3 max-h-[300px] bg-white">
+                  {groupChatMessages.length === 0 ? (
+                    <div className="flex flex-col items-center justify-center h-32 text-gray-400">
+                      <MessageCircle className="w-8 h-8 mx-auto mb-2 text-gray-300" />
+                      <p className="text-sm">Ingen gruppkonversation ännu</p>
+                      <p className="text-xs text-gray-400">Skriv ett meddelande nedan för att starta</p>
+                    </div>
+                  ) : (
+                    groupChatMessages.map((msg, index) => (
+                      <div key={index} className={`flex ${msg.sender === 'Jaktledare' ? 'justify-end' : 'justify-start'}`}>
+                        <div className={`max-w-xs px-3 py-2 rounded-lg ${
+                          msg.sender === 'Jaktledare' 
+                            ? 'bg-blue-500 text-white' 
+                            : 'bg-gray-100 text-gray-800 border'
+                        }`}>
+                          {msg.sender !== 'Jaktledare' && (
+                            <p className="text-xs font-medium text-gray-600 mb-1">{msg.sender}</p>
+                          )}
+                          <p className="text-sm">{msg.message}</p>
+                          <p className={`text-xs mt-1 ${
+                            msg.sender === 'Jaktledare' ? 'text-blue-100' : 'text-gray-500'
+                          }`}>
+                            {msg.timestamp.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' })}
+                          </p>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+                
+                {/* Message Input */}
+                <div className="p-4 border-t border-gray-200 bg-gray-50 space-y-3">
+                  <div className="flex space-x-2">
+                    <input
+                      type="text"
+                      value={groupChatMessage}
+                      onChange={(e) => setGroupChatMessage(e.target.value)}
+                      placeholder="Skriv meddelande till alla jägare..."
+                      className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+                      maxLength={500}
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter' && groupChatMessage.trim()) {
+                          handleSendGroupMessage();
+                        }
+                      }}
+                    />
+                    <button
+                      onClick={handleSendGroupMessage}
+                      disabled={!groupChatMessage.trim()}
+                      className="px-4 py-2 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg transition-colors flex items-center justify-center"
+                    >
+                      <Bell className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <p className="text-xs text-gray-500">
+                    Meddelandet skickas till alla {allParticipants.length} jägare
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+
+
+        {/* Wildlife Status Control */}
+        <div className="bg-white bg-opacity-90 rounded-lg p-4">
+          <h2 
+            className="text-lg font-semibold text-gray-800 mb-4 flex items-center mt-1"
+            style={{ fontFamily: 'Rockwell, serif' }}
+          >
+            <Shield className="w-5 h-5 mr-2" />
+            Tillåtet vilt
+          </h2>
+          
+          {(isLoading || shotCountsLoading) ? (
+            <div className="flex items-center justify-center py-4">
+              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-600"></div>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <p className="text-sm text-gray-600 mb-3">
+                Kontrollera vilka djur som fortfarande får jagas under denna jakt
+              </p>
+              
+              {(allowedWildlife as any)?.animalQuotas && Object.keys((allowedWildlife as any).animalQuotas).map((species: string) => {
+                const quotaData = (allowedWildlife as any).animalQuotas[species];
+                const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
+                
+                // Calculate availability based on actual shot counts vs quota
+                const quota = quotaData?.count || 1;
+                // Normalize species name to lowercase for shot count lookup (API returns lowercase)
+                const shotCount = (shotCounts as any)?.shotCounts?.[species.toLowerCase()] || 0;
+                const quotaReached = shotCount >= quota;
+                
+                // Manual override from hunt leader 
+                const manuallyDisabled = wildlifeStatus[displaySpecies] === false;
+                const manuallyEnabled = wildlifeStatus[displaySpecies] === true && quotaReached;
+                const isAvailable = wildlifeStatus[displaySpecies] !== undefined 
+                  ? wildlifeStatus[displaySpecies] 
+                  : !quotaReached;
+                
+                return (
+                  <div key={species} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-medium text-gray-800">{displaySpecies}</span>
+                        <span className="text-sm text-gray-600">
+                          Kvot: {quota}
+                        </span>
+                      </div>
+                      <div className="flex items-center mt-1">
+                        <div className={`w-2 h-2 rounded-full mr-2 ${
+                          isAvailable ? 'bg-green-500' : 'bg-red-500'
+                        }`} />
+                        <div className="flex-1 flex items-center justify-between">
+                          <span className="text-xs text-gray-500">
+                            {manuallyEnabled
+                              ? 'Kvot uppfylld - manuellt aktiverad av jaktledare'
+                              : quotaReached && !isAvailable
+                                ? 'Kvot uppfylld - ej tillgänglig längre'
+                                : manuallyDisabled 
+                                  ? 'Manuellt avstängd av jaktledare'
+                                  : 'Tillgänglig för jakt'
+                            }
+                          </span>
+                          <div className="flex items-center space-x-2">
+                            {shotCount > 0 && (
+                              <span className="text-xs text-gray-600 font-medium">
+                                {shotCount}/{quota}
+                              </span>
+                            )}
+                            {shotCount > 0 && (
+                              <button
+                                onClick={async () => {
+                                  if (confirm(`Är du säker på att du vill återställa alla skott för ${displaySpecies}? Detta kan inte ångras.`)) {
+                                    try {
+                                      // Reset shot data for this species
+                                      const response = await fetch(`/api/mobile-hunt/18/reset-shots/${species.toLowerCase()}`, {
+                                        method: 'DELETE'
+                                      });
+                                      if (response.ok) {
+                                        // Reset wildlife status to default (available if quota not reached)
+                                        setWildlifeStatus(prev => {
+                                          const newStatus = { ...prev };
+                                          delete newStatus[displaySpecies];
+                                          return newStatus;
+                                        });
+                                        // Log success
+                                        console.log(`${displaySpecies}: Alla skott återställda. Kvot är nu tillgänglig igen.`);
+                                      }
+                                    } catch (error) {
+                                      console.error('Error resetting shots:', error);
+                                    }
+                                  }
+                                }}
+                                className="text-xs text-red-600 hover:text-red-800 underline"
+                                title="Återställ alla skott för denna art"
+                              >
+                                Återställ
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <button
+                      onClick={async () => {
+                        const newStatus = !isAvailable;
+                        
+                        // Update local state immediately for responsive UI
+                        setWildlifeStatus(prev => ({
+                          ...prev,
+                          [displaySpecies]: newStatus
+                        }));
+                        
+                        // Prepare notification message
+                        const statusText = newStatus ? 'tillåten' : 'ej längre tillåten';
+                        const message = `${displaySpecies} är nu ${statusText} att jaga.`;
+                        
+                        // Log status change
+                        if (quotaReached && newStatus) {
+                          console.log(`${displaySpecies}: Manuell aktivering av jaktledare trots skott rapporterade (${shotCount}/${quota})`);
+                        } else {
+                          console.log(message);
+                        }
+                        
+                        // Send manual quota status to API for real-time notifications to all hunters
+                        try {
+                          const response = await fetch(`/api/mobile-hunt/18/manual-quota-status`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                              species: displaySpecies,
+                              isAvailable: newStatus,
+                              huntLeaderMessage: `VIKTIGT MEDDELANDE\n\n${displaySpecies} är nu ${statusText} att jaga.\n\nBeslut från jaktledaren.`
+                            })
+                          });
+                          
+                          if (response.ok) {
+                            console.log(`✅ Manual quota status sent to API: ${displaySpecies} = ${newStatus}`);
+                          } else {
+                            console.error('Failed to send manual quota status to API');
+                          }
+                        } catch (error) {
+                          console.error('Error sending manual quota status:', error);
+                        }
+                        
+
+                        
+                        console.log(`Manual quota control: ${displaySpecies} set to ${statusText} by hunt leader`);
+                      }}
+                      className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ml-4 ${
+                        isAvailable ? 'bg-green-500' : 'bg-red-500'
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${
+                          isAvailable ? 'translate-x-7' : 'translate-x-1'
+                        }`}
+                      />
+                    </button>
+                  </div>
+                );
+              }) || (
+                <div className="text-center py-4 text-gray-500">
+                  <p className="text-sm">Inga tillåtna djur hittades</p>
+                </div>
+              )}
+              
+
+            </div>
+          )}
+        </div>
+
+
+      </div>
+
+      {/* Hunt Leader Message Notification */}
+      {notification && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 px-4">
+          <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setNotification(null)} />
+          <div className="bg-white rounded-lg p-6 max-w-sm w-full mx-4 shadow-xl relative z-10">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-gray-800" style={{ fontFamily: 'Rockwell, serif' }}>
+                Från Jaktledaren
+              </h3>
+              <button
+                onClick={() => setNotification(null)}
+                className="p-1 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <X className="w-5 h-5 text-gray-500" />
+              </button>
+            </div>
+            <p className="text-gray-700 mb-4 leading-relaxed">
+              {notification.message}
+            </p>
+            <div className="flex justify-end">
+              <button
+                onClick={() => setNotification(null)}
+                className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors text-sm font-medium"
+              >
+                Stäng
+              </button>
             </div>
           </div>
-
-        {/* Navigation section */}
-        <div className="mt-6 flex justify-center space-x-4">
-          <button 
-            onClick={goToHuntLeaderStand}
-            className="px-4 py-2 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors flex items-center space-x-2"
-          >
-            <MapPin className="w-4 h-4" />
-            <span>Visa mitt pass</span>
-          </button>
-
-          <button 
-            onClick={handleCloseHunt}
-            className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white border border-red-600 rounded-lg transition-colors"
-          >
-            Avsluta jakt
-          </button>
         </div>
-      </div>
-    </div>
+      )}
 
-      {/* Hunt Start Warning Modal */}
-      {huntStartWarning && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg p-6 max-w-md w-full">
-            <div className="flex items-center space-x-2 text-orange-600 mb-4">
-              <AlertTriangle className="w-5 h-5" />
-              <h3 className="font-semibold">Varning</h3>
-            </div>
-            <p className="text-gray-700 mb-4">
-              Följande jägare har inte markerat att de är redo:
-            </p>
-            <ul className="list-disc list-inside mb-6 space-y-1">
-              {huntStartWarning.notReadyHunters.map(hunter => (
-                <li key={hunter} className="text-gray-600">{hunter}</li>
-              ))}
-            </ul>
-            <div className="flex space-x-3">
+
+
+      {/* Hunt Start Warning - Not All Hunters Ready */}
+      {huntStartWarning && huntStartWarning.show && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 px-4">
+          <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setHuntStartWarning(null)} />
+          <div className="bg-white rounded-lg p-6 max-w-sm w-full mx-4 shadow-xl relative z-10">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-red-600" style={{ fontFamily: 'Rockwell, serif' }}>
+                Varning
+              </h3>
               <button
                 onClick={() => setHuntStartWarning(null)}
-                className="flex-1 px-4 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-lg transition-colors text-sm font-medium"
+                className="p-1 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <X className="w-5 h-5 text-gray-500" />
+              </button>
+            </div>
+            <div className="flex items-start mb-4">
+              <Bell className="w-6 h-6 text-red-500 mr-3 mt-1 flex-shrink-0" />
+              <div>
+                <p className="text-sm font-medium text-gray-800 mb-2">
+                  Följande jägare har inte anlänt till sina pass:
+                </p>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  {huntStartWarning.notReadyHunters.map((hunter, index) => (
+                    <li key={index} className="flex items-center">
+                      <div className="w-2 h-2 bg-red-500 rounded-full mr-2 flex-shrink-0" />
+                      {hunter}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="text-gray-600 text-sm mb-4">
+              Vänta tills alla jägare har rapporterat att de är på plats innan jakten startas för säkerheten.
+            </p>
+            <div className="flex justify-end space-x-3">
+              <button
+                onClick={() => setHuntStartWarning(null)}
+                className="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-lg transition-colors text-sm font-medium"
               >
                 Avbryt
               </button>
