@@ -1301,8 +1301,10 @@ export default function MapboxHuntingMap({
         passMarkerElement.style.cursor = 'pointer';
         passMarkerElement.style.zIndex = '1000'; // High z-index to ensure visibility above map layers
         
-        // Make selected pass bigger
-        const markerSizeObj = isSelectedPass ? { width: 32, height: 40, fontSize: '12px' } : { width: 24, height: 30, fontSize: '10px' };
+        // Make navigation target pass bigger than other markers
+        const markerSizeObj = isCurrentPass && passName ? { width: 36, height: 45, fontSize: '14px' } : 
+                              isSelectedPass ? { width: 32, height: 40, fontSize: '12px' } : 
+                              { width: 24, height: 30, fontSize: '10px' };
         
         // Create different marker types based on standType
         let markerContent = '';
