@@ -19,6 +19,7 @@ Huntbase is a full-stack hunting management application for hunting property man
 - **Production Readiness**: Created comprehensive deployment checklist covering hardcoded elements, authentication, and security
 - **SPECIES UPDATE**: Updated bird species list to 16 curated species: Dalripa, Fasan, Fjällripa, Grågås, Gräsand, Kanadagås, Knipa, Kricka, Kråka, Morkulla, Nötskrika, Orre, Rapphöna, Ringduva, Sädgås, Tjäder (January 2025)
 - **VOICE RECOGNITION**: Advanced Swedish voice recognition system with enhanced UI and popup workflow - bigger microphone button (80x80px), slower pulse animation, improved layout spacing, popup confirmation with edit/confirm options, hunt leader reporting system integration planned (January 14, 2025)
+- **SÅTTDATA INTEGRATION**: Connected Hunt Leader Admin observations section to real hunt invitation data - såt numbering now reflects actual hunt structure, participant assignments use authentic data from hunt invitations, session headers show correct hunt dates, integrated with `/api/mobile-hunt/18/participants` endpoint (January 14, 2025)
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.

@@ -254,16 +254,7 @@ export default function HuntLeaderAdmin() {
   const dynamicSessionData = generateSessionDataFromInvitation();
   const dynamicTotalSessions = Object.keys(dynamicSessionData).length;
 
-  // Debug logging for observations
-  console.log('🔍 Admin observations debug:', {
-    huntInvitation: !!huntInvitation,
-    actualParticipants: actualParticipants?.length || 0,
-    actualParticipantsData: actualParticipants,
-    dynamicSessionData,
-    dynamicSessionDataKeys: Object.keys(dynamicSessionData),
-    dynamicTotalSessions,
-    huntDayConfigs: huntInvitation?.huntDayConfigs
-  });
+
 
   // Initialize wildlife status from fetched data
   useEffect(() => {
@@ -1199,12 +1190,7 @@ export default function HuntLeaderAdmin() {
             {/* Collapsible Observations List */}
             {showObservations && (
               <div className="mt-4 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
-                {/* Debug info */}
-                <div className="mb-4 p-2 bg-yellow-100 rounded text-xs">
-                  <p>Debug: Sessions: {Object.keys(dynamicSessionData).length}</p>
-                  <p>Participants: {actualParticipants?.length || 0}</p>
-                </div>
-                
+
                 {Object.keys(dynamicSessionData).length === 0 ? (
                   <div className="text-center py-6">
                     <MessageSquare className="w-8 h-8 mx-auto mb-2 text-gray-400" />
