@@ -500,6 +500,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     if (isRecording) {
       console.log('🎤 Stopping recording...');
       stopVoiceRecording();
+      
+      // DEV MODE: If no voice text captured after 1 second, simulate test data
+      setTimeout(() => {
+        if (voiceText === '' && devVoiceMode) {
+          console.log('🎤 DEV MODE: No voice captured, simulating test data');
+          const testText = "två grisar";
+          setVoiceText(testText);
+          setEditableText(testText);
+          setShowVoicePopup(true);
+          console.log('🎤 DEV MODE: Simulated voice text:', testText);
+        }
+      }, 1000);
     } else {
       console.log('🎤 Starting recording...');
       // Only clear states when starting a completely new recording session
