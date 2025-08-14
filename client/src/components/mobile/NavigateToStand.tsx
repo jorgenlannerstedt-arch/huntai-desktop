@@ -1812,16 +1812,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <MapPin className="w-7 h-7 text-gray-700" />
             </button>
 
-            {/* Reset Demo States - Debug Button */}
-            {(simulateNearPass || devModeActive || sleepMode) && (
-              <button
-                onClick={handleResetDemoStates}
-                className="w-14 h-14 bg-red-500 rounded-full shadow-lg flex items-center justify-center hover:bg-red-600 transition-colors"
-                title="Reset Demo States"
-              >
-                <Target className="w-7 h-7 text-white" />
-              </button>
-            )}
+
           </div>
         </div>
       )}

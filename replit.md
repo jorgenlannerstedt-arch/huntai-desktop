@@ -11,6 +11,7 @@ Huntbase is a full-stack hunting management application for hunting property man
 - **RESOLVED**: Hunt workflow progression - proper sequence now works: Waiting → Briefing → Navigation (waiting-for-leader) → Hunt Started
 - **RESOLVED**: Red marker positioning issue in hunt creation form - markers now correctly appear within selected property boundaries
 - **RESOLVED**: Green marker shaking issue in "Nytt vilt" form - fixed infinite loop causing jittery dragging behavior
+- **RESOLVED**: Proximity detection system - simplified to pure distance-based trigger: "Jag är på plats" button appears automatically when distance < 11m (January 14, 2025)
 - **NEW FEATURE**: Social event navigation in waiting mode - shows "Hitta till: [Location]" button under welcome message for first chronological event
 - **Database Integrity**: Completed systematic cleanup of all duplicate hunting stands using alphabetical suffixes (250 stands, 0 duplicates)
 - **Authentication Cleanup**: Removed hardcoded user data - system now uses authentic database information only
