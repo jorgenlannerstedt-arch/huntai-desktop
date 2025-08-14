@@ -1422,9 +1422,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         return; // Don't proceed without prey selection
       }
       
-      // User pressed "Nej" with prey selected - show miss dialogue
-      setShowMissDialogue(true);
-      // Clear the shot detection dialog but keep states for potential return
+      // User pressed "Nej" with prey selected - go directly to Skadeskjutet
+      handleMissOption('Skadeskjutet');
+      // Clear the shot detection dialog
       setShotFromSelf(false);
       setShotMessage('');
     }
@@ -2265,7 +2265,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <div className="text-center">
               <button
                 onClick={() => setShowWoundedInstructions(false)}
-                className="bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white px-8 py-3 rounded-lg font-medium w-full transition-colors"
+                className="bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white px-8 py-3 rounded-lg font-bold w-full transition-colors"
               >
                 Jag stannar på passet
               </button>
