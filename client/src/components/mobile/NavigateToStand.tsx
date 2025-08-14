@@ -3383,12 +3383,24 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 }));
                 console.log('🔧 DEV: Simulating hunter arrival confirmation and hunt start - hasConfirmedArrival set to TRUE, currentDayStatus set to ACTIVE');
               } else if (huntMode === 'started') {
-                // From started hunt to hunt terminated (where voice interface appears)
-                nextMode = 'waiting';
-                setHuntTerminated(true); // TRIGGER HUNT TERMINATION OVERLAY WITH VOICE INTERFACE
-                setHasConfirmedArrival(true);
-                console.log('🔧 DEV: HUNT TERMINATED - VOICE INTERFACE NOW ACTIVE');
-                console.log('🎤 Hunt termination overlay with voice recognition should now appear');
+                // Check if we're already in active hunting mode
+                if (activeMode) {
+                  // If already in active mode, this click terminates the hunt
+                  nextMode = 'waiting';
+                  setHuntTerminated(true); // TRIGGER HUNT TERMINATION OVERLAY WITH VOICE INTERFACE
+                  setActiveMode(false);
+                  setShowModeSelection(false);
+                  console.log('🔧 DEV: HUNT TERMINATED - VOICE INTERFACE NOW ACTIVE');
+                  console.log('🎤 Hunt termination overlay with voice recognition should now appear');
+                } else {
+                  // First click on started mode - enter active hunting
+                  nextMode = 'started';
+                  setActiveMode(true); // Enter active hunting mode
+                  setSleepMode(false);
+                  setShowModeSelection(true); // Show mode selection buttons (Stör ej / Visa aktivitet)
+                  console.log('🔧 DEV: Hunt continues in STARTED mode - active hunting phase');
+                  console.log('🎯 Mode selection buttons should be visible for active hunting');
+                }
               } else if (huntMode === 'waiting') {
                 nextMode = 'briefing'; // From waiting (Välkommen) to briefing (Genomgång)
               } else {
@@ -3456,7 +3468,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             }}
             className="bg-red-600 hover:bg-red-700 text-white py-3 px-6 rounded-lg font-bold text-base shadow-xl border-2 border-white"
           >
-            Next Phase ({huntMode === 'waiting' ? 'Start Genomgång' : huntMode === 'briefing' ? 'Navigera till pass' : huntMode === 'waiting-for-leader' ? 'Start Hunt' : huntMode === 'started' ? 'End Hunt & Show Voice' : 'Reset to Välkommen'})
+            Next Phase ({huntMode === 'waiting' ? 'Start Genomgång' : huntMode === 'briefing' ? 'Navigera till pass' : huntMode === 'waiting-for-leader' ? 'Start Hunt' : huntMode === 'started' && !activeMode ? 'Enter Active Mode' : huntMode === 'started' && activeMode ? 'End Hunt & Show Voice' : 'Reset to Välkommen'})
           </button>
       </div>
     </div>
