@@ -670,8 +670,8 @@ export default function TheBox({
                         {/* Debug button - always visible */}
                         <button
                           onClick={() => {
-                            // Simulate a voice report for testing with your "2 älgar" report
-                            const testText = "Två älgar observerade vid skogskanten";
+                            // Simulate Magnus's voice report for testing
+                            const testText = "Två grisar observerade i skogsbrynet - Magnus Svensson";
                             setVoiceText(testText);
                             setEditableText(testText);
                             setShowVoicePopup(true);
@@ -679,7 +679,7 @@ export default function TheBox({
                           className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded text-xs font-medium transition-colors"
                           style={{ fontFamily: 'Rockwell, serif' }}
                         >
-                          Test "2 älgar" rapport
+                          Test Magnus rapport
                         </button>
                       </div>
                     </div>
@@ -795,7 +795,7 @@ export default function TheBox({
                     
                     // Send voice observation to API
                     const huntId = 18; // Using hardcoded huntId as per mobile pattern
-                    const userId = "326"; // Magnus Svensson user ID
+                    const userId = "43466662"; // Using authentic Jörgen Lannerstedt user ID
                     
                     const voiceObservation = {
                       participantUserId: userId,
