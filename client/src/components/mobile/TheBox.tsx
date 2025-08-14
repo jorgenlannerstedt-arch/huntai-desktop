@@ -801,7 +801,8 @@ export default function TheBox({
                       participantUserId: userId,
                       transcribedText: editableText,
                       sessionNumber: currentSat,
-                      huntDate: new Date().toISOString().split('T')[0] // Today's date in YYYY-MM-DD format
+                      huntDate: new Date().toISOString().split('T')[0], // Today's date in YYYY-MM-DD format
+                      huntInvitationId: huntId // Add required field
                     };
 
                     await apiRequest(`/api/mobile-hunt/${huntId}/voice-observations`, 'POST', voiceObservation);
