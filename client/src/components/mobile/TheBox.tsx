@@ -217,21 +217,21 @@ export default function TheBox({
           console.log('🎤 Voice recognition got result event:', event);
           console.log('🎤 Results length:', event.results.length);
           
-          // Get the final transcript
-          const transcript = event.results[event.results.length - 1][0].transcript;
-          console.log('🎤 Voice recognition result transcript:', transcript);
+          // Build complete transcript from all results
+          let fullTranscript = '';
+          for (let i = 0; i < event.results.length; i++) {
+            if (event.results[i].isFinal) {
+              fullTranscript += event.results[i][0].transcript + ' ';
+            }
+          }
           
-          if (transcript.trim()) {
-            clearTimeout(timeoutId); // Clear timeout since we got a result
+          if (fullTranscript.trim()) {
+            console.log('🎤 Voice recognition result transcript:', fullTranscript.trim());
             
-            // Set the states with the transcript
-            setVoiceText(transcript.trim());
-            setEditableText(transcript.trim());
-            setShowVoicePopup(true);
-            console.log('🎤 States updated - voiceText should be:', transcript.trim());
-            
-            // Stop recognition after getting result
-            recognition.stop();
+            // Update the states but DON'T stop recording - wait for user to press mic button again
+            setVoiceText(fullTranscript.trim());
+            setEditableText(fullTranscript.trim());
+            console.log('🎤 States updated - continuing to record until user stops manually');
           }
         };
         
@@ -275,6 +275,12 @@ export default function TheBox({
           clearTimeout(timeoutId); // Clear the timeout
           setIsRecording(false);
           recognitionRef.current = null;
+          
+          // Show popup with final transcript when recording stops
+          if (voiceText.trim() || editableText.trim()) {
+            setShowVoicePopup(true);
+            console.log('🎤 Showing voice popup with transcript:', editableText);
+          }
         };
         
         // Add additional event listeners for debugging
