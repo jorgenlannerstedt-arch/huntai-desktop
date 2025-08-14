@@ -362,10 +362,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     
     console.log('🎤 Voice recognition supported, proceeding...');
     
-    // Cleanup any existing recognition
+    // Force cleanup any existing recognition with longer delay
     if (recognitionRef.current) {
       try {
-        console.log('🎤 Aborting existing recognition...');
+        console.log('🎤 Force aborting existing recognition...');
         recognitionRef.current.abort();
       } catch (e) {
         console.log('🎤 No active recognition to abort:', e);
@@ -373,7 +373,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       recognitionRef.current = null;
     }
     
-    // Wait a bit before creating new instance to avoid conflicts
+    // Wait longer before creating new instance to ensure cleanup
     setTimeout(() => {
       try {
         const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -383,6 +383,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         recognition.interimResults = false;
         recognition.lang = 'sv-SE';
         recognition.maxAlternatives = 1;
+        
+        // Add timeout to automatically stop recognition after 10 seconds
+        const timeoutId = setTimeout(() => {
+          if (recognitionRef.current) {
+            console.log('🎤 Voice recognition timeout - stopping after 10 seconds');
+            recognition.stop();
+          }
+        }, 10000);
         
         recognition.onstart = () => {
           console.log('🎤 Voice recognition started successfully');
@@ -395,14 +403,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           console.log('🎤 Results length:', event.results.length);
           const transcript = event.results[0][0].transcript;
           console.log('🎤 Voice recognition result transcript:', transcript);
+          clearTimeout(timeoutId); // Clear timeout since we got a result
           setVoiceText(transcript);
           setEditableText(transcript);
           setShowVoicePopup(true);
           console.log('🎤 States updated - voiceText should be:', transcript);
+          recognition.stop(); // Stop recognition after getting result
         };
         
         recognition.onerror = (event: any) => {
           console.log('🎤 Voice recognition error:', event.error, 'Event:', event);
+          clearTimeout(timeoutId); // Clear timeout on error
           setIsRecording(false);
           recognitionRef.current = null;
         };
@@ -410,6 +421,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         recognition.onend = () => {
           console.log('🎤 Voice recognition ended');
           console.log('🎤 Final state - voiceText captured:', voiceText);
+          clearTimeout(timeoutId); // Clear the timeout
           setIsRecording(false);
           recognitionRef.current = null;
         };
@@ -469,7 +481,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         console.error('Failed to create speech recognition:', error);
         setIsRecording(false);
       }
-    }, 100); // Small delay to avoid conflicts
+    }, 300); // Longer delay to ensure proper cleanup
   };
 
   const stopVoiceRecording = () => {
