@@ -355,8 +355,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         
         recognition.onresult = (event: any) => {
           const transcript = event.results[0][0].transcript;
-          console.log('Voice recognition result:', transcript);
-          // Don't set voiceText here - only set it when user confirms in popup
+          setVoiceText(transcript);
           setEditableText(transcript);
           setShowVoicePopup(true);
           setIsRecording(false);
@@ -2611,75 +2610,72 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               {/* Confirmation button */}
               <div className="text-center">
                 <button
-                  onClick={() => {
-                    setHuntTerminated(false);
-                    // Clear gathering location from localStorage and state after confirmation
-                    localStorage.removeItem('gatheringLocation');
-                    setGatheringLocation('');
-                    // Reset all states to show navigation button screen
-                    setHuntMode('waiting');
-                    setActiveMode(false);
-                    setSleepMode(false);
-                    setSelectedMode(null);
-                    setIsNearPass(false);
-                    setHasConfirmedArrival(false);
-                    setShowModeSelection(false);
-                    setIsNavigatingToPass(false); // Return to main screen, don't auto-start navigation
-                    setTargetPassLocation(null); // Clear fixed target for new navigation
-                    // Check if there are more passes for the current day
-                    const currentDay = currentHunt.currentDay;
-                    const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentDay);
-                    const currentPassIndexInDay = passesForCurrentDay.findIndex(s => s.standName === currentHunt.passName);
+              onClick={() => {
+                setHuntTerminated(false);
+                // Clear gathering location from localStorage and state after confirmation
+                localStorage.removeItem('gatheringLocation');
+                setGatheringLocation('');
+                // Reset all states to show navigation button screen
+                setHuntMode('waiting');
+                setActiveMode(false);
+                setSleepMode(false);
+                setSelectedMode(null);
+                setIsNearPass(false);
+                setHasConfirmedArrival(false);
+                setShowModeSelection(false);
+                setIsNavigatingToPass(false); // Return to main screen, don't auto-start navigation
+                setTargetPassLocation(null); // Clear fixed target for new navigation
+                // Check if there are more passes for the current day
+                const currentDay = currentHunt.currentDay;
+                const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentDay);
+                const currentPassIndexInDay = passesForCurrentDay.findIndex(s => s.standName === currentHunt.passName);
+                
+                if (currentPassIndexInDay < passesForCurrentDay.length - 1) {
+                  // More passes for current day - go to next pass on same day
+                  const nextPassInDay = passesForCurrentDay[currentPassIndexInDay + 1];
+                  const nextPassIndex = currentHunt.assignedStands.findIndex(s => s.standName === nextPassInDay.standName);
+                  
+                  setCurrentHunt(prev => ({
+                    ...prev,
+                    currentPassIndex: nextPassIndex,
+                    passName: nextPassInDay.standName,
+                    totalPasses: passesForCurrentDay.length // Keep passes count for current day
+                  }));
+                  
+                  console.log(`Moving to next pass on Day ${currentDay}: ${nextPassInDay.standName} (Pass ${currentPassIndexInDay + 2} av ${passesForCurrentDay.length})`);
+                } else {
+                  // Finished all passes for current day
+                  const nextDay = currentDay + 1;
+                  const passesForNextDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === nextDay);
+                  
+                  if (passesForNextDay.length > 0) {
+                    // There is a next day - set up for next day but don't auto-navigate
+                    const firstPassNextDay = passesForNextDay[0];
+                    const nextPassIndex = currentHunt.assignedStands.findIndex(s => s.standName === firstPassNextDay.standName);
                     
-                    if (currentPassIndexInDay < passesForCurrentDay.length - 1) {
-                      // More passes for current day - go to next pass on same day
-                      const nextPassInDay = passesForCurrentDay[currentPassIndexInDay + 1];
-                      const nextPassIndex = currentHunt.assignedStands.findIndex(s => s.standName === nextPassInDay.standName);
-                      
-                      setCurrentHunt(prev => ({
-                        ...prev,
-                        currentPassIndex: nextPassIndex,
-                        passName: nextPassInDay.standName,
-                        totalPasses: passesForCurrentDay.length // Keep passes count for current day
-                      }));
-                      
-                      console.log(`Moving to next pass on Day ${currentDay}: ${nextPassInDay.standName} (Pass ${currentPassIndexInDay + 2} av ${passesForCurrentDay.length})`);
-                    } else {
-                      // Finished all passes for current day
-                      const nextDay = currentDay + 1;
-                      const passesForNextDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === nextDay);
-                      
-                      if (passesForNextDay.length > 0) {
-                        // There is a next day - set up for next day but don't auto-navigate
-                        const firstPassNextDay = passesForNextDay[0];
-                        const nextPassIndex = currentHunt.assignedStands.findIndex(s => s.standName === firstPassNextDay.standName);
-                        
-                        setCurrentHunt(prev => ({
-                          ...prev,
-                          currentPassIndex: nextPassIndex,
-                          passName: firstPassNextDay.standName,
-                          currentDay: nextDay,
-                          totalPasses: passesForNextDay.length // Update passes for next day
-                        }));
-                        
-                        console.log(`Day ${currentDay} completed! Set up for Day ${nextDay}: ${firstPassNextDay.standName} (Pass 1 av ${passesForNextDay.length})`);
-                        console.log('Navigation button will show "Starta dag ' + nextDay + '"');
-                      } else {
-                        console.log('Hunt completed - all days and passes finished!');
-                      }
-                    }
-                  }}
-                  className="bg-orange-600 hover:bg-orange-700 text-white px-8 rounded-lg text-xl font-bold shadow-lg transition-colors"
-                  style={{ 
-                    fontFamily: 'Rockwell, serif',
-                    paddingTop: '20px',
-                    paddingBottom: '12px'
-                  }}
-                >
-                  <div className="text-center">
-                    <div>Jag bekräftar,</div>
-                    <div>patron ur</div>
-                  </div>
+                    setCurrentHunt(prev => ({
+                      ...prev,
+                      currentPassIndex: nextPassIndex,
+                      passName: firstPassNextDay.standName,
+                      currentDay: nextDay,
+                      totalPasses: passesForNextDay.length // Update passes for next day
+                    }));
+                    
+                    console.log(`Day ${currentDay} completed! Set up for Day ${nextDay}: ${firstPassNextDay.standName} (Pass 1 av ${passesForNextDay.length})`);
+                    console.log('Navigation button will show "Starta dag ' + nextDay + '"');
+                  } else {
+                    console.log('Hunt completed - all days and passes finished!');
+                  }
+                }
+              }}
+              className="bg-orange-600 hover:bg-orange-700 text-white px-8 rounded-lg text-xl font-bold shadow-lg transition-colors"
+              style={{ 
+                fontFamily: 'Rockwell, serif',
+                paddingTop: '20px',
+                paddingBottom: '12px'
+              }}
+            >
+              Jag bekräftar, patron ur
                 </button>
               </div>
             </div>
@@ -2720,8 +2716,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </button>
               <button
                 onClick={() => {
-                  console.log('OK button pressed, setting voiceText to:', editableText);
-                  setVoiceText(editableText); // Set the voice text to display in the main dialog
                   setShowVoicePopup(false);
                   // Here you would send the report to hunt leader and save to admin interface
                   console.log('Sending voice report to hunt leader:', editableText);

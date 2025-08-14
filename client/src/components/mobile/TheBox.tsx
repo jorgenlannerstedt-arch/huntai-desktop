@@ -141,8 +141,7 @@ export default function TheBox({
         
         recognition.onresult = (event: any) => {
           const transcript = event.results[0][0].transcript;
-          console.log('TheBox voice recognition result:', transcript);
-          // Don't set voiceText here - only set it when user confirms in popup
+          setVoiceText(transcript);
           setEditableText(transcript);
           setShowVoicePopup(true);
           setIsRecording(false);
@@ -543,12 +542,7 @@ export default function TheBox({
                       className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-lg font-bold transition-colors"
                       style={{ fontFamily: 'Rockwell, serif' }}
                     >
-{isStartingNewDay ? `Starta dag ${currentDay}` : (
-                        <div className="text-center">
-                          <div>Jag bekräftar,</div>
-                          <div>patron ur</div>
-                        </div>
-                      )}
+                      {isStartingNewDay ? `Starta dag ${currentDay}` : 'Jag bekräftar, patron ur'}
                     </button>
                   </div>
                 </div>
@@ -604,8 +598,6 @@ export default function TheBox({
               </button>
               <button
                 onClick={() => {
-                  console.log('TheBox OK button pressed, setting voiceText to:', editableText);
-                  setVoiceText(editableText); // Set the voice text to display in the main dialog
                   setShowVoicePopup(false);
                   // Send report to hunt leader and save to admin interface
                   console.log('Sending voice report to hunt leader:', editableText);
