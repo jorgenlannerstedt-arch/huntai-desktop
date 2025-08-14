@@ -467,7 +467,7 @@ export default function TheBox({
                       <button
                         onClick={toggleVoiceRecording}
                         disabled={!isVoiceSupported}
-                        className={`w-20 h-20 rounded-full flex items-center justify-center transition-all duration-200 ${
+                        className={`w-24 h-24 rounded-full flex items-center justify-center transition-all duration-200 ${
                           isRecording 
                             ? 'bg-red-600 hover:bg-red-700' 
                             : 'bg-orange-600 hover:bg-orange-700'
@@ -477,9 +477,9 @@ export default function TheBox({
                         }}
                       >
                         {isRecording ? (
-                          <MicOff className="w-10 h-10 text-white" />
+                          <MicOff className="w-12 h-12 text-white" />
                         ) : (
-                          <Mic className="w-10 h-10 text-white" />
+                          <Mic className="w-12 h-12 text-white" />
                         )}
                       </button>
                       
