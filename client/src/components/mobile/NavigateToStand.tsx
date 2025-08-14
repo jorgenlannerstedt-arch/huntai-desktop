@@ -1156,6 +1156,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               } else if (!nearPass && isNearPass) {
                 console.log('🎯 ❌ PROXIMITY LOST! User moved away from pass (>10m)');
               }
+              
+              // Check if proximity UI should be visible
+              const shouldShowProximityUI = nearPass && isNavigatingToPass && huntMode === 'waiting-for-leader' && !activeMode;
+              console.log('🎯 PROXIMITY UI CHECK:');
+              console.log('🎯   nearPass:', nearPass);
+              console.log('🎯   isNavigatingToPass:', isNavigatingToPass);
+              console.log('🎯   huntMode === waiting-for-leader:', huntMode === 'waiting-for-leader');
+              console.log('🎯   !activeMode:', !activeMode);
+              console.log('🎯   shouldShowProximityUI:', shouldShowProximityUI);
             }
           }
         },
