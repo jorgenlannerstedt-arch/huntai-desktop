@@ -2571,18 +2571,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 >
                   [DEV] Terminate
                 </button>
-                
-                <button
-                  onClick={() => {
-                    const newVoiceMode = !devVoiceMode;
-                    setDevVoiceMode(newVoiceMode);
-                    console.log('🎤 [DEV] Voice mode toggled:', newVoiceMode ? 'ON' : 'OFF');
-                  }}
-                  className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded text-sm font-bold"
-                  style={{ fontFamily: 'Rockwell, serif' }}
-                >
-                  [DEV] Voice {devVoiceMode ? 'ON' : 'OFF'}
-                </button>
 
               </>
             )}
