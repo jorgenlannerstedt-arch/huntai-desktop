@@ -495,6 +495,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const toggleVoiceRecording = () => {
     console.log('🎤 BUTTON CLICKED - Toggle voice recording');
     console.log('🎤 Current state - isRecording:', isRecording, 'voiceText:', voiceText, 'isVoiceSupported:', isVoiceSupported);
+    console.log('🎤 showVoicePopup state:', showVoicePopup);
     
     if (isRecording) {
       console.log('🎤 Stopping recording...');
@@ -2732,7 +2733,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                               const voiceObservation = {
                                 participantUserId: userId,
                                 transcribedText: editableText,
-                                sessionNumber: currentSat,
+                                sessionNumber: 1, // Default session number
                                 huntDate: new Date().toISOString().split('T')[0],
                                 huntInvitationId: huntId
                               };
