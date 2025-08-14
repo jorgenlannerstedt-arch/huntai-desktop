@@ -1116,15 +1116,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setDistanceToPass(distance);
               setDirectionToPass(bearing);
               
-              // SIMPLIFIED PROXIMITY: Just check if distance < 11m
-              console.log('🎯 Distance:', Math.round(distance), 'meters - Trigger at <11m');
+              // ESSENTIAL SAFETY FEATURE: Distance-based proximity trigger  
+              console.log('🎯 WATCH GPS - Distance:', Math.round(distance), 'meters');
               
-              // Simple proximity check - just distance under 11m
+              // Simple safety check - trigger "Jag är på plats" when under 11m
               const nearPass = distance < 11;
               setIsNearPass(nearPass);
               
-              if (nearPass && !isNearPass) {
-                console.log('🎯 ✅ PROXIMITY TRIGGERED! Distance under 11m');
+              if (nearPass) {
+                console.log('🎯 ✅ SAFETY TRIGGER! User within 11m - Showing arrival confirmation');
               }
               
               // Check if proximity UI should be visible
@@ -1158,8 +1158,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         },
         {
           enableHighAccuracy: true,
-          timeout: 15000,
-          maximumAge: 2000 // Accept cached position if less than 2 seconds old
+          timeout: 30000, // Longer timeout for better GPS lock
+          maximumAge: 1000 // More aggressive updates - 1 second max age
         }
       );
     }
