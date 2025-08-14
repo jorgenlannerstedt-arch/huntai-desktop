@@ -146,12 +146,7 @@ export default function HuntLeaderAdmin() {
     refetchInterval: 10000, // Auto-refresh every 10 seconds
   });
   
-  // Debug voice observations data
-  console.log('🎯 Admin Interface Debug:', {
-    voiceObservations,
-    isLoading: voiceObservationsLoading,
-    length: voiceObservations?.length || 0
-  });
+
 
   // Generate session data based on actual hunt invitation and participants
   const generateSessionDataFromInvitation = () => {
