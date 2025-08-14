@@ -81,6 +81,7 @@ function Router() {
       <Route path="/mobile/hunt-qr-code" component={HuntQRCode} />
       <Route path="/mobile/hunt-leader-admin" component={HuntLeaderAdmin} />
       <Route path="/mobile/contact-hunt-leader" component={ContactHuntLeader} />
+      <Route path="/mobile/hunt/:huntId" component={MobileHunt} />
       
       {/* All other routes require authentication */}
       <Route component={AuthenticatedRouter} />

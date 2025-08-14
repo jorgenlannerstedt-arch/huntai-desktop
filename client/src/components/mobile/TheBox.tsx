@@ -130,7 +130,16 @@ export default function TheBox({
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-      setIsVoiceSupported(!!SpeechRecognition);
+      const isSupported = !!SpeechRecognition;
+      const isSecure = window.location.protocol === 'https:' || window.location.hostname === 'localhost';
+      
+      console.log('🎤 Voice recognition support check:');
+      console.log('🎤 SpeechRecognition available:', !!SpeechRecognition);
+      console.log('🎤 Is HTTPS or localhost:', isSecure);
+      console.log('🎤 User agent:', navigator.userAgent);
+      console.log('🎤 Final support status:', isSupported && isSecure);
+      
+      setIsVoiceSupported(isSupported && isSecure);
     }
   }, []);
 
@@ -218,6 +227,33 @@ export default function TheBox({
           clearTimeout(timeoutId); // Clear timeout on error
           setIsRecording(false);
           recognitionRef.current = null;
+          
+          // Show user-friendly error message
+          if (event.error === 'not-allowed') {
+            toast({
+              title: "Mikrofon nekad",
+              description: "Tillåt mikrofon-åtkomst för röstigenkänning.",
+              variant: "destructive"
+            });
+          } else if (event.error === 'network') {
+            toast({
+              title: "Nätverksfel",
+              description: "Kontrollera internetanslutningen.",
+              variant: "destructive"
+            });
+          } else if (event.error === 'no-speech') {
+            toast({
+              title: "Inget tal upptäckt",
+              description: "Försök igen och tala tydligare.",
+              variant: "destructive"
+            });
+          } else {
+            toast({
+              title: "Röstigenkänning misslyckades",
+              description: `Fel: ${event.error}. Använd manuell text istället.`,
+              variant: "destructive"
+            });
+          }
         };
         
         recognition.onend = () => {
@@ -609,6 +645,41 @@ export default function TheBox({
                         ) : (
                           'Röstigenkänning stöds ej i denna webbläsare.'
                         )}
+                      </div>
+
+                      {/* Manual text input fallback and debug info */}
+                      <div className="flex flex-col items-center space-y-2">
+                        {!isVoiceSupported && (
+                          <button
+                            onClick={() => {
+                              const manualText = prompt("Skriv din rapport:");
+                              if (manualText && manualText.trim()) {
+                                setVoiceText(manualText);
+                                setEditableText(manualText);
+                                setShowVoicePopup(true);
+                              }
+                            }}
+                            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+                            style={{ fontFamily: 'Rockwell, serif' }}
+                          >
+                            Skriv rapport manuellt
+                          </button>
+                        )}
+                        
+                        {/* Debug button - always visible */}
+                        <button
+                          onClick={() => {
+                            // Simulate a voice report for testing
+                            const testText = "Test rapport från mobil enhet";
+                            setVoiceText(testText);
+                            setEditableText(testText);
+                            setShowVoicePopup(true);
+                          }}
+                          className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded text-xs font-medium transition-colors"
+                          style={{ fontFamily: 'Rockwell, serif' }}
+                        >
+                          Test rapport (debug)
+                        </button>
                       </div>
                     </div>
 
