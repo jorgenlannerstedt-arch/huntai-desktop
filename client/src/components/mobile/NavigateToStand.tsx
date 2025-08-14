@@ -2955,9 +2955,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
                       body: JSON.stringify({
-                        observation: editableText,
-                        observerName: 'Magnus Svensson',
-                        timestamp: new Date().toISOString()
+                        participantUserId: '43466662', // Current user ID
+                        transcribedText: editableText,
+                        sessionNumber: 1, // Current session number
+                        huntDate: '2025-08-06' // Hunt date
                       })
                     });
 
