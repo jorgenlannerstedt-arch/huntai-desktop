@@ -3349,12 +3349,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               // Enable dev mode to prevent useEffect from overriding our state
               setDevModeActive(true);
               
-              // Clear any hunt termination states that might interfere
+              // Clear any hunt termination states that might interfere  
               setHuntTerminated(false);
               localStorage.removeItem('huntTerminated_Magnus Svensson');
               
-              // Enable dev voice mode to keep voice recognition visible during testing
-              setDevVoiceMode(true);
+              // Only enable dev voice mode for testing when hunt is not in waiting mode
+              // This prevents voice interface from appearing prematurely
+              if (huntMode !== 'waiting') {
+                setDevVoiceMode(true);
+              } else {
+                setDevVoiceMode(false); // Reset dev voice mode when starting fresh
+              }
               
               // Clear any hunt leader phase data that might auto-trigger briefing
               localStorage.removeItem('huntPhase_Magnus Svensson');
