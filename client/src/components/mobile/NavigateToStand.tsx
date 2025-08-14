@@ -2786,6 +2786,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                                 participantUserId: userId,
                                 transcribedText: editableText,
                                 sessionNumber: 1, // Default session number
+                                standName: currentHunt.passName || 'Okänd position', // Include current pass name
                                 huntDate: new Date().toISOString().split('T')[0],
                                 huntInvitationId: huntId
                               };

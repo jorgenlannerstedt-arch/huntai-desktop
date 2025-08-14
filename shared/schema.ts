@@ -158,6 +158,7 @@ export const voiceObservations = pgTable("voice_observations", {
   participantUserId: varchar("participant_user_id").notNull().references(() => users.id),
   transcribedText: text("transcribed_text").notNull(),
   sessionNumber: integer("session_number").notNull(), // Which såt session
+  standName: varchar("stand_name"), // Which pass/stand the observation is from
   submittedAt: timestamp("submitted_at").defaultNow(),
   huntDate: date("hunt_date").notNull(),
 });

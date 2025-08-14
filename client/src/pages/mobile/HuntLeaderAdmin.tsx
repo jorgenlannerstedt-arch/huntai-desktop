@@ -1194,6 +1194,11 @@ export default function HuntLeaderAdmin() {
                                   <span className="text-sm font-medium text-gray-800">
                                     {observation.participantName} {observation.participantLastName}
                                   </span>
+                                  {observation.standName && (
+                                    <span className="text-xs text-blue-700 bg-blue-100 px-2 py-1 rounded">
+                                      {observation.standName}
+                                    </span>
+                                  )}
                                   <span className="text-xs text-gray-600 bg-green-200 px-2 py-1 rounded">
                                     Såt {observation.sessionNumber}
                                   </span>

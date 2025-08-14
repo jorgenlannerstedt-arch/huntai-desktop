@@ -2437,6 +2437,7 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
         participantUserId: voiceObservations.participantUserId,
         transcribedText: voiceObservations.transcribedText,
         sessionNumber: voiceObservations.sessionNumber,
+        standName: voiceObservations.standName,
         submittedAt: voiceObservations.submittedAt,
         huntDate: voiceObservations.huntDate,
         participantName: users.firstName,
