@@ -1,4 +1,4 @@
-import { ChevronLeft, Users, Settings, Bell, MapPin, Shield, ChevronDown, ChevronUp, MessageCircle, X, Send, Sunset, Zap, AlertTriangle } from 'lucide-react';
+import { ChevronLeft, Users, Settings, Bell, MapPin, Shield, ChevronDown, ChevronUp, MessageCircle, MessageSquare, X, Send, Sunset, Zap, AlertTriangle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -25,6 +25,7 @@ export default function HuntLeaderAdmin() {
   const [gatheringLocation, setGatheringLocation] = useState('');
   const [showBriefingGatheringField, setShowBriefingGatheringField] = useState(false);
   const [briefingGatheringLocation, setBriefingGatheringLocation] = useState('');
+  const [showObservations, setShowObservations] = useState(false);
   
   // Calculate sunset time for Bergvik location (59.276111, 18.385556)
   const calculateSunsetTime = () => {
@@ -1090,6 +1091,45 @@ export default function HuntLeaderAdmin() {
                       Spara ändringar
                     </button>
                   </div>
+                </div>
+              </div>
+            )}
+
+            <button 
+              onClick={() => setShowObservations(!showObservations)}
+              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
+            >
+              <span className="text-sm font-semibold">Observationer</span>
+              <div className="flex items-center space-x-2">
+                <MessageSquare className="w-4 h-4" />
+                {showObservations ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </div>
+            </button>
+
+            {/* Collapsible Observations List */}
+            {showObservations && (
+              <div className="mt-4 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
+                <div className="space-y-2">
+                  {allParticipants.map((participant, index) => (
+                    <div key={index} className="flex items-start justify-between p-3 bg-white rounded border">
+                      <div className="flex-1">
+                        <div className="flex items-center space-x-3 mb-2">
+                          <span className="text-sm font-medium text-gray-800">
+                            {participant.name}
+                          </span>
+                          <span className="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded">
+                            {participant.pass}
+                          </span>
+                        </div>
+                        <div className="text-sm text-gray-600">
+                          <span className="text-orange-600 italic">Ej inskickad</span>
+                        </div>
+                      </div>
+                      <div className="ml-3">
+                        <MessageSquare className="w-4 h-4 text-gray-400" />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
