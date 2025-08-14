@@ -588,9 +588,10 @@ export default function TheBox({
           )}
 
           {/* Hunt end screens with voice recognition - only show on active hunting days when not in briefing */}
+          {/* DEBUG: huntMode=${huntMode}, currentDayStatus=${currentDayStatus}, isFinalDayComplete=${isFinalDayComplete}, isStartingNewDay=${isStartingNewDay} */}
           {!isNavigatingToPass && currentDayStatus === 'active' && huntMode !== 'briefing' && huntMode !== 'waiting-for-leader' && (
             <>
-              {isFinalDayComplete || isStartingNewDay ? (
+              {isFinalDayComplete || isStartingNewDay || huntMode === 'started' ? (
                 <div className="bg-white/10 backdrop-blur-sm p-6 rounded-lg space-y-6">
                   {/* Hunt completion header */}
                   <div className="text-center">
