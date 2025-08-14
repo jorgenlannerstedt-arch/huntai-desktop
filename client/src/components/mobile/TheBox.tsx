@@ -216,13 +216,11 @@ export default function TheBox({
           console.log('🎤 Voice recognition result transcript:', transcript);
           clearTimeout(timeoutId); // Clear timeout since we got a result
           
-          // Use setTimeout to ensure state updates are processed correctly
-          setTimeout(() => {
-            setVoiceText(transcript);
-            setEditableText(transcript);
-            setShowVoicePopup(true);
-            console.log('🎤 States updated - voiceText should be:', transcript);
-          }, 100);
+          // Immediately set the states
+          setVoiceText(transcript);
+          setEditableText(transcript);
+          setShowVoicePopup(true);
+          console.log('🎤 States updated - voiceText should be:', transcript);
           
           recognition.stop(); // Stop recognition after getting result
         };
@@ -650,23 +648,7 @@ export default function TheBox({
                         )}
                       </div>
 
-                      {/* Manual text input fallback and debug info */}
-                      <div className="flex flex-col items-center space-y-2">
-                        {/* Debug button for testing */}
-                        <button
-                          onClick={() => {
-                            // Simulate Magnus's voice report for testing
-                            const testText = "Två grisar observerade i skogsbrynet - Magnus Svensson";
-                            setVoiceText(testText);
-                            setEditableText(testText);
-                            setShowVoicePopup(true);
-                          }}
-                          className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded text-xs font-medium transition-colors"
-                          style={{ fontFamily: 'Rockwell, serif' }}
-                        >
-                          Test Magnus rapport
-                        </button>
-                      </div>
+
                     </div>
 
                     {/* Display recognized text */}
