@@ -594,14 +594,16 @@ export default function TheBox({
           {(() => {
             // Voice interface should only appear when:
             // 1. Hunt has ended (huntMode === 'waiting') 
-            // 2. User confirmed arrival
+            // 2. User confirmed arrival OR huntTerminated OR devVoiceMode
             // 3. Not navigating to pass
             // 4. This is the "Patron ur" end screen specifically
-            const shouldShowVoice = !isNavigatingToPass && huntMode === 'waiting' && hasConfirmedArrival;
+            const shouldShowVoice = !isNavigatingToPass && huntMode === 'waiting' && (hasConfirmedArrival || huntTerminated || devVoiceMode);
             console.log('🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only):', {
               isNavigatingToPass,
               huntMode,
               hasConfirmedArrival,
+              huntTerminated,
+              devVoiceMode,
               shouldShowVoice
             });
             return shouldShowVoice;
