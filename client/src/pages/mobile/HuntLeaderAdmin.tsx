@@ -1191,14 +1191,16 @@ export default function HuntLeaderAdmin() {
                             <div key={observation.id} className="flex items-start justify-between p-3 bg-green-50 rounded border border-green-200">
                               <div className="flex-1">
                                 <div className="flex items-center space-x-3 mb-2">
-                                  <span className="text-sm font-medium text-gray-800">
-                                    {observation.participantName} {observation.participantLastName}
-                                  </span>
-                                  {observation.standName && (
-                                    <span className="text-xs text-blue-700 bg-blue-100 px-2 py-1 rounded">
-                                      {observation.standName}
+                                  <div className="flex flex-col">
+                                    <span className="text-sm font-medium text-gray-800">
+                                      {observation.participantName} {observation.participantLastName}
                                     </span>
-                                  )}
+                                    {observation.standName && (
+                                      <span className="text-xs text-blue-600 font-medium">
+                                        {observation.standName}
+                                      </span>
+                                    )}
+                                  </div>
                                   <span className="text-xs text-gray-600 bg-green-200 px-2 py-1 rounded">
                                     Såt {observation.sessionNumber}
                                   </span>
