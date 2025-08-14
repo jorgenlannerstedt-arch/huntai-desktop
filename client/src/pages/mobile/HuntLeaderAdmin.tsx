@@ -1201,20 +1201,18 @@ export default function HuntLeaderAdmin() {
                   <div className="space-y-4">
                     {Object.entries(dynamicSessionData).map(([sessionNumber, sessionData]) => (
                       <div key={sessionNumber}>
-                        {/* Session Header - only show if there are multiple sessions */}
-                        {dynamicTotalSessions > 1 && (
-                          <div className="flex items-center space-x-2 mb-3">
-                            <div className="h-px flex-1 bg-gray-300"></div>
-                            <h4 className="text-xs font-semibold text-gray-600 uppercase tracking-wider px-2">
-                              {sessionData.huntDay ? (
-                                `Jaktdag ${sessionData.huntDay.date} - Såt ${sessionNumber}`
-                              ) : (
-                                `Såt ${sessionNumber}`
-                              )}
-                            </h4>
-                            <div className="h-px flex-1 bg-gray-300"></div>
-                          </div>
-                        )}
+                        {/* Session Header - always show to indicate the såt */}
+                        <div className="flex items-center space-x-2 mb-3">
+                          <div className="h-px flex-1 bg-gray-300"></div>
+                          <h4 className="text-xs font-semibold text-gray-600 uppercase tracking-wider px-2">
+                            {sessionData.huntDay ? (
+                              `Jaktdag ${sessionData.huntDay.date} - Såt ${sessionNumber}`
+                            ) : (
+                              `Såt ${sessionNumber}`
+                            )}
+                          </h4>
+                          <div className="h-px flex-1 bg-gray-300"></div>
+                        </div>
                         
                         {/* Participants for this session */}
                         <div className="space-y-2">
