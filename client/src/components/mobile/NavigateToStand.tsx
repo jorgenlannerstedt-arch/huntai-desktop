@@ -516,17 +516,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log('🎤 Stopping recording...');
       stopVoiceRecording();
       
-      // DEV MODE: If no voice text captured after 1 second, simulate test data
+      // DEV MODE: If no voice text captured after 2 seconds, simulate test data
       setTimeout(() => {
         if (voiceText === '' && devVoiceMode) {
-          console.log('🎤 DEV MODE: No voice captured, simulating test data');
-          const testText = "två grisar";
+          console.log('🎤 DEV MODE: No voice captured after 2 seconds');
+          console.log('🎤 DEV MODE: Voice recognition may have failed or no speech detected');
+          console.log('🎤 DEV MODE: Using fallback test data instead of actual speech');
+          const testText = "fem grisar";
           setVoiceText(testText);
           setEditableText(testText);
           setShowVoicePopup(true);
           console.log('🎤 DEV MODE: Simulated voice text:', testText);
         }
-      }, 1000);
+      }, 2000); // Extended timeout to give more time for actual voice recognition
     } else {
       console.log('🎤 Starting recording...');
       // Only clear states when starting a completely new recording session
@@ -2030,7 +2032,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* DEBUG INFO: activeMode=${activeMode}, selectedMode=${selectedMode}, huntMode=${huntMode} */}
       {(() => { 
         console.log('🔍 RENDER STATE: activeMode=', activeMode, 'selectedMode=', selectedMode, 'huntMode=', huntMode, 'showModeSelection=', showModeSelection); 
-        return <div style={{ display: 'none' }}></div>; 
+        return null; 
       })()}
       {!activeMode && (
         <TheBox 
