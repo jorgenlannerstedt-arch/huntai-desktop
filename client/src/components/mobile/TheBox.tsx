@@ -180,7 +180,6 @@ export default function TheBox({
         recognition.onstart = () => {
           console.log('Voice recognition started');
           setIsRecording(true);
-          clearVoiceStates();
         };
         
         recognition.onresult = (event: any) => {
@@ -220,9 +219,15 @@ export default function TheBox({
   };
 
   const toggleVoiceRecording = () => {
+    console.log('Toggle voice recording - isRecording:', isRecording, 'voiceText:', voiceText);
     if (isRecording) {
       stopVoiceRecording();
     } else {
+      // Only clear states when starting a completely new recording session
+      if (voiceText) {
+        console.log('Clearing previous voice text for new recording');
+        clearVoiceStates();
+      }
       startVoiceRecording();
     }
   };
