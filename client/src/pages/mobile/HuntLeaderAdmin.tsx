@@ -92,21 +92,25 @@ export default function HuntLeaderAdmin() {
     });
   }, [chatMessages]);
   
-  // Clean session data - no hardcoded demo content
+  // Use actual fetched participant data instead of empty session data
   const sessionParticipants = {};
 
-  // Get current session data - fallback to empty arrays if no data
+  // Get current session data - but prioritize actual fetched data
   const currentSessionData = sessionParticipants[currentSession as keyof typeof sessionParticipants] || {
     hunterData: [],
     allParticipants: [],
     huntersReady: 0,
     totalHunters: 0
   };
-  const hunterData = currentSessionData.hunterData || [];
-  const allParticipants = currentSessionData.allParticipants || [];
-  const huntersReady = currentSessionData.huntersReady || 0;
-  const totalHunters = currentSessionData.totalHunters || 0;
-  const allHuntersReady = huntersReady === totalHunters;
+
+  // We'll get the actual session data after the function is defined
+
+  // Temporarily use current session data, will be updated after function definition
+  let hunterData = currentSessionData.hunterData || [];
+  let allParticipants = currentSessionData.allParticipants || [];
+  let huntersReady = currentSessionData.huntersReady || 0;
+  let totalHunters = currentSessionData.totalHunters || 0;
+  let allHuntersReady = huntersReady === totalHunters;
 
   // Fetch hunt invitation data for date validation
   const { data: huntInvitation } = useQuery({
@@ -217,9 +221,17 @@ export default function HuntLeaderAdmin() {
     return sessions;
   };
 
-  // Use dynamic session data
+  // Use dynamic session data and update the variables
   const dynamicSessionData = generateSessionDataFromInvitation();
   const dynamicTotalSessions = Object.keys(dynamicSessionData).length;
+  
+  // Now update the variables with actual data
+  const actualSessionData = dynamicSessionData[currentSession] || currentSessionData;
+  hunterData = actualSessionData.hunterData || [];
+  allParticipants = actualSessionData.allParticipants || [];
+  huntersReady = actualSessionData.huntersReady || 0;
+  totalHunters = actualSessionData.totalHunters || 0;
+  allHuntersReady = huntersReady === totalHunters;
 
 
 
@@ -954,7 +966,11 @@ export default function HuntLeaderAdmin() {
           
           <div className="space-y-3">
             <button 
-              onClick={() => setShowAllParticipants(!showAllParticipants)}
+              onClick={() => {
+                console.log('🔧 Visa alla deltagare clicked, current state:', showAllParticipants);
+                console.log('🔧 All participants data:', allParticipants);
+                setShowAllParticipants(!showAllParticipants);
+              }}
               className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
             >
               <span className="text-sm font-semibold">Visa alla deltagare</span>
@@ -966,7 +982,11 @@ export default function HuntLeaderAdmin() {
 
             <button 
               onClick={() => {
+                console.log('🔧 Hantera passfördelning clicked, current state:', showPassManagement);
+                console.log('🔧 All participants data:', allParticipants);
+                console.log('🔧 Hunting stands data:', huntingStands);
                 if (!showPassManagement) {
+                  console.log('🔧 Initializing pass management...');
                   initializePassManagement();
                 }
                 setShowPassManagement(!showPassManagement);
