@@ -960,9 +960,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const getCurrentPassLocation = () => {
     // Get assigned pass from participant data for demo - show Magnus Svensson's assignment
     let assignedPassFromParticipants = null;
-    if (participantData?.length > 0) {
+    if (participantData && Array.isArray(participantData) && participantData.length > 0) {
       // Find Magnus Svensson's assignment for demo purposes
-      const magnusAssignment = participantData.find(p => p.name === 'Magnus Svensson');
+      const magnusAssignment = (participantData as any[]).find((p: any) => p.name === 'Magnus Svensson');
       assignedPassFromParticipants = magnusAssignment?.assignedStands?.[0]?.standName;
     }
     
@@ -1853,7 +1853,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           isNavigatingToPass={isNavigatingToPass}
           hideCurrentStand={false}
           targetPassName={targetPassName}
-          huntMode={huntMode}
+          huntMode={huntMode as 'briefing' | 'waiting' | 'started' | undefined}
           passLocation={(() => {
             // Don't pass pass location during briefing mode, waiting mode, or waiting-for-leader to prevent auto-zoom
             if (huntMode === 'briefing' || huntMode === 'waiting' || huntMode === 'waiting-for-leader') {
@@ -1873,9 +1873,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           passName={(() => {
             // Get assigned pass from participant data for demo - show Magnus Svensson's assignment
             let assignedPassFromParticipants = null;
-            if (participantData?.length > 0) {
+            if (participantData && Array.isArray(participantData) && participantData.length > 0) {
               // Find Magnus Svensson's assignment for demo purposes
-              const magnusAssignment = participantData.find(p => p.name === 'Magnus Svensson');
+              const magnusAssignment = (participantData as any[]).find((p: any) => p.name === 'Magnus Svensson');
               assignedPassFromParticipants = magnusAssignment?.assignedStands?.[0]?.standName;
               console.log('🎯 Found Magnus assignment:', assignedPassFromParticipants);
             }
@@ -2000,14 +2000,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
       {/* TheBox - only show when not in active mode */}
       {/* DEBUG INFO: activeMode=${activeMode}, selectedMode=${selectedMode}, huntMode=${huntMode} */}
-      {console.log('🔍 RENDER STATE: activeMode=', activeMode, 'selectedMode=', selectedMode, 'huntMode=', huntMode, 'showModeSelection=', showModeSelection)}
+      {(() => { 
+        console.log('🔍 RENDER STATE: activeMode=', activeMode, 'selectedMode=', selectedMode, 'huntMode=', huntMode, 'showModeSelection=', showModeSelection); 
+        return <div style={{ display: 'none' }}></div>; 
+      })()}
       {!activeMode && (
         <TheBox 
           huntName={currentHunt.name}
           passName={huntMode === 'briefing' ? '' : currentHunt.passName}
           userName={currentHunt.userName}
-          currentDay={huntingDayStatus?.currentDay || currentHunt.currentDay}
-          totalDays={huntingDayStatus?.totalDays || currentHunt.totalDays}
+          currentDay={(huntingDayStatus as any)?.currentDay || currentHunt.currentDay}
+          totalDays={(huntingDayStatus as any)?.totalDays || currentHunt.totalDays}
           currentSat={getCurrentPassInDay()}
           totalSats={currentHunt.totalPasses}
           distanceToPass={distanceToPass}
@@ -3299,9 +3302,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               // Set up proper Day 2/2 scenario using participant assignment data
               // Get assigned pass from participant data for demo - show Magnus Svensson's assignment
               let assignedPassFromParticipants = 'Gryt'; // fallback
-              if (participantData?.length > 0) {
+              if (participantData && Array.isArray(participantData) && participantData.length > 0) {
                 // Find Magnus Svensson's assignment for demo purposes
-                const magnusAssignment = participantData.find(p => p.name === 'Magnus Svensson');
+                const magnusAssignment = (participantData as any[]).find((p: any) => p.name === 'Magnus Svensson');
                 if (magnusAssignment?.assignedStands?.[0]?.standName) {
                   assignedPassFromParticipants = magnusAssignment.assignedStands[0].standName;
                 }
