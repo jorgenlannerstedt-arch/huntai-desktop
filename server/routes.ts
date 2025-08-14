@@ -2080,43 +2080,27 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       const { huntId } = req.params;
       const userId = req.user.claims.sub;
 
-      const invitation = await db.select()
-        .from(huntInvitations)
-        .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
-        .where(eq(huntInvitations.id, parseInt(huntId)))
-        .limit(1);
-
-      if (!invitation.length) {
+      // Get hunt invitation data directly
+      const invitationQuery = await db.select().from(huntInvitations).where(eq(huntInvitations.id, parseInt(huntId))).limit(1);
+      if (!invitationQuery.length) {
         return res.status(404).json({ message: "Hunt not found" });
       }
-
-      const [invitationData] = invitation;
+      const invitation = invitationQuery[0];
+      
+      // Get property data separately
+      const propertyQuery = await db.select().from(huntingProperties).where(eq(huntingProperties.id, invitation.propertyId)).limit(1);
+      const property = propertyQuery.length > 0 ? propertyQuery[0] : null;
       
 
       
       // Parse hunt day configurations to include meeting points and navigation URLs
       let huntDayConfigs = [];
       try {
-        const huntDayConfigsField = invitationData.hunt_invitations?.huntDayConfigs || invitationData.huntDayConfigs;
-
-        
-        if (huntDayConfigsField) {
-          const configData = huntDayConfigsField;
-          if (typeof configData === 'string') {
-            huntDayConfigs = JSON.parse(configData);
-          } else if (Array.isArray(configData)) {
-            huntDayConfigs = configData;
-          } else {
-
-          }
-        } else {
-          // Try to fetch directly from database
-          const directQuery = await db.select().from(huntInvitations).where(eq(huntInvitations.id, parseInt(huntId))).limit(1);
-          if (directQuery.length > 0) {
-            const directData = directQuery[0];
-            if (directData.huntDayConfigs) {
-              huntDayConfigs = Array.isArray(directData.huntDayConfigs) ? directData.huntDayConfigs : JSON.parse(directData.huntDayConfigs);
-            }
+        if (invitation.huntDayConfigs) {
+          if (Array.isArray(invitation.huntDayConfigs)) {
+            huntDayConfigs = invitation.huntDayConfigs;
+          } else if (typeof invitation.huntDayConfigs === 'string') {
+            huntDayConfigs = JSON.parse(invitation.huntDayConfigs);
           }
         }
       } catch (error) {
@@ -2140,17 +2124,17 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       }
       
       res.json({
-        id: invitationData.hunt_invitations.id,
-        title: invitationData.hunt_invitations.title,
-        huntDate: invitationData.hunt_invitations.huntDate,
-        huntTime: invitationData.hunt_invitations.huntTime,
-        status: invitationData.hunt_invitations.status,
-        huntLeaderName: invitationData.hunt_invitations.hunt_leader_name,
-        huntLeaderPhone: invitationData.hunt_invitations.hunt_leader_phone,
-        huntLeaderEmail: invitationData.hunt_invitations.hunt_leader_email,
-        property: invitationData.hunting_properties ? {
-          id: invitationData.hunting_properties.id,
-          name: invitationData.hunting_properties.name,
+        id: invitation.id,
+        title: invitation.title,
+        huntDate: invitation.huntDate,
+        huntTime: invitation.huntTime,
+        status: invitation.status,
+        huntLeaderName: invitation.huntLeaderName,
+        huntLeaderPhone: invitation.huntLeaderPhone,
+        huntLeaderEmail: invitation.huntLeaderEmail,
+        property: property ? {
+          id: property.id,
+          name: property.name,
         } : null,
         huntDayConfigs: huntDayConfigs,
         currentDayMeetingPoint: currentDayMeetingPoint,

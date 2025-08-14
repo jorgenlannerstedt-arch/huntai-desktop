@@ -72,8 +72,8 @@ export default function ContactHuntLeader() {
   // Hunt leader data from real hunt invitation
   const huntLeader: HuntLeaderInfo = {
     name: huntData?.huntLeaderName || 'Jörgen Lannerstedt',
-    phone: huntData?.huntLeaderPhone || '+46 70 123 45 67',
-    email: huntData?.huntLeaderEmail || 'jorgen.lannerstedt@huntbase.se',
+    phone: huntData?.huntLeaderPhone || '0730350560',
+    email: huntData?.huntLeaderEmail || 'jorgen.lannerstedt@gmail.com',
     role: 'Jaktledare',
     status: 'in-hunt'
   };
