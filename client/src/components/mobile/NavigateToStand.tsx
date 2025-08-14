@@ -504,6 +504,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const stopVoiceRecording = () => {
     console.log('🎤 Stopping voice recording...');
     
+    // Immediately set recording to false to update UI
+    setIsRecording(false);
+    console.log('🎤 Recording state set to false');
+    
     if (recognitionRef.current) {
       try {
         console.log('🎤 Calling recognition.abort() for force stop...');
@@ -518,14 +522,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log('🎤 Recognition reference cleared');
     }
     
-    // Force state cleanup
-    setIsRecording(false);
-    console.log('🎤 Recording state set to false');
-    
-    // Show popup with transcript when manually stopping
-    if (voiceText) {
+    // Show popup with transcript when manually stopping (only if we have text)
+    if (voiceText && voiceText.trim()) {
       setShowVoicePopup(true);
+      setEditableText(voiceText); // Set editable text to the recognized text
       console.log('🎤 Showing voice popup with transcript:', voiceText);
+    } else {
+      console.log('🎤 No voice text detected, not showing popup');
     }
   };
 
