@@ -2941,13 +2941,34 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 Ändra
               </button>
               <button
-                onClick={() => {
+                onClick={async () => {
                   setShowVoicePopup(false);
-                  // Here you would send the report to hunt leader and save to admin interface
-                  console.log('Sending voice report to hunt leader:', editableText);
-                  // TODO: Implement API call to save report for hunt leader
                   
-                  // Clear voice states after successful submission
+                  try {
+                    // Send voice observation to hunt leader admin panel
+                    console.log('🎙️ Sending voice observation to hunt leader:', editableText);
+                    
+                    const response = await fetch(`/api/mobile-hunt/18/voice-observations`, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        observation: editableText,
+                        observerName: 'Magnus Svensson',
+                        timestamp: new Date().toISOString()
+                      })
+                    });
+
+                    if (response.ok) {
+                      const savedObservation = await response.json();
+                      console.log('✅ Voice observation saved successfully:', savedObservation);
+                    } else {
+                      console.error('❌ Failed to save voice observation:', response.statusText);
+                    }
+                  } catch (error) {
+                    console.error('❌ Error sending voice observation:', error);
+                  }
+                  
+                  // Clear voice states after submission attempt
                   setVoiceText('');
                   setEditableText('');
                 }}
@@ -3353,13 +3374,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setHuntTerminated(false);
               localStorage.removeItem('huntTerminated_Magnus Svensson');
               
-              // Only enable dev voice mode for testing when hunt is not in waiting mode
-              // This prevents voice interface from appearing prematurely
-              if (huntMode !== 'waiting') {
-                setDevVoiceMode(true);
-              } else {
-                setDevVoiceMode(false); // Reset dev voice mode when starting fresh
-              }
+              // DISABLE dev voice mode completely - it's causing voice interface to appear incorrectly
+              setDevVoiceMode(false);
               
               // Clear any hunt leader phase data that might auto-trigger briefing
               localStorage.removeItem('huntPhase_Magnus Svensson');

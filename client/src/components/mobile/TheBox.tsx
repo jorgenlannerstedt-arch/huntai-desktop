@@ -600,7 +600,7 @@ export default function TheBox({
             // 1. Hunt is completely terminated (huntTerminated === true) OR dev mode
             // 2. Not navigating to pass
             // DO NOT show during active hunt mode or while hunt is in progress
-            const shouldShowVoice = !isNavigatingToPass && (huntTerminated || devVoiceMode);
+            const shouldShowVoice = !isNavigatingToPass && huntTerminated && !devVoiceMode;
             console.log('🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only):', {
               isNavigatingToPass,
               huntMode,
