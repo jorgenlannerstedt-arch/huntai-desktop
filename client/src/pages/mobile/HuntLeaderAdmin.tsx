@@ -966,17 +966,6 @@ export default function HuntLeaderAdmin() {
           
           <div className="space-y-3">
             <button 
-              onClick={() => setShowAllParticipants(!showAllParticipants)}
-              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
-            >
-              <span className="text-sm font-semibold">Visa alla deltagare</span>
-              <div className="flex items-center space-x-2">
-                <Users className="w-4 h-4" />
-                {showAllParticipants ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              </div>
-            </button>
-
-            <button 
               onClick={() => {
                 if (!showPassManagement) {
                   initializePassManagement();
@@ -989,6 +978,17 @@ export default function HuntLeaderAdmin() {
               <div className="flex items-center space-x-2">
                 <MapPin className="w-4 h-4" />
                 {showPassManagement ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </div>
+            </button>
+
+            <button 
+              onClick={() => setShowAllParticipants(!showAllParticipants)}
+              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
+            >
+              <span className="text-sm font-semibold">Visa alla deltagare</span>
+              <div className="flex items-center space-x-2">
+                <Users className="w-4 h-4" />
+                {showAllParticipants ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </div>
             </button>
 
