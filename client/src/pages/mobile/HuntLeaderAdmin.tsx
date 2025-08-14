@@ -966,11 +966,7 @@ export default function HuntLeaderAdmin() {
           
           <div className="space-y-3">
             <button 
-              onClick={() => {
-                console.log('🔧 Visa alla deltagare clicked, current state:', showAllParticipants);
-                console.log('🔧 All participants data:', allParticipants);
-                setShowAllParticipants(!showAllParticipants);
-              }}
+              onClick={() => setShowAllParticipants(!showAllParticipants)}
               className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
             >
               <span className="text-sm font-semibold">Visa alla deltagare</span>
@@ -982,11 +978,7 @@ export default function HuntLeaderAdmin() {
 
             <button 
               onClick={() => {
-                console.log('🔧 Hantera passfördelning clicked, current state:', showPassManagement);
-                console.log('🔧 All participants data:', allParticipants);
-                console.log('🔧 Hunting stands data:', huntingStands);
                 if (!showPassManagement) {
-                  console.log('🔧 Initializing pass management...');
                   initializePassManagement();
                 }
                 setShowPassManagement(!showPassManagement);

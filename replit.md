@@ -32,6 +32,7 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
     - **Communication**: Real-time chat, push notifications, friend system, comments/likes.
     - **Mobile App**: Cross-platform native app development (iOS/Android) with universal links. Focus on privacy-friendly and battery-efficient shot detection using accelerometer/gyroscope and sound level monitoring, with manual confirmation fallback. Swedish voice recognition for wildlife observations (will replace web-based with native iOS/Android APIs for better performance and reliability).
     - **Advanced Dog Tracking**: Universal dog visibility, proximity safety alerts, AI-powered game contact detection, real-time trail visualization, support for various GPS brands.
+- **Hunt Leader Admin Interface**: Complete administrative control with participant management, pass assignment system, hunt status control, voice observation monitoring, and real-time participant tracking.
 
 ### System Design Choices
 - **Database Schema**: Comprehensive tables for users, hunts, properties, social features, GPS tracking, and system settings.
