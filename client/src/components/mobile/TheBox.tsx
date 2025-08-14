@@ -267,19 +267,6 @@ export default function TheBox({
           clearTimeout(timeoutId); // Clear the timeout
           setIsRecording(false);
           recognitionRef.current = null;
-          
-          // If no result was captured, show a fallback option
-          setTimeout(() => {
-            if (!voiceText) {
-              console.log('🎤 No voice text captured, offering manual input');
-              const manualText = prompt("Talar inte fungerade. Skriv din rapport manuellt:");
-              if (manualText && manualText.trim()) {
-                setVoiceText(manualText);
-                setEditableText(manualText);
-                setShowVoicePopup(true);
-              }
-            }
-          }, 500);
         };
         
         // Add additional event listeners for debugging
@@ -605,11 +592,8 @@ export default function TheBox({
             </div>
           )}
 
-          {/* Hunt end screens with voice recognition - only show on active hunting days when not in briefing */}
-          {/* DEBUG: huntMode=${huntMode}, currentDayStatus=${currentDayStatus}, isFinalDayComplete=${isFinalDayComplete}, isStartingNewDay=${isStartingNewDay} */}
-          {!isNavigatingToPass && currentDayStatus === 'active' && huntMode !== 'briefing' && huntMode !== 'waiting-for-leader' && (
-            <>
-              {isFinalDayComplete || isStartingNewDay || huntMode === 'started' ? (
+          {/* Hunt end screens with voice recognition - only show when hunt is actually started/active */}
+          {!isNavigatingToPass && currentDayStatus === 'active' && huntMode === 'started' && (
                 <div className="bg-white/10 backdrop-blur-sm p-6 rounded-lg space-y-6">
                   {/* Hunt completion header */}
                   <div className="text-center">
@@ -668,22 +652,6 @@ export default function TheBox({
 
                       {/* Manual text input fallback and debug info */}
                       <div className="flex flex-col items-center space-y-2">
-                        {/* Always show manual input option */}
-                        <button
-                          onClick={() => {
-                            const manualText = prompt("Skriv din rapport manuellt:");
-                            if (manualText && manualText.trim()) {
-                              setVoiceText(manualText);
-                              setEditableText(manualText);
-                              setShowVoicePopup(true);
-                            }
-                          }}
-                          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
-                          style={{ fontFamily: 'Rockwell, serif' }}
-                        >
-                          Skriv rapport manuellt
-                        </button>
-                        
                         {/* Debug button for testing */}
                         <button
                           onClick={() => {
@@ -742,34 +710,17 @@ export default function TheBox({
                   {/* Confirmation button */}
                   <div className="text-center">
                     <button
-                      onClick={isStartingNewDay ? onNavigateToPass : () => {}}
+                      onClick={() => {}}
                       className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-lg font-bold transition-colors"
                       style={{ fontFamily: 'Rockwell, serif' }}
                     >
-                      {isStartingNewDay ? `Starta dag ${currentDay}` : (
-                        <div className="text-center">
-                          <div>Jag bekräftar,</div>
-                          <div>patron ur</div>
-                        </div>
-                      )}
+                      <div className="text-center">
+                        <div>Jag bekräftar,</div>
+                        <div>patron ur</div>
+                      </div>
                     </button>
                   </div>
                 </div>
-              ) : (
-                <button
-                  onClick={onNavigateToPass}
-                  className="w-full bg-orange-600 hover:bg-orange-700 text-white px-4 rounded-lg font-bold transition-colors flex items-center justify-center gap-2"
-                  style={{ 
-                    fontFamily: 'Rockwell, serif',
-                    paddingTop: '24px', // Move text down 2px more
-                    paddingBottom: '18px' // Match arrival confirmation button
-                  }}
-                >
-                  <Navigation className="w-5 h-5" />
-                  Navigera till {passName}
-                </button>
-              )}
-            </>
           )}
         </div>
       </div>
