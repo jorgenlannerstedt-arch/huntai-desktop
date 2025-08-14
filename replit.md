@@ -18,6 +18,7 @@ Huntbase is a full-stack hunting management application for hunting property man
 - **User Name Correction**: Fixed spelling to "Jörgen Lannerstedt" (without umlaut) in database and all server code
 - **Production Readiness**: Created comprehensive deployment checklist covering hardcoded elements, authentication, and security
 - **SPECIES UPDATE**: Updated bird species list to 16 curated species: Dalripa, Fasan, Fjällripa, Grågås, Gräsand, Kanadagås, Knipa, Kricka, Kråka, Morkulla, Nötskrika, Orre, Rapphöna, Ringduva, Sädgås, Tjäder (January 2025)
+- **VOICE RECOGNITION**: Implemented Swedish voice recognition for hunt reporting in web prototype using Web Speech API (January 14, 2025)
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
@@ -46,7 +47,7 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
     - **Hunt Tracking**: GPS-based recording, AI-assisted species classification, photo uploads, weather data integration.
     - **Hunt Invitation System**: Comprehensive creation, stand/area assignment with Såt area name display, draft saving, email delivery, RSVP tracking. Features robust pass assignment, duplicate name validation for hunting stands, and a comprehensive hunt day configuration system.
     - **Communication**: Real-time chat, push notifications, friend system, comments/likes.
-    - **Mobile App**: Cross-platform native app development (iOS/Android) with universal links. Focus on privacy-friendly and battery-efficient shot detection using accelerometer/gyroscope and sound level monitoring, with manual confirmation fallback. Swedish voice recognition for wildlife observations is planned.
+    - **Mobile App**: Cross-platform native app development (iOS/Android) with universal links. Focus on privacy-friendly and battery-efficient shot detection using accelerometer/gyroscope and sound level monitoring, with manual confirmation fallback. Swedish voice recognition for wildlife observations implemented in web prototype using Web Speech API. **NATIVE APP NOTE**: Replace web-based voice recognition with native iOS/Android speech recognition APIs when deploying to app stores for better performance and offline capability.
     - **Advanced Dog Tracking**: Universal dog visibility, proximity safety alerts, AI-powered game contact detection, real-time trail visualization, support for various GPS brands.
 
 ### System Design Choices
@@ -95,6 +96,7 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 - **Push Notifications**: Set up production notification services
 - **Offline Functionality**: Verify offline-first features work without development data
 - **Native Integration**: Test QR code scanning and GPS features on real devices
+- **Voice Recognition**: Replace Web Speech API with native iOS Speech Framework and Android SpeechRecognizer for better performance and offline capability
 
 #### 4. Database & Performance
 - **Production Database**: Migrate to production PostgreSQL instance
