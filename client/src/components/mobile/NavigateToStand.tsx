@@ -522,17 +522,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log('🎤 Stopping recording...');
       stopVoiceRecording();
       
-      // Show manual input option if voice failed
+      // Log voice recognition failure for debugging
       setTimeout(() => {
         if (voiceText === '' && devVoiceMode) {
           console.log('❌ VOICE ERROR: Web Speech API failed to detect speech');
-          console.log('❌ Offering manual text input as backup solution');
-          
-          // Show manual input option instead of error
-          setVoiceText('');
-          setEditableText('Skriv manuellt... (t.ex. "2 älgar")');
-          setShowVoicePopup(true);
-          console.log('✅ Showing manual input fallback for reliable observation reporting');
+          console.log('❌ Voice recognition will work better in native mobile app');
+          console.log('❌ Current web-based speech API has browser limitations');
         }
       }, 2000);
     } else {
