@@ -177,9 +177,12 @@ export default function TheBox({
   // Voice recognition functions
   const startVoiceRecording = () => {
     if (recognitionRef.current && isVoiceSupported) {
-      setVoiceText('');
-      setEditableText('');
-      setShowVoicePopup(false);
+      // Only clear states if we're starting a completely new recording
+      if (!isRecording) {
+        setVoiceText('');
+        setEditableText('');
+        setShowVoicePopup(false);
+      }
       recognitionRef.current.start();
     }
   };

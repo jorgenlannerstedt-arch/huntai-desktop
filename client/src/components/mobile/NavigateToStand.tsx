@@ -355,10 +355,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         
         recognition.onresult = (event: any) => {
           const transcript = event.results[0][0].transcript;
+          console.log('Voice recognition result:', transcript);
           setVoiceText(transcript);
           setEditableText(transcript);
           setShowVoicePopup(true);
           setIsRecording(false);
+          console.log('States updated - voiceText should be:', transcript);
         };
         
         recognition.onerror = (event: any) => {
@@ -378,9 +380,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Voice recognition functions
   const startVoiceRecording = () => {
     if (recognitionRef.current && isVoiceSupported) {
-      setVoiceText('');
-      setEditableText('');
-      setShowVoicePopup(false);
+      // Only clear states if we're starting a completely new recording
+      if (!isRecording) {
+        setVoiceText('');
+        setEditableText('');
+        setShowVoicePopup(false);
+      }
       recognitionRef.current.start();
     }
   };
@@ -392,6 +397,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   };
 
   const toggleVoiceRecording = () => {
+    console.log('Toggle voice recording - isRecording:', isRecording, 'voiceText:', voiceText);
     if (isRecording) {
       stopVoiceRecording();
     } else {
