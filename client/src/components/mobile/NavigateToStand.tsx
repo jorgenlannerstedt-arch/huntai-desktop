@@ -2103,6 +2103,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               console.log('DEBUG: Active mode activated - TheBox should be hidden now');
             }
           }}
+          huntTerminated={huntTerminated}
+          devVoiceMode={devVoiceMode}
         />
       )}
 

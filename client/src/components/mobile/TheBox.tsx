@@ -32,6 +32,8 @@ interface TheBoxProps {
   nextPass?: { standName: string; description: string; isNextDay?: boolean } | null;
   firstEventMeetingPoint?: string;
   firstEventNavigationUrl?: string;
+  huntTerminated?: boolean;
+  devVoiceMode?: boolean;
 }
 
 export default function TheBox({
@@ -61,7 +63,9 @@ export default function TheBox({
   currentDayTime,
   nextPass,
   firstEventMeetingPoint,
-  firstEventNavigationUrl
+  firstEventNavigationUrl,
+  huntTerminated = false,
+  devVoiceMode = false
 }: TheBoxProps) {
   const { toast } = useToast();
   const [isMinimized, setIsMinimized] = useState(false);
