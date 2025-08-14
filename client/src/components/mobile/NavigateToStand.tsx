@@ -414,8 +414,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         
         recognitionRef.current = recognition;
         console.log('🎤 Starting speech recognition...');
-        recognition.start();
-        console.log('🎤 Speech recognition start() called');
+        
+        // Check microphone permissions before starting
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          navigator.mediaDevices.getUserMedia({ audio: true })
+            .then(() => {
+              console.log('🎤 Microphone permission granted');
+              recognition.start();
+              console.log('🎤 Speech recognition start() called');
+            })
+            .catch((error) => {
+              console.log('🎤 Microphone permission denied or error:', error);
+              // Try to start anyway, sometimes it works without explicit permission
+              recognition.start();
+              console.log('🎤 Speech recognition start() called (without permission check)');
+            });
+        } else {
+          console.log('🎤 getUserMedia not available, starting recognition directly');
+          recognition.start();
+          console.log('🎤 Speech recognition start() called');
+        }
       } catch (error) {
         console.error('Failed to create speech recognition:', error);
         setIsRecording(false);
