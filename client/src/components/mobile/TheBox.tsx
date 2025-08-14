@@ -194,35 +194,18 @@ export default function TheBox({
         const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
         const recognition = new SpeechRecognition();
         
-        recognition.continuous = true;  // Keep listening for longer phrases
-        recognition.interimResults = true;  // Show interim results while speaking
+        recognition.continuous = true;  // Keep listening continuously  
+        recognition.interimResults = false;  // Only final results
         recognition.lang = 'sv-SE';
         recognition.maxAlternatives = 1;
         
-        let accumulatedTranscript = ''; // Store accumulated text across restarts
-        let restartCount = 0;
-        const maxRestarts = 6; // Allow up to 6 restarts (60 seconds total)
-        let isManualStop = false;
-        
-        const restartRecognition = () => {
-          if (isManualStop || restartCount >= maxRestarts) {
-            console.log('🎤 Max restarts reached or manually stopped');
-            return;
+        // Add a longer timeout to prevent quick cutoffs
+        const timeoutId = setTimeout(() => {
+          if (recognitionRef.current) {
+            console.log('🎤 Recognition timeout after 15 seconds');
+            recognition.stop();
           }
-          
-          restartCount++;
-          console.log(`🎤 Restarting recognition (${restartCount}/${maxRestarts}) to continue capturing speech`);
-          
-          setTimeout(() => {
-            if (recognitionRef.current && !isManualStop) {
-              try {
-                recognition.start();
-              } catch (error) {
-                console.log('🎤 Error restarting recognition:', error);
-              }
-            }
-          }, 200);
-        };
+        }, 15000);
         
         recognition.onstart = () => {
           console.log('🎤 Voice recognition started successfully');
@@ -234,25 +217,21 @@ export default function TheBox({
           console.log('🎤 Voice recognition got result event:', event);
           console.log('🎤 Results length:', event.results.length);
           
-          // Build transcript from current session
-          let currentTranscript = '';
-          for (let i = 0; i < event.results.length; i++) {
-            if (event.results[i].isFinal) {
-              currentTranscript += event.results[i][0].transcript + ' ';
-            }
-          }
+          // Get the final transcript
+          const transcript = event.results[event.results.length - 1][0].transcript;
+          console.log('🎤 Voice recognition result transcript:', transcript);
           
-          // Add to accumulated transcript if we got final results
-          if (currentTranscript.trim()) {
-            accumulatedTranscript += currentTranscript;
-            console.log('🎤 Accumulated transcript so far:', accumulatedTranscript.trim());
+          if (transcript.trim()) {
+            clearTimeout(timeoutId); // Clear timeout since we got a result
             
-            // Update UI with current accumulated text
-            setVoiceText(accumulatedTranscript.trim());
-            setEditableText(accumulatedTranscript.trim());
+            // Set the states with the transcript
+            setVoiceText(transcript.trim());
+            setEditableText(transcript.trim());
+            setShowVoicePopup(true);
+            console.log('🎤 States updated - voiceText should be:', transcript.trim());
             
-            // Don't stop yet - let it continue for more speech
-            console.log('🎤 Got speech, continuing to listen for more...');
+            // Stop recognition after getting result
+            recognition.stop();
           }
         };
         
@@ -292,25 +271,10 @@ export default function TheBox({
         
         recognition.onend = () => {
           console.log('🎤 Voice recognition ended');
-          console.log('🎤 Final accumulated transcript:', accumulatedTranscript);
-          
-          if (!isManualStop && restartCount < maxRestarts) {
-            // Auto-restart to continue listening
-            console.log('🎤 Auto-restarting recognition to continue listening...');
-            restartRecognition();
-          } else {
-            // Finished - show final result
-            console.log('🎤 Recognition session complete');
-            setIsRecording(false);
-            recognitionRef.current = null;
-            
-            if (accumulatedTranscript.trim()) {
-              setVoiceText(accumulatedTranscript.trim());
-              setEditableText(accumulatedTranscript.trim());
-              setShowVoicePopup(true);
-              console.log('🎤 Showing final popup with:', accumulatedTranscript.trim());
-            }
-          }
+          console.log('🎤 Final state - voiceText captured:', voiceText);
+          clearTimeout(timeoutId); // Clear the timeout
+          setIsRecording(false);
+          recognitionRef.current = null;
         };
         
         // Add additional event listeners for debugging
@@ -373,11 +337,7 @@ export default function TheBox({
 
   const stopVoiceRecording = () => {
     if (recognitionRef.current && isRecording) {
-      console.log('🎤 Manually stopping voice recording...');
-      // Set flag to prevent auto-restart
-      if (recognitionRef.current) {
-        (recognitionRef.current as any).isManualStop = true;
-      }
+      console.log('🎤 Stopping voice recording...');
       recognitionRef.current.stop();
     }
   };
