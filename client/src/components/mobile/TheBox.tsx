@@ -131,11 +131,21 @@ export default function TheBox({
     }
   }, [huntMode, currentDayTime]);
 
-  // Voice recognition disabled due to Web Speech API browser limitations
+  // Check voice recognition support
   useEffect(() => {
-    console.log('🎤 Web voice recognition DISABLED - browser API has 2-second timeout limits that cannot be overcome');
-    console.log('🎤 Voice feature will be available in native mobile app with proper implementation');
-    setIsVoiceSupported(false);
+    if (typeof window !== 'undefined') {
+      const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      const isSupported = !!SpeechRecognition;
+      const isSecure = window.location.protocol === 'https:' || window.location.hostname === 'localhost';
+      
+      console.log('🎤 Voice recognition support check:');
+      console.log('🎤 SpeechRecognition available:', !!SpeechRecognition);
+      console.log('🎤 Is HTTPS or localhost:', isSecure);
+      console.log('🎤 User agent:', navigator.userAgent);
+      console.log('🎤 Final support status:', isSupported && isSecure);
+      
+      setIsVoiceSupported(isSupported && isSecure);
+    }
   }, []);
 
   // Trigger animation when content changes
@@ -186,8 +196,8 @@ export default function TheBox({
         const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
         const recognition = new SpeechRecognition();
         
-        recognition.continuous = true;  // Keep listening continuously  
-        recognition.interimResults = false;  // Only final results
+        recognition.continuous = false;  // Single phrase mode for better reliability  
+        recognition.interimResults = true;   // Get interim results
         recognition.lang = 'sv-SE';
         recognition.maxAlternatives = 1;
         
@@ -265,37 +275,16 @@ export default function TheBox({
           console.log('🎤 Voice recognition ended');
           console.log('🎤 Final state - voiceText captured:', voiceText);
           console.log('🎤 Final state - editableText captured:', editableText);
-          clearTimeout(timeoutId); // Clear the timeout
+          clearTimeout(timeoutId);
+          setIsRecording(false);
+          recognitionRef.current = null;
           
-          // If user is still recording (didn't manually stop), restart recognition to continue
-          if (isRecording && recognitionRef.current && isUserInitiated) {
-            console.log('🎤 Auto-restarting recognition to continue user session...');
-            setTimeout(() => {
-              if (isRecording && recognitionRef.current && isUserInitiated) {
-                try {
-                  recognition.start();
-                } catch (error) {
-                  console.log('🎤 Error restarting recognition:', error);
-                }
-              }
-            }, 100);
+          // Show popup if we have captured text
+          if ((voiceText && voiceText.trim()) || (editableText && editableText.trim())) {
+            console.log('🎤 Showing voice popup with transcript:', editableText);
+            setShowVoicePopup(true);
           } else {
-            // Only stop if user manually stopped or no longer recording
-            console.log('🎤 Recognition session complete');
-            setIsRecording(false);
-            recognitionRef.current = null;
-            
-            // ONLY show popup when user initiated AND we have text
-            if (isUserInitiated && ((voiceText && voiceText.trim()) || (editableText && editableText.trim()))) {
-              console.log('🎤 Showing voice popup with transcript because user initiated and we have text:', editableText);
-              setShowVoicePopup(true);
-            } else {
-              console.log('🎤 NOT showing voice popup - either not user initiated or no text captured');
-              console.log('🎤 isUserInitiated:', isUserInitiated, 'voiceText:', voiceText, 'editableText:', editableText);
-            }
-            
-            // Reset user initiated flag
-            setIsUserInitiated(false);
+            console.log('🎤 NOT showing voice popup - no text captured');
           }
         };
         
@@ -359,8 +348,7 @@ export default function TheBox({
 
   const stopVoiceRecording = () => {
     if (recognitionRef.current && isRecording) {
-      console.log('🎤 Manually stopping voice recording...');
-      setIsRecording(false); // Set this BEFORE stopping to prevent auto-restart
+      console.log('🎤 Stopping voice recording...');
       recognitionRef.current.stop();
     }
   };
@@ -374,8 +362,7 @@ export default function TheBox({
       stopVoiceRecording();
     } else {
       console.log('🎤 Starting recording...');
-      setIsUserInitiated(true); // Mark as user initiated
-      // Only clear states when starting a completely new recording session
+      // Clear previous states when starting a new recording
       if (voiceText) {
         console.log('🎤 Clearing previous voice text for new recording');
         clearVoiceStates();
@@ -661,18 +648,40 @@ export default function TheBox({
                       Rapportera gärna observationer och fällt vilt
                     </div>
                     
-                    {/* Voice recording disabled - browser limitations */}
+                    {/* Voice recording button */}
                     <div className="flex flex-col items-center space-y-4">
-                      <div className="w-24 h-24 rounded-full bg-gray-500 opacity-50 flex items-center justify-center cursor-not-allowed">
-                        <Mic className="w-12 h-12 text-gray-300" />
-                      </div>
+                      <button
+                        onClick={toggleVoiceRecording}
+                        disabled={!isVoiceSupported}
+                        className={`w-24 h-24 rounded-full flex items-center justify-center transition-all duration-200 ${
+                          isRecording 
+                            ? 'bg-red-600 hover:bg-red-700' 
+                            : 'bg-orange-600 hover:bg-orange-700'
+                        } ${!isVoiceSupported ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}`}
+                        style={{
+                          animation: isRecording ? 'pulse-slow 2s infinite' : 'none'
+                        }}
+                      >
+                        {isRecording ? (
+                          <MicOff className="w-12 h-12 text-white" />
+                        ) : (
+                          <Mic className="w-12 h-12 text-white" />
+                        )}
+                      </button>
                       
                       <div 
-                        className="text-sm text-gray-400 text-center max-w-xs"
+                        className="text-sm text-gray-300 text-center max-w-xs"
                         style={{ fontFamily: 'Rockwell, serif' }}
                       >
-                        Voice recording är tillfälligt inaktiverad på grund av webbläsarens begränsningar. 
-                        Funktionen kommer att vara tillgänglig i den mobila appen.
+                        {isVoiceSupported ? (
+                          isRecording ? (
+                            'Lyssnar... Tryck igen för att avsluta.'
+                          ) : (
+                            'Tryck för att aktivera röstigenkänning.'
+                          )
+                        ) : (
+                          'Röstigenkänning stöds ej i denna webbläsare.'
+                        )}
                       </div>
 
 
