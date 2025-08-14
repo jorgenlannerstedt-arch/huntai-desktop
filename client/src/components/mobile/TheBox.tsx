@@ -259,7 +259,7 @@ export default function TheBox({
           {huntMode === 'started' && hasConfirmedArrival && showModeSelection && currentDayStatus === 'active' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
+                <div className="text-lg text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                   Hur vill du använda Huntbase?
                 </div>
                 {/* Minimize button */}
