@@ -184,33 +184,37 @@ export default function TheBox({
         recognition.maxAlternatives = 1;
         
         recognition.onstart = () => {
-          console.log('Voice recognition started');
+          console.log('🎤 Voice recognition started successfully');
           setIsRecording(true);
         };
         
         recognition.onresult = (event: any) => {
+          console.log('🎤 Voice recognition got result event:', event);
+          console.log('🎤 Results length:', event.results.length);
           const transcript = event.results[0][0].transcript;
-          console.log('Voice recognition result:', transcript);
+          console.log('🎤 Voice recognition result transcript:', transcript);
           setVoiceText(transcript);
           setEditableText(transcript);
           setShowVoicePopup(true);
-          console.log('States updated - voiceText should be:', transcript);
+          console.log('🎤 States updated - voiceText should be:', transcript);
         };
         
         recognition.onerror = (event: any) => {
-          console.error('Voice recognition error:', event.error);
+          console.log('🎤 Voice recognition error:', event.error, 'Event:', event);
           setIsRecording(false);
           recognitionRef.current = null;
         };
         
         recognition.onend = () => {
-          console.log('Voice recognition ended');
+          console.log('🎤 Voice recognition ended');
           setIsRecording(false);
           recognitionRef.current = null;
         };
         
         recognitionRef.current = recognition;
+        console.log('🎤 Starting speech recognition...');
         recognition.start();
+        console.log('🎤 Speech recognition start() called');
       } catch (error) {
         console.error('Failed to create speech recognition:', error);
         setIsRecording(false);
@@ -220,6 +224,7 @@ export default function TheBox({
 
   const stopVoiceRecording = () => {
     if (recognitionRef.current && isRecording) {
+      console.log('🎤 Stopping voice recording...');
       recognitionRef.current.stop();
     }
   };
