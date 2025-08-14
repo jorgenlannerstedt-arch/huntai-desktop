@@ -152,47 +152,65 @@ export default function TheBox({
   };
 
   const startVoiceRecording = () => {
-    if (isVoiceSupported) {
-      // Always create a fresh recognition instance
-      const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-      const recognition = new SpeechRecognition();
-      
-      recognition.continuous = false;
-      recognition.interimResults = false;
-      recognition.lang = 'sv-SE';
-      recognition.maxAlternatives = 1;
-      
-      recognition.onstart = () => {
-        console.log('Voice recognition started');
-        setIsRecording(true);
-        // Clear previous results when starting new recording
-        clearVoiceStates();
-      };
-      
-      recognition.onresult = (event: any) => {
-        const transcript = event.results[0][0].transcript;
-        console.log('Voice recognition result:', transcript);
-        setVoiceText(transcript);
-        setEditableText(transcript);
-        setShowVoicePopup(true);
-        setIsRecording(false);
-        console.log('States updated - voiceText should be:', transcript);
-      };
-      
-      recognition.onerror = (event: any) => {
-        console.error('Voice recognition error:', event.error);
-        setIsRecording(false);
-      };
-      
-      recognition.onend = () => {
-        console.log('Voice recognition ended');
-        setIsRecording(false);
-      };
-      
-      // Store the new instance and start
-      recognitionRef.current = recognition;
-      recognition.start();
+    if (!isVoiceSupported) return;
+    
+    console.log('Starting voice recording...');
+    
+    // Cleanup any existing recognition
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.abort();
+      } catch (e) {
+        console.log('No active recognition to abort');
+      }
+      recognitionRef.current = null;
     }
+    
+    // Wait a bit before creating new instance to avoid conflicts
+    setTimeout(() => {
+      try {
+        const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'sv-SE';
+        recognition.maxAlternatives = 1;
+        
+        recognition.onstart = () => {
+          console.log('Voice recognition started');
+          setIsRecording(true);
+          clearVoiceStates();
+        };
+        
+        recognition.onresult = (event: any) => {
+          const transcript = event.results[0][0].transcript;
+          console.log('Voice recognition result:', transcript);
+          setVoiceText(transcript);
+          setEditableText(transcript);
+          setShowVoicePopup(true);
+          console.log('States updated - voiceText should be:', transcript);
+        };
+        
+        recognition.onerror = (event: any) => {
+          console.error('Voice recognition error:', event.error);
+          setIsRecording(false);
+          recognitionRef.current = null;
+        };
+        
+        recognition.onend = () => {
+          console.log('Voice recognition ended');
+          setIsRecording(false);
+          recognitionRef.current = null;
+        };
+        
+        recognitionRef.current = recognition;
+        recognition.start();
+      } catch (error) {
+        console.error('Failed to create speech recognition:', error);
+        setIsRecording(false);
+      }
+    }, 100); // Small delay to avoid conflicts
   };
 
   const stopVoiceRecording = () => {
