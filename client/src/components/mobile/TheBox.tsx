@@ -145,6 +145,12 @@ export default function TheBox({
   }, [currentContent, isMinimized]);
 
   // Voice recognition functions
+  const clearVoiceStates = () => {
+    setVoiceText('');
+    setEditableText('');
+    setShowVoicePopup(false);
+  };
+
   const startVoiceRecording = () => {
     if (isVoiceSupported) {
       // Always create a fresh recognition instance
@@ -159,6 +165,8 @@ export default function TheBox({
       recognition.onstart = () => {
         console.log('Voice recognition started');
         setIsRecording(true);
+        // Clear previous results when starting new recording
+        clearVoiceStates();
       };
       
       recognition.onresult = (event: any) => {
@@ -180,11 +188,6 @@ export default function TheBox({
         console.log('Voice recognition ended');
         setIsRecording(false);
       };
-      
-      // Clear previous states for new recording
-      setVoiceText('');
-      setEditableText('');
-      setShowVoicePopup(false);
       
       // Store the new instance and start
       recognitionRef.current = recognition;
