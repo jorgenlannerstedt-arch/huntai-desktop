@@ -379,6 +379,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const startVoiceRecording = () => {
     if (recognitionRef.current && isVoiceSupported) {
       setVoiceText('');
+      setEditableText('');
+      setShowVoicePopup(false);
       recognitionRef.current.start();
     }
   };
@@ -2720,6 +2722,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   // Here you would send the report to hunt leader and save to admin interface
                   console.log('Sending voice report to hunt leader:', editableText);
                   // TODO: Implement API call to save report for hunt leader
+                  
+                  // Clear voice states after successful submission
+                  setVoiceText('');
+                  setEditableText('');
                 }}
                 className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
                 style={{ fontFamily: 'Rockwell, serif' }}
