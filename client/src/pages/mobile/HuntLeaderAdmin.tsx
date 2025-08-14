@@ -245,6 +245,14 @@ export default function HuntLeaderAdmin() {
   const dynamicSessionData = generateSessionDataFromInvitation();
   const dynamicTotalSessions = Object.keys(dynamicSessionData).length;
 
+  // Debug logging for observations
+  console.log('🔍 Admin observations debug:', {
+    huntInvitation: !!huntInvitation,
+    actualParticipants: actualParticipants?.length || 0,
+    dynamicSessionData: Object.keys(dynamicSessionData),
+    dynamicTotalSessions
+  });
+
   // Initialize wildlife status from fetched data
   useEffect(() => {
     const animalQuotas = (allowedWildlife as any)?.animalQuotas;
@@ -1179,50 +1187,64 @@ export default function HuntLeaderAdmin() {
             {/* Collapsible Observations List */}
             {showObservations && (
               <div className="mt-4 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
-                <div className="space-y-4">
-                  {Object.entries(dynamicSessionData).map(([sessionNumber, sessionData]) => (
-                    <div key={sessionNumber}>
-                      {/* Session Header - only show if there are multiple sessions */}
-                      {dynamicTotalSessions > 1 && (
-                        <div className="flex items-center space-x-2 mb-3">
-                          <div className="h-px flex-1 bg-gray-300"></div>
-                          <h4 className="text-xs font-semibold text-gray-600 uppercase tracking-wider px-2">
-                            {sessionData.huntDay ? (
-                              `Jaktdag ${sessionData.huntDay.date} - Såt ${sessionNumber}`
-                            ) : (
-                              `Såt ${sessionNumber}`
-                            )}
-                          </h4>
-                          <div className="h-px flex-1 bg-gray-300"></div>
-                        </div>
-                      )}
-                      
-                      {/* Participants for this session */}
-                      <div className="space-y-2">
-                        {sessionData.allParticipants.map((participant, index) => (
-                          <div key={`${sessionNumber}-${index}`} className="flex items-start justify-between p-3 bg-white rounded border">
-                            <div className="flex-1">
-                              <div className="flex items-center space-x-3 mb-2">
-                                <span className="text-sm font-medium text-gray-800">
-                                  {participant.name}
-                                </span>
-                                <span className="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded">
-                                  {participant.pass}
-                                </span>
-                              </div>
-                              <div className="text-sm text-gray-600">
-                                <span className="text-orange-600 italic">Ej inskickad</span>
-                              </div>
-                            </div>
-                            <div className="ml-3">
-                              <MessageSquare className="w-4 h-4 text-gray-400" />
-                            </div>
+                {Object.keys(dynamicSessionData).length === 0 ? (
+                  <div className="text-center py-6">
+                    <MessageSquare className="w-8 h-8 mx-auto mb-2 text-gray-400" />
+                    <p className="text-sm text-gray-600">Inga observationer ännu</p>
+                    <p className="text-xs text-gray-500 mt-1">Väntar på rapporter från jägarna</p>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {Object.entries(dynamicSessionData).map(([sessionNumber, sessionData]) => (
+                      <div key={sessionNumber}>
+                        {/* Session Header - only show if there are multiple sessions */}
+                        {dynamicTotalSessions > 1 && (
+                          <div className="flex items-center space-x-2 mb-3">
+                            <div className="h-px flex-1 bg-gray-300"></div>
+                            <h4 className="text-xs font-semibold text-gray-600 uppercase tracking-wider px-2">
+                              {sessionData.huntDay ? (
+                                `Jaktdag ${sessionData.huntDay.date} - Såt ${sessionNumber}`
+                              ) : (
+                                `Såt ${sessionNumber}`
+                              )}
+                            </h4>
+                            <div className="h-px flex-1 bg-gray-300"></div>
                           </div>
-                        ))}
+                        )}
+                        
+                        {/* Participants for this session */}
+                        <div className="space-y-2">
+                          {sessionData.allParticipants && sessionData.allParticipants.length > 0 ? (
+                            sessionData.allParticipants.map((participant, index) => (
+                              <div key={`${sessionNumber}-${index}`} className="flex items-start justify-between p-3 bg-white rounded border">
+                                <div className="flex-1">
+                                  <div className="flex items-center space-x-3 mb-2">
+                                    <span className="text-sm font-medium text-gray-800">
+                                      {participant.name}
+                                    </span>
+                                    <span className="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded">
+                                      {participant.pass}
+                                    </span>
+                                  </div>
+                                  <div className="text-sm text-gray-600">
+                                    <span className="text-orange-600 italic">Ej inskickad</span>
+                                  </div>
+                                </div>
+                                <div className="ml-3">
+                                  <MessageSquare className="w-4 h-4 text-gray-400" />
+                                </div>
+                              </div>
+                            ))
+                          ) : (
+                            <div className="text-center py-4 text-gray-500 text-sm">
+                              Inga deltagare för denna såt
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
