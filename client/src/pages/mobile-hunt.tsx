@@ -31,7 +31,7 @@ export default function MobileHunt() {
   }
 
   // Not eligible for hunt
-  if (huntEligibility && !huntEligibility.canJoin) {
+  if (huntEligibility && !(huntEligibility as any).canJoin) {
     return (
       <div className="min-h-screen bg-sage flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
@@ -41,7 +41,7 @@ export default function MobileHunt() {
               Inte berättigad till jakt
             </h2>
             <p className="text-gray-600 mb-4">
-              {huntEligibility.reason || "Du har inte tillgång till denna jakt"}
+              {(huntEligibility as any).reason || "Du har inte tillgång till denna jakt"}
             </p>
             <p className="text-sm text-gray-500">
               Kontakta jaktledaren för mer information
