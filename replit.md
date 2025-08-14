@@ -71,6 +71,18 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 - **GPS Dog Trackers**: Support for various manufacturers (e.g., Tractive, MiniFinder Rex, Tracker Artemis, Garmin Alpha, EasyHunt eTrack Pro).
 - **GPX Import**: For importing hunting boundaries.
 
+## Mobile App Deployment Strategy
+
+### Natively.dev Integration Workflow (For Final Release)
+- **Automated CI/CD Pipeline**: Set up GitHub integration to automatically deploy code updates
+  - Connect Replit → GitHub → Natively.dev for seamless deployment
+  - No manual export/import required after initial setup
+  - Code changes in Replit automatically trigger mobile app builds
+- **Development Flow**: Continue using Replit for development, backend stays hosted on Replit
+- **Update Process**: Push changes from Replit → GitHub Actions builds React Native app → Natively.dev publishes to app stores
+- **Technical Compatibility**: Current React/TypeScript codebase compatible with React Native conversion
+- **Database Integration**: Backend API endpoints remain functional, mobile app connects to Replit-hosted services
+
 ## Production Deployment Checklist
 
 ### Critical Pre-Production Tasks (MUST COMPLETE BEFORE LIVE)
