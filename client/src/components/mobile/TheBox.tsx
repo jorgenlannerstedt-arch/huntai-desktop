@@ -70,6 +70,8 @@ export default function TheBox({
   const [isRecording, setIsRecording] = useState(false);
   const [voiceText, setVoiceText] = useState('');
   const [isVoiceSupported, setIsVoiceSupported] = useState(false);
+  const [showVoicePopup, setShowVoicePopup] = useState(false);
+  const [editableText, setEditableText] = useState('');
   const recognitionRef = useRef<any>(null);
 
   const toggleMinimize = () => {
@@ -140,6 +142,8 @@ export default function TheBox({
         recognition.onresult = (event: any) => {
           const transcript = event.results[0][0].transcript;
           setVoiceText(transcript);
+          setEditableText(transcript);
+          setShowVoicePopup(true);
           setIsRecording(false);
         };
         
@@ -463,20 +467,23 @@ export default function TheBox({
                     </div>
                     
                     {/* Voice recording button */}
-                    <div className="flex flex-col items-center space-y-3">
+                    <div className="flex flex-col items-center space-y-4">
                       <button
                         onClick={toggleVoiceRecording}
                         disabled={!isVoiceSupported}
-                        className={`w-16 h-16 rounded-full flex items-center justify-center transition-all duration-200 ${
+                        className={`w-20 h-20 rounded-full flex items-center justify-center transition-all duration-200 ${
                           isRecording 
-                            ? 'bg-red-600 hover:bg-red-700 animate-pulse' 
+                            ? 'bg-red-600 hover:bg-red-700' 
                             : 'bg-orange-600 hover:bg-orange-700'
                         } ${!isVoiceSupported ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}`}
+                        style={{
+                          animation: isRecording ? 'pulse-slow 2s infinite' : 'none'
+                        }}
                       >
                         {isRecording ? (
-                          <MicOff className="w-8 h-8 text-white" />
+                          <MicOff className="w-10 h-10 text-white" />
                         ) : (
-                          <Mic className="w-8 h-8 text-white" />
+                          <Mic className="w-10 h-10 text-white" />
                         )}
                       </button>
                       
@@ -541,7 +548,7 @@ export default function TheBox({
                       className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-lg font-bold transition-colors"
                       style={{ fontFamily: 'Rockwell, serif' }}
                     >
-                      {isStartingNewDay ? `Starta dag ${currentDay}` : 'Jag bekräftar'}
+                      {isStartingNewDay ? `Starta dag ${currentDay}` : 'Jag bekräftar, patron ur'}
                     </button>
                   </div>
                 </div>
@@ -563,6 +570,54 @@ export default function TheBox({
           )}
         </div>
       </div>
+
+      {/* Voice Recognition Popup Modal */}
+      {showVoicePopup && (
+        <div className="fixed inset-0 z-[10000] bg-black bg-opacity-60 flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg p-6 max-w-md w-full shadow-2xl">
+            <div className="text-center mb-4">
+              <h3 className="text-lg font-bold text-gray-800 mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
+                Röstrapport inspelad
+              </h3>
+              <div className="bg-gray-100 p-3 rounded border text-gray-700" style={{ fontFamily: 'Rockwell, serif' }}>
+                "{editableText}"
+              </div>
+            </div>
+            
+            {/* Buttons */}
+            <div className="flex space-x-3">
+              <button
+                onClick={() => {
+                  setShowVoicePopup(false);
+                  // Open keyboard for editing
+                  const newText = prompt("Redigera rapporten:", editableText);
+                  if (newText !== null) {
+                    setEditableText(newText);
+                    setVoiceText(newText);
+                  }
+                  setShowVoicePopup(true);
+                }}
+                className="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 px-4 rounded-lg font-medium transition-colors"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                Ändra
+              </button>
+              <button
+                onClick={() => {
+                  setShowVoicePopup(false);
+                  // Send report to hunt leader and save to admin interface
+                  console.log('Sending voice report to hunt leader:', editableText);
+                  // TODO: Implement API call to save report for hunt leader
+                }}
+                className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

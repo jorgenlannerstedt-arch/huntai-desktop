@@ -45,6 +45,22 @@
   animation: pulse-opacity 2s ease-in-out infinite;
 }
 
+/* Slow pulse animation for voice recording button */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
 
 
 /* Orange frame blinking animation for Hundförare warnings */
