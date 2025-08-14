@@ -2253,7 +2253,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div className="text-white px-6 py-6 rounded-lg shadow-lg relative" style={{ backgroundColor: '#452f19' }}>
             {/* Instructions */}
             <div className="text-center mb-6">
-              <h3 className="text-white text-lg font-medium mb-4">
+              <h3 className="text-white text-lg font-bold mb-4">
                 Skadeskjutet vilt
               </h3>
               <div className="text-base leading-relaxed">
@@ -2262,10 +2262,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             </div>
             
             {/* Close button as main action */}
-            <div className="text-center">
+            <div className="text-center" style={{ marginTop: '4px' }}>
               <button
                 onClick={() => setShowWoundedInstructions(false)}
-                className="bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white px-8 py-3 rounded-lg font-bold w-full transition-colors"
+                className="bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white px-8 py-4 rounded-lg font-bold w-full transition-colors text-xl"
               >
                 Jag stannar på passet
               </button>
