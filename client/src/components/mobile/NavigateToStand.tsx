@@ -2129,8 +2129,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             } else if (mode === 'active') {
               setSleepMode(false);
               setActiveMode(true);
-              setMapStyleType('outdoors');
-              console.log('DEBUG: Active mode activated - TheBox should be hidden now');
+              // Don't force map style - let user cycle through all three modes (light, outdoors, satellite)
+              console.log('DEBUG: Active mode activated - TheBox should be hidden now, map style cycling enabled');
             }
           }}
           huntTerminated={huntTerminated}
