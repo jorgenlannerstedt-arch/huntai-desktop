@@ -3001,7 +3001,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div 
             className="animate-slide-up"
             style={{
-              backgroundColor: '#452f19', // Brown background to match TheBox
+              backgroundColor: '#6B7280', // Grey background
             }}
             onClick={(e) => e.stopPropagation()}
           >
