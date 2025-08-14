@@ -516,19 +516,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log('🎤 Stopping recording...');
       stopVoiceRecording();
       
-      // DEV MODE: If no voice text captured after 2 seconds, simulate test data
+      // Show error popup if no voice was captured
       setTimeout(() => {
         if (voiceText === '' && devVoiceMode) {
-          console.log('🎤 DEV MODE: No voice captured after 2 seconds');
-          console.log('🎤 DEV MODE: Voice recognition may have failed or no speech detected');
-          console.log('🎤 DEV MODE: Using fallback test data instead of actual speech');
-          const testText = "fem grisar";
-          setVoiceText(testText);
-          setEditableText(testText);
+          console.log('❌ VOICE ERROR: No speech detected by Web Speech API');
+          console.log('❌ This means the microphone did not pick up your voice');
+          console.log('❌ Possible causes: microphone blocked, speaking too quietly, or browser speech recognition issue');
+          
+          // Show error message instead of fake data
+          setVoiceText('RÖST MISSLYCKADES - Ingen röst upptäckt');
+          setEditableText('RÖST MISSLYCKADES - Ingen röst upptäckt');
           setShowVoicePopup(true);
-          console.log('🎤 DEV MODE: Simulated voice text:', testText);
+          console.log('❌ Showing error message to user instead of fake data');
         }
-      }, 2000); // Extended timeout to give more time for actual voice recognition
+      }, 2000);
     } else {
       console.log('🎤 Starting recording...');
       // Only clear states when starting a completely new recording session
