@@ -92,62 +92,20 @@ export default function HuntLeaderAdmin() {
     });
   }, [chatMessages]);
   
-  // Session-specific participant data - in production this would come from API based on currentSession
-  const sessionParticipants = {
-    1: {
-      hunterData: [
-        { name: 'Magnus Svensson', pass: 'S2', distance: 0, isReady: true },
-        { name: 'Lars Andersson', pass: 'S12', distance: 0, isReady: true },
-        { name: 'Erik Johansson', pass: 'T5', distance: 0, isReady: true },
-        { name: 'Anna Lindström', pass: 'S8', distance: 250, isReady: false },
-        { name: 'Per Nilsson', pass: 'S15', distance: 180, isReady: false }
-      ],
-      allParticipants: [
-        // Skytt - alphabetical by first name
-        { name: 'Anna Lindström', role: 'Skytt', pass: 'S8', distance: 250, isReady: false },
-        { name: 'Erik Johansson', role: 'Skytt', pass: 'T5', distance: 0, isReady: true },
-        { name: 'Magnus Svensson', role: 'Skytt', pass: 'S2', distance: 0, isReady: true },
-        { name: 'Per Nilsson', role: 'Skytt', pass: 'S15', distance: 180, isReady: false },
-        // Hundförare - alphabetical by first name
-        { name: 'Lars Andersson', role: 'Hundförare', pass: 'S12', distance: 0, isReady: true },
-        { name: 'Sven Karlsson', role: 'Hundförare', pass: 'T1', distance: 0, isReady: true },
-        // Drev - alphabetical by first name
-        { name: 'Maria Gustafsson', role: 'Drev', pass: 'S20', distance: 420, isReady: false }
-      ],
-      huntersReady: 3,
-      totalHunters: 5
-    },
-    2: {
-      hunterData: [
-        { name: 'Magnus Svensson', pass: 'S22', distance: 320, isReady: false },
-        { name: 'Lars Andersson', pass: 'S18', distance: 0, isReady: true },
-        { name: 'Erik Johansson', pass: 'T12', distance: 150, isReady: false },
-        { name: 'Anna Lindström', pass: 'S25', distance: 0, isReady: true },
-        { name: 'Per Nilsson', pass: 'S30', distance: 280, isReady: false }
-      ],
-      allParticipants: [
-        // Skytt - alphabetical by first name
-        { name: 'Anna Lindström', role: 'Skytt', pass: 'S25', distance: 0, isReady: true },
-        { name: 'Erik Johansson', role: 'Skytt', pass: 'T12', distance: 150, isReady: false },
-        { name: 'Magnus Svensson', role: 'Skytt', pass: 'S22', distance: 320, isReady: false },
-        { name: 'Per Nilsson', role: 'Skytt', pass: 'S30', distance: 280, isReady: false },
-        // Hundförare - alphabetical by first name
-        { name: 'Lars Andersson', role: 'Hundförare', pass: 'S18', distance: 0, isReady: true },
-        { name: 'Sven Karlsson', role: 'Hundförare', pass: 'T8', distance: 200, isReady: false },
-        // Drev - alphabetical by first name
-        { name: 'Maria Gustafsson', role: 'Drev', pass: 'S35', distance: 150, isReady: false }
-      ],
-      huntersReady: 2,
-      totalHunters: 5
-    }
-  };
+  // Clean session data - no hardcoded demo content
+  const sessionParticipants = {};
 
-  // Get current session data
-  const currentSessionData = sessionParticipants[currentSession as keyof typeof sessionParticipants];
-  const hunterData = currentSessionData.hunterData;
-  const allParticipants = currentSessionData.allParticipants;
-  const huntersReady = currentSessionData.huntersReady;
-  const totalHunters = currentSessionData.totalHunters;
+  // Get current session data - fallback to empty arrays if no data
+  const currentSessionData = sessionParticipants[currentSession as keyof typeof sessionParticipants] || {
+    hunterData: [],
+    allParticipants: [],
+    huntersReady: 0,
+    totalHunters: 0
+  };
+  const hunterData = currentSessionData.hunterData || [];
+  const allParticipants = currentSessionData.allParticipants || [];
+  const huntersReady = currentSessionData.huntersReady || 0;
+  const totalHunters = currentSessionData.totalHunters || 0;
   const allHuntersReady = huntersReady === totalHunters;
 
   // Fetch hunt invitation data for date validation
@@ -186,6 +144,13 @@ export default function HuntLeaderAdmin() {
     queryKey: ['/api/mobile-hunt/18/voice-observations'],
     staleTime: 10000, // Refresh every 10 seconds for real-time updates
     refetchInterval: 10000, // Auto-refresh every 10 seconds
+  });
+  
+  // Debug voice observations data
+  console.log('🎯 Admin Interface Debug:', {
+    voiceObservations,
+    isLoading: voiceObservationsLoading,
+    length: voiceObservations?.length || 0
   });
 
   // Generate session data based on actual hunt invitation and participants
