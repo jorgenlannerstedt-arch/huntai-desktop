@@ -408,12 +408,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           console.log('🎤 Results length:', event.results.length);
           const transcript = event.results[0][0].transcript;
           console.log('🎤 Voice recognition result transcript:', transcript);
-          clearTimeout(timeoutId); // Clear timeout since we got a result
+          // Update transcript in real-time but don't show popup yet
           setVoiceText(transcript);
           setEditableText(transcript);
-          setShowVoicePopup(true);
           console.log('🎤 States updated - voiceText should be:', transcript);
-          recognition.stop(); // Stop recognition after getting result
+          // Continue recording until manual stop - wait for second button click
         };
         
         recognition.onerror = (event: any) => {
@@ -509,6 +508,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     // Force state cleanup
     setIsRecording(false);
     console.log('🎤 Recording state set to false');
+    
+    // Show popup with transcript when manually stopping
+    if (voiceText) {
+      setShowVoicePopup(true);
+      console.log('🎤 Showing voice popup with transcript:', voiceText);
+    }
   };
 
   const toggleVoiceRecording = () => {
