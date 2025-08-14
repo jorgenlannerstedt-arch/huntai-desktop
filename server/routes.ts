@@ -2456,6 +2456,22 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
+  app.delete("/api/mobile-hunt/:huntId/voice-observations/:observationId", async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.huntId);
+      const observationId = parseInt(req.params.observationId);
+      console.log(`🎙️ Deleting voice observation ${observationId} for hunt ${huntId}`);
+      
+      await db.delete(voiceObservations).where(eq(voiceObservations.id, observationId));
+      console.log(`🎙️ Voice observation ${observationId} deleted successfully`);
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error(`🎙️ Error deleting voice observation ${observationId}:`, error);
+      res.status(500).json({ message: "Failed to delete voice observation" });
+    }
+  });
+
   // Live participant location tracking endpoints
   app.post("/api/mobile-hunt/:huntId/location", isMobileAuthenticated, async (req: any, res) => {
     try {

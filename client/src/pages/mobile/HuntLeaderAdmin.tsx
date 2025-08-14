@@ -354,6 +354,24 @@ export default function HuntLeaderAdmin() {
     window.location.href = '/navigate-to-stand?menu=open';
   };
 
+  const handleDeleteVoiceObservation = async (observationId: number) => {
+    try {
+      const response = await fetch(`/api/mobile-hunt/18/voice-observations/${observationId}`, {
+        method: 'DELETE'
+      });
+      
+      if (response.ok) {
+        console.log(`✅ Voice observation ${observationId} deleted successfully`);
+        // Force refetch of voice observations to update UI
+        window.location.reload();
+      } else {
+        console.error(`❌ Failed to delete voice observation ${observationId}:`, response.statusText);
+      }
+    } catch (error) {
+      console.error(`❌ Error deleting voice observation ${observationId}:`, error);
+    }
+  };
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'waiting': return 'bg-gray-500';
@@ -1210,9 +1228,13 @@ export default function HuntLeaderAdmin() {
                                   "{observation.transcribedText}"
                                 </div>
                               </div>
-                              <div className="ml-3">
-                                <MessageSquare className="w-4 h-4 text-green-600" />
-                              </div>
+                              <button
+                                onClick={() => handleDeleteVoiceObservation(observation.id)}
+                                className="ml-3 p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded transition-colors"
+                                title="Ta bort rapport"
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
                             </div>
                           ))}
                         </div>
