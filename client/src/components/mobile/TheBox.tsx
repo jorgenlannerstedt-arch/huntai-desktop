@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Moon, Activity, Navigation } from 'lucide-react';
+import { ChevronDown, ChevronUp, Moon, Activity, Navigation, Mic, MicOff } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 
 
@@ -65,6 +65,12 @@ export default function TheBox({
   const [isAnimating, setIsAnimating] = useState(false);
   const [countdown, setCountdown] = useState<string>('');
   const prevContentRef = useRef<string>('');
+  
+  // Voice recognition states
+  const [isRecording, setIsRecording] = useState(false);
+  const [voiceText, setVoiceText] = useState('');
+  const [isVoiceSupported, setIsVoiceSupported] = useState(false);
+  const recognitionRef = useRef<any>(null);
 
   const toggleMinimize = () => {
     setIsMinimized(!isMinimized);
@@ -115,6 +121,42 @@ export default function TheBox({
     }
   }, [huntMode, currentDayTime]);
 
+  // Initialize voice recognition
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        setIsVoiceSupported(true);
+        const recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'sv-SE'; // Swedish language
+        recognition.maxAlternatives = 1;
+        
+        recognition.onstart = () => {
+          setIsRecording(true);
+        };
+        
+        recognition.onresult = (event: any) => {
+          const transcript = event.results[0][0].transcript;
+          setVoiceText(transcript);
+          setIsRecording(false);
+        };
+        
+        recognition.onerror = (event: any) => {
+          console.error('Voice recognition error:', event.error);
+          setIsRecording(false);
+        };
+        
+        recognition.onend = () => {
+          setIsRecording(false);
+        };
+        
+        recognitionRef.current = recognition;
+      }
+    }
+  }, []);
+
   // Trigger animation when content changes
   useEffect(() => {
     if (prevContentRef.current && prevContentRef.current !== currentContent && !isMinimized) {
@@ -127,6 +169,28 @@ export default function TheBox({
     }
     prevContentRef.current = currentContent;
   }, [currentContent, isMinimized]);
+
+  // Voice recognition functions
+  const startVoiceRecording = () => {
+    if (recognitionRef.current && isVoiceSupported) {
+      setVoiceText('');
+      recognitionRef.current.start();
+    }
+  };
+
+  const stopVoiceRecording = () => {
+    if (recognitionRef.current && isRecording) {
+      recognitionRef.current.stop();
+    }
+  };
+
+  const toggleVoiceRecording = () => {
+    if (isRecording) {
+      stopVoiceRecording();
+    } else {
+      startVoiceRecording();
+    }
+  };
 
 
 
@@ -368,28 +432,117 @@ export default function TheBox({
             </div>
           )}
 
-          {/* Navigation button or farewell message - only show on active hunting days when not in briefing */}
+          {/* Hunt end screens with voice recognition - only show on active hunting days when not in briefing */}
           {!isNavigatingToPass && currentDayStatus === 'active' && huntMode !== 'briefing' && huntMode !== 'waiting-for-leader' && (
             <>
-              {isFinalDayComplete ? (
-                <div className="bg-white/10 backdrop-blur-sm p-4 rounded-lg">
-                  <div 
-                    className="text-lg text-white text-center leading-relaxed"
-                    style={{ 
-                      fontFamily: 'Rockwell, serif',
-                      paddingTop: '8px'
-                    }}
-                  >
-                    Tack för denna gång! Glöm inte att gå till{' '}
-                    <a 
-                      href="https://www.huntbase.se" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-orange-300 font-bold underline hover:text-orange-200 transition-colors"
+              {isFinalDayComplete || isStartingNewDay ? (
+                <div className="bg-white/10 backdrop-blur-sm p-6 rounded-lg space-y-6">
+                  {/* Hunt completion header */}
+                  <div className="text-center">
+                    <div 
+                      className="text-lg text-white font-bold mb-2"
+                      style={{ fontFamily: 'Rockwell, serif' }}
                     >
-                      www.huntbase.se
-                    </a>{' '}
-                    om du vill lägga till ditt vilt.
+                      Jakten är avslutad, patron ur.
+                    </div>
+                    <div 
+                      className="text-base text-white"
+                      style={{ fontFamily: 'Rockwell, serif' }}
+                    >
+                      Detta pass varade: 0 minuter
+                    </div>
+                  </div>
+
+                  {/* Voice recognition section */}
+                  <div className="bg-white/5 p-4 rounded-lg border border-white/10">
+                    <div 
+                      className="text-base text-white text-center mb-4 font-medium"
+                      style={{ fontFamily: 'Rockwell, serif' }}
+                    >
+                      Rapportera gärna observationer och fällt vilt
+                    </div>
+                    
+                    {/* Voice recording button */}
+                    <div className="flex flex-col items-center space-y-3">
+                      <button
+                        onClick={toggleVoiceRecording}
+                        disabled={!isVoiceSupported}
+                        className={`w-16 h-16 rounded-full flex items-center justify-center transition-all duration-200 ${
+                          isRecording 
+                            ? 'bg-red-600 hover:bg-red-700 animate-pulse' 
+                            : 'bg-orange-600 hover:bg-orange-700'
+                        } ${!isVoiceSupported ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}`}
+                      >
+                        {isRecording ? (
+                          <MicOff className="w-8 h-8 text-white" />
+                        ) : (
+                          <Mic className="w-8 h-8 text-white" />
+                        )}
+                      </button>
+                      
+                      <div 
+                        className="text-sm text-gray-300 text-center max-w-xs"
+                        style={{ fontFamily: 'Rockwell, serif' }}
+                      >
+                        {isVoiceSupported ? (
+                          isRecording ? (
+                            'Lyssnar... Tryck igen för att avsluta.'
+                          ) : (
+                            'Tryck för att aktivera röstigenkänning. Tryck igen för att avsluta.'
+                          )
+                        ) : (
+                          'Röstigenkänning stöds ej i denna webbläsare.'
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Display recognized text */}
+                    {voiceText && (
+                      <div className="mt-4 p-3 bg-white/10 rounded border border-white/20">
+                        <div 
+                          className="text-sm text-gray-300 mb-1"
+                          style={{ fontFamily: 'Rockwell, serif' }}
+                        >
+                          Rapporterat:
+                        </div>
+                        <div 
+                          className="text-white"
+                          style={{ fontFamily: 'Rockwell, serif' }}
+                        >
+                          "{voiceText}"
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Final completion message for final day */}
+                  {isFinalDayComplete && (
+                    <div 
+                      className="text-center text-white leading-relaxed"
+                      style={{ fontFamily: 'Rockwell, serif' }}
+                    >
+                      Tack för denna gång! Glöm inte att gå till{' '}
+                      <a 
+                        href="https://www.huntbase.se" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-orange-300 font-bold underline hover:text-orange-200 transition-colors"
+                      >
+                        www.huntbase.se
+                      </a>{' '}
+                      om du vill lägga till ditt vilt.
+                    </div>
+                  )}
+
+                  {/* Confirmation button */}
+                  <div className="text-center">
+                    <button
+                      onClick={isStartingNewDay ? onNavigateToPass : () => {}}
+                      className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-lg font-bold transition-colors"
+                      style={{ fontFamily: 'Rockwell, serif' }}
+                    >
+                      {isStartingNewDay ? `Starta dag ${currentDay}` : 'Jag bekräftar'}
+                    </button>
                   </div>
                 </div>
               ) : (
@@ -403,7 +556,7 @@ export default function TheBox({
                   }}
                 >
                   <Navigation className="w-5 h-5" />
-                  {isStartingNewDay ? `Starta dag ${currentDay}` : `Navigera till ${passName}`}
+                  Navigera till {passName}
                 </button>
               )}
             </>
