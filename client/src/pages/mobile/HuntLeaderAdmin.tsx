@@ -181,6 +181,13 @@ export default function HuntLeaderAdmin() {
     staleTime: 30000,
   });
 
+  // Fetch voice observations for real-time updates
+  const { data: voiceObservations = [], isLoading: voiceObservationsLoading } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/voice-observations'],
+    staleTime: 10000, // Refresh every 10 seconds for real-time updates
+    refetchInterval: 10000, // Auto-refresh every 10 seconds
+  });
+
   // Generate session data based on actual hunt invitation and participants
   const generateSessionDataFromInvitation = () => {
     if (!huntInvitation || !actualParticipants.length) {
@@ -1190,8 +1197,12 @@ export default function HuntLeaderAdmin() {
             {/* Collapsible Observations List */}
             {showObservations && (
               <div className="mt-4 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
-
-                {Object.keys(dynamicSessionData).length === 0 ? (
+                {voiceObservationsLoading ? (
+                  <div className="text-center py-6">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500 mx-auto"></div>
+                    <p className="text-sm text-gray-600 mt-2">Laddar observationer...</p>
+                  </div>
+                ) : voiceObservations.length === 0 && Object.keys(dynamicSessionData).length === 0 ? (
                   <div className="text-center py-6">
                     <MessageSquare className="w-8 h-8 mx-auto mb-2 text-gray-400" />
                     <p className="text-sm text-gray-600">Inga observationer ännu</p>
@@ -1199,52 +1210,108 @@ export default function HuntLeaderAdmin() {
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {Object.entries(dynamicSessionData).map(([sessionNumber, sessionData]) => (
-                      <div key={sessionNumber}>
-                        {/* Session Header - always show to indicate the såt */}
+                    {/* Voice Observations Section */}
+                    {voiceObservations.length > 0 && (
+                      <div>
                         <div className="flex items-center space-x-2 mb-3">
-                          <div className="h-px flex-1 bg-gray-300"></div>
-                          <h4 className="text-xs font-semibold text-gray-600 uppercase tracking-wider px-2">
-                            {sessionData.huntDay ? (
-                              `Jaktdag ${sessionData.huntDay.date} - Såt ${sessionNumber}`
-                            ) : (
-                              `Såt ${sessionNumber}`
-                            )}
+                          <div className="h-px flex-1 bg-green-300"></div>
+                          <h4 className="text-xs font-semibold text-green-700 uppercase tracking-wider px-2">
+                            Röstrapporter
                           </h4>
-                          <div className="h-px flex-1 bg-gray-300"></div>
+                          <div className="h-px flex-1 bg-green-300"></div>
                         </div>
                         
-                        {/* Participants for this session */}
                         <div className="space-y-2">
-                          {sessionData.allParticipants && sessionData.allParticipants.length > 0 ? (
-                            sessionData.allParticipants.map((participant, index) => (
-                              <div key={`${sessionNumber}-${index}`} className="flex items-start justify-between p-3 bg-white rounded border">
-                                <div className="flex-1">
-                                  <div className="flex items-center space-x-3 mb-2">
-                                    <span className="text-sm font-medium text-gray-800">
-                                      {participant.name}
-                                    </span>
-                                    <span className="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded">
-                                      {participant.pass}
-                                    </span>
-                                  </div>
-                                  <div className="text-sm text-gray-600">
-                                    <span className="text-orange-600 italic">Ej inskickad</span>
-                                  </div>
+                          {voiceObservations.map((observation: any) => (
+                            <div key={observation.id} className="flex items-start justify-between p-3 bg-green-50 rounded border border-green-200">
+                              <div className="flex-1">
+                                <div className="flex items-center space-x-3 mb-2">
+                                  <span className="text-sm font-medium text-gray-800">
+                                    {observation.participantName} {observation.participantLastName}
+                                  </span>
+                                  <span className="text-xs text-gray-600 bg-green-200 px-2 py-1 rounded">
+                                    Såt {observation.sessionNumber}
+                                  </span>
+                                  <span className="text-xs text-gray-500">
+                                    {new Date(observation.submittedAt).toLocaleTimeString('sv-SE', {
+                                      hour: '2-digit',
+                                      minute: '2-digit'
+                                    })}
+                                  </span>
                                 </div>
-                                <div className="ml-3">
-                                  <MessageSquare className="w-4 h-4 text-gray-400" />
+                                <div className="text-sm text-gray-700 bg-white p-2 rounded border italic">
+                                  "{observation.transcribedText}"
                                 </div>
                               </div>
-                            ))
-                          ) : (
-                            <div className="text-center py-4 text-gray-500 text-sm">
-                              Inga deltagare för denna såt
+                              <div className="ml-3">
+                                <MessageSquare className="w-4 h-4 text-green-600" />
+                              </div>
                             </div>
-                          )}
+                          ))}
                         </div>
                       </div>
-                    ))}
+                    )}
+
+                    {/* Session Data - show participants who haven't reported yet */}
+                    {Object.keys(dynamicSessionData).length > 0 && (
+                      <div>
+                        {Object.entries(dynamicSessionData).map(([sessionNumber, sessionData]) => (
+                          <div key={sessionNumber}>
+                            <div className="flex items-center space-x-2 mb-3">
+                              <div className="h-px flex-1 bg-gray-300"></div>
+                              <h4 className="text-xs font-semibold text-gray-600 uppercase tracking-wider px-2">
+                                {sessionData.huntDay ? (
+                                  `Jaktdag ${sessionData.huntDay.date} - Såt ${sessionNumber}`
+                                ) : (
+                                  `Såt ${sessionNumber}`
+                                )}
+                              </h4>
+                              <div className="h-px flex-1 bg-gray-300"></div>
+                            </div>
+                            
+                            <div className="space-y-2">
+                              {sessionData.allParticipants && sessionData.allParticipants.length > 0 ? (
+                                sessionData.allParticipants.map((participant, index) => {
+                                  // Check if this participant has submitted voice observations for this session
+                                  const hasVoiceReport = voiceObservations.some((obs: any) => 
+                                    (obs.participantName + ' ' + obs.participantLastName) === participant.name && 
+                                    obs.sessionNumber === parseInt(sessionNumber)
+                                  );
+
+                                  // Only show participants who haven't reported
+                                  if (hasVoiceReport) return null;
+
+                                  return (
+                                    <div key={`${sessionNumber}-${index}`} className="flex items-start justify-between p-3 bg-white rounded border">
+                                      <div className="flex-1">
+                                        <div className="flex items-center space-x-3 mb-2">
+                                          <span className="text-sm font-medium text-gray-800">
+                                            {participant.name}
+                                          </span>
+                                          <span className="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded">
+                                            {participant.pass}
+                                          </span>
+                                        </div>
+                                        <div className="text-sm text-gray-600">
+                                          <span className="text-orange-600 italic">Ej inskickad</span>
+                                        </div>
+                                      </div>
+                                      <div className="ml-3">
+                                        <MessageSquare className="w-4 h-4 text-gray-400" />
+                                      </div>
+                                    </div>
+                                  );
+                                })
+                              ) : (
+                                <div className="text-center py-4 text-gray-500 text-sm">
+                                  Inga deltagare för denna såt
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

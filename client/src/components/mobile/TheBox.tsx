@@ -1,5 +1,7 @@
 import { ChevronDown, ChevronUp, Moon, Activity, Navigation, Mic, MicOff } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
+import { apiRequest } from '@/lib/queryClient';
+import { useToast } from '@/hooks/use-toast';
 
 
 interface TheBoxProps {
@@ -61,6 +63,7 @@ export default function TheBox({
   firstEventMeetingPoint,
   firstEventNavigationUrl
 }: TheBoxProps) {
+  const { toast } = useToast();
   const [isMinimized, setIsMinimized] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [countdown, setCountdown] = useState<string>('');
@@ -714,15 +717,41 @@ export default function TheBox({
                 Ändra
               </button>
               <button
-                onClick={() => {
-                  setShowVoicePopup(false);
-                  // Send report to hunt leader and save to admin interface
-                  console.log('Sending voice report to hunt leader:', editableText);
-                  // TODO: Implement API call to save report for hunt leader
-                  
-                  // Clear voice states after successful submission
-                  setVoiceText('');
-                  setEditableText('');
+                onClick={async () => {
+                  try {
+                    setShowVoicePopup(false);
+                    
+                    // Send voice observation to API
+                    const huntId = 18; // Using hardcoded huntId as per mobile pattern
+                    const userId = "43466662"; // Using demo user ID as per mobile pattern
+                    
+                    const voiceObservation = {
+                      participantUserId: userId,
+                      transcribedText: editableText,
+                      sessionNumber: currentSat,
+                      huntDate: new Date().toISOString().split('T')[0] // Today's date in YYYY-MM-DD format
+                    };
+
+                    await apiRequest(`/api/mobile-hunt/${huntId}/voice-observations`, 'POST', voiceObservation);
+                    
+                    toast({
+                      title: "Rapport skickad",
+                      description: "Din röstrapport har skickats till jaktledaren."
+                    });
+                    
+                    console.log('✅ Voice observation sent successfully:', voiceObservation);
+                    
+                    // Clear voice states after successful submission
+                    setVoiceText('');
+                    setEditableText('');
+                  } catch (error) {
+                    console.error('❌ Error sending voice observation:', error);
+                    toast({
+                      title: "Kunde inte skicka rapport",
+                      description: "Ett fel uppstod när rapporten skulle skickas. Försök igen.",
+                      variant: "destructive"
+                    });
+                  }
                 }}
                 className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
                 style={{ fontFamily: 'Rockwell, serif' }}

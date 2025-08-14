@@ -151,6 +151,17 @@ export const mapDownloadRequests = pgTable("map_download_requests", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Voice observations table for hunt leader admin
+export const voiceObservations = pgTable("voice_observations", {
+  id: serial("id").primaryKey(),
+  huntInvitationId: integer("hunt_invitation_id").notNull().references(() => huntInvitations.id),
+  participantUserId: varchar("participant_user_id").notNull().references(() => users.id),
+  transcribedText: text("transcribed_text").notNull(),
+  sessionNumber: integer("session_number").notNull(), // Which såt session
+  submittedAt: timestamp("submitted_at").defaultNow(),
+  huntDate: date("hunt_date").notNull(),
+});
+
 // Chat messages table for friend communication
 export const chatMessages = pgTable("chat_messages", {
   id: serial("id").primaryKey(),
@@ -1199,3 +1210,12 @@ export const insertMapDownloadRequestSchema = createInsertSchema(mapDownloadRequ
 
 export type MapDownloadRequest = typeof mapDownloadRequests.$inferSelect;
 export type InsertMapDownloadRequest = z.infer<typeof insertMapDownloadRequestSchema>;
+
+// Voice observation schema
+export const insertVoiceObservationSchema = createInsertSchema(voiceObservations).omit({
+  id: true,
+  submittedAt: true,
+});
+
+export type VoiceObservation = typeof voiceObservations.$inferSelect;
+export type InsertVoiceObservation = z.infer<typeof insertVoiceObservationSchema>;
