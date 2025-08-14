@@ -79,6 +79,7 @@ export default function TheBox({
   const [isVoiceSupported, setIsVoiceSupported] = useState(false);
   const [showVoicePopup, setShowVoicePopup] = useState(false);
   const [editableText, setEditableText] = useState('');
+  const [isUserInitiated, setIsUserInitiated] = useState(false); // Track if user actually clicked button
   const recognitionRef = useRef<any>(null);
 
   const toggleMinimize = () => {
@@ -165,6 +166,7 @@ export default function TheBox({
     setVoiceText('');
     setEditableText('');
     setShowVoicePopup(false);
+    setIsUserInitiated(false);
   };
 
   const startVoiceRecording = () => {
@@ -272,15 +274,22 @@ export default function TheBox({
         recognition.onend = () => {
           console.log('🎤 Voice recognition ended');
           console.log('🎤 Final state - voiceText captured:', voiceText);
+          console.log('🎤 Final state - editableText captured:', editableText);
           clearTimeout(timeoutId); // Clear the timeout
           setIsRecording(false);
           recognitionRef.current = null;
           
-          // Show popup with final transcript when recording stops
-          if (voiceText.trim() || editableText.trim()) {
+          // ONLY show popup when user initiated AND we have text
+          if (isUserInitiated && ((voiceText && voiceText.trim()) || (editableText && editableText.trim()))) {
+            console.log('🎤 Showing voice popup with transcript because user initiated and we have text:', editableText);
             setShowVoicePopup(true);
-            console.log('🎤 Showing voice popup with transcript:', editableText);
+          } else {
+            console.log('🎤 NOT showing voice popup - either not user initiated or no text captured');
+            console.log('🎤 isUserInitiated:', isUserInitiated, 'voiceText:', voiceText, 'editableText:', editableText);
           }
+          
+          // Reset user initiated flag
+          setIsUserInitiated(false);
         };
         
         // Add additional event listeners for debugging
@@ -357,6 +366,7 @@ export default function TheBox({
       stopVoiceRecording();
     } else {
       console.log('🎤 Starting recording...');
+      setIsUserInitiated(true); // Mark as user initiated
       // Only clear states when starting a completely new recording session
       if (voiceText) {
         console.log('🎤 Clearing previous voice text for new recording');
@@ -727,7 +737,10 @@ export default function TheBox({
       </div>
 
       {/* Voice Recognition Popup Modal */}
-      {showVoicePopup && (
+      {showVoicePopup && (() => {
+        console.log('🎤 POPUP RENDERING - showVoicePopup:', showVoicePopup, 'editableText:', editableText);
+        return true;
+      })() && (
         <div className="fixed inset-0 z-[10000] bg-black bg-opacity-60 flex items-center justify-center p-4">
           <div className="bg-white rounded-lg p-6 max-w-md w-full shadow-2xl">
             <div className="text-center mb-4">
