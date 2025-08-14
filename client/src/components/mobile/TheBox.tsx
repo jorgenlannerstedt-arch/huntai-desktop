@@ -199,13 +199,30 @@ export default function TheBox({
         recognition.lang = 'sv-SE';
         recognition.maxAlternatives = 1;
         
-        // Add timeout to automatically stop recognition after 30 seconds (longer for hunting reports)
-        const timeoutId = setTimeout(() => {
-          if (recognitionRef.current) {
-            console.log('🎤 Voice recognition timeout - stopping after 30 seconds');
-            recognition.stop();
+        let accumulatedTranscript = ''; // Store accumulated text across restarts
+        let restartCount = 0;
+        const maxRestarts = 6; // Allow up to 6 restarts (60 seconds total)
+        let isManualStop = false;
+        
+        const restartRecognition = () => {
+          if (isManualStop || restartCount >= maxRestarts) {
+            console.log('🎤 Max restarts reached or manually stopped');
+            return;
           }
-        }, 30000);
+          
+          restartCount++;
+          console.log(`🎤 Restarting recognition (${restartCount}/${maxRestarts}) to continue capturing speech`);
+          
+          setTimeout(() => {
+            if (recognitionRef.current && !isManualStop) {
+              try {
+                recognition.start();
+              } catch (error) {
+                console.log('🎤 Error restarting recognition:', error);
+              }
+            }
+          }, 200);
+        };
         
         recognition.onstart = () => {
           console.log('🎤 Voice recognition started successfully');
@@ -217,26 +234,25 @@ export default function TheBox({
           console.log('🎤 Voice recognition got result event:', event);
           console.log('🎤 Results length:', event.results.length);
           
-          // Build complete transcript from all results
-          let fullTranscript = '';
+          // Build transcript from current session
+          let currentTranscript = '';
           for (let i = 0; i < event.results.length; i++) {
             if (event.results[i].isFinal) {
-              fullTranscript += event.results[i][0].transcript + ' ';
+              currentTranscript += event.results[i][0].transcript + ' ';
             }
           }
           
-          // If we have final results, show them
-          if (fullTranscript.trim()) {
-            console.log('🎤 Final voice recognition transcript:', fullTranscript.trim());
-            clearTimeout(timeoutId); // Clear timeout since we got a result
+          // Add to accumulated transcript if we got final results
+          if (currentTranscript.trim()) {
+            accumulatedTranscript += currentTranscript;
+            console.log('🎤 Accumulated transcript so far:', accumulatedTranscript.trim());
             
-            // Immediately set the states
-            setVoiceText(fullTranscript.trim());
-            setEditableText(fullTranscript.trim());
-            setShowVoicePopup(true);
-            console.log('🎤 States updated - voiceText should be:', fullTranscript.trim());
+            // Update UI with current accumulated text
+            setVoiceText(accumulatedTranscript.trim());
+            setEditableText(accumulatedTranscript.trim());
             
-            recognition.stop(); // Stop recognition after getting final result
+            // Don't stop yet - let it continue for more speech
+            console.log('🎤 Got speech, continuing to listen for more...');
           }
         };
         
@@ -276,10 +292,25 @@ export default function TheBox({
         
         recognition.onend = () => {
           console.log('🎤 Voice recognition ended');
-          console.log('🎤 Final state - voiceText captured:', voiceText);
-          clearTimeout(timeoutId); // Clear the timeout
-          setIsRecording(false);
-          recognitionRef.current = null;
+          console.log('🎤 Final accumulated transcript:', accumulatedTranscript);
+          
+          if (!isManualStop && restartCount < maxRestarts) {
+            // Auto-restart to continue listening
+            console.log('🎤 Auto-restarting recognition to continue listening...');
+            restartRecognition();
+          } else {
+            // Finished - show final result
+            console.log('🎤 Recognition session complete');
+            setIsRecording(false);
+            recognitionRef.current = null;
+            
+            if (accumulatedTranscript.trim()) {
+              setVoiceText(accumulatedTranscript.trim());
+              setEditableText(accumulatedTranscript.trim());
+              setShowVoicePopup(true);
+              console.log('🎤 Showing final popup with:', accumulatedTranscript.trim());
+            }
+          }
         };
         
         // Add additional event listeners for debugging
@@ -342,7 +373,11 @@ export default function TheBox({
 
   const stopVoiceRecording = () => {
     if (recognitionRef.current && isRecording) {
-      console.log('🎤 Stopping voice recording...');
+      console.log('🎤 Manually stopping voice recording...');
+      // Set flag to prevent auto-restart
+      if (recognitionRef.current) {
+        (recognitionRef.current as any).isManualStop = true;
+      }
       recognitionRef.current.stop();
     }
   };
