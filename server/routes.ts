@@ -5836,16 +5836,18 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       
       // Get recipient data if specific recipient requested
       let personalMessage = '';
+      let recipientName = '';
       if (recipientEmail) {
         const recipients = await storage.getHuntInvitationRecipients(invitationId);
         const recipient = recipients.find(r => r.recipientEmail === recipientEmail || r.recipient_email === recipientEmail);
-        if (recipient && (recipient.personalMessage || recipient.personal_message)) {
-          personalMessage = recipient.personalMessage || recipient.personal_message;
+        if (recipient) {
+          personalMessage = recipient.personalMessage || recipient.personal_message || '';
+          recipientName = recipient.recipientName || recipient.recipient_name || '';
         }
       }
       
-      // Generate preview HTML with invitation type and personal message
-      const previewHTML = generateEmailPreviewHTML(invitation, invitationType, personalMessage);
+      // Generate preview HTML with invitation type, personal message, and recipient name
+      const previewHTML = generateEmailPreviewHTML(invitation, invitationType, personalMessage, recipientName);
       res.setHeader('Content-Type', 'text/html');
       res.send(previewHTML);
     } catch (error) {

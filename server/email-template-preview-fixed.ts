@@ -1,7 +1,7 @@
 import { generateHuntInvitationHTML, generateHuntInvitationText } from './hunt-invitation-email-templates';
 import { generateCleanEmailHTML } from './paperless-post-email-template';
 
-export function generateEmailPreviewHTML(huntInvitationData: any, invitationType: string = 'full', personalMessage: string = ''): string {
+export function generateEmailPreviewHTML(huntInvitationData: any, invitationType: string = 'full', personalMessage: string = '', recipientName: string = ''): string {
   // Parse hunt hosts data
   let huntHosts = [];
   if (huntInvitationData.huntHosts) {
@@ -45,7 +45,7 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     endTime: huntInvitationData.endTime || '16:00',
     propertyName: huntInvitationData.propertyName || 'Jaktmark',
     meetingPoint: huntInvitationData.meetingPoint || 'Huvudentrén',
-    recipientName: 'Jörgen Lannerstedt',
+    recipientName: recipientName || 'Jörgen Lannerstedt',
     recipientFirstName: 'Förnamn',
     recipientLastName: 'Efternamn',
     personalMessage: personalMessage, // Add personal message to template data
