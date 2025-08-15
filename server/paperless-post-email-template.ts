@@ -439,8 +439,6 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
 
     <!-- Footer Section -->
     <div class="footer-section">
-      <div class="host-info">${huntHostsNames}</div>
-      
       <div class="footer-text">Meddelande skickat av: ${huntHostSignatures}</div>
       <div class="footer-signature">Inbjudan skapad i <a href="${data.hostedUrl}" style="color: #666; text-decoration: underline;">Huntbase</a></div>
     </div>
