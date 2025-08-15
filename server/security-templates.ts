@@ -13,15 +13,15 @@ SKJUTSEKTORER:
 • Håll kontakt via radio
 
 RADIOKANAL:
-• Använd angiven radiokanal: Kanal 1
+• Använd angiven radiokanal: [RADIOKANAL]
 • Testa radion innan jakten börjar
 • Rapportera alla skott omedelbart
 • Håll radiotrafiken kort och tydlig
 
 JAKTLEDARE:
-• Namn: Katarina Salén
-• Telefon: ‭+46 70-750 18 82‬
-• E-post: [katarina@salenship.com](mailto:katarina@salenship.com)
+• Namn: [JAKTLEDARE]
+• Telefon: [JAKTLEDARE_TELEFON]
+• E-post: [JAKTLEDARE_EMAIL]
 
 NÖDSITUATIONER:
 • Ring 112 vid allvarliga olyckor
@@ -55,9 +55,9 @@ VIKTIGT:
 
 Vid frågor eller osäkerhet - kontakta jaktledaren omedelbart!
 
-Jaktledare: Katarina Salén
-Telefon: ‭+46 70-750 18 82‬
-E-post: [katarina@salenship.com](mailto:katarina@salenship.com)
+Jaktledare: [JAKTLEDARE]
+Telefon: [JAKTLEDARE_TELEFON]
+E-post: [JAKTLEDARE_EMAIL]
 Nödnummer: 112`;
 
 export const SPECIES_SPECIFIC_QUOTAS = {
