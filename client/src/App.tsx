@@ -60,6 +60,7 @@ function Router() {
       {/* Unauthenticated routes - no auth hook calls */}
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
       <Route path="/jakt/:huntId/inbjudan" component={HostedHuntInvitation} />
+      <Route path="/hosted-hunt-invitation/:huntId" component={HostedHuntInvitation} />
       <Route path="/mobile" component={NavigateToStandPage} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
       <Route path="/hunt-navigation-test" component={HuntNavigationTest} />

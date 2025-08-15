@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Mail } from "lucide-react";
 import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
 import huntbaseLogo from "@assets/Figma/Huntbase_liggande.svg";
+import type { HuntInvitation, HuntInvitationRecipient } from "@shared/schema";
 
 export default function HostedHuntInvitation() {
   const { huntId } = useParams<{ huntId: string }>();
@@ -14,7 +15,7 @@ export default function HostedHuntInvitation() {
   const [rsvpStatus, setRsvpStatus] = useState<'pending' | 'accepted' | 'declined'>('pending');
 
   // Fetch hunt invitation data
-  const { data: invitation, isLoading, error } = useQuery({
+  const { data: invitation, isLoading, error } = useQuery<HuntInvitation>({
     queryKey: [`/api/hunt-invitations/${huntId}`],
     enabled: !!huntId
   });
@@ -22,7 +23,7 @@ export default function HostedHuntInvitation() {
   // Debug removed - data loading working
 
   // Fetch participants data
-  const { data: participants = [] } = useQuery({
+  const { data: participants = [] } = useQuery<HuntInvitationRecipient[]>({
     queryKey: [`/api/hunt-invitations/${huntId}/participants`],
     enabled: !!huntId
   });
@@ -112,7 +113,7 @@ export default function HostedHuntInvitation() {
   };
 
   // Get recipient name from URL or participants
-  const currentParticipant = participants.find((p: any) => p.id === parseInt(recipientId || ''));
+  const currentParticipant = participants.find((p) => p.id === parseInt(recipientId || ''));
   const recipientName = currentParticipant?.recipientName || "Gäst";
 
   return (
@@ -122,7 +123,7 @@ export default function HostedHuntInvitation() {
       
       {/* Header image */}
       <img 
-        src={property?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
+        src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
         className="header-image" 
         alt="Hunting property"
       />
@@ -141,14 +142,12 @@ export default function HostedHuntInvitation() {
       
       {/* Hunt title */}
       <div className="hunt-title">
-        {invitation.huntTitle || 'Klövviltsjakt på Bergvik'}
+        {invitation.title || 'Klövviltsjakt på Bergvik'}
       </div>
       
       {/* Host name */}
       <div className="host-name">
-        {invitation.huntHostFirstName && invitation.huntHostLastName 
-          ? `${invitation.huntHostFirstName} ${invitation.huntHostLastName}`
-          : 'Jörgen Lannerstedt'}
+        {invitation.huntLeaderName || 'Jörgen Lannerstedt'}
       </div>
       
       {/* Divider line under host name */}
@@ -167,10 +166,10 @@ Varmt välkommen!`}
           <div className="participants-title">Deltagare som har svarat Ja:</div>
           <div className="participants-list">
             {participants
-              .filter((p: any) => p.status === 'accepted' || p.status === 'ja')
-              .map((participant: any, index: number) => (
+              .filter((p) => p.status === 'accepted' || p.status === 'ja')
+              .map((participant, index: number) => (
                 <div key={index} className="participant-name">
-                  {participant.recipientName || `${participant.firstName || ''} ${participant.lastName || ''}`.trim() || participant.email}
+                  {participant.recipientName || `${participant.recipientFirstName || ''} ${participant.recipientLastName || ''}`.trim() || participant.recipientEmail}
                 </div>
               ))}
           </div>
