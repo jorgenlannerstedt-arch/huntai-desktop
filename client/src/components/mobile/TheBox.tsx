@@ -557,8 +557,11 @@ export default function TheBox({
           {isNavigatingToPass && (huntMode === 'waiting' || huntMode === 'waiting-for-leader' || (huntMode === 'started' && !showModeSelection)) && (
             <div className="space-y-3">
               <div className="flex items-center justify-between pt-4">
-                <div className="flex items-baseline space-x-2">
-                  <span className="text-sm text-gray-300">Avstånd till pass:</span>
+                <div className="flex flex-col space-y-1">
+                  <div className="text-left">
+                    <div className="text-sm text-gray-300">Avstånd till</div>
+                    <div className="text-sm text-gray-300">{passName}</div>
+                  </div>
                   <span className="text-4xl font-bold text-orange-400 leading-tight py-1">
                     {distanceToPass >= 1000 
                       ? `${(distanceToPass / 1000).toFixed(1)} km` 
