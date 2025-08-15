@@ -18,6 +18,11 @@ RADIOKANAL:
 • Rapportera alla skott omedelbart
 • Håll radiotrafiken kort och tydlig
 
+JAKTLEDARE:
+• Namn: Katarina Salén
+• Telefon: ‭+46 70-750 18 82‬
+• E-post: katarina@salenship.com
+
 NÖDSITUATIONER:
 • Ring 112 vid allvarliga olyckor
 • Kontakta jaktledaren vid alla incidenter
