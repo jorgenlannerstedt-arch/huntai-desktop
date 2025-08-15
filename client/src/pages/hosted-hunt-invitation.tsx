@@ -200,15 +200,27 @@ Varmt välkommen!`}
       </div>
 
       {/* Show all participants for Save the Date */}
+      {(() => {
+        console.log('🔍 Debug participants section:');
+        console.log('🔍 invitation.showParticipantsToAll:', invitation.showParticipantsToAll);
+        console.log('🔍 participants array:', participants);
+        console.log('🔍 participants length:', participants.length);
+        return null;
+      })()}
+      
       {invitation.showParticipantsToAll && (
-        <div className="participants-section">
-          <div className="participants-title">Inbjudna deltagare:</div>
+        <div className="participants-section" style={{backgroundColor: 'lightblue', padding: '20px', margin: '20px 0', border: '2px solid red'}}>
+          <div className="participants-title" style={{fontSize: '18px', fontWeight: 'bold', color: 'black'}}>Inbjudna deltagare:</div>
           <div className="participants-list">
-            {participants.map((participant, index: number) => (
-              <div key={index} className="participant-name">
-                {participant.recipientName || `${participant.recipientFirstName || ''} ${participant.recipientLastName || ''}`.trim() || participant.recipientEmail}
-              </div>
-            ))}
+            {participants.length === 0 ? (
+              <div style={{color: 'red', fontSize: '16px'}}>No participants found</div>
+            ) : (
+              participants.map((participant, index: number) => (
+                <div key={index} className="participant-name" style={{color: 'black', fontSize: '14px', margin: '5px 0'}}>
+                  {participant.recipientName || `${participant.recipientFirstName || ''} ${participant.recipientLastName || ''}`.trim() || participant.recipientEmail}
+                </div>
+              ))
+            )}
           </div>
         </div>
       )}
