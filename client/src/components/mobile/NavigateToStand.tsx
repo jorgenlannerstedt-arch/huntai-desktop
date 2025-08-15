@@ -3555,9 +3555,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 });
               }, 100);
             }}
-            className="bg-red-600 hover:bg-red-700 text-white py-3 px-6 rounded-lg font-bold text-base shadow-xl border-2 border-white"
+            className="bg-red-600 hover:bg-red-700 text-white w-12 h-12 rounded-full font-bold text-base shadow-xl border-2 border-white flex items-center justify-center"
           >
-            Next Phase ({huntMode === 'waiting' ? 'Start Genomgång' : huntMode === 'briefing' ? 'Navigera till pass' : huntMode === 'waiting-for-leader' ? 'Start Hunt' : huntMode === 'started' && !activeMode ? 'Enter Active Mode' : huntMode === 'started' && activeMode ? 'End Hunt & Show Voice' : 'Reset to Välkommen'})
+            <ChevronRight className="w-6 h-6" />
           </button>
       </div>
     </div>
