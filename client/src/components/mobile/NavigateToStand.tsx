@@ -2986,14 +2986,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <div className="flex space-x-3">
               <button
                 onClick={() => {
-                  setShowVoicePopup(false);
-                  // Open keyboard for editing - you can implement textarea editing here
+                  // Open keyboard for editing without closing the modal
                   const newText = prompt("Redigera rapporten:", editableText);
                   if (newText !== null) {
                     setEditableText(newText);
                     setVoiceText(newText);
                   }
-                  setShowVoicePopup(true);
                 }}
                 className="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 px-4 rounded-lg font-medium transition-colors"
                 style={{ fontFamily: 'Rockwell, serif', transform: 'translateY(3px)' }}
