@@ -49,9 +49,6 @@ VIKTIGT:
 
 Vid frågor eller osäkerhet - kontakta jaktledaren omedelbart!
 
-Jaktledare: Katarina Salén
-Telefon: ‭+46 70-750 18 82‬
-E-post: [katarina@salenship.com](mailto:katarina@salenship.com)
 Nödnummer: 112`;
 
 export const SPECIES_SPECIFIC_QUOTAS = {
