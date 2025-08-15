@@ -263,33 +263,27 @@ export default function HostedHuntInvitation() {
         {invitation.title || 'Klövviltsjakt på Bergvik'}
       </div>
 
-      {/* Jaktmark address section */}
-      {(() => {
-        // Check main googleMapsAddress first
-        if (invitation.googleMapsAddress) {
-          return (
-            <div className="hunt-location">
-              <div className="location-label">Jaktmark</div>
-              <div className="location-address">{invitation.googleMapsAddress}</div>
-            </div>
-          );
-        }
-        
-        // If no main address, check hunt day configs for any address
-        if (invitation.huntDayConfigs && Array.isArray(invitation.huntDayConfigs)) {
-          const dayWithAddress = invitation.huntDayConfigs.find((day: any) => day.googleMapsAddress);
-          if (dayWithAddress) {
-            return (
-              <div className="hunt-location">
-                <div className="location-label">Jaktmark</div>
-                <div className="location-address">{dayWithAddress.googleMapsAddress}</div>
-              </div>
-            );
+      {/* Jaktmark section - always show with property name */}
+      <div className="hunt-location">
+        <div className="location-label">Jaktmark</div>
+        <div className="location-property">{property?.name || 'Hunting Property'}</div>
+        {(() => {
+          // Check main googleMapsAddress first
+          if (invitation.googleMapsAddress) {
+            return <div className="location-address">{invitation.googleMapsAddress}</div>;
           }
-        }
-        
-        return null;
-      })()}
+          
+          // If no main address, check hunt day configs for any address
+          if (invitation.huntDayConfigs && Array.isArray(invitation.huntDayConfigs)) {
+            const dayWithAddress = invitation.huntDayConfigs.find((day: any) => day.googleMapsAddress);
+            if (dayWithAddress?.googleMapsAddress) {
+              return <div className="location-address">{dayWithAddress.googleMapsAddress}</div>;
+            }
+          }
+          
+          return null;
+        })()}
+      </div>
       
       {/* Description */}
       <div className="hunt-description">
