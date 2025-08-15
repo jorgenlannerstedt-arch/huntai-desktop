@@ -5838,9 +5838,9 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       let personalMessage = '';
       if (recipientEmail) {
         const recipients = await storage.getHuntInvitationRecipients(invitationId);
-        const recipient = recipients.find(r => r.recipientEmail === recipientEmail);
-        if (recipient && recipient.personalMessage) {
-          personalMessage = recipient.personalMessage;
+        const recipient = recipients.find(r => r.recipientEmail === recipientEmail || r.recipient_email === recipientEmail);
+        if (recipient && (recipient.personalMessage || recipient.personal_message)) {
+          personalMessage = recipient.personalMessage || recipient.personal_message;
         }
       }
       
