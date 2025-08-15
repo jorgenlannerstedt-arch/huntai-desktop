@@ -60,8 +60,8 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     logoUrl: huntInvitationData.logoUrl,
     headerImageUrl: huntInvitationData.headerImageUrl,
     rsvpDeadline: fixDate(huntInvitationData.rsvpDeadline),
-    rsvpLink: (process.env.BASE_URL || 'https://huntbase.com') + '/rsvp/preview',
-    hostedUrl: (process.env.BASE_URL || 'https://huntbase.com') + `/hosted-hunt-invitation/${huntInvitationData.id || 'preview'}`,
+    rsvpLink: 'http://localhost:5000/rsvp/preview',
+    hostedUrl: `http://localhost:5000/hosted-hunt-invitation/${huntInvitationData.id || 'preview'}`,
     invitationType: invitationType
   };
 
