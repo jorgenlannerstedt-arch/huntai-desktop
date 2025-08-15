@@ -107,8 +107,8 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   });
 
   const [headerImage, setHeaderImage] = useState<string | null>(initialData?.headerImageUrl || null);
-  const [recipients, setRecipients] = useState<Array<{ email: string; firstName?: string; lastName?: string; name?: string; phone?: string; role?: string }>>([]);
-  const [newRecipients, setNewRecipients] = useState<Array<{ email: string; firstName?: string; lastName?: string; name?: string; phone?: string; role?: string }>>([]);
+  const [recipients, setRecipients] = useState<Array<{ email: string; firstName?: string; lastName?: string; name?: string; phone?: string; role?: string; personalMessage?: string }>>([]);
+  const [newRecipients, setNewRecipients] = useState<Array<{ email: string; firstName?: string; lastName?: string; name?: string; phone?: string; role?: string; personalMessage?: string }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
   const [currentFirstName, setCurrentFirstName] = useState("");
   const [currentLastName, setCurrentLastName] = useState("");
@@ -263,9 +263,12 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     if (initialData?.recipients && Array.isArray(initialData.recipients)) {
       const formattedRecipients = initialData.recipients.map((r: any) => ({
         email: r.recipientEmail,
+        firstName: r.recipientFirstName || undefined,
+        lastName: r.recipientLastName || undefined,
         name: r.recipientName || undefined,
         phone: r.recipientPhone || undefined,
-        role: r.recipientRole || "Skytt"
+        role: r.recipientRole || "Skytt",
+        personalMessage: r.personalMessage || undefined
       }));
       setRecipients(formattedRecipients);
     }
@@ -738,6 +741,17 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   const removeRecipient = (email: string) => {
     setRecipients(recipients.filter(r => r.email !== email));
     setNewRecipients(newRecipients.filter(r => r.email !== email));
+  };
+
+  const updateRecipientPersonalMessage = (email: string, message: string) => {
+    // Update recipients array
+    setRecipients(prev => prev.map(r => 
+      r.email === email ? { ...r, personalMessage: message } : r
+    ));
+    // Update newRecipients array
+    setNewRecipients(prev => prev.map(r => 
+      r.email === email ? { ...r, personalMessage: message } : r
+    ));
   };
 
 
@@ -2509,6 +2523,16 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                             </Button>
                           </div>
                         </div>
+                        
+                        {/* Personal Message Field */}
+                        <div className="mt-2">
+                          <Input
+                            placeholder={`Meddelande till ${recipient.firstName || recipient.name?.split(' ')[0] || 'mottagaren'}`}
+                            value={recipient.personalMessage || ""}
+                            onChange={(e) => updateRecipientPersonalMessage(recipient.email, e.target.value)}
+                            className="text-sm"
+                          />
+                        </div>
 
                       </div>
                     ))}
@@ -2564,6 +2588,16 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                             {recipient.phone && (
                               <p className="text-xs text-gray-600">{recipient.phone}</p>
                             )}
+                            
+                            {/* Personal Message Field */}
+                            <div className="mt-2">
+                              <Input
+                                placeholder={`Meddelande till ${recipient.firstName || recipient.name?.split(' ')[0] || 'mottagaren'}`}
+                                value={recipient.personalMessage || ""}
+                                onChange={(e) => updateRecipientPersonalMessage(recipient.email, e.target.value)}
+                                className="text-sm"
+                              />
+                            </div>
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
