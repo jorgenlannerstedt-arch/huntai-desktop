@@ -2586,17 +2586,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         {/* DEV Buttons - Only show during navigation mode */}
         {isNavigatingToPass && (
           <div className="flex gap-2">
-            {/* Quick debug button to test active mode */}
-            <button
-              onClick={() => {
-                setActiveMode(!activeMode);
-                console.log('DEBUG: Toggled activeMode to:', !activeMode);
-              }}
-              className="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded text-xs font-bold"
-              style={{ fontFamily: 'Rockwell, serif' }}
-            >
-              {activeMode ? 'Show Box' : 'Hide Box'}
-            </button>
             {!activeMode ? (
               <>
                 <button
