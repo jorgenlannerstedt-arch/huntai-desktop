@@ -4423,7 +4423,7 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
-  app.get("/api/hunt-invitations/:id", isAuthenticated, async (req: any, res) => {
+  app.get("/api/hunt-invitations/:id", async (req: any, res) => {
     try {
       const invitationId = parseInt(req.params.id);
 
