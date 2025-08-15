@@ -33,12 +33,39 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
     try {
       // Handle both Date objects and ISO strings
       const huntDate = typeof data.huntDate === 'string' ? new Date(data.huntDate) : data.huntDate;
+      const huntEndDate = data.huntEndDate ? (typeof data.huntEndDate === 'string' ? new Date(data.huntEndDate) : data.huntEndDate) : null;
+      
       if (huntDate && !isNaN(huntDate.getTime())) {
-        formattedDate = huntDate.toLocaleDateString('sv-SE', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric'
-        });
+        if (huntEndDate && !isNaN(huntEndDate.getTime()) && huntEndDate.getTime() !== huntDate.getTime()) {
+          // Multi-day hunt - show date range
+          const startDay = huntDate.getDate();
+          const endDay = huntEndDate.getDate();
+          const month = huntDate.toLocaleDateString('sv-SE', { month: 'long' });
+          const year = huntDate.getFullYear();
+          
+          if (huntDate.getMonth() === huntEndDate.getMonth() && huntDate.getFullYear() === huntEndDate.getFullYear()) {
+            // Same month and year
+            formattedDate = `${startDay}-${endDay} ${month} ${year}`;
+          } else {
+            // Different months or years
+            formattedDate = huntDate.toLocaleDateString('sv-SE', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric'
+            }) + ' - ' + huntEndDate.toLocaleDateString('sv-SE', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric'
+            });
+          }
+        } else {
+          // Single day hunt
+          formattedDate = huntDate.toLocaleDateString('sv-SE', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          });
+        }
       }
     } catch (error) {
       console.error('Error formatting hunt date:', error);
@@ -186,7 +213,7 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
     }
     
     .footer-info {
-      font-size: 11px;
+      font-size: 16px;
       line-height: 22px;
       color: #000000;
       text-align: center;
@@ -257,8 +284,7 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
       <!-- Hunt Hosts -->
       ${huntHostsNames ? `<div class="hunt-hosts">${huntHostsNames}</div>` : ''}
       
-      <!-- Invitee Name -->
-      <div class="hunt-hosts">${data.recipientName === 'Förhandsgranskning' ? 'Ditt Namn' : data.recipientName}</div>
+
       
       <!-- Description for Save the Date -->
       ${data.description ? `<div class="description">${data.description.replace(/\n/g, '<br>')}</div>` : ''}

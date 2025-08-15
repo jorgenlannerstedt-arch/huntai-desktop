@@ -93,17 +93,44 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     huntbaseLogo = '<svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><text x="60" y="25" text-anchor="middle" fill="rgba(249, 115, 21, 1)" font-family="Georgia" font-size="16" font-weight="bold">HUNTBASE</text></svg>';
   }
 
-  // Format the hunt date exactly as in Figma: "8 augusti 2025"
+  // Format the hunt date with support for date ranges: "29-30 augusti 2025"
   let formattedDate = 'Datum ej angivet';
   if (data.huntDate) {
     try {
       const huntDate = new Date(data.huntDate);
+      const huntEndDate = data.huntEndDate ? new Date(data.huntEndDate) : null;
+      
       if (!isNaN(huntDate.getTime())) {
-        formattedDate = huntDate.toLocaleDateString('sv-SE', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric'
-        });
+        if (huntEndDate && !isNaN(huntEndDate.getTime()) && huntEndDate.getTime() !== huntDate.getTime()) {
+          // Multi-day hunt - show date range
+          const startDay = huntDate.getDate();
+          const endDay = huntEndDate.getDate();
+          const month = huntDate.toLocaleDateString('sv-SE', { month: 'long' });
+          const year = huntDate.getFullYear();
+          
+          if (huntDate.getMonth() === huntEndDate.getMonth() && huntDate.getFullYear() === huntEndDate.getFullYear()) {
+            // Same month and year
+            formattedDate = `${startDay}-${endDay} ${month} ${year}`;
+          } else {
+            // Different months or years
+            formattedDate = huntDate.toLocaleDateString('sv-SE', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric'
+            }) + ' - ' + huntEndDate.toLocaleDateString('sv-SE', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric'
+            });
+          }
+        } else {
+          // Single day hunt
+          formattedDate = huntDate.toLocaleDateString('sv-SE', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          });
+        }
       }
     } catch (error) {
       console.error('Error formatting hunt date:', error);
@@ -356,7 +383,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
 
     .footer-text {
       font-family: var(--font-family-georgia);
-      font-size: 12px;
+      font-size: 16px;
       color: #666;
       margin: 5px 0;
       font-weight: bold;
