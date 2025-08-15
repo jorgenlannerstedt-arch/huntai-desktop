@@ -12,6 +12,12 @@ export default function HostedHuntInvitation() {
   const token = new URLSearchParams(location.split('?')[1] || '').get('token');
   const recipientId = new URLSearchParams(location.split('?')[1] || '').get('recipient');
   
+  console.log('🔍 HostedHuntInvitation component rendering');
+  console.log('🔍 Hunt ID:', huntId);
+  console.log('🔍 Location:', location);
+  console.log('🔍 Token:', token);
+  console.log('🔍 Recipient ID:', recipientId);
+  
   const [rsvpStatus, setRsvpStatus] = useState<'pending' | 'accepted' | 'declined'>('pending');
 
   // Fetch hunt invitation data
@@ -19,6 +25,8 @@ export default function HostedHuntInvitation() {
     queryKey: [`/api/hunt-invitations/${huntId}`],
     enabled: !!huntId
   });
+  
+  console.log('🔍 Query state - isLoading:', isLoading, 'error:', error, 'invitation:', invitation);
 
   // Debug removed - data loading working
 
@@ -55,6 +63,7 @@ export default function HostedHuntInvitation() {
   };
 
   if (isLoading) {
+    console.log('🔍 Showing loading state');
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-xl font-georgia text-black">Laddar...</div>
@@ -63,6 +72,7 @@ export default function HostedHuntInvitation() {
   }
 
   if (!invitation) {
+    console.log('🔍 No invitation found, showing error state');
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-xl font-georgia text-black">Jakten kunde inte hittas</div>
