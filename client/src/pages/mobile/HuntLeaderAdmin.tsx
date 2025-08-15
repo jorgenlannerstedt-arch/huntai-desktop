@@ -1587,7 +1587,7 @@ export default function HuntLeaderAdmin() {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
-                              species: displaySpecies,
+                              species: species.toLowerCase(), // Use lowercase species key to match database
                               isAvailable: newStatus,
                               huntLeaderMessage: `VIKTIGT MEDDELANDE\n\n${displaySpecies} är nu ${statusText} att jaga.\n\nBeslut från jaktledaren.`
                             })
