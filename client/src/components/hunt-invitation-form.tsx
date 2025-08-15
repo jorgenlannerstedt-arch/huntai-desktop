@@ -1206,7 +1206,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                 className="absolute top-2 right-2"
                 onClick={() => setHeaderImage(null)}
               >
-                <X className="h-4 w-4" />
+                <Trash2 className="h-4 w-4" />
               </Button>
             </div>
           ) : (
