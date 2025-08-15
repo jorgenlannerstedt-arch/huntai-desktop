@@ -2673,9 +2673,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="p-2 rounded-full hover:bg-black hover:bg-opacity-10 transition-colors"
+          className="p-2 rounded-full hover:bg-black hover:bg-opacity-10 transition-colors flex items-center justify-center"
         >
-          <ChevronUp className="w-6 h-6 text-black" />
+          <ChevronUp className="w-6 h-6 text-black" style={{ transform: 'translateY(1px)' }} />
         </button>
       </div>
 
