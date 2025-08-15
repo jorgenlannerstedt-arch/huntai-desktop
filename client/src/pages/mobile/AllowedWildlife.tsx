@@ -42,12 +42,16 @@ export default function AllowedWildlife() {
     const shotCount = shotCounts?.shotCounts?.[species.toLowerCase()] || 0;
     const quotaReached = shotCount >= quota;
     
+    // Check if manually disabled by hunt leader
+    const isManuallyDisabled = quotaData?.isManuallyDisabled === true;
+    
     return {
       species: displaySpecies,
       quota: quota,
       shotCount: shotCount,
-      isAvailable: !quotaReached,
-      quotaReached: quotaReached
+      isAvailable: !quotaReached && !isManuallyDisabled,
+      quotaReached: quotaReached,
+      isManuallyDisabled: isManuallyDisabled
     };
   }) : [];
 
@@ -143,7 +147,12 @@ export default function AllowedWildlife() {
                     variant="secondary" 
                     className={animal.isAvailable ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}
                   >
-                    {animal.isAvailable ? 'Tillgänglig för jakt' : 'Kvot uppfylld - ej tillgänglig längre'}
+                    {animal.isAvailable 
+                      ? 'Tillgänglig för jakt' 
+                      : animal.isManuallyDisabled 
+                        ? 'Ej tillåten - jaktledarens beslut'
+                        : 'Kvot uppfylld - ej tillgänglig längre'
+                    }
                   </Badge>
                 </div>
                 <div className="text-right">
