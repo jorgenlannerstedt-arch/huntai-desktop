@@ -1901,7 +1901,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         <div className="mt-4 space-y-3">
                           <div className="flex items-center justify-between">
                             <h6 className="text-sm font-medium text-gray-700">Underarter</h6>
-                            <span className="text-xs text-gray-500">Underarter kan ha individuella kvoter</span>
+                            <span className="text-xs text-gray-500">Max {quota.count} per underart</span>
                           </div>
 
                           {quota.subtypes && Object.entries(quota.subtypes).map(([subtype, subtypeQuota]) => {
@@ -1926,8 +1926,13 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                                     <Input
                                       type="number"
                                       min="0"
+                                      max={quota.count}
                                       value={subtypeQuota.count}
-                                      onChange={(e) => updateSubtypeQuota(species, subtype, 'count', parseInt(e.target.value) || 0)}
+                                      onChange={(e) => {
+                                        const value = parseInt(e.target.value) || 0;
+                                        const maxValue = Math.min(value, quota.count);
+                                        updateSubtypeQuota(species, subtype, 'count', maxValue);
+                                      }}
                                       placeholder="Antal"
                                       className="text-sm"
                                     />
