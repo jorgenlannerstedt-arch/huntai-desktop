@@ -2255,47 +2255,51 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                 />
               )}
 
-              <FormField
-                control={form.control}
-                name="autoConnectAcceptedUsers"
-                render={({ field }) => (
-                  <FormItem className="flex flex-row items-center space-x-3 space-y-0">
-                    <FormControl>
-                      <Checkbox
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                      />
-                    </FormControl>
-                    <div className="space-y-1 leading-none">
-                      <FormLabel>Anslut jägare automatiskt</FormLabel>
-                      <FormDescription>
-                        Jägare som accepterar inbjudan läggs automatiskt till som vänner i Huntbase
-                      </FormDescription>
-                    </div>
-                  </FormItem>
-                )}
-              />
+              {invitationType === 'full' && (
+                <FormField
+                  control={form.control}
+                  name="autoConnectAcceptedUsers"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center space-x-3 space-y-0">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>Anslut jägare automatiskt</FormLabel>
+                        <FormDescription>
+                          Jägare som accepterar inbjudan läggs automatiskt till som vänner i Huntbase
+                        </FormDescription>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+              )}
 
-              <FormField
-                control={form.control}
-                name="showParticipantsToAll"
-                render={({ field }) => (
-                  <FormItem className="flex flex-row items-center space-x-3 space-y-0">
-                    <FormControl>
-                      <Checkbox
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                      />
-                    </FormControl>
-                    <div className="space-y-1 leading-none">
-                      <FormLabel>Visa deltagare för alla</FormLabel>
-                      <FormDescription>
-                        Låt alla deltagare se vem som har svarat Ja på inbjudan
-                      </FormDescription>
-                    </div>
-                  </FormItem>
-                )}
-              />
+              {invitationType === 'full' && (
+                <FormField
+                  control={form.control}
+                  name="showParticipantsToAll"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center space-x-3 space-y-0">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>Visa deltagare för alla</FormLabel>
+                        <FormDescription>
+                          Låt alla deltagare se vem som har svarat Ja på inbjudan
+                        </FormDescription>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+              )}
 
               {invitationType === 'full' && (
                 <FormField
@@ -2524,17 +2528,15 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                           </div>
                         </div>
                         
-                        {/* Personal Message Field - only show in full mode */}
-                        {invitationType === 'full' && (
-                          <div className="mt-2">
-                            <Input
-                              placeholder={`Meddelande till ${recipient.firstName || recipient.name?.split(' ')[0] || 'mottagaren'}`}
-                              value={recipient.personalMessage || ""}
-                              onChange={(e) => updateRecipientPersonalMessage(recipient.email, e.target.value)}
-                              className="text-sm"
-                            />
-                          </div>
-                        )}
+                        {/* Personal Message Field */}
+                        <div className="mt-2">
+                          <Input
+                            placeholder={`Meddelande till ${recipient.firstName || recipient.name?.split(' ')[0] || 'mottagaren'}`}
+                            value={recipient.personalMessage || ""}
+                            onChange={(e) => updateRecipientPersonalMessage(recipient.email, e.target.value)}
+                            className="text-sm"
+                          />
+                        </div>
 
                       </div>
                     ))}
@@ -2591,17 +2593,15 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                               <p className="text-xs text-gray-600">{recipient.phone}</p>
                             )}
                             
-                            {/* Personal Message Field - only show in full mode */}
-                            {invitationType === 'full' && (
-                              <div className="mt-2">
-                                <Input
-                                  placeholder={`Meddelande till ${recipient.firstName || recipient.name?.split(' ')[0] || 'mottagaren'}`}
-                                  value={recipient.personalMessage || ""}
-                                  onChange={(e) => updateRecipientPersonalMessage(recipient.email, e.target.value)}
-                                  className="text-sm"
-                                />
-                              </div>
-                            )}
+                            {/* Personal Message Field */}
+                            <div className="mt-2">
+                              <Input
+                                placeholder={`Meddelande till ${recipient.firstName || recipient.name?.split(' ')[0] || 'mottagaren'}`}
+                                value={recipient.personalMessage || ""}
+                                onChange={(e) => updateRecipientPersonalMessage(recipient.email, e.target.value)}
+                                className="text-sm"
+                              />
+                            </div>
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
