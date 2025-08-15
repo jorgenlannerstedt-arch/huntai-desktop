@@ -2968,8 +2968,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   recognitionRef.current = null;
                 }
               }}
-              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 text-gray-600 hover:text-gray-800 transition-colors"
-              style={{ fontSize: '18px' }}
+              className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 text-gray-600 hover:text-gray-800 transition-colors"
+              style={{ fontSize: '20px', lineHeight: '1' }}
             >
               ×
             </button>
