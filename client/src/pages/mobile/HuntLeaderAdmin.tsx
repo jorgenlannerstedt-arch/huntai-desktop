@@ -1481,12 +1481,19 @@ export default function HuntLeaderAdmin() {
                 const shotCount = (shotCounts as any)?.shotCounts?.[species.toLowerCase()] || 0;
                 const quotaReached = shotCount >= quota;
                 
-                // Manual override from hunt leader 
-                const manuallyDisabled = wildlifeStatus[displaySpecies] === false;
-                const manuallyEnabled = wildlifeStatus[displaySpecies] === true && quotaReached;
-                const isAvailable = wildlifeStatus[displaySpecies] !== undefined 
-                  ? wildlifeStatus[displaySpecies] 
-                  : !quotaReached;
+                // Check for manual override from database or local state
+                const databaseManuallyDisabled = quotaData?.isManuallyDisabled === true;
+                const localManuallyDisabled = wildlifeStatus[displaySpecies] === false;
+                const localManuallyEnabled = wildlifeStatus[displaySpecies] === true && quotaReached;
+                
+                // Priority: database setting > local state > quota-based availability
+                const manuallyDisabled = databaseManuallyDisabled || localManuallyDisabled;
+                const manuallyEnabled = localManuallyEnabled;
+                const isAvailable = databaseManuallyDisabled 
+                  ? false 
+                  : wildlifeStatus[displaySpecies] !== undefined 
+                    ? wildlifeStatus[displaySpecies] 
+                    : !quotaReached;
                 
                 return (
                   <div key={species} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
@@ -1588,6 +1595,11 @@ export default function HuntLeaderAdmin() {
                           
                           if (response.ok) {
                             console.log(`✅ Manual quota status sent to API: ${displaySpecies} = ${newStatus}`);
+                            
+                            // Refresh wildlife data to reflect database changes
+                            setTimeout(() => {
+                              window.location.reload();
+                            }, 500);
                           } else {
                             console.error('Failed to send manual quota status to API');
                           }

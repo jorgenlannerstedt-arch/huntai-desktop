@@ -5301,6 +5301,30 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       
       console.log(`📋 Manual quota update: ${species} set to ${isAvailable ? 'available' : 'unavailable'} by hunt leader`);
       
+      // First, get the current hunt invitation to update its animalQuotas
+      const invitation = await storage.getHuntInvitation(parseInt(huntId));
+      if (!invitation) {
+        return res.status(404).json({ error: "Hunt invitation not found" });
+      }
+      
+      // Parse current animalQuotas 
+      const currentQuotas = invitation.animalQuotas || {};
+      const speciesKey = species.toLowerCase();
+      
+      // Update the species availability in the database
+      if (currentQuotas[speciesKey]) {
+        currentQuotas[speciesKey].isManuallyDisabled = !isAvailable;
+        
+        // Save updated quotas back to database
+        await storage.updateHuntInvitation(parseInt(huntId), {
+          animalQuotas: currentQuotas
+        });
+        
+        console.log(`💾 Updated database: ${species} manually ${isAvailable ? 'enabled' : 'disabled'} by hunt leader`);
+      } else {
+        console.warn(`⚠️ Species ${species} not found in hunt quotas - cannot update database`);
+      }
+      
       // If species is being marked as unavailable, send notification to all hunters
       if (!isAvailable) {
         const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
@@ -5336,7 +5360,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         }
       }
       
-      res.json({ success: true, message: 'Quota status updated successfully' });
+      res.json({ success: true, message: 'Quota status updated and saved to database' });
     } catch (error) {
       console.error("Error updating manual quota status:", error);
       res.status(500).json({ error: "Failed to update quota status" });
