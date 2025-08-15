@@ -515,37 +515,41 @@ export default function TheBox({
               </div>
               
               {/* Mode selection buttons */}
-              <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-4">
                 <button
                   onClick={() => onModeSelect('sleep')}
-                  className={`w-full px-4 rounded-lg font-bold text-lg transition-colors ${
+                  className={`px-3 rounded-lg font-bold text-lg transition-colors flex flex-col items-center justify-center ${
                     selectedMode === 'sleep' 
                       ? 'bg-orange-700 text-white' 
                       : 'bg-orange-600 text-white hover:bg-orange-700'
                   }`}
                   style={{ 
                     fontFamily: 'Rockwell, serif',
-                    paddingTop: '23px',
-                    paddingBottom: '15px'
+                    paddingTop: '20px',
+                    paddingBottom: '20px',
+                    minHeight: '80px'
                   }}
                 >
-                  Stör ej
+                  <span className="material-symbols-outlined text-2xl mb-1">dark_mode</span>
+                  <span>Stör ej</span>
                 </button>
                 
                 <button
                   onClick={() => onModeSelect('active')}
-                  className={`w-full px-4 rounded-lg font-bold text-lg transition-colors ${
+                  className={`px-3 rounded-lg font-bold text-lg transition-colors flex flex-col items-center justify-center ${
                     selectedMode === 'active' 
                       ? 'bg-orange-700 text-white' 
                       : 'bg-orange-600 text-white hover:bg-orange-700'
                   }`}
                   style={{ 
                     fontFamily: 'Rockwell, serif',
-                    paddingTop: '23px',
-                    paddingBottom: '15px'
+                    paddingTop: '20px',
+                    paddingBottom: '20px',
+                    minHeight: '80px'
                   }}
                 >
-                  Visa aktivitet
+                  <span className="material-symbols-outlined text-2xl mb-1">explore</span>
+                  <span>Visa aktivitet</span>
                 </button>
               </div>
             </div>
