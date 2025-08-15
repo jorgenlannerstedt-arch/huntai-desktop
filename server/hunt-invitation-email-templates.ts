@@ -681,27 +681,7 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
       </div>
       ` : ''}
       
-      <!-- Contact Information - Only for full invitations -->
-      ${data.invitationType !== 'save-the-date' ? `
-      <div class="contact-section">
-        <div class="info-title">
-          <span class="info-icon">👨‍🦲</span>
-          Jaktledare
-        </div>
-        <div class="info-detail">
-          <span class="info-label">Namn:</span>
-          <span class="info-value">${data.huntLeaderName}</span>
-        </div>
-        <div class="info-detail">
-          <span class="info-label">Telefon:</span>
-          <span class="info-value">${data.huntLeaderPhone}</span>
-        </div>
-        <div class="info-detail">
-          <span class="info-label">E-post:</span>
-          <span class="info-value">${data.huntLeaderEmail}</span>
-        </div>
-      </div>
-      ` : ''}
+
       
       <p style="margin-top: 30px; color: #666;">Vi ser fram emot en säker och framgångsrik jakt tillsammans!</p>
     </div>
