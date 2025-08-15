@@ -1187,7 +1187,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-3">
-            <Camera className="h-5 w-5 -mt-1.5" />
+            <Trash2 className="h-5 w-5 -mt-1.5" />
             Rubrikbild
           </CardTitle>
         </CardHeader>
@@ -1877,7 +1877,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                           <div>
                             <label className="text-sm font-medium">Lägg till underart</label>
                             <select
-                              className="w-full text-sm border rounded px-3 py-2 bg-white"
+                              className="w-full h-10 text-sm border border-input rounded-md px-3 py-2 bg-background ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
                               onChange={(e) => {
                                 if (e.target.value) {
                                   addSubtypeQuota(species, e.target.value);
