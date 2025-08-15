@@ -45,8 +45,8 @@ const huntInvitationSchema = z.object({
   securityTemplate: z.string().optional(),
 
   autoConnectAcceptedUsers: z.boolean().default(false),
-  huntLeaderName: z.string().optional(),
-  huntLeaderPhone: z.string().optional(),
+  huntLeaderName: z.string().min(1, "Jaktledarens namn är obligatoriskt"),
+  huntLeaderPhone: z.string().min(1, "Jaktledarens telefonnummer är obligatoriskt"),
   huntLeaderEmail: z.string().optional(),
   drivingInstructions: z.string().optional(),
   additionalNotes: z.string().optional(),
@@ -1998,7 +1998,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                   name="huntLeaderName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Namn</FormLabel>
+                      <FormLabel>Namn *</FormLabel>
                       <FormControl>
                         <Input placeholder="Jaktledarens namn" {...field} />
                       </FormControl>
@@ -2012,7 +2012,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                   name="huntLeaderPhone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Telefon</FormLabel>
+                      <FormLabel>Telefon *</FormLabel>
                       <FormControl>
                         <Input placeholder="070-123 45 67" {...field} />
                       </FormControl>
