@@ -2534,11 +2534,25 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         {/* Personal Message Field */}
                         <div className="mt-2">
                           <Input
-                            placeholder={`Meddelande till ${recipient.firstName || recipient.name?.split(' ')[0] || 'mottagaren'}`}
+                            placeholder="Text på kuvert (om fler inbjudna på samma e-mail)"
                             value={recipient.personalMessage || ""}
                             onChange={(e) => updateRecipientPersonalMessage(recipient.email, e.target.value)}
                             className="text-sm"
                           />
+                        </div>
+                        
+                        {/* Preview Button for each recipient */}
+                        <div className="mt-2">
+                          <Button 
+                            type="button" 
+                            variant="outline"
+                            size="sm"
+                            onClick={handlePreviewEmail}
+                            className="border-blue-500 text-blue-600 hover:bg-blue-50 text-xs"
+                          >
+                            <Eye className="h-3 w-3 mr-1" />
+                            Förhandsgranska e-post
+                          </Button>
                         </div>
 
                       </div>
@@ -2599,11 +2613,25 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                             {/* Personal Message Field */}
                             <div className="mt-2">
                               <Input
-                                placeholder={`Meddelande till ${recipient.firstName || recipient.name?.split(' ')[0] || 'mottagaren'}`}
+                                placeholder="Text på kuvert (om fler inbjudna på samma e-mail)"
                                 value={recipient.personalMessage || ""}
                                 onChange={(e) => updateRecipientPersonalMessage(recipient.email, e.target.value)}
                                 className="text-sm"
                               />
+                            </div>
+                            
+                            {/* Preview Button for each recipient */}
+                            <div className="mt-2">
+                              <Button 
+                                type="button" 
+                                variant="outline"
+                                size="sm"
+                                onClick={handlePreviewEmail}
+                                className="border-blue-500 text-blue-600 hover:bg-blue-50 text-xs"
+                              >
+                                <Eye className="h-3 w-3 mr-1" />
+                                Förhandsgranska e-post
+                              </Button>
                             </div>
                           </div>
                         </div>
@@ -2669,24 +2697,17 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
               )}
             </div>
             <div className="flex gap-4">
-              <Button 
-                type="button" 
-                variant="outline"
-                onClick={handlePreviewEmail}
-                className="border-blue-500 text-blue-600 hover:bg-blue-50"
-              >
-                <Eye className="h-4 w-4 mr-2" />
-                Förhandsgranska e-post
-              </Button>
-              <Button 
-                type="button" 
-                variant="outline"
-                onClick={handlePreviewWebsite}
-                className="border-green-500 text-green-600 hover:bg-green-50"
-              >
-                <Globe className="h-4 w-4 mr-2" />
-                Förhandsgranska Hemsida
-              </Button>
+              {invitationType === 'full' && (
+                <Button 
+                  type="button" 
+                  variant="outline"
+                  onClick={handlePreviewWebsite}
+                  className="border-green-500 text-green-600 hover:bg-green-50"
+                >
+                  <Globe className="h-4 w-4 mr-2" />
+                  Förhandsgranska Hemsida
+                </Button>
+              )}
               <Button 
                 type="button" 
                 variant="outline"
