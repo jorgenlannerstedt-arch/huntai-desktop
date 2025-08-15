@@ -2872,7 +2872,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               )}
 
               {/* Confirmation button */}
-              <div className="text-center">
+              <div className="text-center mt-8">
                 <button
               onClick={() => {
                 setHuntTerminated(false);
