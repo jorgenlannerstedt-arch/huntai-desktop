@@ -454,7 +454,7 @@ export default function TheBox({
                   <span className="text-yellow-300 text-lg">Väntar på jaktledaren...</span>
                 ) : huntMode === 'briefing' ? (
                   <div>
-                    <span className="text-white text-base">Jaktgenomgång om: {countdown}</span>
+                    <span className="text-orange-300 text-base">Jaktgenomgång om: {countdown}</span>
                     {(() => {
                       // Use hunt day meeting point from invitation data instead of localStorage
                       const meetingPoint = currentDayMeetingPoint || localStorage.getItem('briefingGatheringLocation');
