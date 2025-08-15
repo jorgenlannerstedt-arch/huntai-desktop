@@ -990,7 +990,7 @@ h1, h2, h3, h4, h5, h6,
 
 .hunt-description {
   position: absolute;
-  top: 540px;
+  top: 520px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 80px);
@@ -998,16 +998,17 @@ h1, h2, h3, h4, h5, h6,
   font-family: 'Georgia', serif;
   font-weight: normal;
   font-size: 18px;
-  line-height: 22px;
+  line-height: 20px;
   color: rgba(0, 0, 0, 1);
   text-align: center;
   white-space: pre-line;
   z-index: 2;
+  margin: 10px 0;
 }
 
 .action-buttons {
   position: absolute;
-  top: 720px;
+  top: 680px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -1168,13 +1169,14 @@ h1, h2, h3, h4, h5, h6,
   
   .hunt-description {
     font-size: 20px;
-    line-height: 24px;
-    top: 430px;
+    line-height: 22px;
+    top: 410px;
     width: calc(100% - 40px);
+    margin: 8px 0;
   }
   
   .action-buttons {
-    top: 640px;
+    top: 600px;
     flex-direction: column;
     align-items: center;
     gap: 15px;
@@ -1203,7 +1205,8 @@ h1, h2, h3, h4, h5, h6,
 @media (max-width: 480px) {
   .hunt-description {
     font-size: 18px;
-    line-height: 22px;
+    line-height: 20px;
+    margin: 5px 0;
   }
   
   .action-button {
