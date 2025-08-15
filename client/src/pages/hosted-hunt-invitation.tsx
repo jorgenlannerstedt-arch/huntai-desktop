@@ -129,6 +129,28 @@ export default function HostedHuntInvitation() {
     return `${day} ${month} ${year}`;
   };
 
+  // Format date for calendar (YYYYMMDD format)
+  const formatDateForCalendar = (dateValue: any) => {
+    if (!dateValue) return '';
+    
+    let date: Date;
+    if (dateValue instanceof Date) {
+      date = dateValue;
+    } else if (typeof dateValue === 'string') {
+      date = new Date(dateValue);
+    } else {
+      return '';
+    }
+    
+    if (isNaN(date.getTime())) return '';
+    
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    
+    return `${year}${month}${day}`;
+  };
+
   // Get recipient name from URL or participants
   const currentParticipant = participants.find((p) => p.id === parseInt(recipientId || ''));
   const recipientName = currentParticipant?.recipientName || "Gäst";
@@ -177,23 +199,16 @@ export default function HostedHuntInvitation() {
 Varmt välkommen!`}
       </div>
 
-      {/* Show accepted participants if enabled */}
+      {/* Show all participants for Save the Date */}
       {invitation.showParticipantsToAll && (
         <div className="participants-section">
-          <div className="participants-title">Deltagare som har svarat Ja:</div>
+          <div className="participants-title">Inbjudna deltagare:</div>
           <div className="participants-list">
-            {(() => {
-              console.log('🔍 All participants:', participants);
-              console.log('🔍 Participants with status:', participants.map(p => ({ name: p.recipientName, status: p.status })));
-              const acceptedParticipants = participants.filter((p) => p.status === 'accepted' || p.status === 'ja');
-              console.log('🔍 Accepted participants:', acceptedParticipants);
-              return acceptedParticipants;
-            })()
-              .map((participant, index: number) => (
-                <div key={index} className="participant-name">
-                  {participant.recipientName || `${participant.recipientFirstName || ''} ${participant.recipientLastName || ''}`.trim() || participant.recipientEmail}
-                </div>
-              ))}
+            {participants.map((participant, index: number) => (
+              <div key={index} className="participant-name">
+                {participant.recipientName || `${participant.recipientFirstName || ''} ${participant.recipientLastName || ''}`.trim() || participant.recipientEmail}
+              </div>
+            ))}
           </div>
         </div>
       )}
@@ -202,7 +217,7 @@ Varmt välkommen!`}
       <div className="action-buttons">
         <button 
           className="action-button save-date-btn"
-          onClick={() => handleRSVP('accepted')}
+          onClick={() => window.open('https://calendar.google.com/calendar/u/0/r/eventedit?text=' + encodeURIComponent(invitation.title || 'Klövviltsjakt') + '&dates=' + encodeURIComponent(formatDateForCalendar(invitation.huntDate)) + '/' + encodeURIComponent(formatDateForCalendar(invitation.huntEndDate)), '_blank')}
         >
           Save the date
         </button>
