@@ -1133,7 +1133,7 @@ h1, h2, h3, h4, h5, h6,
 
 .decorative-birds {
   position: absolute;
-  bottom: 50px;
+  bottom: 0px;
   left: 20px;
   z-index: 1;
 }
@@ -1195,7 +1195,7 @@ h1, h2, h3, h4, h5, h6,
   }
   
   .decorative-birds {
-    bottom: 100px;
+    bottom: 0px;
     left: 10px;
   }
 }
