@@ -2207,35 +2207,35 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
           )}
 
           {/* Additional Settings */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-3">
-                <Settings className="h-5 w-5 -mt-1.5" />
-                Ytterligare inställningar
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <FormField
-                control={form.control}
-                name="maxParticipants"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Max antal deltagare</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="number" 
-                        min="1"
-                        placeholder="Lämna tomt för obegränsat"
-                        {...field}
-                        onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+          {invitationType === 'full' && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3">
+                  <Settings className="h-5 w-5 -mt-1.5" />
+                  Ytterligare inställningar
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="maxParticipants"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Max antal deltagare</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="number" 
+                          min="1"
+                          placeholder="Lämna tomt för obegränsat"
+                          {...field}
+                          onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-              {invitationType === 'full' && (
                 <FormField
                   control={form.control}
                   name="additionalNotes"
@@ -2253,9 +2253,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                     </FormItem>
                   )}
                 />
-              )}
 
-              {invitationType === 'full' && (
                 <FormField
                   control={form.control}
                   name="autoConnectAcceptedUsers"
@@ -2276,9 +2274,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                     </FormItem>
                   )}
                 />
-              )}
 
-              {invitationType === 'full' && (
                 <FormField
                   control={form.control}
                   name="showParticipantsToAll"
@@ -2299,9 +2295,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                     </FormItem>
                   )}
                 />
-              )}
 
-              {invitationType === 'full' && (
                 <FormField
                   control={form.control}
                   name="sendReminderOneWeekBefore"
@@ -2325,9 +2319,9 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                     </FormItem>
                   )}
                 />
-              )}
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Recipients */}
           <Card>
