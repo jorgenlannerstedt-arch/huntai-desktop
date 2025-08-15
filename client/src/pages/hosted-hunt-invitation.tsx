@@ -42,6 +42,8 @@ export default function HostedHuntInvitation() {
 
   const handleRSVP = async (response: 'accepted' | 'declined') => {
     try {
+      console.log('🔍 RSVP attempt:', { response, huntId, recipientId });
+      
       const res = await fetch(`/api/hunt-invitations/${huntId}/rsvp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -52,8 +54,15 @@ export default function HostedHuntInvitation() {
         })
       });
       
+      const data = await res.json();
+      console.log('🔍 RSVP response:', data);
+      
       if (res.ok) {
         setRsvpStatus(response);
+        // Refetch participants to update the list
+        window.location.reload();
+      } else {
+        console.error('RSVP failed:', data);
       }
     } catch (error) {
       console.error('RSVP error:', error);
@@ -173,8 +182,13 @@ Varmt välkommen!`}
         <div className="participants-section">
           <div className="participants-title">Deltagare som har svarat Ja:</div>
           <div className="participants-list">
-            {participants
-              .filter((p) => p.status === 'accepted' || p.status === 'ja')
+            {(() => {
+              console.log('🔍 All participants:', participants);
+              console.log('🔍 Participants with status:', participants.map(p => ({ name: p.recipientName, status: p.status })));
+              const acceptedParticipants = participants.filter((p) => p.status === 'accepted' || p.status === 'ja');
+              console.log('🔍 Accepted participants:', acceptedParticipants);
+              return acceptedParticipants;
+            })()
               .map((participant, index: number) => (
                 <div key={index} className="participant-name">
                   {participant.recipientName || `${participant.recipientFirstName || ''} ${participant.recipientLastName || ''}`.trim() || participant.recipientEmail}
