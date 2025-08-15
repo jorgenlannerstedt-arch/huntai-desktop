@@ -379,13 +379,37 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   const huntEndDate = useWatch({ control: form.control, name: "huntEndDate" });
   
   useEffect(() => {
-    if (huntDate && huntDayConfigs.length === 0) {
-      // Only generate new hunt days if we don't already have saved configurations
-      console.log("🔄 Client: No existing huntDayConfigs, generating new ones from date range");
-      const newDays = generateHuntDaysFromRange(huntDate, huntEndDate || "");
-      setHuntDayConfigs(newDays);
-    } else if (huntDate && huntDayConfigs.length > 0) {
-      console.log("🔄 Client: Existing huntDayConfigs found, preserving saved data:", huntDayConfigs);
+    if (huntDate) {
+      if (huntDayConfigs.length === 0) {
+        // Generate new hunt days if no configurations exist
+        console.log("🔄 Client: No existing huntDayConfigs, generating new ones from date range");
+        const newDays = generateHuntDaysFromRange(huntDate, huntEndDate || "");
+        setHuntDayConfigs(newDays);
+      } else {
+        // Update existing hunt day configurations when dates change
+        console.log("🔄 Client: Updating existing huntDayConfigs for new date range");
+        const newDays = generateHuntDaysFromRange(huntDate, huntEndDate || "");
+        
+        // Preserve existing configuration data where possible
+        const updatedDays = newDays.map((newDay, index) => {
+          const existingDay = huntDayConfigs[index];
+          if (existingDay) {
+            // Keep existing configuration but update the date
+            return {
+              ...existingDay,
+              date: newDay.date
+            };
+          }
+          // For new days beyond existing configurations, use defaults
+          return newDay;
+        });
+        
+        setHuntDayConfigs(updatedDays);
+      }
+    } else if (huntDate === "" && huntDayConfigs.length > 0) {
+      // Clear hunt day configs if hunt date is cleared
+      console.log("🔄 Client: Hunt date cleared, clearing huntDayConfigs");
+      setHuntDayConfigs([]);
     }
   }, [huntDate, huntEndDate]);
 
