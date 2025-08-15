@@ -13,15 +13,10 @@ SKJUTSEKTORER:
 • Håll kontakt via radio
 
 RADIOKANAL:
-• Använd angiven radiokanal: [RADIOKANAL]
+• Använd angiven radiokanal: Kanal 1
 • Testa radion innan jakten börjar
 • Rapportera alla skott omedelbart
 • Håll radiotrafiken kort och tydlig
-
-JAKTLEDARE:
-• Namn: [JAKTLEDARE]
-• Telefon: [JAKTLEDARE_TELEFON]
-• E-post: [JAKTLEDARE_EMAIL]
 
 NÖDSITUATIONER:
 • Ring 112 vid allvarliga olyckor
@@ -31,7 +26,6 @@ NÖDSITUATIONER:
 
 ÄLGSÄKERHET (vid älgjakt):
 • Minsta skjutavstånd: 40 meter
-• Skjut endast på stillastående älg
 • Undvik skott i buskage eller dålig sikt
 • Rapportera alla träffar omedelbart
 
@@ -55,9 +49,9 @@ VIKTIGT:
 
 Vid frågor eller osäkerhet - kontakta jaktledaren omedelbart!
 
-Jaktledare: [JAKTLEDARE]
-Telefon: [JAKTLEDARE_TELEFON]
-E-post: [JAKTLEDARE_EMAIL]
+Jaktledare: Katarina Salén
+Telefon: ‭+46 70-750 18 82‬
+E-post: [katarina@salenship.com](mailto:katarina@salenship.com)
 Nödnummer: 112`;
 
 export const SPECIES_SPECIFIC_QUOTAS = {
