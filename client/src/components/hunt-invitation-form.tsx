@@ -140,6 +140,9 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     (initialData?.status === 'sent' || initialData?.status === 'skickad');
   const [invitationType, setInvitationType] = useState<'save-the-date' | 'full'>(shouldForceFullMode ? 'full' : 'save-the-date');
   
+  // Track current invitation ID for preview functionality
+  const [currentInvitationId, setCurrentInvitationId] = useState<number | null>(initialData?.id || null);
+  
   // Mode-specific content storage
   const [modeSpecificContent, setModeSpecificContent] = useState({
     'save-the-date': {
@@ -478,6 +481,11 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       return invitation;
     },
     onSuccess: (savedInvitation) => {
+      // Update current invitation ID for preview functionality
+      if (savedInvitation?.id) {
+        setCurrentInvitationId(savedInvitation.id);
+      }
+      
       // Show appropriate message based on invitation status
       const isActiveInvitation = initialData?.status === 'active' || initialData?.status === 'aktiv';
       
@@ -1117,8 +1125,9 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       headerImageUrl: headerImage || '/api/landing-background'
     };
     
-    // Open preview in new window using the actual hunt invitation
-    if (!initialData?.id) {
+    // Open preview in new window using the current invitation ID
+    const invitationId = currentInvitationId || initialData?.id;
+    if (!invitationId) {
       toast({
         title: "Fel",
         description: "Spara inbjudan först innan förhandsgranskning",
@@ -1128,7 +1137,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     }
     
     // Include invitation type in preview URL
-    const previewUrl = `/api/email-preview/hunt-invitation/${initialData.id}?type=${invitationType}`;
+    const previewUrl = `/api/email-preview/hunt-invitation/${invitationId}?type=${invitationType}`;
     window.open(previewUrl, '_blank', 'width=900,height=700,scrollbars=yes,resizable=yes');
   };
 
