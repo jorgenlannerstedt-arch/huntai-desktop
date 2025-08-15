@@ -185,7 +185,7 @@ export default function HostedHuntInvitation() {
   const currentParticipant = participants.find((p) => p.id === parseInt(recipientId || ''));
   const recipientName = currentParticipant?.recipientName || "Gäst";
   
-  // Get host name with personal message override
+  // Get host name with personal message override (same logic as email templates)
   const getHostName = () => {
     console.log('🔍 Host name logic:', {
       recipientId,
@@ -197,15 +197,14 @@ export default function HostedHuntInvitation() {
       huntLeaderName: invitation.huntLeaderName
     });
     
-    // If we have a specific recipient with personal message, use it
-    if (currentParticipant?.personalMessage) {
-      console.log('🎯 Using personal message:', currentParticipant.personalMessage);
-      return currentParticipant.personalMessage;
-    }
-    // Otherwise use invitation hunt leader or fallback
-    const fallback = invitation.huntLeaderName || 'Jörgen Lannerstedt';
-    console.log('🎯 Using fallback:', fallback);
-    return fallback;
+    // Use the same logic as email templates: personalMessage overrides recipientName
+    const recipientDisplayName = (currentParticipant?.personalMessage && currentParticipant.personalMessage.trim()) || 
+                                 currentParticipant?.recipientName || 
+                                 invitation.huntLeaderName || 
+                                 'Jörgen Lannerstedt';
+    
+    console.log('🎯 Using display name:', recipientDisplayName);
+    return recipientDisplayName;
   };
 
   return (
