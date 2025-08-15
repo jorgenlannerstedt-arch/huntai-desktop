@@ -530,7 +530,7 @@ export default function TheBox({
                     minHeight: '80px'
                   }}
                 >
-                  <span className="material-symbols-outlined text-2xl mb-1">dark_mode</span>
+                  <span className="material-symbols-outlined text-2xl mb-1">do_not_disturb_on</span>
                   <span>Stör ej</span>
                 </button>
                 
@@ -548,7 +548,7 @@ export default function TheBox({
                     minHeight: '80px'
                   }}
                 >
-                  <span className="material-symbols-outlined text-2xl mb-1">explore</span>
+                  <span className="material-symbols-outlined text-2xl mb-1">visibility</span>
                   <span>Visa aktivitet</span>
                 </button>
               </div>
