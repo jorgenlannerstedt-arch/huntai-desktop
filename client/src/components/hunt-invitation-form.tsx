@@ -1849,7 +1849,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         </Button>
                       </div>
                       
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
                           <label className="text-sm font-medium">Antal</label>
                           <Input
@@ -1868,34 +1868,16 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                             onChange={(e) => updateAnimalQuota(species, 'details', e.target.value)}
                             placeholder={
                               (securityData as any)?.speciesQuotas?.[species]?.defaultDetails || 
-                              "T.ex. minst 4 horn, tjur över 3 år"
+                              "Ange typ och krav"
                             }
                           />
                         </div>
-                      </div>
-                      
-                      {(securityData as any)?.speciesQuotas?.[species]?.suggestions && (
-                        <div className="flex flex-wrap gap-1">
-                          {(securityData as any).speciesQuotas[species].suggestions.map((suggestion: string) => (
-                            <Badge
-                              key={suggestion}
-                              variant="outline"
-                              className="cursor-pointer hover:bg-gray-100"
-                              onClick={() => updateAnimalQuota(species, 'details', suggestion)}
-                            >
-                              {suggestion}
-                            </Badge>
-                          ))}
-                        </div>
-                      )}
 
-                      {/* Subtypes section */}
-                      {(securityData as any)?.speciesQuotas?.[species]?.subtypes && (
-                        <div className="mt-4 space-y-3">
-                          <div className="flex items-center justify-between">
-                            <h6 className="text-sm font-medium text-gray-700">Underarter</h6>
+                        {(securityData as any)?.speciesQuotas?.[species]?.subtypes && (
+                          <div>
+                            <label className="text-sm font-medium">Lägg till underart</label>
                             <select
-                              className="text-sm border rounded px-2 py-1"
+                              className="w-full text-sm border rounded px-3 py-2 bg-white"
                               onChange={(e) => {
                                 if (e.target.value) {
                                   addSubtypeQuota(species, e.target.value);
@@ -1903,7 +1885,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                                 }
                               }}
                             >
-                              <option value="">Lägg till underart...</option>
+                              <option value="">Välj underart...</option>
                               {Object.entries((securityData as any).speciesQuotas[species].subtypes).map(([subtypeKey, subtypeData]: [string, any]) => (
                                 <option key={subtypeKey} value={subtypeKey}>
                                   {subtypeData.label}
@@ -1911,6 +1893,13 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                               ))}
                             </select>
                           </div>
+                        )}
+                      </div>
+
+                      {/* Subtypes section */}
+                      {quota.subtypes && Object.keys(quota.subtypes).length > 0 && (
+                        <div className="mt-4 space-y-3">
+                          <h6 className="text-sm font-medium text-gray-700">Underarter</h6>
 
                           {quota.subtypes && Object.entries(quota.subtypes).map(([subtype, subtypeQuota]) => {
                             const subtypeConfig = (securityData as any).speciesQuotas[species].subtypes[subtype];
