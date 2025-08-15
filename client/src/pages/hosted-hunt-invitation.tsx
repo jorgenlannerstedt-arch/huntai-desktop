@@ -185,27 +185,7 @@ export default function HostedHuntInvitation() {
   const currentParticipant = participants.find((p) => p.id === parseInt(recipientId || ''));
   const recipientName = currentParticipant?.recipientName || "Gäst";
   
-  // Get host name with personal message override (same logic as email templates)
-  const getHostName = () => {
-    console.log('🔍 Host name logic:', {
-      recipientId,
-      currentParticipant: currentParticipant ? {
-        id: currentParticipant.id,
-        recipientName: currentParticipant.recipientName,
-        personalMessage: currentParticipant.personalMessage
-      } : null,
-      huntLeaderName: invitation.huntLeaderName
-    });
-    
-    // Use the same logic as email templates: personalMessage overrides recipientName
-    const recipientDisplayName = (currentParticipant?.personalMessage && currentParticipant.personalMessage.trim()) || 
-                                 currentParticipant?.recipientName || 
-                                 invitation.huntLeaderName || 
-                                 'Jörgen Lannerstedt';
-    
-    console.log('🎯 Using display name:', recipientDisplayName);
-    return recipientDisplayName;
-  };
+
 
   return (
     <div className="save-the-date-container">
@@ -235,14 +215,6 @@ export default function HostedHuntInvitation() {
       <div className="hunt-title">
         {invitation.title || 'Klövviltsjakt på Bergvik'}
       </div>
-      
-      {/* Host name */}
-      <div className="host-name">
-        {getHostName()}
-      </div>
-      
-      {/* Divider line under host name */}
-      <div className="host-divider"></div>
       
       {/* Description */}
       <div className="hunt-description">
