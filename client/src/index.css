@@ -998,7 +998,7 @@ h1, h2, h3, h4, h5, h6,
   font-family: 'Georgia', serif;
   font-weight: normal;
   font-size: 18px;
-  line-height: 26px;
+  line-height: 22px;
   color: rgba(0, 0, 0, 1);
   text-align: center;
   white-space: pre-line;
@@ -1168,7 +1168,7 @@ h1, h2, h3, h4, h5, h6,
   
   .hunt-description {
     font-size: 20px;
-    line-height: 28px;
+    line-height: 24px;
     top: 430px;
     width: calc(100% - 40px);
   }
@@ -1203,7 +1203,7 @@ h1, h2, h3, h4, h5, h6,
 @media (max-width: 480px) {
   .hunt-description {
     font-size: 18px;
-    line-height: 26px;
+    line-height: 22px;
   }
   
   .action-button {
