@@ -60,8 +60,8 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     logoUrl: huntInvitationData.logoUrl,
     headerImageUrl: huntInvitationData.headerImageUrl,
     rsvpDeadline: fixDate(huntInvitationData.rsvpDeadline),
-    rsvpLink: 'http://localhost:5000/rsvp/preview',
-    hostedUrl: `http://localhost:5000/hosted-hunt-invitation/${huntInvitationData.id || 'preview'}`,
+    rsvpLink: (process.env.BASE_URL || 'https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev') + '/rsvp/preview',
+    hostedUrl: (process.env.BASE_URL || 'https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev') + `/jakt/${huntInvitationData.id || 'preview'}/inbjudan`,
     invitationType: invitationType
   };
 
