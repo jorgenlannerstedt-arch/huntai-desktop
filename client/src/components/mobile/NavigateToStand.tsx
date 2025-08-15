@@ -292,11 +292,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           const termination = JSON.parse(terminationData);
           console.log('🏁 Hunt termination received from hunt leader:', termination);
           
-          // Trigger vibration for hunt termination
+          // EVENT 3: Triple vibration for hunt/såt finished
           if (navigator.vibrate) {
-            // Strong termination vibration pattern: very-long-short-very-long
-            navigator.vibrate([1000, 300, 1000]);
-            console.log('🔔 Hunt termination vibration triggered');
+            navigator.vibrate([300, 200, 300, 200, 300]); // Triple vibration for hunt/såt finished
+            console.log('🔔 EVENT 3: Triple vibration triggered for hunt/såt finished');
           }
           
           // Set gathering location if provided
@@ -1603,10 +1602,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     
     console.log('Simulating shot from other hunter');
     
-    // Trigger vibration for other hunter's shot
+    // EVENT 1: Single vibration for shot fired (other hunter)
     if (navigator.vibrate) {
-      navigator.vibrate([200, 100, 200]); // Short-pause-short vibration pattern
-      console.log('🔔 Vibration triggered for other hunter shot');
+      navigator.vibrate([500]); // Single vibration for shot fired
+      console.log('🔔 EVENT 1: Single vibration triggered for shot fired (other hunter)');
     } else {
       console.log('🔕 Vibration not supported on this device');
     }
@@ -1623,11 +1622,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       return;
     }
     
-    // CRITICAL ALERT: Enhanced vibration for shot self detection
+    // EVENT 1: Single vibration for shot fired (self)
     if (navigator.vibrate) {
-      // Stronger vibration pattern: long-short-long-short-long for maximum attention
-      navigator.vibrate([600, 150, 600, 150, 600]);
-      console.log('🔔 CRITICAL: Enhanced vibration triggered for self shot detection');
+      navigator.vibrate([500]); // Single vibration for shot fired
+      console.log('🔔 EVENT 1: Single vibration triggered for shot fired (self)');
     } else {
       console.log('🔕 Vibration not supported on this device');
     }
@@ -1836,6 +1834,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     // Auto-show warning when Hundförare enters range (unless manually dismissed)
     if (nearby.length > 0 && !warningManuallyDismissed) {
       setShowSafetyWarning(true);
+      
+      // EVENT 2: Double vibration for Hundförare closer than 100m
+      if (navigator.vibrate) {
+        navigator.vibrate([300, 200, 300]); // Double vibration for Hundförare proximity
+        console.log('🔔 EVENT 2: Double vibration triggered for Hundförare closer than 100m');
+      }
     } 
     // Auto-hide when out of range and reset manual dismissal
     else if (nearby.length === 0) {
