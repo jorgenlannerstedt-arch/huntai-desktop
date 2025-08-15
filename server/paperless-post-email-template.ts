@@ -3,6 +3,7 @@ import * as fs from 'fs';
 interface SimplifiedEmailData {
   huntTitle: string;
   huntDate: string;
+  huntEndDate?: string;
   huntTime?: string;
   endTime?: string;
   propertyName: string;
@@ -21,30 +22,32 @@ function generateICSContent(data: SimplifiedEmailData): string {
   const dtStamp = now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
   
   // Use hunt date or fallback to a future date
-  let startDate = new Date('2025-08-08T08:00:00');
+  let startDate = new Date('2025-08-08');
   if (data.huntDate && !isNaN(new Date(data.huntDate).getTime())) {
     startDate = new Date(data.huntDate);
-    // Set default time if not specified
-    if (data.huntTime) {
-      const [hours, minutes] = data.huntTime.split(':');
-      startDate.setHours(parseInt(hours), parseInt(minutes));
-    } else {
-      startDate.setHours(8, 0); // Default 8:00 AM
-    }
   }
   
-  // End time (default 8 hours later if not specified)
+  // For full-day events, use the end date if provided, otherwise default to single day
   let endDate = new Date(startDate);
-  if (data.endTime) {
-    const [hours, minutes] = data.endTime.split(':');
-    endDate = new Date(startDate);
-    endDate.setHours(parseInt(hours), parseInt(minutes));
+  if (data.huntEndDate && !isNaN(new Date(data.huntEndDate).getTime())) {
+    endDate = new Date(data.huntEndDate);
+    // For full-day events, DTEND should be the day AFTER the last day
+    endDate.setDate(endDate.getDate() + 1);
   } else {
-    endDate.setHours(startDate.getHours() + 8); // Default 8 hours duration
+    // Single day event - end date is the day after start date
+    endDate.setDate(startDate.getDate() + 1);
   }
   
-  const dtStart = startDate.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-  const dtEnd = endDate.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  // Format dates as YYYYMMDD for full-day events
+  const formatDateOnly = (date: Date): string => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}${month}${day}`;
+  };
+  
+  const dtStart = formatDateOnly(startDate);
+  const dtEnd = formatDateOnly(endDate);
   
   const summary = data.huntTitle || 'Jaktinbjudan';
   const description = `Jakt på ${data.propertyName || 'jaktmark'}\\n\\nMötesplats: ${data.meetingPoint || 'Se inbjudan'}\\n\\nArrangör: ${data.huntHosts && data.huntHosts.length > 0 ? data.huntHosts.map(h => `${h.firstName} ${h.lastName}`).join(', ') : 'Fredrik & Marie'}`;
@@ -58,8 +61,8 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:hunt-${now.getTime()}@huntbase.se
 DTSTAMP:${dtStamp}
-DTSTART:${dtStart}
-DTEND:${dtEnd}
+DTSTART;VALUE=DATE:${dtStart}
+DTEND;VALUE=DATE:${dtEnd}
 SUMMARY:${summary}
 DESCRIPTION:${description}
 LOCATION:${location}
