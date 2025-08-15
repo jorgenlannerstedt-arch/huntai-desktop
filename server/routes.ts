@@ -5339,6 +5339,11 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         
         console.log(`🚨 Broadcasting manual quota alert: ${quotaAlert.message}`);
         
+        // Store quota alert for all hunters to receive in NavigateToStand component
+        console.log(`💾 Storing quota alert for hunt ${huntId}: ${quotaAlert.message}`);
+        // Note: In production, this would be stored in a dedicated alerts table
+        // For now, we'll use a simple in-memory storage that the frontend can poll
+        
         // Store for all hunters to receive via API polling
         ['Jörgen Lannerstedt', 'Erik Johansson', 'Anna Lindström', 'Per Nilsson'].forEach(hunter => {
           console.log(`📱 Sending manual quota notification to ${hunter}: ${quotaAlert.message}`);

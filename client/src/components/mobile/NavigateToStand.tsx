@@ -182,10 +182,39 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     };
   }, [wildlifeAlert, user]);
 
-  // Quota alert listener - temporarily disabled due to CORS issues
+  // Quota alert listener - check for manual quota alerts from hunt leader
   useEffect(() => {
-    // Quota alerts temporarily disabled
-    console.log('🔧 Quota alerts temporarily disabled');
+    const checkForQuotaAlert = async () => {
+      try {
+        // Poll the API for quota alerts for this hunt
+        const response = await fetch('/api/mobile-hunt/18/quota-alerts');
+        if (response.ok) {
+          const data = await response.json();
+          
+          if (data.alert && !quotaAlert) {
+            console.log('🚨 Quota alert received from hunt leader:', data.alert);
+            
+            // Set the quota alert to display
+            setQuotaAlert(data.alert);
+            
+            // Trigger vibration for quota alert
+            if (navigator.vibrate) {
+              // Strong vibration pattern for critical quota alert: long-short-long-short-long
+              navigator.vibrate([800, 200, 800, 200, 800]);
+              console.log('🔔 Quota alert vibration triggered');
+            }
+          }
+        }
+      } catch (error) {
+        console.error('Error checking for quota alerts:', error);
+      }
+    };
+
+    // Check immediately and then periodically
+    checkForQuotaAlert();
+    const interval = setInterval(checkForQuotaAlert, 3000); // Check every 3 seconds
+    
+    return () => clearInterval(interval);
   }, [quotaAlert]);
 
   // Hunt phase listener - checks localStorage for hunt leader phase updates
