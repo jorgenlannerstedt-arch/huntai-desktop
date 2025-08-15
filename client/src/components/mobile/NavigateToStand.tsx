@@ -2718,7 +2718,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   className="text-base text-white text-center mb-6 font-medium"
                   style={{ fontFamily: 'Rockwell, serif' }}
                 >
-                  Rapportera gärna observationer och fällt vilt
+                  Rapportera observationer och fällt vilt
                 </div>
                 
                 {/* Voice recording button - bigger with slower pulse */}
@@ -2931,11 +2931,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   }
                 }
               }}
-              className="bg-orange-600 hover:bg-orange-700 text-white px-8 rounded-lg text-xl font-bold shadow-lg transition-colors"
+              className="bg-orange-600 hover:bg-orange-700 text-white px-6 rounded-lg text-lg font-bold shadow-lg transition-colors"
               style={{ 
                 fontFamily: 'Rockwell, serif',
-                paddingTop: '20px',
-                paddingBottom: '12px'
+                paddingTop: '12px',
+                paddingBottom: '8px'
               }}
             >
               <div className="text-center">
