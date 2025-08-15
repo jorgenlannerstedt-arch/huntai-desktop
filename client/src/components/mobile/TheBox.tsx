@@ -445,7 +445,7 @@ export default function TheBox({
                           }}
                         >
                           <span className="material-symbols-outlined" style={{ transform: 'translateY(-1px)' }}>directions</span>
-                          <span style={{ transform: 'translateY(3px)' }}>{meetingPoint}</span>
+                          <span style={{ transform: 'translateY(2px)' }}>{meetingPoint}</span>
                         </button>
                       ) : null;
                     })()}
@@ -475,7 +475,7 @@ export default function TheBox({
                           }}
                         >
                           <span className="material-symbols-outlined" style={{ transform: 'translateY(-1px)' }}>directions</span>
-                          <span style={{ transform: 'translateY(3px)' }}>{meetingPoint}</span>
+                          <span style={{ transform: 'translateY(2px)' }}>{meetingPoint}</span>
                         </button>
                       ) : null;
                     })()}
