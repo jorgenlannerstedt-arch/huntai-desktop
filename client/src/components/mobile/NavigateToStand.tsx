@@ -2952,7 +2952,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Voice Recognition Popup Modal */}
       {showVoicePopup && (
         <div className="fixed inset-0 z-[10000] bg-black bg-opacity-60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg p-6 max-w-md w-full shadow-2xl">
+          <div className="bg-white rounded-lg p-6 max-w-md w-full shadow-2xl relative">
+            {/* Close button */}
+            <button
+              onClick={() => {
+                setShowVoicePopup(false);
+                // Reset recording states to allow redo
+                setVoiceText('');
+                setEditableText('');
+                setIsRecording(false);
+                // Stop any ongoing recognition
+                if (recognitionRef.current) {
+                  recognitionRef.current.abort();
+                  recognitionRef.current = null;
+                }
+              }}
+              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 text-gray-600 hover:text-gray-800 transition-colors"
+              style={{ fontSize: '18px' }}
+            >
+              ×
+            </button>
             <div className="text-center mb-4">
               <h3 className="text-lg font-bold text-gray-800 mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
                 Röstrapport inspelad
