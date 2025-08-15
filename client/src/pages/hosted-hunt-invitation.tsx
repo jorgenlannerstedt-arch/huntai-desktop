@@ -209,14 +209,27 @@ export default function HostedHuntInvitation() {
 
   // Handle hunt area button click
   const handleHuntAreaClick = () => {
+    // Check main googleMapsAddress first
     if (invitation.googleMapsAddress) {
-      // If we have an address, open Google Maps with the address
       const mapsUrl = generateMapsUrl(invitation.googleMapsAddress);
       if (mapsUrl) {
         window.open(mapsUrl, '_blank');
         return;
       }
     }
+    
+    // If no main address, check hunt day configs for any address
+    if (invitation.huntDayConfigs && Array.isArray(invitation.huntDayConfigs)) {
+      const dayWithAddress = invitation.huntDayConfigs.find((day: any) => day.googleMapsAddress);
+      if (dayWithAddress?.googleMapsAddress) {
+        const mapsUrl = generateMapsUrl(dayWithAddress.googleMapsAddress);
+        if (mapsUrl) {
+          window.open(mapsUrl, '_blank');
+          return;
+        }
+      }
+    }
+    
     // Fallback to property page
     window.open(`/jaktmark/${invitation.propertyId}`, '_blank');
   };
@@ -251,12 +264,32 @@ export default function HostedHuntInvitation() {
       </div>
 
       {/* Jaktmark address section */}
-      {invitation.googleMapsAddress && (
-        <div className="hunt-location">
-          <div className="location-label">Jaktmark</div>
-          <div className="location-address">{invitation.googleMapsAddress}</div>
-        </div>
-      )}
+      {(() => {
+        // Check main googleMapsAddress first
+        if (invitation.googleMapsAddress) {
+          return (
+            <div className="hunt-location">
+              <div className="location-label">Jaktmark</div>
+              <div className="location-address">{invitation.googleMapsAddress}</div>
+            </div>
+          );
+        }
+        
+        // If no main address, check hunt day configs for any address
+        if (invitation.huntDayConfigs && Array.isArray(invitation.huntDayConfigs)) {
+          const dayWithAddress = invitation.huntDayConfigs.find((day: any) => day.googleMapsAddress);
+          if (dayWithAddress) {
+            return (
+              <div className="hunt-location">
+                <div className="location-label">Jaktmark</div>
+                <div className="location-address">{dayWithAddress.googleMapsAddress}</div>
+              </div>
+            );
+          }
+        }
+        
+        return null;
+      })()}
       
       {/* Description */}
       <div className="hunt-description">
