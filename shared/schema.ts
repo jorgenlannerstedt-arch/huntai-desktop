@@ -942,7 +942,6 @@ export const SPECIES_CATEGORIES = {
     "dovhjort", 
     "kronhjort",
     "mufflonfår",
-    "ren",
     "rådjur",
     "vildsvin"
   ],
@@ -957,17 +956,13 @@ export const SPECIES_CATEGORIES = {
   ],
   SMÅVILT: [
     "bäver",
-    "ekorre",
     "hare",
-    "hermelin",
-    "iller",
-    "järv",
     "kanin",
-    "mård",
-    "utter"
+    "mård"
   ],
   FÅGEL: [
     "dalripa",
+    "ejder",
     "fasan",
     "fjällripa",
     "grågås",
@@ -981,6 +976,8 @@ export const SPECIES_CATEGORIES = {
     "orre",
     "rapphöna",
     "ringduva",
+    "storskrak",
+    "svärta",
     "sädgås",
     "tjäder"
   ]
