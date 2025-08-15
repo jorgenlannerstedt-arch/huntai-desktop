@@ -1212,3 +1212,61 @@ h1, h2, h3, h4, h5, h6,
   }
 }
 
+/* Participants section styles */
+.participants-section {
+  position: absolute;
+  top: 550px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.participants-title {
+  font-family: 'Georgia', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #e8e8e8;
+  padding-bottom: 8px;
+}
+
+.participants-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.participant-name {
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  color: #34495e;
+  padding: 8px 12px;
+  background: rgba(46, 125, 50, 0.1);
+  border-radius: 8px;
+  border-left: 4px solid #2e7d32;
+}
+
+@media (max-width: 768px) {
+  .participants-section {
+    top: 520px;
+    width: 95%;
+    padding: 15px;
+  }
+  
+  .participants-title {
+    font-size: 16px;
+  }
+  
+  .participant-name {
+    font-size: 14px;
+  }
+}
+

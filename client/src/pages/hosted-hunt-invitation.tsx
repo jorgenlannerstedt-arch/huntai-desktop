@@ -160,6 +160,22 @@ export default function HostedHuntInvitation() {
 
 Varmt välkommen!`}
       </div>
+
+      {/* Show accepted participants if enabled */}
+      {invitation.showParticipantsToAll && (
+        <div className="participants-section">
+          <div className="participants-title">Deltagare som har svarat Ja:</div>
+          <div className="participants-list">
+            {participants
+              .filter((p: any) => p.status === 'accepted' || p.status === 'ja')
+              .map((participant: any, index: number) => (
+                <div key={index} className="participant-name">
+                  {participant.recipientName || `${participant.firstName || ''} ${participant.lastName || ''}`.trim() || participant.email}
+                </div>
+              ))}
+          </div>
+        </div>
+      )}
       
       {/* Action buttons */}
       <div className="action-buttons">

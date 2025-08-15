@@ -2252,7 +2252,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                     <div className="space-y-1 leading-none">
                       <FormLabel>Visa deltagare för alla</FormLabel>
                       <FormDescription>
-                        Låt alla deltagare se vem som har svarat på inbjudan
+                        Låt alla deltagare se vem som har svarat Ja på inbjudan
                       </FormDescription>
                     </div>
                   </FormItem>
