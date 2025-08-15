@@ -988,9 +988,38 @@ h1, h2, h3, h4, h5, h6,
   z-index: 2;
 }
 
+/* Jaktmark location section */
+.hunt-location {
+  position: absolute;
+  top: 480px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 80px);
+  max-width: 600px;
+  text-align: center;
+  z-index: 2;
+  margin: 5px 0;
+}
+
+.location-label {
+  font-family: 'Georgia', serif;
+  font-weight: bold;
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.8);
+  margin-bottom: 2px;
+}
+
+.location-address {
+  font-family: 'Georgia', serif;
+  font-weight: normal;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.9);
+  line-height: 18px;
+}
+
 .hunt-description {
   position: absolute;
-  top: 500px;
+  top: 520px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 80px);
@@ -1167,10 +1196,25 @@ h1, h2, h3, h4, h5, h6,
     top: 390px;
   }
   
+  .hunt-location {
+    top: 360px;
+    width: calc(100% - 40px);
+    margin: 3px 0;
+  }
+
+  .location-label {
+    font-size: 14px;
+  }
+
+  .location-address {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
   .hunt-description {
     font-size: 18px;
     line-height: 24px;
-    top: 390px;
+    top: 400px;
     width: calc(100% - 40px);
     margin: 5px 0;
   }
@@ -1203,6 +1247,19 @@ h1, h2, h3, h4, h5, h6,
 }
 
 @media (max-width: 480px) {
+  .hunt-location {
+    top: 350px;
+  }
+
+  .location-label {
+    font-size: 13px;
+  }
+
+  .location-address {
+    font-size: 11px;
+    line-height: 15px;
+  }
+
   .hunt-description {
     font-size: 16px;
     line-height: 22px;

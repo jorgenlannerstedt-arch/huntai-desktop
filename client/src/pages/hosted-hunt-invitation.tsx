@@ -187,6 +187,40 @@ export default function HostedHuntInvitation() {
   
 
 
+  // Function to generate Google Maps URL from address
+  const generateMapsUrl = (location: string): string => {
+    if (!location.trim()) return "";
+    
+    const isCoordinates = (location: string): boolean => {
+      const coordPattern = /^-?\d+\.?\d*[,\s]+-?\d+\.?\d*$/;
+      return coordPattern.test(location.trim());
+    };
+    
+    if (isCoordinates(location)) {
+      // Clean coordinates format
+      const cleanCoords = location.replace(/\s/g, "");
+      return `https://www.google.com/maps/search/?api=1&query=${cleanCoords}`;
+    } else {
+      // Address format
+      const encodedAddress = encodeURIComponent(location.trim());
+      return `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+    }
+  };
+
+  // Handle hunt area button click
+  const handleHuntAreaClick = () => {
+    if (invitation.googleMapsAddress) {
+      // If we have an address, open Google Maps with the address
+      const mapsUrl = generateMapsUrl(invitation.googleMapsAddress);
+      if (mapsUrl) {
+        window.open(mapsUrl, '_blank');
+        return;
+      }
+    }
+    // Fallback to property page
+    window.open(`/jaktmark/${invitation.propertyId}`, '_blank');
+  };
+
   return (
     <div className="save-the-date-container">
       {/* Background */}
@@ -215,6 +249,14 @@ export default function HostedHuntInvitation() {
       <div className="hunt-title">
         {invitation.title || 'Klövviltsjakt på Bergvik'}
       </div>
+
+      {/* Jaktmark address section */}
+      {invitation.googleMapsAddress && (
+        <div className="hunt-location">
+          <div className="location-label">Jaktmark</div>
+          <div className="location-address">{invitation.googleMapsAddress}</div>
+        </div>
+      )}
       
       {/* Description */}
       <div className="hunt-description">
@@ -235,7 +277,7 @@ Varmt välkommen!`}
         </button>
         <button 
           className="action-button property-btn"
-          onClick={() => window.open(`/jaktmark/${invitation.propertyId}`, '_blank')}
+          onClick={handleHuntAreaClick}
         >
           Se jaktmarken
         </button>
