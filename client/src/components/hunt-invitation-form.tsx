@@ -1111,7 +1111,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     saveDraftMutation.mutate(formData as any);
   };
 
-  const handlePreviewEmail = () => {
+  const handlePreviewEmail = (recipientEmail?: string) => {
     const formData = form.getValues();
     
     // Get property name for the current property
@@ -1136,8 +1136,11 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       return;
     }
     
-    // Include invitation type in preview URL
-    const previewUrl = `/api/email-preview/hunt-invitation/${invitationId}?type=${invitationType}`;
+    // Include invitation type and optionally recipient email in preview URL
+    let previewUrl = `/api/email-preview/hunt-invitation/${invitationId}?type=${invitationType}`;
+    if (recipientEmail) {
+      previewUrl += `&recipient=${encodeURIComponent(recipientEmail)}`;
+    }
     window.open(previewUrl, '_blank', 'width=900,height=700,scrollbars=yes,resizable=yes');
   };
 
@@ -2547,7 +2550,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                             type="button" 
                             variant="outline"
                             size="sm"
-                            onClick={handlePreviewEmail}
+                            onClick={() => handlePreviewEmail(recipient.email)}
                             className="border-blue-500 text-blue-600 hover:bg-blue-50 text-xs"
                           >
                             <Eye className="h-3 w-3 mr-1" />
@@ -2626,7 +2629,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                                 type="button" 
                                 variant="outline"
                                 size="sm"
-                                onClick={handlePreviewEmail}
+                                onClick={() => handlePreviewEmail(recipient.email)}
                                 className="border-blue-500 text-blue-600 hover:bg-blue-50 text-xs"
                               >
                                 <Eye className="h-3 w-3 mr-1" />

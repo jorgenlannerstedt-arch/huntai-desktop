@@ -133,8 +133,8 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     ? data.huntHosts.map(host => `${host.firstName || 'Fredrik'}`).join(' & ')
     : 'Fredrik & Marie';
 
-  // Recipient name exactly as in Figma
-  const recipientDisplayName = data.recipientName || 'Jörgen Lannerstedt';
+  // Recipient name exactly as in Figma - use personalMessage if provided, otherwise use recipientName
+  const recipientDisplayName = data.personalMessage || data.recipientName || 'Jörgen Lannerstedt';
 
   // Hunt host signatures for footer
   const huntHostSignatures = data.huntHosts && data.huntHosts.length > 0 

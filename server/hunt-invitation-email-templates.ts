@@ -9,6 +9,7 @@ interface HuntInvitationData {
   recipientName: string;
   recipientFirstName?: string;
   recipientLastName?: string;
+  personalMessage?: string;
   huntLeaderName: string;
   huntLeaderPhone: string;
   huntLeaderEmail: string;
