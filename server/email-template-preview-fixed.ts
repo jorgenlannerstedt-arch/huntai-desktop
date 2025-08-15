@@ -183,6 +183,7 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
       
       <div class="actions">
         <button class="btn btn-primary" onclick="sendTestEmail()">Skicka test-e-post</button>
+        ${invitationType === 'save-the-date' ? `<button class="btn btn-primary" onclick="previewWebsite()">Förhandsgranska hemsida</button>` : ''}
         <button class="btn btn-secondary" onclick="downloadHTML()">Ladda ner HTML</button>
         <button class="btn btn-secondary" onclick="window.close()">Stäng förhandsgranskning</button>
       </div>
@@ -238,6 +239,11 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
       a.download = 'hunt-invitation-template.html';
       a.click();
       window.URL.revokeObjectURL(url);
+    }
+    
+    function previewWebsite() {
+      const hostedUrl = '${templateData.hostedUrl}';
+      window.open(hostedUrl, '_blank');
     }
   </script>
 </body>
