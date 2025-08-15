@@ -28,7 +28,7 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
     - **Property Management**: Interactive boundary drawing, GPX import, stand management, role-based access, analytics.
     - **Guest Hunter System**: QR code invitations, email delivery, time-based access control.
     - **Hunt Tracking**: GPS-based recording, AI-assisted species classification, photo uploads, weather data integration.
-    - **Hunt Invitation System**: Comprehensive creation, stand/area assignment with Såt area name display, draft saving, email delivery, RSVP tracking. Features robust pass assignment, duplicate name validation for hunting stands, and a comprehensive hunt day configuration system.
+    - **Hunt Invitation System**: Comprehensive creation, stand/area assignment with Såt area name display, draft saving, email delivery, RSVP tracking. Features robust pass assignment, duplicate name validation for hunting stands, and a comprehensive hunt day configuration system. Save the Date mode does not display participant lists - it's for calendar awareness only, not RSVP collection.
     - **Communication**: Real-time chat, push notifications, friend system, comments/likes.
     - **Mobile App**: Cross-platform native app development (iOS/Android) with universal links. Focus on privacy-friendly and battery-efficient shot detection using accelerometer/gyroscope and sound level monitoring, with manual confirmation fallback. Swedish voice recognition for wildlife observations (will replace web-based with native iOS/Android APIs for better performance and reliability).
     - **Advanced Dog Tracking**: Universal dog visibility, proximity safety alerts, AI-powered game contact detection, real-time trail visualization, support for various GPS brands.
