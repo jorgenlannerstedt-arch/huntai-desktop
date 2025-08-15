@@ -13,21 +13,21 @@ SKJUTSEKTORER:
 • Håll kontakt via radio
 
 RADIOKANAL:
-• Använd angiven radiokanal: [RADIOKANAL]
+• Använd angiven radiokanal: Kanal 1
 • Testa radion innan jakten börjar
 • Rapportera alla skott omedelbart
 • Håll radiotrafiken kort och tydlig
 
 JAKTLEDARE:
-• Namn: [JAKTLEDARE]
-• Telefon: [JAKTLEDARE_TELEFON]
-• E-post: [JAKTLEDARE_EMAIL]
+• Namn: Katarina Salén
+• Telefon: ‭+46 70-750 18 82‬
+• E-post: [katarina@salenship.com](mailto:katarina@salenship.com)
 
 NÖDSITUATIONER:
 • Ring 112 vid allvarliga olyckor
 • Kontakta jaktledaren vid alla incidenter
 • Ha första hjälpen-utrustning tillgänglig
-• Känner alla till mötesplatsen för evakuering
+• Känner alla till mötesplatsen för evakuerings
 
 ÄLGSÄKERHET (vid älgjakt):
 • Minsta skjutavstånd: 40 meter
@@ -38,7 +38,6 @@ NÖDSITUATIONER:
 VILDSVINSSÄKERHET (vid vildsvinsjakt):
 • Extra försiktighet - vildsvin kan vara aggressiva
 • Håll säkert avstånd efter skott
-• Använd hund för eftersök
 • Var extra försiktig med suggor med kultingar
 
 HUNDARBETE:
@@ -46,12 +45,6 @@ HUNDARBETE:
 • Meddela när hund släpps
 • Håll koll på hundens position
 • Skjut aldrig när hund är i närheten
-
-EFTERSÖK:
-• Vänta minst 30 minuter efter skott på klövvilt
-• Märk skottplatsen
-• Följ blodspår metodiskt
-• Kontakta jaktledaren vid behov av hjälp
 
 VIKTIGT:
 • Alkohol och droger är STRIKT FÖRBJUDET
@@ -62,9 +55,9 @@ VIKTIGT:
 
 Vid frågor eller osäkerhet - kontakta jaktledaren omedelbart!
 
-Jaktledare: [JAKTLEDARE]
-Telefon: [JAKTLEDARE_TELEFON]
-E-post: [JAKTLEDARE_EMAIL]
+Jaktledare: Katarina Salén
+Telefon: ‭+46 70-750 18 82‬
+E-post: [katarina@salenship.com](mailto:katarina@salenship.com)
 Nödnummer: 112`;
 
 export const SPECIES_SPECIFIC_QUOTAS = {
