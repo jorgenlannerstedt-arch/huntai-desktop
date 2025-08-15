@@ -1904,6 +1904,12 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                             <div className="text-xs text-gray-500">
                               {(() => {
                                 const currentTotal = quota.subtypes ? Object.values(quota.subtypes).reduce((sum, sub) => sum + (sub.count || 0), 0) : 0;
+                                const isUnlimited = quota.count === 0;
+                                
+                                if (isUnlimited) {
+                                  return <span>{currentTotal}/∞</span>;
+                                }
+                                
                                 const remaining = quota.count - currentTotal;
                                 return (
                                   <span className={remaining < 0 ? 'text-red-600 font-medium' : ''}>
@@ -1939,18 +1945,24 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                                       value={subtypeQuota.count}
                                       onChange={(e) => {
                                         const newValue = parseInt(e.target.value) || 0;
-                                        const currentTotal = quota.subtypes ? 
-                                          Object.entries(quota.subtypes).reduce((sum, [key, sub]) => 
-                                            key === subtype ? sum + newValue : sum + (sub.count || 0), 0
-                                          ) : newValue;
+                                        const isUnlimited = quota.count === 0;
                                         
-                                        if (currentTotal <= quota.count) {
+                                        if (isUnlimited) {
                                           updateSubtypeQuota(species, subtype, 'count', newValue);
+                                        } else {
+                                          const currentTotal = quota.subtypes ? 
+                                            Object.entries(quota.subtypes).reduce((sum, [key, sub]) => 
+                                              key === subtype ? sum + newValue : sum + (sub.count || 0), 0
+                                            ) : newValue;
+                                          
+                                          if (currentTotal <= quota.count) {
+                                            updateSubtypeQuota(species, subtype, 'count', newValue);
+                                          }
                                         }
                                       }}
                                       placeholder="Antal"
                                       className={`text-sm ${
-                                        quota.subtypes && Object.values(quota.subtypes).reduce((sum, sub) => sum + (sub.count || 0), 0) > quota.count 
+                                        quota.count > 0 && quota.subtypes && Object.values(quota.subtypes).reduce((sum, sub) => sum + (sub.count || 0), 0) > quota.count 
                                           ? 'border-red-500' : ''
                                       }`}
                                     />
