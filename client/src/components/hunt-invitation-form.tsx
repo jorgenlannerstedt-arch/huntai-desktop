@@ -1901,7 +1901,17 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         <div className="mt-4 space-y-3">
                           <div className="flex items-center justify-between">
                             <h6 className="text-sm font-medium text-gray-700">Underarter</h6>
-                            <span className="text-xs text-gray-500">Max {quota.count} per underart</span>
+                            <div className="text-xs text-gray-500">
+                              {(() => {
+                                const currentTotal = quota.subtypes ? Object.values(quota.subtypes).reduce((sum, sub) => sum + (sub.count || 0), 0) : 0;
+                                const remaining = quota.count - currentTotal;
+                                return (
+                                  <span className={remaining < 0 ? 'text-red-600 font-medium' : ''}>
+                                    {currentTotal}/{quota.count} {remaining < 0 ? '(överskrider!)' : `(${remaining} kvar)`}
+                                  </span>
+                                );
+                              })()}
+                            </div>
                           </div>
 
                           {quota.subtypes && Object.entries(quota.subtypes).map(([subtype, subtypeQuota]) => {
@@ -1926,15 +1936,23 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                                     <Input
                                       type="number"
                                       min="0"
-                                      max={quota.count}
                                       value={subtypeQuota.count}
                                       onChange={(e) => {
-                                        const value = parseInt(e.target.value) || 0;
-                                        const maxValue = Math.min(value, quota.count);
-                                        updateSubtypeQuota(species, subtype, 'count', maxValue);
+                                        const newValue = parseInt(e.target.value) || 0;
+                                        const currentTotal = quota.subtypes ? 
+                                          Object.entries(quota.subtypes).reduce((sum, [key, sub]) => 
+                                            key === subtype ? sum + newValue : sum + (sub.count || 0), 0
+                                          ) : newValue;
+                                        
+                                        if (currentTotal <= quota.count) {
+                                          updateSubtypeQuota(species, subtype, 'count', newValue);
+                                        }
                                       }}
                                       placeholder="Antal"
-                                      className="text-sm"
+                                      className={`text-sm ${
+                                        quota.subtypes && Object.values(quota.subtypes).reduce((sum, sub) => sum + (sub.count || 0), 0) > quota.count 
+                                          ? 'border-red-500' : ''
+                                      }`}
                                     />
                                   </div>
                                   <div>
