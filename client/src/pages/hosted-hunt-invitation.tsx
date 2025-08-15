@@ -87,23 +87,21 @@ export default function HostedHuntInvitation() {
     );
   }
 
-  // Format date to Swedish format with robust handling
-  const formatDate = (dateValue: any) => {
-    // Date formatting working correctly
+  // Format date to Swedish format with multi-day support
+  const formatDate = (startDateValue: any, endDateValue?: any) => {
+    if (!startDateValue) return "Datum ej angivet";
     
-    if (!dateValue) return "Datum ej angivet";
+    let startDate: Date;
+    let endDate: Date | null = null;
     
-    let date: Date;
-    
-    // Handle different date formats
-    if (dateValue instanceof Date) {
-      date = dateValue;
-    } else if (typeof dateValue === 'string') {
-      date = new Date(dateValue);
-    } else if (typeof dateValue === 'object' && dateValue !== null) {
-      // Handle potential date-like objects
-      if (dateValue.getTime && typeof dateValue.getTime === 'function') {
-        date = dateValue;
+    // Handle different date formats for start date
+    if (startDateValue instanceof Date) {
+      startDate = startDateValue;
+    } else if (typeof startDateValue === 'string') {
+      startDate = new Date(startDateValue);
+    } else if (typeof startDateValue === 'object' && startDateValue !== null) {
+      if (startDateValue.getTime && typeof startDateValue.getTime === 'function') {
+        startDate = startDateValue;
       } else {
         return "Datum ej angivet";
       }
@@ -111,9 +109,21 @@ export default function HostedHuntInvitation() {
       return "Datum ej angivet";
     }
     
-    // Check if date is valid
-    if (isNaN(date.getTime())) {
-      // Invalid date handled with fallback
+    // Handle end date if provided
+    if (endDateValue) {
+      if (endDateValue instanceof Date) {
+        endDate = endDateValue;
+      } else if (typeof endDateValue === 'string') {
+        endDate = new Date(endDateValue);
+      } else if (typeof endDateValue === 'object' && endDateValue !== null) {
+        if (endDateValue.getTime && typeof endDateValue.getTime === 'function') {
+          endDate = endDateValue;
+        }
+      }
+    }
+    
+    // Check if start date is valid
+    if (isNaN(startDate.getTime())) {
       return "Datum ej angivet";
     }
     
@@ -122,9 +132,29 @@ export default function HostedHuntInvitation() {
       "juli", "augusti", "september", "oktober", "november", "december"
     ];
     
-    const day = date.getDate();
-    const month = months[date.getMonth()];
-    const year = date.getFullYear();
+    // If we have a valid end date and it's different from start date
+    if (endDate && !isNaN(endDate.getTime()) && endDate.getTime() !== startDate.getTime()) {
+      const startDay = startDate.getDate();
+      const endDay = endDate.getDate();
+      const startMonth = months[startDate.getMonth()];
+      const endMonth = months[endDate.getMonth()];
+      const startYear = startDate.getFullYear();
+      const endYear = endDate.getFullYear();
+      
+      // Same month and year - show range like "29-30 augusti 2025"
+      if (startDate.getMonth() === endDate.getMonth() && startYear === endYear) {
+        return `${startDay}-${endDay} ${startMonth} ${startYear}`;
+      }
+      // Different months or years - show full range
+      else {
+        return `${startDay} ${startMonth} ${startYear} - ${endDay} ${endMonth} ${endYear}`;
+      }
+    }
+    
+    // Single day hunt
+    const day = startDate.getDate();
+    const month = months[startDate.getMonth()];
+    const year = startDate.getFullYear();
     
     return `${day} ${month} ${year}`;
   };
@@ -174,7 +204,7 @@ export default function HostedHuntInvitation() {
       
       {/* Main date */}
       <div className="main-date">
-        {formatDate(invitation?.huntDate)}
+        {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
       </div>
       
       {/* Debug removed - page working correctly */}
