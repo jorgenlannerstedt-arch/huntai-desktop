@@ -184,6 +184,16 @@ export default function HostedHuntInvitation() {
   // Get recipient name from URL or participants
   const currentParticipant = participants.find((p) => p.id === parseInt(recipientId || ''));
   const recipientName = currentParticipant?.recipientName || "Gäst";
+  
+  // Get host name with personal message override
+  const getHostName = () => {
+    // If we have a specific recipient with personal message, use it
+    if (currentParticipant?.personalMessage) {
+      return currentParticipant.personalMessage;
+    }
+    // Otherwise use invitation hunt leader or fallback
+    return invitation.huntLeaderName || 'Jörgen Lannerstedt';
+  };
 
   return (
     <div className="save-the-date-container">
@@ -216,7 +226,7 @@ export default function HostedHuntInvitation() {
       
       {/* Host name */}
       <div className="host-name">
-        {invitation.huntLeaderName || 'Jörgen Lannerstedt'}
+        {getHostName()}
       </div>
       
       {/* Divider line under host name */}
