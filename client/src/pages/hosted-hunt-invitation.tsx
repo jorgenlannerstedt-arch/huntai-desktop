@@ -244,7 +244,7 @@ Varmt välkommen!`}
       {/* Host section - closer to buttons */}
       <div className="host-section">
         <div className="message-sent-by">
-          Meddelande skickat av:
+          Inbjudan skickad av:
         </div>
         
         {/* Host signatures with mail icons and links */}
