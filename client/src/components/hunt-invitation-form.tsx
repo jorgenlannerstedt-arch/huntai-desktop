@@ -1899,7 +1899,10 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                       {/* Subtypes section */}
                       {quota.subtypes && Object.keys(quota.subtypes).length > 0 && (
                         <div className="mt-4 space-y-3">
-                          <h6 className="text-sm font-medium text-gray-700">Underarter</h6>
+                          <div className="flex items-center justify-between">
+                            <h6 className="text-sm font-medium text-gray-700">Underarter</h6>
+                            <span className="text-xs text-gray-500">Underarter kan ha individuella kvoter</span>
+                          </div>
 
                           {quota.subtypes && Object.entries(quota.subtypes).map(([subtype, subtypeQuota]) => {
                             const subtypeConfig = (securityData as any).speciesQuotas[species].subtypes[subtype];
