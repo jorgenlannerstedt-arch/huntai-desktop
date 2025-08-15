@@ -2524,15 +2524,17 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                           </div>
                         </div>
                         
-                        {/* Personal Message Field */}
-                        <div className="mt-2">
-                          <Input
-                            placeholder={`Meddelande till ${recipient.firstName || recipient.name?.split(' ')[0] || 'mottagaren'}`}
-                            value={recipient.personalMessage || ""}
-                            onChange={(e) => updateRecipientPersonalMessage(recipient.email, e.target.value)}
-                            className="text-sm"
-                          />
-                        </div>
+                        {/* Personal Message Field - only show in full mode */}
+                        {invitationType === 'full' && (
+                          <div className="mt-2">
+                            <Input
+                              placeholder={`Meddelande till ${recipient.firstName || recipient.name?.split(' ')[0] || 'mottagaren'}`}
+                              value={recipient.personalMessage || ""}
+                              onChange={(e) => updateRecipientPersonalMessage(recipient.email, e.target.value)}
+                              className="text-sm"
+                            />
+                          </div>
+                        )}
 
                       </div>
                     ))}
@@ -2589,15 +2591,17 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                               <p className="text-xs text-gray-600">{recipient.phone}</p>
                             )}
                             
-                            {/* Personal Message Field */}
-                            <div className="mt-2">
-                              <Input
-                                placeholder={`Meddelande till ${recipient.firstName || recipient.name?.split(' ')[0] || 'mottagaren'}`}
-                                value={recipient.personalMessage || ""}
-                                onChange={(e) => updateRecipientPersonalMessage(recipient.email, e.target.value)}
-                                className="text-sm"
-                              />
-                            </div>
+                            {/* Personal Message Field - only show in full mode */}
+                            {invitationType === 'full' && (
+                              <div className="mt-2">
+                                <Input
+                                  placeholder={`Meddelande till ${recipient.firstName || recipient.name?.split(' ')[0] || 'mottagaren'}`}
+                                  value={recipient.personalMessage || ""}
+                                  onChange={(e) => updateRecipientPersonalMessage(recipient.email, e.target.value)}
+                                  className="text-sm"
+                                />
+                              </div>
+                            )}
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
