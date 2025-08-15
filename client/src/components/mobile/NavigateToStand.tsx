@@ -709,7 +709,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Hunt data from real hunt invitation system (current user's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
     name: "Morgonjakten vid Bergvik",
-    userName: user?.firstName && user?.lastName ? `${user.firstName} ${user.lastName}` : "Loading...",
+    userName: "Välkommen", // Will be updated when user data loads
     currentDay: 1,
     totalDays: 2, // Based on real hunt invitation data
     currentPassIndex: 0, // Index in assigned stands array
@@ -721,6 +721,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       { standName: "Gryt", description: "Norra skogsdungen", day: 1 }
     ] as Array<{ standName: string; description: string; day?: number }> // Will be updated from hunt invitation
   });
+
+  // Update userName when user data loads
+  useEffect(() => {
+    if (user) {
+      const displayName = user.firstName && user.lastName 
+        ? `${user.firstName} ${user.lastName}`
+        : user.email 
+          ? user.email.split('@')[0]
+          : "Välkommen";
+      
+      setCurrentHunt(prev => ({
+        ...prev,
+        userName: displayName
+      }));
+    }
+  }, [user]);
 
   // Check for selected pass from localStorage on component mount and when storage changes
   useEffect(() => {
