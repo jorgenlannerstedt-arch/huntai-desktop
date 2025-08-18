@@ -1154,8 +1154,8 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       return;
     }
     
-    // Open hosted invitation page in new tab
-    const websiteUrl = `/jakt/${initialData.id}/inbjudan`;
+    // Open hosted invitation page in new tab with full view parameter
+    const websiteUrl = `/jakt/${initialData.id}/inbjudan?view=full`;
     window.open(websiteUrl, '_blank');
   };
 
