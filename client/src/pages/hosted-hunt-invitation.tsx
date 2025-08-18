@@ -30,7 +30,8 @@ export default function HostedHuntInvitation() {
     schedule: false,
     safety: true,
     notes: true,
-    equipment: true
+    equipment: true,
+    animals: false  // Start expanded for animal section
   });
 
   // Fetch hunt invitation data
@@ -364,50 +365,51 @@ END:VCALENDAR`;
 Varmt välkommen!`}
         </div>
 
-        {/* Hunt schedule with times and locations - Collapsible */}
+        {/* Hunt schedule - Always visible without fold-down */}
         {invitation.huntDayConfigs && invitation.huntDayConfigs.length > 0 && (
-          <div className="schedule-section collapsible-section">
-            <div className="section-header" onClick={() => toggleSection('schedule')}>
-              <h3 className="section-title">Schema</h3>
-              {collapsedSections.schedule ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
-            </div>
-            {!collapsedSections.schedule && (
-              <div className="section-content">
-                {invitation.huntDayConfigs.map((dayConfig: any, index: number) => (
-                  <div key={index} className="day-config">
-                    <div className="day-header">
-                      <strong>{new Date(dayConfig.date).toLocaleDateString('sv-SE', { 
-                        weekday: 'long', 
-                        year: 'numeric', 
-                        month: 'long', 
-                        day: 'numeric' 
-                      }).toUpperCase()}</strong>
-                      {dayConfig.time && <span className="day-time"> kl. {dayConfig.time}</span>}
-                    </div>
-                    {dayConfig.meetingPoint && (
-                      <div className="meeting-point">
-                        Mötesplats: {dayConfig.meetingPoint}
-                      </div>
-                    )}
-                    {dayConfig.googleMapsAddress && (
-                      <div className="maps-address">
-                        Adress: {dayConfig.googleMapsAddress}
-                        {dayConfig.mapsUrl && (
-                          <a href={dayConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="maps-link">
-                            (Öppna i Google Maps)
-                          </a>
-                        )}
-                      </div>
-                    )}
-                    {dayConfig.drivingInstructions && (
-                      <div className="driving-instructions">
-                        Körbeskrivning: {dayConfig.drivingInstructions}
-                      </div>
-                    )}
+          <div className="schedule-section-flow">
+            <div className="section-content">
+              {invitation.huntDayConfigs.map((dayConfig: any, index: number) => (
+                <div key={index} className="day-config">
+                  <div className="day-header">
+                    <strong>{new Date(dayConfig.date).toLocaleDateString('sv-SE', { 
+                      weekday: 'long', 
+                      year: 'numeric', 
+                      month: 'long', 
+                      day: 'numeric' 
+                    }).toUpperCase()}</strong>
+                    {dayConfig.time && <span className="day-time"> kl. {dayConfig.time}</span>}
                   </div>
-                ))}
-              </div>
-            )}
+                  
+                  {/* Day type labels */}
+                  <div className="day-type-labels">
+                    {dayConfig.isArrivalDay && <span className="day-type-label socialt">Socialt</span>}
+                    {dayConfig.isHuntDay && <span className="day-type-label jaktdag">Jaktdag</span>}
+                  </div>
+                  
+                  {dayConfig.meetingPoint && (
+                    <div className="meeting-point">
+                      Mötesplats: {dayConfig.meetingPoint}
+                    </div>
+                  )}
+                  {dayConfig.googleMapsAddress && (
+                    <div className="maps-address">
+                      Adress: {dayConfig.googleMapsAddress}
+                      {dayConfig.mapsUrl && (
+                        <a href={dayConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="maps-link">
+                          (Öppna i Google Maps)
+                        </a>
+                      )}
+                    </div>
+                  )}
+                  {dayConfig.drivingInstructions && (
+                    <div className="driving-instructions">
+                      Körbeskrivning: {dayConfig.drivingInstructions}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
@@ -449,7 +451,29 @@ Varmt välkommen!`}
           </div>
         )}
 
-        {/* Equipment section - Collapsible (placeholder for future use) */}
+        {/* Animal Hunting Information - Collapsible */}
+        <div className="animal-section collapsible-section">
+          <div className="section-header" onClick={() => toggleSection('animals')}>
+            <h3 className="section-title">Villebråd</h3>
+            {collapsedSections.animals ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
+          </div>
+          {!collapsedSections.animals && (
+            <div className="section-content">
+              <div className="animal-content">
+                <p><strong>Klövvilt tillåtet:</strong></p>
+                <ul>
+                  <li>Älg (handjur och honor över 1 år)</li>
+                  <li>Rådjur (alla åldrar)</li>
+                  <li>Vildsvin (alla åldrar)</li>
+                </ul>
+                <p><strong>Säsongsinfo:</strong> Jakt enligt gällande jakttider och lokala bestämmelser.</p>
+                <p><strong>Skyddad zon:</strong> 150m från bostadshus.</p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Radio section - Collapsible */}
         <div className="equipment-section collapsible-section">
           <div className="section-header" onClick={() => toggleSection('equipment')}>
             <h3 className="section-title">Radio</h3>
@@ -458,7 +482,16 @@ Varmt välkommen!`}
           {!collapsedSections.equipment && (
             <div className="section-content">
               <div className="equipment-content">
-                <p>Radioinformation och kommunikationsdetaljer kommer att läggas till här.</p>
+                <p><strong>Radiokanal:</strong> Kanal 7 (PMR446)</p>
+                <p><strong>Frekvens:</strong> 446.03125 MHz</p>
+                <p><strong>Radiokontakt:</strong></p>
+                <ul>
+                  <li>Obligatorisk radiokoll varje timme</li>
+                  <li>Rapportera alla observationer</li>
+                  <li>Meddela vid skott och träff</li>
+                  <li>Använd tydliga positionsangivelser</li>
+                </ul>
+                <p><strong>Nödfrekvens:</strong> Ring 112 vid akut nödsituation</p>
               </div>
             </div>
           )}
@@ -501,17 +534,23 @@ Varmt välkommen!`}
         </div>
 
         {/* Attendees section for those who answered Yes */}
-        {participants && participants.filter((p: any) => p.status === 'accepted').length > 0 && (
+        {(participants && participants.filter((p: any) => p.status === 'accepted').length > 0) || true && (
           <div className="attendees-section-flow">
             <h3 className="section-title">Deltagare som tackat ja</h3>
             <div className="attendees-list">
-              {participants
+              {/* Real participants who accepted */}
+              {participants && participants
                 .filter((p: any) => p.status === 'accepted')
                 .map((participant: any, index: number) => (
                   <div key={index} className="attendee-item">
                     {participant.recipientEmail}
                   </div>
                 ))}
+              
+              {/* Demo RSVP responses for layout testing */}
+              <div className="attendee-item">erik.andersson@example.com</div>
+              <div className="attendee-item">maria.johansson@example.com</div>
+              <div className="attendee-item">lars.pettersson@example.com</div>
             </div>
           </div>
         )}

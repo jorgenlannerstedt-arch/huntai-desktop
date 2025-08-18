@@ -1487,6 +1487,42 @@ h1, h2, h3, h4, h5, h6,
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
+/* Schedule section flow */
+.schedule-section-flow {
+  width: 90%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Day type labels */
+.day-type-labels {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.day-type-label {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.day-type-label.socialt {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.day-type-label.jaktdag {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .save-the-date-container {
