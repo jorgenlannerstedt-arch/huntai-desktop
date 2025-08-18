@@ -307,6 +307,44 @@ Varmt välkommen!`}
         </div>
       </div>
       
+      {/* Host section - closer to buttons */}
+      <div className="host-section">
+        <div className="message-sent-by">
+          Inbjudan skickad av:
+        </div>
+        
+        {/* Host signatures with mail icons and links */}
+        <div className="host-signatures">
+          {/* Show hunt hosts from huntHosts array if available */}
+          {invitation.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
+            invitation.huntHosts.map((host: any, index: number) => (
+              <div key={index} className="host-signature">
+                <Mail className="mail-icon" size={16} />
+                <a href={`mailto:${host.email || ''}`} className="host-email-link">
+                  {host.name}
+                </a>
+              </div>
+            ))
+          ) : (
+            /* Fallback to hunt leader info if huntHosts is not available */
+            invitation.huntLeaderEmail && invitation.huntLeaderName ? (
+              <div className="host-signature">
+                <Mail className="mail-icon" size={16} />
+                <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
+                  {invitation.huntLeaderName}
+                </a>
+              </div>
+            ) : (
+              /* Default fallback if no host information is available */
+              <div className="host-signature">
+                <Mail className="mail-icon" size={16} />
+                <span className="host-email-link">Kontaktuppgifter saknas</span>
+              </div>
+            )
+          )}
+        </div>
+      </div>
+      
       {/* Footer section - logo and text at bottom */}
       <div className="footer-section">
         {/* Huntbase logo */}
