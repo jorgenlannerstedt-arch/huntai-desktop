@@ -367,6 +367,7 @@ Varmt välkommen!`}
 
         {/* Hunt schedule - Always visible, prominently displayed */}
         <div className="hunt-schedule-always-visible">
+          {console.log('Hunt day configs:', invitation?.huntDayConfigs)}
           {invitation?.huntDayConfigs && invitation.huntDayConfigs.length > 0 ? (
             invitation.huntDayConfigs.map((dayConfig: any, index: number) => {
               const date = new Date(dayConfig.date);
@@ -541,6 +542,15 @@ Varmt välkommen!`}
                 )}
               </div>
             )}
+          </div>
+
+          {/* Comment text box */}
+          <div className="rsvp-comment-section">
+            <textarea 
+              className="rsvp-comment-box"
+              placeholder="Lämna gärna en kommentar..."
+              rows={3}
+            />
           </div>
           
           <div className="rsvp-line-bottom"></div>

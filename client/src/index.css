@@ -1641,6 +1641,32 @@ h1, h2, h3, h4, h5, h6,
   font-size: 14px;
 }
 
+/* RSVP comment section */
+.rsvp-comment-section {
+  margin: 20px 0;
+  width: 100%;
+}
+
+.rsvp-comment-box {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  display: block;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+  resize: vertical;
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.rsvp-comment-box:focus {
+  outline: none;
+  border-color: #f97316;
+  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.1);
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .save-the-date-container {
