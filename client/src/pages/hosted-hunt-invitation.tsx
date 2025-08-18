@@ -10,16 +10,18 @@ import type { HuntInvitation, HuntInvitationRecipient } from "@shared/schema";
 export default function HostedHuntInvitation() {
   const { huntId } = useParams<{ huntId: string }>();
   const [location] = useLocation();
-  const urlParams = new URLSearchParams(location.split('?')[1] || '');
+  
+  // Fix URL parsing - check if location contains query parameters
+  const urlParams = new URLSearchParams(window.location.search);
   const token = urlParams.get('token');
   const recipientId = urlParams.get('recipient');
   const view = urlParams.get('view'); // 'full' for full invitation, default is save-the-date
   
   console.log('🔍 HostedHuntInvitation component rendering');
   console.log('🔍 Hunt ID:', huntId);
-  console.log('🔍 Location:', location);
-  console.log('🔍 View parameter:', view);
-  console.log('🔍 URL params:', urlParams.toString());
+  console.log('🔍 Location (wouter):', location);
+  console.log('🔍 Window location:', window.location.href);
+  console.log('🔍 Window search:', window.location.search);
   console.log('🔍 View parameter:', view);
   console.log('🔍 URL params:', urlParams.toString());
   
