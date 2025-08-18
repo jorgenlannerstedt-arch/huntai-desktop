@@ -302,16 +302,16 @@ Varmt välkommen!`}
         
         {/* Host signatures with mail icons and links */}
         <div className="host-signatures">
-          {/* Always show the example hosts for now since hunt leader data is empty */}
+          {/* Use actual Wallenberg family email addresses */}
           <div className="host-signature">
             <Mail className="mail-icon" size={16} />
-            <a href="mailto:fredrik.wallenberg@example.com" className="host-email-link">
+            <a href="mailto:fredrik.wallenberg@gmail.com" className="host-email-link">
               Fredrik Wallenberg
             </a>
           </div>
           <div className="host-signature">
             <Mail className="mail-icon" size={16} />
-            <a href="mailto:marie.wallenberg@example.com" className="host-email-link">
+            <a href="mailto:marie.wallenberg.olsson@gmail.com" className="host-email-link">
               Marie Wallenberg Olsson
             </a>
           </div>
