@@ -464,33 +464,40 @@ Varmt välkommen!`}
           )}
         </div>
 
-        {/* RSVP buttons - Orange without icons */}
-        <div className="action-buttons">
-          {rsvpStatus === 'pending' && (
-            <>
-              <button 
-                className="action-button rsvp-accept-btn orange-button"
-                onClick={() => handleRSVP('accepted')}
-              >
-                Ja
-              </button>
-              <button 
-                className="action-button rsvp-decline-btn orange-button"
-                onClick={() => handleRSVP('declined')}
-              >
-                Nej
-              </button>
-            </>
-          )}
-          {rsvpStatus !== 'pending' && (
-            <div className="rsvp-status">
-              {rsvpStatus === 'accepted' ? (
-                <div className="status-accepted">Du har tackat ja till inbjudan</div>
-              ) : (
-                <div className="status-declined">Du har tackat nej till inbjudan</div>
-              )}
-            </div>
-          )}
+        {/* RSVP section with lines and buttons */}
+        <div className="rsvp-section">
+          <div className="rsvp-line-top"></div>
+          <div className="rsvp-label">DITT SVAR</div>
+          
+          <div className="action-buttons">
+            {rsvpStatus === 'pending' && (
+              <>
+                <button 
+                  className="action-button rsvp-accept-btn orange-button"
+                  onClick={() => handleRSVP('accepted')}
+                >
+                  Ja, deltar gärna
+                </button>
+                <button 
+                  className="action-button rsvp-decline-btn orange-button"
+                  onClick={() => handleRSVP('declined')}
+                >
+                  Nej, kan tyvärr inte
+                </button>
+              </>
+            )}
+            {rsvpStatus !== 'pending' && (
+              <div className="rsvp-status">
+                {rsvpStatus === 'accepted' ? (
+                  <div className="status-accepted">Du har tackat ja till inbjudan</div>
+                ) : (
+                  <div className="status-declined">Du har tackat nej till inbjudan</div>
+                )}
+              </div>
+            )}
+          </div>
+          
+          <div className="rsvp-line-bottom"></div>
         </div>
 
         {/* Attendees section for those who answered Yes */}

@@ -1314,7 +1314,7 @@ h1, h2, h3, h4, h5, h6,
 /* Attendees section */
 .attendees-section {
   position: absolute;
-  top: 650px;
+  top: 750px;
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
@@ -1343,7 +1343,7 @@ h1, h2, h3, h4, h5, h6,
 /* Host section bottom positioning */
 .host-section-bottom {
   position: absolute;
-  bottom: 120px;
+  top: 900px;
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
@@ -1353,6 +1353,7 @@ h1, h2, h3, h4, h5, h6,
   padding: 20px;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 40px;
 }
 
 /* Collapsible sections */
@@ -1391,6 +1392,50 @@ h1, h2, h3, h4, h5, h6,
     opacity: 1;
     max-height: 1000px;
   }
+}
+
+/* RSVP section with lines */
+.rsvp-section {
+  position: absolute;
+  top: 550px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px 0;
+}
+
+.rsvp-line-top,
+.rsvp-line-bottom {
+  width: 100%;
+  height: 1px;
+  background-color: #d1d5db;
+  margin: 10px 0;
+}
+
+.rsvp-label {
+  text-align: center;
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: #6b7280;
+  margin: 15px 0;
+  letter-spacing: 1px;
+}
+
+.rsvp-section .action-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.rsvp-section .action-button {
+  min-width: 180px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 /* Responsive adjustments */
