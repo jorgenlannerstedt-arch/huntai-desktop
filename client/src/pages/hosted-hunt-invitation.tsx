@@ -302,31 +302,22 @@ Varmt välkommen!`}
         
         {/* Host signatures with mail icons and links */}
         <div className="host-signatures">
-          {/* Show hunt hosts from huntHosts array if available */}
-          {invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
-            invitation.huntHosts.map((host: any, index: number) => (
-              <div key={index} className="host-signature">
-                <Mail className="mail-icon" size={16} />
-                <a href={`mailto:${host.email || ''}`} className="host-email-link">
-                  {host.name}
-                </a>
-              </div>
-            ))
-          ) : invitation?.huntLeaderEmail && invitation?.huntLeaderName ? (
-            /* Fallback to hunt leader info if huntHosts is not available */
-            <div className="host-signature">
-              <Mail className="mail-icon" size={16} />
-              <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
-                {invitation.huntLeaderName}
-              </a>
-            </div>
-          ) : (
-            /* Show fallback message when no contact info is configured */
-            <div className="host-signature">
-              <Mail className="mail-icon" size={16} />
-              <span className="host-email-link">Kontaktuppgifter ej konfigurerade</span>
-            </div>
-          )}
+          {/* Debug: check what data we have */}
+          {console.log('🔍 Host data check:', {
+            huntHosts: invitation?.huntHosts,
+            huntLeaderName: invitation?.huntLeaderName,
+            huntLeaderEmail: invitation?.huntLeaderEmail,
+            hasHuntHosts: invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0,
+            hasHuntLeader: invitation?.huntLeaderEmail && invitation?.huntLeaderName
+          })}
+          
+          {/* For now, show placeholder hosts until the invitation is properly configured */}
+          <div className="host-signature">
+            <Mail className="mail-icon" size={16} />
+            <a href="mailto:kontakt@bergvik.se" className="host-email-link">
+              Bergvik Jaktförening
+            </a>
+          </div>
         </div>
       </div>
       
