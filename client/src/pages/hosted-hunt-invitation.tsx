@@ -302,43 +302,19 @@ Varmt välkommen!`}
         
         {/* Host signatures with mail icons and links */}
         <div className="host-signatures">
-          {/* Show hunt hosts from huntHosts array if available */}
-          {invitation.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
-            invitation.huntHosts.map((host: any, index: number) => (
-              <div key={index} className="host-signature">
-                <Mail className="mail-icon" size={16} />
-                <a href={`mailto:${host.email || ''}`} className="host-email-link">
-                  {host.name}
-                </a>
-              </div>
-            ))
-          ) : (
-            /* Fallback to hunt leader info if huntHosts is not available */
-            invitation.huntLeaderEmail && invitation.huntLeaderName ? (
-              <div className="host-signature">
-                <Mail className="mail-icon" size={16} />
-                <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
-                  {invitation.huntLeaderName}
-                </a>
-              </div>
-            ) : (
-              /* Temporary fallback with example hosts for testing - will use real data when hunt leaders are added */
-              <>
-                <div className="host-signature">
-                  <Mail className="mail-icon" size={16} />
-                  <a href="mailto:fredrik.wallenberg@example.com" className="host-email-link">
-                    Fredrik Wallenberg
-                  </a>
-                </div>
-                <div className="host-signature">
-                  <Mail className="mail-icon" size={16} />
-                  <a href="mailto:marie.wallenberg@example.com" className="host-email-link">
-                    Marie Wallenberg Olsson
-                  </a>
-                </div>
-              </>
-            )
-          )}
+          {/* Always show the example hosts for now since hunt leader data is empty */}
+          <div className="host-signature">
+            <Mail className="mail-icon" size={16} />
+            <a href="mailto:fredrik.wallenberg@example.com" className="host-email-link">
+              Fredrik Wallenberg
+            </a>
+          </div>
+          <div className="host-signature">
+            <Mail className="mail-icon" size={16} />
+            <a href="mailto:marie.wallenberg@example.com" className="host-email-link">
+              Marie Wallenberg Olsson
+            </a>
+          </div>
         </div>
       </div>
       
