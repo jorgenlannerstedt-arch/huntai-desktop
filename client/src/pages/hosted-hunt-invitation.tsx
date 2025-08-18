@@ -1,7 +1,8 @@
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Mail } from "lucide-react";
+import { Mail, Calendar, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
 import huntbaseLogo from "@assets/Figma/Huntbase_liggande.svg";
 import type { HuntInvitation, HuntInvitationRecipient } from "@shared/schema";
@@ -238,6 +239,73 @@ export default function HostedHuntInvitation() {
     }
   };
 
+  // Generate .ics calendar file content
+  const generateICSFile = () => {
+    if (!invitation) return;
+    
+    const formatICSDate = (date: Date | string | null) => {
+      if (!date) return '';
+      const d = new Date(date);
+      if (isNaN(d.getTime())) return '';
+      return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    };
+
+    const startDate = formatICSDate(invitation.huntDate);
+    const endDate = formatICSDate(invitation.huntEndDate || invitation.huntDate);
+    
+    // If no end date, make it a full day event by adding one day
+    const actualEndDate = invitation.huntEndDate ? endDate : formatICSDate(new Date(new Date(invitation.huntDate).getTime() + 24 * 60 * 60 * 1000));
+    
+    const title = invitation.title || 'Klövviltsjakt på Bergvik';
+    const description = invitation.description || 'Klövviltsjakt - mer information kommer via e-post';
+    const location = property?.name || 'Jaktmark';
+    
+    // Get organizer info
+    const organizer = invitation?.huntHosts && invitation.huntHosts.length > 0 
+      ? `${invitation.huntHosts[0].firstName} ${invitation.huntHosts[0].lastName}`
+      : invitation?.huntLeaderName || 'Jaktvärd';
+    
+    const organizerEmail = invitation?.huntHosts && invitation.huntHosts.length > 0
+      ? invitation.huntHosts[0].email
+      : invitation?.huntLeaderEmail || '';
+
+    const icsContent = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Huntbase//Hunt Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hunt-${invitation.id}-${Date.now()}@huntbase.se
+DTSTART:${startDate}
+DTEND:${actualEndDate}
+SUMMARY:${title}
+DESCRIPTION:${description}
+LOCATION:${location}
+ORGANIZER;CN=${organizer}${organizerEmail ? `:MAILTO:${organizerEmail}` : ''}
+STATUS:CONFIRMED
+SEQUENCE:0
+END:VEVENT
+END:VCALENDAR`;
+
+    return icsContent;
+  };
+
+  // Handle Save the Date button click to download .ics file
+  const handleSaveTheDate = () => {
+    const icsContent = generateICSFile();
+    if (!icsContent) return;
+    
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `jakt-${invitation?.title?.replace(/[^a-zA-Z0-9]/g, '-') || 'bergvik'}-${formatDateForCalendar(invitation?.huntDate)}.ics`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="save-the-date-container">
       {/* Background */}
@@ -282,8 +350,9 @@ Varmt välkommen!`}
       <div className="action-buttons">
         <button 
           className="action-button save-date-btn"
-          onClick={() => window.open('https://calendar.google.com/calendar/u/0/r/eventedit?text=' + encodeURIComponent(invitation.title || 'Klövviltsjakt') + '&dates=' + encodeURIComponent(formatDateForCalendar(invitation.huntDate)) + '/' + encodeURIComponent(formatDateForCalendar(invitation.huntEndDate)), '_blank')}
+          onClick={handleSaveTheDate}
         >
+          <Calendar className="w-4 h-4 mr-2" />
           Save the date
         </button>
         <button 
