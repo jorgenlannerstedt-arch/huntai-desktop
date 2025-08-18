@@ -1186,14 +1186,9 @@ h1, h2, h3, h4, h5, h6,
 
 /* Styles for full invitation additional sections */
 .schedule-section {
-  position: absolute;
-  top: 640px;
-  left: 50%;
-  transform: translateX(-50%);
   width: calc(100% - 80px);
   max-width: 600px;
-  z-index: 2;
-  margin: 20px 0;
+  margin: 20px auto;
 }
 
 .section-title {
@@ -1246,15 +1241,86 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .safety-section,
-.notes-section {
-  position: absolute;
-  top: 800px;
-  left: 50%;
-  transform: translateX(-50%);
+.notes-section,
+.animal-section,
+.equipment-section {
   width: calc(100% - 80px);
   max-width: 600px;
-  z-index: 2;
-  margin: 20px 0;
+  margin: 20px auto;
+}
+
+/* Collapsible sections */
+.collapsible-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  cursor: pointer;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.section-header:hover {
+  background-color: rgba(248, 250, 252, 0.5);
+}
+
+.section-content {
+  padding: 20px;
+}
+
+/* RSVP section styling */
+.rsvp-section-flow {
+  width: calc(100% - 80px);
+  max-width: 600px;
+  margin: 30px auto;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+}
+
+.rsvp-line-top {
+  height: 2px;
+  background-color: #e5e7eb;
+  margin-bottom: 20px;
+}
+
+.rsvp-label {
+  font-family: 'Georgia', serif;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1f2937;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.rsvp-comment-section {
+  margin-top: 20px;
+}
+
+.rsvp-comment-box {
+  width: 100%;
+  min-height: 80px;
+  padding: 15px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+  resize: vertical;
 }
 
 .safety-content,
@@ -1313,10 +1379,6 @@ h1, h2, h3, h4, h5, h6,
 
 /* Attendees section */
 .attendees-section {
-  position: absolute;
-  top: 800px;
-  left: 50%;
-  transform: translateX(-50%);
   width: 90%;
   max-width: 800px;
   margin: 20px auto;
@@ -1532,10 +1594,6 @@ h1, h2, h3, h4, h5, h6,
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   padding: 0;
-  position: relative;
-  z-index: 10;
-  display: block !important;
-  visibility: visible !important;
 }
 
 .hunt-day-display {
