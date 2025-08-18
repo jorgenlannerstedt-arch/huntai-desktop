@@ -1582,11 +1582,21 @@ h1, h2, h3, h4, h5, h6,
 .day-type-label.socialt {
   background-color: #e3f2fd;
   color: #1976d2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .day-type-label.jaktdag {
   background-color: #fff3e0;
   color: #f57c00;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.day-type-icon {
+  flex-shrink: 0;
 }
 
 /* Hunt schedule always visible */

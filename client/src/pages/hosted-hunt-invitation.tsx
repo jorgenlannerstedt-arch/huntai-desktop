@@ -1,7 +1,7 @@
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Mail, Calendar, Download, ChevronDown, ChevronUp } from "lucide-react";
+import { Mail, Calendar, Download, ChevronDown, ChevronUp, Users, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
 import huntbaseLogo from "@assets/Figma/Huntbase_liggande.svg";
@@ -389,10 +389,20 @@ Varmt välkommen!`}
                     </div>
                   </div>
                   
-                  {/* Day type labels */}
+                  {/* Day type labels with icons */}
                   <div className="day-type-labels">
-                    {dayConfig.isArrivalDay && <span className="day-type-label socialt">Socialt</span>}
-                    {dayConfig.isHuntDay && <span className="day-type-label jaktdag">Jaktdag</span>}
+                    {dayConfig.isArrivalDay && (
+                      <span className="day-type-label socialt">
+                        <Users size={16} className="day-type-icon" />
+                        Socialt
+                      </span>
+                    )}
+                    {dayConfig.isHuntDay && (
+                      <span className="day-type-label jaktdag">
+                        <Target size={16} className="day-type-icon" />
+                        Jaktdag
+                      </span>
+                    )}
                   </div>
                   
                   <div className="day-details-main">
@@ -428,51 +438,47 @@ Varmt välkommen!`}
           )}
         </div>
 
-        {/* Animal Hunting Information - Collapsible */}
-        <div className="animal-section collapsible-section">
-          <div className="section-header" onClick={() => toggleSection('animals')}>
-            <h3 className="section-title">Villebråd</h3>
-            {collapsedSections.animals ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
-          </div>
-          {!collapsedSections.animals && (
-            <div className="section-content">
-              <div className="animal-content">
-                <p><strong>Klövvilt tillåtet:</strong></p>
-                <ul>
-                  <li>Älg (handjur och honor över 1 år)</li>
-                  <li>Rådjur (alla åldrar)</li>
-                  <li>Vildsvin (alla åldrar)</li>
-                </ul>
-                <p><strong>Säsongsinfo:</strong> Jakt enligt gällande jakttider och lokala bestämmelser.</p>
-                <p><strong>Skyddad zon:</strong> 150m från bostadshus.</p>
-              </div>
+        {/* Animal Hunting Information - Only show if data exists */}
+        {invitation.gameInformation && (
+          <div className="animal-section collapsible-section">
+            <div className="section-header" onClick={() => toggleSection('animals')}>
+              <h3 className="section-title">Villebråd</h3>
+              {collapsedSections.animals ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
             </div>
-          )}
-        </div>
+            {!collapsedSections.animals && (
+              <div className="section-content">
+                <div className="animal-content">
+                  {invitation.gameInformation.split('\n').map((line: string, index: number) => (
+                    <div key={index} className="game-line">
+                      {line}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
-        {/* Radio section - Collapsible */}
-        <div className="equipment-section collapsible-section">
-          <div className="section-header" onClick={() => toggleSection('equipment')}>
-            <h3 className="section-title">Radio</h3>
-            {collapsedSections.equipment ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
-          </div>
-          {!collapsedSections.equipment && (
-            <div className="section-content">
-              <div className="equipment-content">
-                <p><strong>Radiokanal:</strong> Kanal 7 (PMR446)</p>
-                <p><strong>Frekvens:</strong> 446.03125 MHz</p>
-                <p><strong>Radiokontakt:</strong></p>
-                <ul>
-                  <li>Obligatorisk radiokoll varje timme</li>
-                  <li>Rapportera alla observationer</li>
-                  <li>Meddela vid skott och träff</li>
-                  <li>Använd tydliga positionsangivelser</li>
-                </ul>
-                <p><strong>Nödfrekvens:</strong> Ring 112 vid akut nödsituation</p>
-              </div>
+        {/* Radio section - Only show if data exists */}
+        {invitation.radioInformation && (
+          <div className="equipment-section collapsible-section">
+            <div className="section-header" onClick={() => toggleSection('equipment')}>
+              <h3 className="section-title">Radio</h3>
+              {collapsedSections.equipment ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
             </div>
-          )}
-        </div>
+            {!collapsedSections.equipment && (
+              <div className="section-content">
+                <div className="equipment-content">
+                  {invitation.radioInformation.split('\n').map((line: string, index: number) => (
+                    <div key={index} className="radio-line">
+                      {line}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Safety information - Collapsible */}
         {(invitation as any).safetyInformation && (
