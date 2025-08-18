@@ -366,8 +366,7 @@ Varmt välkommen!`}
         </div>
 
         {/* Hunt schedule - Always visible, prominently displayed */}
-        <div className="hunt-schedule-always-visible" style={{backgroundColor: 'red', minHeight: '100px', border: '2px solid blue'}}>
-          {console.log('🔍 Hunt schedule rendering, huntDayConfigs:', invitation?.huntDayConfigs)}
+        <div className="hunt-schedule-always-visible">
           {invitation?.huntDayConfigs && invitation.huntDayConfigs.length > 0 ? (
             invitation.huntDayConfigs.map((dayConfig: any, index: number) => {
               const date = new Date(dayConfig.date);
