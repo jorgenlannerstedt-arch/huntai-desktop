@@ -243,18 +243,26 @@ export default function HostedHuntInvitation() {
   const generateICSFile = () => {
     if (!invitation) return;
     
-    const formatICSDate = (date: Date | string | null) => {
+    // Format date for all-day events (YYYYMMDD format)
+    const formatICSDateAllDay = (date: Date | string | null) => {
       if (!date) return '';
       const d = new Date(date);
       if (isNaN(d.getTime())) return '';
-      return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}${month}${day}`;
     };
 
-    const startDate = formatICSDate(invitation.huntDate);
-    const endDate = formatICSDate(invitation.huntEndDate || invitation.huntDate);
+    const startDate = formatICSDateAllDay(invitation.huntDate);
+    const endDate = invitation.huntEndDate 
+      ? formatICSDateAllDay(invitation.huntEndDate)
+      : formatICSDateAllDay(new Date(new Date(invitation.huntDate).getTime() + 24 * 60 * 60 * 1000));
     
-    // If no end date, make it a full day event by adding one day
-    const actualEndDate = invitation.huntEndDate ? endDate : formatICSDate(new Date(new Date(invitation.huntDate).getTime() + 24 * 60 * 60 * 1000));
+    // For all-day events, end date should be the day after the last day
+    const actualEndDate = invitation.huntEndDate 
+      ? formatICSDateAllDay(new Date(new Date(invitation.huntEndDate).getTime() + 24 * 60 * 60 * 1000))
+      : formatICSDateAllDay(new Date(new Date(invitation.huntDate).getTime() + 24 * 60 * 60 * 1000));
     
     const title = invitation.title || 'Klövviltsjakt på Bergvik';
     const description = invitation.description || 'Klövviltsjakt - mer information kommer via e-post';
@@ -276,8 +284,8 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:hunt-${invitation.id}-${Date.now()}@huntbase.se
-DTSTART:${startDate}
-DTEND:${actualEndDate}
+DTSTART;VALUE=DATE:${startDate}
+DTEND;VALUE=DATE:${actualEndDate}
 SUMMARY:${title}
 DESCRIPTION:${description}
 LOCATION:${location}
@@ -352,7 +360,6 @@ Varmt välkommen!`}
           className="action-button save-date-btn"
           onClick={handleSaveTheDate}
         >
-          <Calendar className="w-4 h-4 mr-2" />
           Save the date
         </button>
         <button 
