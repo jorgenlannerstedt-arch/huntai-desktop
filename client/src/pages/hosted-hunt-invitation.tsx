@@ -1,7 +1,7 @@
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Mail, Calendar, Download } from "lucide-react";
+import { Mail, Calendar, Download, ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
 import huntbaseLogo from "@assets/Figma/Huntbase_liggande.svg";
@@ -26,6 +26,12 @@ export default function HostedHuntInvitation() {
   console.log('🔍 URL params:', urlParams.toString());
   
   const [rsvpStatus, setRsvpStatus] = useState<'pending' | 'accepted' | 'declined'>('pending');
+  const [collapsedSections, setCollapsedSections] = useState({
+    schedule: false,
+    safety: true,
+    notes: true,
+    equipment: true
+  });
 
   // Fetch hunt invitation data
   const { data: invitation, isLoading, error } = useQuery<HuntInvitation>({
@@ -44,10 +50,17 @@ export default function HostedHuntInvitation() {
   });
 
   // Fetch property data for header image
-  const { data: property } = useQuery({
+  const { data: property } = useQuery<any>({
     queryKey: [`/api/properties/${invitation?.propertyId}`],
     enabled: !!invitation?.propertyId
   });
+
+  const toggleSection = (section: keyof typeof collapsedSections) => {
+    setCollapsedSections(prev => ({
+      ...prev,
+      [section]: !prev[section]
+    }));
+  };
 
   const handleRSVP = async (response: 'accepted' | 'declined') => {
     try {
@@ -329,9 +342,9 @@ END:VCALENDAR`;
           alt="Hunting property"
         />
         
-        {/* FULLSTÄNDIG INBJUDAN text positioned below image */}
+        {/* INBJUDAN TILL JAKT text positioned below image */}
         <div className="save-the-date-badge">
-          <span className="save-the-date-text">FULLSTÄNDIG INBJUDAN</span>
+          <span className="save-the-date-text">INBJUDAN TILL JAKT</span>
         </div>
         
         {/* Main date */}
@@ -351,101 +364,163 @@ END:VCALENDAR`;
 Varmt välkommen!`}
         </div>
 
-        {/* Hunt schedule with times and locations */}
+        {/* Hunt schedule with times and locations - Collapsible */}
         {invitation.huntDayConfigs && invitation.huntDayConfigs.length > 0 && (
-          <div className="schedule-section">
-            <h3 className="section-title">Schema</h3>
-            {invitation.huntDayConfigs.map((dayConfig: any, index: number) => (
-              <div key={index} className="day-config">
-                <div className="day-header">
-                  <strong>{new Date(dayConfig.date).toLocaleDateString('sv-SE', { 
-                    weekday: 'long', 
-                    year: 'numeric', 
-                    month: 'long', 
-                    day: 'numeric' 
-                  })}</strong>
-                  {dayConfig.time && <span className="day-time"> kl. {dayConfig.time}</span>}
-                </div>
-                {dayConfig.meetingPoint && (
-                  <div className="meeting-point">
-                    📍 Mötesplats: {dayConfig.meetingPoint}
-                  </div>
-                )}
-                {dayConfig.googleMapsAddress && (
-                  <div className="maps-address">
-                    📍 Adress: {dayConfig.googleMapsAddress}
-                    {dayConfig.mapsUrl && (
-                      <a href={dayConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="maps-link">
-                        (Öppna i Google Maps)
-                      </a>
+          <div className="schedule-section collapsible-section">
+            <div className="section-header" onClick={() => toggleSection('schedule')}>
+              <h3 className="section-title">Schema</h3>
+              {collapsedSections.schedule ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
+            </div>
+            {!collapsedSections.schedule && (
+              <div className="section-content">
+                {invitation.huntDayConfigs.map((dayConfig: any, index: number) => (
+                  <div key={index} className="day-config">
+                    <div className="day-header">
+                      <strong>{new Date(dayConfig.date).toLocaleDateString('sv-SE', { 
+                        weekday: 'long', 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric' 
+                      }).toUpperCase()}</strong>
+                      {dayConfig.time && <span className="day-time"> kl. {dayConfig.time}</span>}
+                    </div>
+                    {dayConfig.meetingPoint && (
+                      <div className="meeting-point">
+                        Mötesplats: {dayConfig.meetingPoint}
+                      </div>
+                    )}
+                    {dayConfig.googleMapsAddress && (
+                      <div className="maps-address">
+                        Adress: {dayConfig.googleMapsAddress}
+                        {dayConfig.mapsUrl && (
+                          <a href={dayConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="maps-link">
+                            (Öppna i Google Maps)
+                          </a>
+                        )}
+                      </div>
+                    )}
+                    {dayConfig.drivingInstructions && (
+                      <div className="driving-instructions">
+                        Körbeskrivning: {dayConfig.drivingInstructions}
+                      </div>
                     )}
                   </div>
-                )}
-                {dayConfig.drivingInstructions && (
-                  <div className="driving-instructions">
-                    🚗 Körbeskrivning: {dayConfig.drivingInstructions}
-                  </div>
-                )}
+                ))}
               </div>
-            ))}
+            )}
           </div>
         )}
 
-        {/* Safety information */}
-        {invitation.safetyInformation && (
-          <div className="safety-section">
-            <h3 className="section-title">Säkerhetsinformation</h3>
-            <div className="safety-content">
-              {invitation.safetyInformation.split('\n').map((line: string, index: number) => (
-                <div key={index} className="safety-line">
-                  {line}
+        {/* Safety information - Collapsible */}
+        {(invitation as any).safetyInformation && (
+          <div className="safety-section collapsible-section">
+            <div className="section-header" onClick={() => toggleSection('safety')}>
+              <h3 className="section-title">Säkerhet och regler</h3>
+              {collapsedSections.safety ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
+            </div>
+            {!collapsedSections.safety && (
+              <div className="section-content">
+                <div className="safety-content">
+                  {(invitation as any).safetyInformation.split('\n').map((line: string, index: number) => (
+                    <div key={index} className="safety-line">
+                      {line}
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            )}
           </div>
         )}
 
-        {/* Additional notes */}
+        {/* Additional notes - Collapsible */}
         {invitation.additionalNotes && (
-          <div className="notes-section">
-            <h3 className="section-title">Ytterligare information</h3>
-            <div className="notes-content">
-              {invitation.additionalNotes}
+          <div className="notes-section collapsible-section">
+            <div className="section-header" onClick={() => toggleSection('notes')}>
+              <h3 className="section-title">Jaktdetaljer</h3>
+              {collapsedSections.notes ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
             </div>
+            {!collapsedSections.notes && (
+              <div className="section-content">
+                <div className="notes-content">
+                  {invitation.additionalNotes}
+                </div>
+              </div>
+            )}
           </div>
         )}
 
-        {/* RSVP buttons */}
+        {/* Equipment section - Collapsible (placeholder for future use) */}
+        <div className="equipment-section collapsible-section">
+          <div className="section-header" onClick={() => toggleSection('equipment')}>
+            <h3 className="section-title">Radio</h3>
+            {collapsedSections.equipment ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
+          </div>
+          {!collapsedSections.equipment && (
+            <div className="section-content">
+              <div className="equipment-content">
+                <p>Radioinformation och kommunikationsdetaljer kommer att läggas till här.</p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* RSVP buttons - Orange without icons */}
         <div className="action-buttons">
           {rsvpStatus === 'pending' && (
             <>
               <button 
-                className="action-button rsvp-accept-btn"
+                className="action-button rsvp-accept-btn orange-button"
                 onClick={() => handleRSVP('accepted')}
               >
-                ✓ Tacka ja
+                Ja
               </button>
               <button 
-                className="action-button rsvp-decline-btn"
+                className="action-button rsvp-decline-btn orange-button"
                 onClick={() => handleRSVP('declined')}
               >
-                ✗ Tacka nej
+                Nej
               </button>
             </>
           )}
           {rsvpStatus !== 'pending' && (
             <div className="rsvp-status">
               {rsvpStatus === 'accepted' ? (
-                <div className="status-accepted">✓ Du har tackat ja till inbjudan</div>
+                <div className="status-accepted">Du har tackat ja till inbjudan</div>
               ) : (
-                <div className="status-declined">✗ Du har tackat nej till inbjudan</div>
+                <div className="status-declined">Du har tackat nej till inbjudan</div>
               )}
             </div>
           )}
         </div>
 
-        {/* Host section */}
-        <div className="host-section">
+        {/* Attendees section for those who answered Yes */}
+        {participants && participants.filter((p: any) => p.status === 'accepted').length > 0 && (
+          <div className="attendees-section">
+            <h3 className="section-title">Deltagare som tackat ja</h3>
+            <div className="attendees-list">
+              {participants
+                .filter((p: any) => p.status === 'accepted')
+                .map((participant: any, index: number) => (
+                  <div key={index} className="attendee-item">
+                    {participant.recipientEmail}
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
+
+        {/* Footer section */}
+        <div className="footer-section">
+          <div className="huntbase-logo">
+            <img src={huntbaseLogo} alt="Huntbase" />
+          </div>
+          <div className="footer-text">
+            Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntbase.se</a>
+          </div>
+        </div>
+        
+        {/* Host section - moved to bottom */}
+        <div className="host-section-bottom">
           <div className="message-sent-by">
             Inbjudan skickad av:
           </div>
@@ -475,16 +550,6 @@ Varmt välkommen!`}
                 <span className="host-email-link">Konfigurera jaktvärdar i inbjudan</span>
               </div>
             )}
-          </div>
-        </div>
-        
-        {/* Footer section */}
-        <div className="footer-section">
-          <div className="huntbase-logo">
-            <img src={huntbaseLogo} alt="Huntbase" />
-          </div>
-          <div className="footer-text">
-            Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntbase.se</a>
           </div>
         </div>
         

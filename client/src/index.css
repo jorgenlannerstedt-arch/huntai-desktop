@@ -1273,26 +1273,24 @@ h1, h2, h3, h4, h5, h6,
   margin: 3px 0;
 }
 
-.rsvp-accept-btn {
-  background-color: #22c55e !important;
-  color: white !important;
-  border: 2px solid #22c55e !important;
-}
-
-.rsvp-accept-btn:hover {
-  background-color: #16a34a !important;
-  border-color: #16a34a !important;
-}
-
+.orange-button,
+.rsvp-accept-btn,
 .rsvp-decline-btn {
-  background-color: transparent !important;
-  color: #ef4444 !important;
-  border: 2px solid #ef4444 !important;
+  background-color: #f97316 !important;
+  color: white !important;
+  border: 2px solid #f97316 !important;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
+.orange-button:hover,
+.rsvp-accept-btn:hover,
 .rsvp-decline-btn:hover {
-  background-color: #ef4444 !important;
-  color: white !important;
+  background-color: #ea580c !important;
+  border-color: #ea580c !important;
 }
 
 .status-accepted {
@@ -1311,6 +1309,88 @@ h1, h2, h3, h4, h5, h6,
   border-radius: 8px;
   text-align: center;
   font-weight: bold;
+}
+
+/* Attendees section */
+.attendees-section {
+  position: absolute;
+  top: 650px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.attendees-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.attendee-item {
+  padding: 8px 12px;
+  background: #f3f4f6;
+  border-radius: 6px;
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+}
+
+/* Host section bottom positioning */
+.host-section-bottom {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 800px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Collapsible sections */
+.collapsible-section {
+  margin: 15px 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 12px 0;
+  border-bottom: 2px solid #f3f4f6;
+  transition: all 0.2s ease;
+}
+
+.section-header:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: 6px;
+}
+
+.section-content {
+  padding: 15px 0;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+  }
 }
 
 /* Responsive adjustments */
