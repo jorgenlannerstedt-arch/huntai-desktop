@@ -302,19 +302,31 @@ Varmt välkommen!`}
         
         {/* Host signatures with mail icons and links */}
         <div className="host-signatures">
-          {/* Use actual Wallenberg family email addresses */}
-          <div className="host-signature">
-            <Mail className="mail-icon" size={16} />
-            <a href="mailto:fredrik.wallenberg@gmail.com" className="host-email-link">
-              Fredrik Wallenberg
-            </a>
-          </div>
-          <div className="host-signature">
-            <Mail className="mail-icon" size={16} />
-            <a href="mailto:marie.wallenberg.olsson@gmail.com" className="host-email-link">
-              Marie Wallenberg Olsson
-            </a>
-          </div>
+          {/* Show hunt hosts from huntHosts array if available */}
+          {invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
+            invitation.huntHosts.map((host: any, index: number) => (
+              <div key={index} className="host-signature">
+                <Mail className="mail-icon" size={16} />
+                <a href={`mailto:${host.email || ''}`} className="host-email-link">
+                  {host.name}
+                </a>
+              </div>
+            ))
+          ) : invitation?.huntLeaderEmail && invitation?.huntLeaderName ? (
+            /* Fallback to hunt leader info if huntHosts is not available */
+            <div className="host-signature">
+              <Mail className="mail-icon" size={16} />
+              <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
+                {invitation.huntLeaderName}
+              </a>
+            </div>
+          ) : (
+            /* Show fallback message when no contact info is configured */
+            <div className="host-signature">
+              <Mail className="mail-icon" size={16} />
+              <span className="host-email-link">Kontaktuppgifter ej konfigurerade</span>
+            </div>
+          )}
         </div>
       </div>
       
