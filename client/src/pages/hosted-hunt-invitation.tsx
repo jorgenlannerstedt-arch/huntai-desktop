@@ -209,27 +209,6 @@ export default function HostedHuntInvitation() {
 
   // Handle hunt area button click
   const handleHuntAreaClick = () => {
-    // Check main googleMapsAddress first
-    if (invitation.googleMapsAddress) {
-      const mapsUrl = generateMapsUrl(invitation.googleMapsAddress);
-      if (mapsUrl) {
-        window.open(mapsUrl, '_blank');
-        return;
-      }
-    }
-    
-    // If no main address, check hunt day configs for any address
-    if (invitation.huntDayConfigs && Array.isArray(invitation.huntDayConfigs)) {
-      const dayWithAddress = invitation.huntDayConfigs.find((day: any) => day.googleMapsAddress);
-      if (dayWithAddress?.googleMapsAddress) {
-        const mapsUrl = generateMapsUrl(dayWithAddress.googleMapsAddress);
-        if (mapsUrl) {
-          window.open(mapsUrl, '_blank');
-          return;
-        }
-      }
-    }
-    
     // Fallback to property page
     window.open(`/jaktmark/${invitation.propertyId}`, '_blank');
   };
@@ -263,27 +242,7 @@ export default function HostedHuntInvitation() {
         {invitation.title || 'Klövviltsjakt på Bergvik'}
       </div>
 
-      {/* Jaktmark section - always show with property name */}
-      <div className="hunt-location">
-        <div className="location-label">Jaktmark</div>
-        <div className="location-property">{property?.name || 'Hunting Property'}</div>
-        {(() => {
-          // Check main googleMapsAddress first
-          if (invitation.googleMapsAddress) {
-            return <div className="location-address">{invitation.googleMapsAddress}</div>;
-          }
-          
-          // If no main address, check hunt day configs for any address
-          if (invitation.huntDayConfigs && Array.isArray(invitation.huntDayConfigs)) {
-            const dayWithAddress = invitation.huntDayConfigs.find((day: any) => day.googleMapsAddress);
-            if (dayWithAddress?.googleMapsAddress) {
-              return <div className="location-address">{dayWithAddress.googleMapsAddress}</div>;
-            }
-          }
-          
-          return null;
-        })()}
-      </div>
+
       
       {/* Description */}
       <div className="hunt-description">
