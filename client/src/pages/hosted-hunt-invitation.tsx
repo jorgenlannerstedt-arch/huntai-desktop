@@ -173,6 +173,7 @@ export default function HostedHuntInvitation() {
     if (!dateValue) return '';
     
     let date: Date;
+    
     if (dateValue instanceof Date) {
       date = dateValue;
     } else if (typeof dateValue === 'string') {
@@ -190,38 +191,30 @@ export default function HostedHuntInvitation() {
     return `${year}${month}${day}`;
   };
 
-  // Get recipient name from URL or participants
-  const currentParticipant = participants.find((p) => p.id === parseInt(recipientId || ''));
-  const recipientName = currentParticipant?.recipientName || "Gäst";
-  
-
-
-  // Function to generate Google Maps URL from address
-  const generateMapsUrl = (location: string): string => {
+  // Function to validate if a location string contains coordinates
+  const isCoordinateString = (location: string) => {
     if (!location.trim()) return "";
     
-    const isCoordinates = (location: string): boolean => {
-      const coordPattern = /^-?\d+\.?\d*[,\s]+-?\d+\.?\d*$/;
-      return coordPattern.test(location.trim());
-    };
-    
-    if (isCoordinates(location)) {
-      // Clean coordinates format
-      const cleanCoords = location.replace(/\s/g, "");
+    // Check if it's coordinates (lat, lng format)
+    const coordPattern = /^[-+]?([1-8]?\d(\.\d+)?|90(\.0+)?),\s*[-+]?(180(\.0+)?|((1[0-7]\d)|([1-9]?\d))(\.\d+)?)$/;
+    if (coordPattern.test(location.trim())) {
+      // If it's coordinates, create a Google Maps URL
+      const cleanCoords = location.trim();
       return `https://www.google.com/maps/search/?api=1&query=${cleanCoords}`;
     } else {
-      // Address format
+      // If it's a regular address, encode it for URL
       const encodedAddress = encodeURIComponent(location.trim());
       return `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
     }
   };
 
-  // Calculate center point from property boundary coordinates
+  // Function to get property center coordinates for map linking
   const getPropertyCenter = () => {
-    // First try to calculate center from boundary coordinates
-    if (property?.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0) {
-      const lats = property.boundaryCoordinates.map((coord: any) => coord[0]);
-      const lngs = property.boundaryCoordinates.map((coord: any) => coord[1]);
+    // If property has boundary coordinates, calculate center
+    if (property?.boundaryCoordinates && property.boundaryCoordinates.length > 0) {
+      const coords = property.boundaryCoordinates;
+      const lats = coords.map((coord: any) => coord.lat);
+      const lngs = coords.map((coord: any) => coord.lng);
       const centerLat = (Math.min(...lats) + Math.max(...lats)) / 2;
       const centerLng = (Math.min(...lngs) + Math.max(...lngs)) / 2;
       return [centerLat, centerLng];
@@ -325,167 +318,179 @@ END:VCALENDAR`;
   // Render Save the Date view or Full Invitation view based on URL parameter
   if (view === 'full') {
     return (
-      <div className="full-invitation-container">
-        {/* Header */}
-        <div className="invitation-header">
-          <img 
-            src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
-            className="header-image-full" 
-            alt="Hunting property"
-          />
-          <div className="header-overlay">
-            <h1 className="invitation-title">{invitation.title || 'Jaktinbjudan'}</h1>
-            <div className="invitation-dates">
-              {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
-            </div>
-          </div>
+      <div className="save-the-date-container">
+        {/* Background */}
+        <div className="background-layer"></div>
+        
+        {/* Header image */}
+        <img 
+          src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
+          className="header-image" 
+          alt="Hunting property"
+        />
+        
+        {/* FULLSTÄNDIG INBJUDAN text positioned below image */}
+        <div className="save-the-date-badge">
+          <span className="save-the-date-text">FULLSTÄNDIG INBJUDAN</span>
+        </div>
+        
+        {/* Main date */}
+        <div className="main-date">
+          {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
+        </div>
+        
+        {/* Hunt title */}
+        <div className="hunt-title">
+          {invitation.title || 'Klövviltsjakt på Bergvik'}
+        </div>
+        
+        {/* Description */}
+        <div className="hunt-description">
+          {invitation.description || `Vi hoppas att få se dig på som gäst på klövviltsjakt på Bergviks gård. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
+
+Varmt välkommen!`}
         </div>
 
-        {/* Main content */}
-        <div className="invitation-content">
-          {/* Description */}
-          {invitation.description && (
-            <div className="section">
-              <h2>Beskrivning</h2>
-              <p>{invitation.description}</p>
-            </div>
-          )}
-
-          {/* Hunt schedule with times and locations */}
-          {invitation.huntDayConfigs && invitation.huntDayConfigs.length > 0 && (
-            <div className="section">
-              <h2>Schema</h2>
-              {invitation.huntDayConfigs.map((dayConfig: any, index: number) => (
-                <div key={index} className="day-config">
-                  <div className="day-header">
-                    <strong>{new Date(dayConfig.date).toLocaleDateString('sv-SE', { 
-                      weekday: 'long', 
-                      year: 'numeric', 
-                      month: 'long', 
-                      day: 'numeric' 
-                    })}</strong>
-                    {dayConfig.time && <span className="day-time">kl. {dayConfig.time}</span>}
+        {/* Hunt schedule with times and locations */}
+        {invitation.huntDayConfigs && invitation.huntDayConfigs.length > 0 && (
+          <div className="schedule-section">
+            <h3 className="section-title">Schema</h3>
+            {invitation.huntDayConfigs.map((dayConfig: any, index: number) => (
+              <div key={index} className="day-config">
+                <div className="day-header">
+                  <strong>{new Date(dayConfig.date).toLocaleDateString('sv-SE', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                  })}</strong>
+                  {dayConfig.time && <span className="day-time"> kl. {dayConfig.time}</span>}
+                </div>
+                {dayConfig.meetingPoint && (
+                  <div className="meeting-point">
+                    📍 Mötesplats: {dayConfig.meetingPoint}
                   </div>
-                  {dayConfig.meetingPoint && (
-                    <div className="meeting-point">
-                      📍 Mötesplats: {dayConfig.meetingPoint}
-                    </div>
-                  )}
-                  {dayConfig.googleMapsAddress && (
-                    <div className="maps-address">
-                      <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dayConfig.googleMapsAddress)}`} 
-                         target="_blank" 
-                         rel="noopener noreferrer">
-                        🗺️ {dayConfig.googleMapsAddress}
+                )}
+                {dayConfig.googleMapsAddress && (
+                  <div className="maps-address">
+                    📍 Adress: {dayConfig.googleMapsAddress}
+                    {dayConfig.mapsUrl && (
+                      <a href={dayConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="maps-link">
+                        (Öppna i Google Maps)
                       </a>
-                    </div>
-                  )}
-                  {dayConfig.drivingInstructions && (
-                    <div className="driving-instructions">
-                      🚗 {dayConfig.drivingInstructions}
-                    </div>
-                  )}
+                    )}
+                  </div>
+                )}
+                {dayConfig.drivingInstructions && (
+                  <div className="driving-instructions">
+                    🚗 Körbeskrivning: {dayConfig.drivingInstructions}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Safety information */}
+        {invitation.safetyInformation && (
+          <div className="safety-section">
+            <h3 className="section-title">Säkerhetsinformation</h3>
+            <div className="safety-content">
+              {invitation.safetyInformation.split('\n').map((line: string, index: number) => (
+                <div key={index} className="safety-line">
+                  {line}
                 </div>
               ))}
             </div>
-          )}
-
-          {/* Hunt leader contact */}
-          <div className="section">
-            <h2>Kontaktuppgifter</h2>
-            {invitation.huntLeaderName && (
-              <div className="contact-info">
-                <div><strong>Jaktledare:</strong> {invitation.huntLeaderName}</div>
-                {invitation.huntLeaderPhone && (
-                  <div><strong>Telefon:</strong> 
-                    <a href={`tel:${invitation.huntLeaderPhone}`}> {invitation.huntLeaderPhone}</a>
-                  </div>
-                )}
-                {invitation.huntLeaderEmail && (
-                  <div><strong>E-post:</strong> 
-                    <a href={`mailto:${invitation.huntLeaderEmail}`}> {invitation.huntLeaderEmail}</a>
-                  </div>
-                )}
-              </div>
-            )}
           </div>
+        )}
 
-          {/* Safety information */}
-          {invitation.securityDetails && (
-            <div className="section">
-              <h2>Säkerhetsinformation</h2>
-              <div className="safety-info">
-                {invitation.securityDetails.split('\n').map((line: string, index: number) => (
-                  <p key={index}>{line}</p>
-                ))}
-              </div>
+        {/* Additional notes */}
+        {invitation.additionalNotes && (
+          <div className="notes-section">
+            <h3 className="section-title">Ytterligare information</h3>
+            <div className="notes-content">
+              {invitation.additionalNotes}
+            </div>
+          </div>
+        )}
+
+        {/* RSVP buttons */}
+        <div className="action-buttons">
+          {rsvpStatus === 'pending' && (
+            <>
+              <button 
+                className="action-button rsvp-accept-btn"
+                onClick={() => handleRSVP('accepted')}
+              >
+                ✓ Tacka ja
+              </button>
+              <button 
+                className="action-button rsvp-decline-btn"
+                onClick={() => handleRSVP('declined')}
+              >
+                ✗ Tacka nej
+              </button>
+            </>
+          )}
+          {rsvpStatus !== 'pending' && (
+            <div className="rsvp-status">
+              {rsvpStatus === 'accepted' ? (
+                <div className="status-accepted">✓ Du har tackat ja till inbjudan</div>
+              ) : (
+                <div className="status-declined">✗ Du har tackat nej till inbjudan</div>
+              )}
             </div>
           )}
+        </div>
 
-          {/* Radio information */}
-          {invitation.radioType && invitation.radioType !== 'ingen' && (
-            <div className="section">
-              <h2>Radiokommunikation</h2>
-              <div className="radio-info">
-                <div><strong>Typ:</strong> {invitation.radioType === 'open' ? 'Öppen kanal' : 'Pilotton'}</div>
-                {invitation.radioFrequency && (
-                  <div><strong>Frekvens:</strong> {invitation.radioFrequency}</div>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* Additional notes */}
-          {invitation.additionalNotes && (
-            <div className="section">
-              <h2>Övrigt</h2>
-              <p>{invitation.additionalNotes}</p>
-            </div>
-          )}
-
-          {/* RSVP Section */}
-          <div className="section rsvp-section">
-            <h2>OSA - Vänligen svara</h2>
-            {invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) && (
-              <p className="rsvp-deadline">
-                Svara senast: {new Date(invitation.rsvpDeadline).toLocaleDateString('sv-SE')}
-              </p>
-            )}
-            
-            {rsvpStatus === 'pending' ? (
-              <div className="rsvp-buttons">
-                <Button 
-                  onClick={() => handleRSVP('accepted')} 
-                  className="rsvp-btn accept-btn"
-                  size="lg"
-                >
-                  ✓ Jag kommer
-                </Button>
-                <Button 
-                  onClick={() => handleRSVP('declined')} 
-                  className="rsvp-btn decline-btn"
-                  variant="outline"
-                  size="lg"
-                >
-                  ✗ Kan inte komma
-                </Button>
+        {/* Host section */}
+        <div className="host-section">
+          <div className="message-sent-by">
+            Inbjudan skickad av:
+          </div>
+          
+          <div className="host-signatures">
+            {invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
+              invitation.huntHosts
+                .filter((host: any) => host.firstName && host.lastName && host.email)
+                .map((host: any, index: number) => (
+                  <div key={index} className="host-signature">
+                    <Mail className="mail-icon" size={16} />
+                    <a href={`mailto:${host.email}`} className="host-email-link">
+                      {host.firstName} {host.lastName}
+                    </a>
+                  </div>
+                ))
+            ) : invitation?.huntLeaderEmail && invitation?.huntLeaderName ? (
+              <div className="host-signature">
+                <Mail className="mail-icon" size={16} />
+                <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
+                  {invitation.huntLeaderName}
+                </a>
               </div>
             ) : (
-              <div className="rsvp-status">
-                {rsvpStatus === 'accepted' ? (
-                  <div className="status-accepted">✓ Du har tackat ja till inbjudan</div>
-                ) : (
-                  <div className="status-declined">✗ Du har tackat nej till inbjudan</div>
-                )}
+              <div className="host-signature" style={{ textAlign: 'center', fontSize: '14px', color: 'rgba(0, 0, 0, 0.6)' }}>
+                <Mail className="mail-icon" size={16} />
+                <span className="host-email-link">Konfigurera jaktvärdar i inbjudan</span>
               </div>
             )}
           </div>
         </div>
-
-        {/* Footer */}
-        <div className="invitation-footer">
-          <img src={huntbaseLogo} alt="Huntbase" className="footer-logo" />
-          <p>Inbjudan skapad i Huntbase. Registrera dig gärna på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer">www.huntbase.se</a></p>
+        
+        {/* Footer section */}
+        <div className="footer-section">
+          <div className="huntbase-logo">
+            <img src={huntbaseLogo} alt="Huntbase" />
+          </div>
+          <div className="footer-text">
+            Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntbase.se</a>
+          </div>
+        </div>
+        
+        {/* Decorative birds */}
+        <div className="decorative-birds">
+          <img src={birdsImage} alt="Birds" />
         </div>
       </div>
     );
