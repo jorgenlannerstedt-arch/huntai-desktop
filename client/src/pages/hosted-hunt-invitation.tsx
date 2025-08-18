@@ -503,50 +503,8 @@ Varmt välkommen!`}
           </div>
           {!collapsedSections.notes && (
             <div className="section-content">
-              <div className="hunt-details-comprehensive">
-                
-                {/* Hunt Type and Location */}
-                <div className="detail-section">
-                  <h4 className="detail-heading">Jakttyp och plats</h4>
-                  <p><strong>Jakttyp:</strong> {invitation.title || 'Klövviltsjakt'}</p>
-                  <p><strong>Fastighet:</strong> {(property as any)?.name || 'Bergviks gård'}</p>
-                  <p><strong>Antal deltagare:</strong> Maximalt {invitation.maxParticipants || 5} jägare</p>
-                </div>
-
-                {/* Equipment and Requirements */}
-                <div className="detail-section">
-                  <h4 className="detail-heading">Utrustning och krav</h4>
-                  <ul>
-                    <li>Giltig jaktlicens och jaktkort (obligatoriskt)</li>
-                    <li>Vapenförsäkring och vapenlicens</li>
-                    <li>Orange/gul säkerhetsväst</li>
-                    <li>Radio på kanal 7 (PMR446)</li>
-                    <li>Lämplig jaktammunition för klövvilt</li>
-                  </ul>
-                </div>
-
-                {/* Hunt Leader Contact */}
-                <div className="detail-section">
-                  <h4 className="detail-heading">Jaktledare</h4>
-                  <p><strong>Namn:</strong> {invitation.huntLeaderName}</p>
-                  <p><strong>Telefon:</strong> {invitation.huntLeaderPhone}</p>
-                  <p><strong>E-post:</strong> {invitation.huntLeaderEmail}</p>
-                </div>
-
-                {/* Weather and Conditions */}
-                <div className="detail-section">
-                  <h4 className="detail-heading">Väder och förhållanden</h4>
-                  <p>Kontrollera väderleksrapporten innan avresa. Vid extrema väderförhållanden kan jakten ställas in eller ändras.</p>
-                </div>
-
-                {/* Additional Notes */}
-                {invitation.additionalNotes && (
-                  <div className="detail-section">
-                    <h4 className="detail-heading">Övriga anmärkningar</h4>
-                    <p>{invitation.additionalNotes}</p>
-                  </div>
-                )}
-
+              <div className="notes-content">
+                {invitation.additionalNotes}
               </div>
             </div>
           )}
