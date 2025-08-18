@@ -2705,7 +2705,12 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                 <Button 
                   type="button" 
                   variant="outline"
-                  onClick={handlePreviewWebsite}
+                  onClick={() => {
+                    console.log('🔍 Preview button clicked');
+                    console.log('🔍 invitationType:', invitationType);
+                    console.log('🔍 initialData?.id:', initialData?.id);
+                    handlePreviewWebsite();
+                  }}
                   className="border-green-500 text-green-600 hover:bg-green-50"
                 >
                   <Globe className="h-4 w-4 mr-2" />
