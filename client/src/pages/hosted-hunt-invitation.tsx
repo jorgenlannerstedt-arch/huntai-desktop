@@ -439,7 +439,7 @@ Varmt välkommen!`}
         </div>
 
         {/* Animal Hunting Information - Only show if data exists */}
-        {invitation.gameInformation && (
+        {(invitation.allowedAnimals && invitation.allowedAnimals.length > 0) && (
           <div className="animal-section collapsible-section">
             <div className="section-header" onClick={() => toggleSection('animals')}>
               <h3 className="section-title">Villebråd</h3>
@@ -448,11 +448,22 @@ Varmt välkommen!`}
             {!collapsedSections.animals && (
               <div className="section-content">
                 <div className="animal-content">
-                  {invitation.gameInformation.split('\n').map((line: string, index: number) => (
-                    <div key={index} className="game-line">
-                      {line}
+                  <p><strong>Klövvilt tillåtet:</strong></p>
+                  <ul>
+                    {invitation.allowedAnimals.map((animal: string, index: number) => (
+                      <li key={index}>{animal}</li>
+                    ))}
+                  </ul>
+                  {invitation.animalQuotas && (
+                    <div className="animal-quotas">
+                      <p><strong>Kvoter:</strong></p>
+                      {Object.entries(invitation.animalQuotas as any).map(([animal, quota]: [string, any]) => (
+                        <div key={animal} className="quota-item">
+                          <strong>{animal}:</strong> {quota.count} st {quota.details && `(${quota.details})`}
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  )}
                 </div>
               </div>
             )}
@@ -460,7 +471,7 @@ Varmt välkommen!`}
         )}
 
         {/* Radio section - Only show if data exists */}
-        {invitation.radioInformation && (
+        {(invitation.radioType || invitation.radioFrequency) && (
           <div className="equipment-section collapsible-section">
             <div className="section-header" onClick={() => toggleSection('equipment')}>
               <h3 className="section-title">Radio</h3>
@@ -469,11 +480,20 @@ Varmt välkommen!`}
             {!collapsedSections.equipment && (
               <div className="section-content">
                 <div className="equipment-content">
-                  {invitation.radioInformation.split('\n').map((line: string, index: number) => (
-                    <div key={index} className="radio-line">
-                      {line}
-                    </div>
-                  ))}
+                  {invitation.radioFrequency && (
+                    <p><strong>Radiofrekvens:</strong> {invitation.radioFrequency}</p>
+                  )}
+                  {invitation.radioType && (
+                    <p><strong>Radiotyp:</strong> {invitation.radioType}</p>
+                  )}
+                  <p><strong>Radiokontakt:</strong></p>
+                  <ul>
+                    <li>Obligatorisk radiokoll varje timme</li>
+                    <li>Rapportera alla observationer</li>
+                    <li>Meddela vid skott och träff</li>
+                    <li>Använd tydliga positionsangivelser</li>
+                  </ul>
+                  <p><strong>Nödfrekvens:</strong> Ring 112 vid akut nödsituation</p>
                 </div>
               </div>
             )}
@@ -481,7 +501,7 @@ Varmt välkommen!`}
         )}
 
         {/* Safety information - Collapsible */}
-        {(invitation as any).safetyInformation && (
+        {invitation.securityDetails && (
           <div className="safety-section collapsible-section">
             <div className="section-header" onClick={() => toggleSection('safety')}>
               <h3 className="section-title">Säkerhet och regler</h3>
@@ -490,7 +510,7 @@ Varmt välkommen!`}
             {!collapsedSections.safety && (
               <div className="section-content">
                 <div className="safety-content">
-                  {(invitation as any).safetyInformation.split('\n').map((line: string, index: number) => (
+                  {invitation.securityDetails.split('\n').map((line: string, index: number) => (
                     <div key={index} className="safety-line">
                       {line}
                     </div>
