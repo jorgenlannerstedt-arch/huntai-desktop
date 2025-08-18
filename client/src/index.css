@@ -1314,7 +1314,7 @@ h1, h2, h3, h4, h5, h6,
 /* Attendees section */
 .attendees-section {
   position: absolute;
-  top: 750px;
+  top: 800px;
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
@@ -1343,7 +1343,7 @@ h1, h2, h3, h4, h5, h6,
 /* Host section bottom positioning */
 .host-section-bottom {
   position: absolute;
-  top: 900px;
+  top: 1000px;
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
@@ -1397,13 +1397,16 @@ h1, h2, h3, h4, h5, h6,
 /* RSVP section with lines */
 .rsvp-section {
   position: absolute;
-  top: 550px;
+  top: 650px;
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
   max-width: 800px;
   margin: 40px auto;
   padding: 20px 0;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .rsvp-line-top,
@@ -1436,6 +1439,52 @@ h1, h2, h3, h4, h5, h6,
   padding: 12px 20px;
   font-size: 14px;
   font-weight: 600;
+}
+
+/* Flow-based sections to prevent overlap */
+.rsvp-section-flow {
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.rsvp-section-flow .action-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.rsvp-section-flow .action-button {
+  min-width: 180px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.attendees-section-flow {
+  width: 90%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.host-section-bottom-flow {
+  width: 90%;
+  max-width: 800px;
+  margin: 20px auto 40px auto;
+  padding: 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 /* Responsive adjustments */

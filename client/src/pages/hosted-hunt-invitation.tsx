@@ -465,7 +465,7 @@ Varmt välkommen!`}
         </div>
 
         {/* RSVP section with lines and buttons */}
-        <div className="rsvp-section">
+        <div className="rsvp-section-flow">
           <div className="rsvp-line-top"></div>
           <div className="rsvp-label">DITT SVAR</div>
           
@@ -502,7 +502,7 @@ Varmt välkommen!`}
 
         {/* Attendees section for those who answered Yes */}
         {participants && participants.filter((p: any) => p.status === 'accepted').length > 0 && (
-          <div className="attendees-section">
+          <div className="attendees-section-flow">
             <h3 className="section-title">Deltagare som tackat ja</h3>
             <div className="attendees-list">
               {participants
@@ -527,7 +527,7 @@ Varmt välkommen!`}
         </div>
         
         {/* Host section - moved to bottom */}
-        <div className="host-section-bottom">
+        <div className="host-section-bottom-flow">
           <div className="message-sent-by">
             Inbjudan skickad av:
           </div>
