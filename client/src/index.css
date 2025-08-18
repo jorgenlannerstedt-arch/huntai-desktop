@@ -1599,6 +1599,48 @@ h1, h2, h3, h4, h5, h6,
   color: #6b7280;
 }
 
+/* Hunt details comprehensive styling */
+.hunt-details-comprehensive {
+  font-family: 'Georgia', serif;
+  line-height: 1.6;
+}
+
+.detail-section {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.detail-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.detail-heading {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 10px;
+  font-family: 'Georgia', serif;
+}
+
+.detail-section p {
+  margin-bottom: 8px;
+  color: #374151;
+  font-size: 14px;
+}
+
+.detail-section ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.detail-section li {
+  margin-bottom: 5px;
+  color: #374151;
+  font-size: 14px;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .save-the-date-container {
