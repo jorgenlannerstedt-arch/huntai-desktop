@@ -365,20 +365,28 @@ END:VCALENDAR`;
 Varmt välkommen!`}
         </div>
 
-        {/* Hunt schedule - Always visible without fold-down */}
-        {invitation.huntDayConfigs && invitation.huntDayConfigs.length > 0 && (
-          <div className="schedule-section-flow">
-            <div className="section-content">
-              {invitation.huntDayConfigs.map((dayConfig: any, index: number) => (
-                <div key={index} className="day-config">
-                  <div className="day-header">
-                    <strong>{new Date(dayConfig.date).toLocaleDateString('sv-SE', { 
-                      weekday: 'long', 
-                      year: 'numeric', 
-                      month: 'long', 
-                      day: 'numeric' 
-                    }).toUpperCase()}</strong>
-                    {dayConfig.time && <span className="day-time"> kl. {dayConfig.time}</span>}
+        {/* Hunt schedule - Always visible, prominently displayed */}
+        <div className="hunt-schedule-always-visible">
+          {invitation?.huntDayConfigs && invitation.huntDayConfigs.length > 0 ? (
+            invitation.huntDayConfigs.map((dayConfig: any, index: number) => {
+              const date = new Date(dayConfig.date);
+              const dayName = date.toLocaleDateString('sv-SE', { weekday: 'long' }).toUpperCase();
+              const formattedDate = date.toLocaleDateString('sv-SE', { 
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+              }).toUpperCase();
+
+              return (
+                <div key={index} className="hunt-day-display">
+                  <div className="day-header-main">
+                    <div className="day-name-date">
+                      <span className="day-name-large">{dayName}</span>
+                      <span className="day-date-large">{formattedDate}</span>
+                    </div>
+                    <div className="day-time-large">
+                      <span className="time-badge-large">kl. {dayConfig.time}</span>
+                    </div>
                   </div>
                   
                   {/* Day type labels */}
@@ -387,69 +395,38 @@ Varmt välkommen!`}
                     {dayConfig.isHuntDay && <span className="day-type-label jaktdag">Jaktdag</span>}
                   </div>
                   
-                  {dayConfig.meetingPoint && (
-                    <div className="meeting-point">
-                      Mötesplats: {dayConfig.meetingPoint}
+                  <div className="day-details-main">
+                    <div className="meeting-info-main">
+                      <span className="meeting-label">Mötesplats:</span>
+                      <span className="meeting-place">{dayConfig.meetingPoint}</span>
                     </div>
-                  )}
-                  {dayConfig.googleMapsAddress && (
-                    <div className="maps-address">
-                      Adress: {dayConfig.googleMapsAddress}
-                      {dayConfig.mapsUrl && (
-                        <a href={dayConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="maps-link">
-                          (Öppna i Google Maps)
-                        </a>
-                      )}
-                    </div>
-                  )}
-                  {dayConfig.drivingInstructions && (
-                    <div className="driving-instructions">
-                      Körbeskrivning: {dayConfig.drivingInstructions}
-                    </div>
-                  )}
+                    
+                    {dayConfig.googleMapsAddress && (
+                      <div className="address-info-main">
+                        <span className="address-label">Adress:</span>
+                        <span className="address-text">{dayConfig.googleMapsAddress}</span>
+                        {dayConfig.mapsUrl && (
+                          <a href={dayConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="maps-link">
+                            (Öppna i Google Maps)
+                          </a>
+                        )}
+                      </div>
+                    )}
+                    
+                    {dayConfig.drivingInstructions && (
+                      <div className="driving-info-main">
+                        <span className="driving-label">Körbeskrivning:</span>
+                        <span className="driving-text">{dayConfig.drivingInstructions}</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Safety information - Collapsible */}
-        {(invitation as any).safetyInformation && (
-          <div className="safety-section collapsible-section">
-            <div className="section-header" onClick={() => toggleSection('safety')}>
-              <h3 className="section-title">Säkerhet och regler</h3>
-              {collapsedSections.safety ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
-            </div>
-            {!collapsedSections.safety && (
-              <div className="section-content">
-                <div className="safety-content">
-                  {(invitation as any).safetyInformation.split('\n').map((line: string, index: number) => (
-                    <div key={index} className="safety-line">
-                      {line}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Additional notes - Collapsible */}
-        {invitation.additionalNotes && (
-          <div className="notes-section collapsible-section">
-            <div className="section-header" onClick={() => toggleSection('notes')}>
-              <h3 className="section-title">Jaktdetaljer</h3>
-              {collapsedSections.notes ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
-            </div>
-            {!collapsedSections.notes && (
-              <div className="section-content">
-                <div className="notes-content">
-                  {invitation.additionalNotes}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
+              );
+            })
+          ) : (
+            <div className="no-schedule">Ingen schema tillgänglig</div>
+          )}
+        </div>
 
         {/* Animal Hunting Information - Collapsible */}
         <div className="animal-section collapsible-section">
@@ -496,6 +473,44 @@ Varmt välkommen!`}
             </div>
           )}
         </div>
+
+        {/* Safety information - Collapsible */}
+        {(invitation as any).safetyInformation && (
+          <div className="safety-section collapsible-section">
+            <div className="section-header" onClick={() => toggleSection('safety')}>
+              <h3 className="section-title">Säkerhet och regler</h3>
+              {collapsedSections.safety ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
+            </div>
+            {!collapsedSections.safety && (
+              <div className="section-content">
+                <div className="safety-content">
+                  {(invitation as any).safetyInformation.split('\n').map((line: string, index: number) => (
+                    <div key={index} className="safety-line">
+                      {line}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Additional notes - Collapsible */}
+        {invitation.additionalNotes && (
+          <div className="notes-section collapsible-section">
+            <div className="section-header" onClick={() => toggleSection('notes')}>
+              <h3 className="section-title">Jaktdetaljer</h3>
+              {collapsedSections.notes ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
+            </div>
+            {!collapsedSections.notes && (
+              <div className="section-content">
+                <div className="notes-content">
+                  {invitation.additionalNotes}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* RSVP section with lines and buttons */}
         <div className="rsvp-section-flow">

@@ -1523,6 +1523,82 @@ h1, h2, h3, h4, h5, h6,
   color: #f57c00;
 }
 
+/* Hunt schedule always visible */
+.hunt-schedule-always-visible {
+  width: 90%;
+  max-width: 800px;
+  margin: 30px auto;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 0;
+}
+
+.hunt-day-display {
+  padding: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.hunt-day-display:last-child {
+  border-bottom: none;
+}
+
+.day-header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.day-name-large {
+  font-family: 'Georgia', serif;
+  font-size: 18px;
+  font-weight: bold;
+  color: #1f2937;
+  margin-right: 15px;
+}
+
+.day-date-large {
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.time-badge-large {
+  background-color: #10b981;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.day-details-main {
+  margin-top: 15px;
+}
+
+.meeting-info-main,
+.address-info-main,
+.driving-info-main {
+  margin-bottom: 8px;
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+}
+
+.meeting-label,
+.address-label,
+.driving-label {
+  font-weight: 600;
+  color: #374151;
+  margin-right: 8px;
+}
+
+.meeting-place,
+.address-text,
+.driving-text {
+  color: #6b7280;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .save-the-date-container {
