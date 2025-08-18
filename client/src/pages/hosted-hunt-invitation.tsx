@@ -18,6 +18,10 @@ export default function HostedHuntInvitation() {
   console.log('🔍 HostedHuntInvitation component rendering');
   console.log('🔍 Hunt ID:', huntId);
   console.log('🔍 Location:', location);
+  console.log('🔍 View parameter:', view);
+  console.log('🔍 URL params:', urlParams.toString());
+  console.log('🔍 View parameter:', view);
+  console.log('🔍 URL params:', urlParams.toString());
   
   const [rsvpStatus, setRsvpStatus] = useState<'pending' | 'accepted' | 'declined'>('pending');
 
