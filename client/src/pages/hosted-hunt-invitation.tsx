@@ -302,22 +302,33 @@ Varmt välkommen!`}
         
         {/* Host signatures with mail icons and links */}
         <div className="host-signatures">
-          {/* Debug: check what data we have */}
-          {console.log('🔍 Host data check:', {
-            huntHosts: invitation?.huntHosts,
-            huntLeaderName: invitation?.huntLeaderName,
-            huntLeaderEmail: invitation?.huntLeaderEmail,
-            hasHuntHosts: invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0,
-            hasHuntLeader: invitation?.huntLeaderEmail && invitation?.huntLeaderName
-          })}
-          
-          {/* For now, show placeholder hosts until the invitation is properly configured */}
-          <div className="host-signature">
-            <Mail className="mail-icon" size={16} />
-            <a href="mailto:kontakt@bergvik.se" className="host-email-link">
-              Bergvik Jaktförening
-            </a>
-          </div>
+          {/* Show hunt hosts from huntHosts array */}
+          {invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
+            invitation.huntHosts
+              .filter((host: any) => host.firstName && host.lastName && host.email)
+              .map((host: any, index: number) => (
+                <div key={index} className="host-signature">
+                  <Mail className="mail-icon" size={16} />
+                  <a href={`mailto:${host.email}`} className="host-email-link">
+                    {host.firstName} {host.lastName}
+                  </a>
+                </div>
+              ))
+          ) : invitation?.huntLeaderEmail && invitation?.huntLeaderName ? (
+            /* Fallback to legacy hunt leader fields if huntHosts is empty */
+            <div className="host-signature">
+              <Mail className="mail-icon" size={16} />
+              <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
+                {invitation.huntLeaderName}
+              </a>
+            </div>
+          ) : (
+            /* Show when no hunt hosts are configured yet */
+            <div className="host-signature" style={{ textAlign: 'center', fontSize: '14px', color: 'rgba(0, 0, 0, 0.6)' }}>
+              <Mail className="mail-icon" size={16} />
+              <span className="host-email-link">Konfigurera jaktvärdar i inbjudan</span>
+            </div>
+          )}
         </div>
       </div>
       
