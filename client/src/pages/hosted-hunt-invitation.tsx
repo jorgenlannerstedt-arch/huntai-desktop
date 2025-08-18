@@ -10,8 +10,10 @@ import type { HuntInvitation, HuntInvitationRecipient } from "@shared/schema";
 export default function HostedHuntInvitation() {
   const { huntId } = useParams<{ huntId: string }>();
   const [location] = useLocation();
-  const token = new URLSearchParams(location.split('?')[1] || '').get('token');
-  const recipientId = new URLSearchParams(location.split('?')[1] || '').get('recipient');
+  const urlParams = new URLSearchParams(location.split('?')[1] || '');
+  const token = urlParams.get('token');
+  const recipientId = urlParams.get('recipient');
+  const view = urlParams.get('view'); // 'full' for full invitation, default is save-the-date
   
   console.log('🔍 HostedHuntInvitation component rendering');
   console.log('🔍 Hunt ID:', huntId);
@@ -314,6 +316,176 @@ END:VCALENDAR`;
     window.URL.revokeObjectURL(url);
   };
 
+  // Render Save the Date view or Full Invitation view based on URL parameter
+  if (view === 'full') {
+    return (
+      <div className="full-invitation-container">
+        {/* Header */}
+        <div className="invitation-header">
+          <img 
+            src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
+            className="header-image-full" 
+            alt="Hunting property"
+          />
+          <div className="header-overlay">
+            <h1 className="invitation-title">{invitation.title || 'Jaktinbjudan'}</h1>
+            <div className="invitation-dates">
+              {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
+            </div>
+          </div>
+        </div>
+
+        {/* Main content */}
+        <div className="invitation-content">
+          {/* Description */}
+          {invitation.description && (
+            <div className="section">
+              <h2>Beskrivning</h2>
+              <p>{invitation.description}</p>
+            </div>
+          )}
+
+          {/* Hunt schedule with times and locations */}
+          {invitation.huntDayConfigs && invitation.huntDayConfigs.length > 0 && (
+            <div className="section">
+              <h2>Schema</h2>
+              {invitation.huntDayConfigs.map((dayConfig: any, index: number) => (
+                <div key={index} className="day-config">
+                  <div className="day-header">
+                    <strong>{new Date(dayConfig.date).toLocaleDateString('sv-SE', { 
+                      weekday: 'long', 
+                      year: 'numeric', 
+                      month: 'long', 
+                      day: 'numeric' 
+                    })}</strong>
+                    {dayConfig.time && <span className="day-time">kl. {dayConfig.time}</span>}
+                  </div>
+                  {dayConfig.meetingPoint && (
+                    <div className="meeting-point">
+                      📍 Mötesplats: {dayConfig.meetingPoint}
+                    </div>
+                  )}
+                  {dayConfig.googleMapsAddress && (
+                    <div className="maps-address">
+                      <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dayConfig.googleMapsAddress)}`} 
+                         target="_blank" 
+                         rel="noopener noreferrer">
+                        🗺️ {dayConfig.googleMapsAddress}
+                      </a>
+                    </div>
+                  )}
+                  {dayConfig.drivingInstructions && (
+                    <div className="driving-instructions">
+                      🚗 {dayConfig.drivingInstructions}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Hunt leader contact */}
+          <div className="section">
+            <h2>Kontaktuppgifter</h2>
+            {invitation.huntLeaderName && (
+              <div className="contact-info">
+                <div><strong>Jaktledare:</strong> {invitation.huntLeaderName}</div>
+                {invitation.huntLeaderPhone && (
+                  <div><strong>Telefon:</strong> 
+                    <a href={`tel:${invitation.huntLeaderPhone}`}> {invitation.huntLeaderPhone}</a>
+                  </div>
+                )}
+                {invitation.huntLeaderEmail && (
+                  <div><strong>E-post:</strong> 
+                    <a href={`mailto:${invitation.huntLeaderEmail}`}> {invitation.huntLeaderEmail}</a>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Safety information */}
+          {invitation.securityDetails && (
+            <div className="section">
+              <h2>Säkerhetsinformation</h2>
+              <div className="safety-info">
+                {invitation.securityDetails.split('\n').map((line: string, index: number) => (
+                  <p key={index}>{line}</p>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Radio information */}
+          {invitation.radioType && invitation.radioType !== 'ingen' && (
+            <div className="section">
+              <h2>Radiokommunikation</h2>
+              <div className="radio-info">
+                <div><strong>Typ:</strong> {invitation.radioType === 'open' ? 'Öppen kanal' : 'Pilotton'}</div>
+                {invitation.radioFrequency && (
+                  <div><strong>Frekvens:</strong> {invitation.radioFrequency}</div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Additional notes */}
+          {invitation.additionalNotes && (
+            <div className="section">
+              <h2>Övrigt</h2>
+              <p>{invitation.additionalNotes}</p>
+            </div>
+          )}
+
+          {/* RSVP Section */}
+          <div className="section rsvp-section">
+            <h2>OSA - Vänligen svara</h2>
+            {invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) && (
+              <p className="rsvp-deadline">
+                Svara senast: {new Date(invitation.rsvpDeadline).toLocaleDateString('sv-SE')}
+              </p>
+            )}
+            
+            {rsvpStatus === 'pending' ? (
+              <div className="rsvp-buttons">
+                <Button 
+                  onClick={() => handleRSVP('accepted')} 
+                  className="rsvp-btn accept-btn"
+                  size="lg"
+                >
+                  ✓ Jag kommer
+                </Button>
+                <Button 
+                  onClick={() => handleRSVP('declined')} 
+                  className="rsvp-btn decline-btn"
+                  variant="outline"
+                  size="lg"
+                >
+                  ✗ Kan inte komma
+                </Button>
+              </div>
+            ) : (
+              <div className="rsvp-status">
+                {rsvpStatus === 'accepted' ? (
+                  <div className="status-accepted">✓ Du har tackat ja till inbjudan</div>
+                ) : (
+                  <div className="status-declined">✗ Du har tackat nej till inbjudan</div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="invitation-footer">
+          <img src={huntbaseLogo} alt="Huntbase" className="footer-logo" />
+          <p>Inbjudan skapad i Huntbase. Registrera dig gärna på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer">www.huntbase.se</a></p>
+        </div>
+      </div>
+    );
+  }
+
+  // Default Save the Date view
   return (
     <div className="save-the-date-container">
       {/* Background */}
@@ -336,14 +508,10 @@ END:VCALENDAR`;
         {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
       </div>
       
-      {/* Debug removed - page working correctly */}
-      
       {/* Hunt title */}
       <div className="hunt-title">
         {invitation.title || 'Klövviltsjakt på Bergvik'}
       </div>
-
-
       
       {/* Description */}
       <div className="hunt-description">
@@ -351,8 +519,6 @@ END:VCALENDAR`;
 
 Varmt välkommen!`}
       </div>
-
-
       
       {/* Action buttons */}
       <div className="action-buttons">
@@ -370,15 +536,13 @@ Varmt välkommen!`}
         </button>
       </div>
       
-      {/* Host section - closer to buttons */}
+      {/* Host section */}
       <div className="host-section">
         <div className="message-sent-by">
           Inbjudan skickad av:
         </div>
         
-        {/* Host signatures with mail icons and links */}
         <div className="host-signatures">
-          {/* Show hunt hosts from huntHosts array */}
           {invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
             invitation.huntHosts
               .filter((host: any) => host.firstName && host.lastName && host.email)
@@ -391,7 +555,6 @@ Varmt välkommen!`}
                 </div>
               ))
           ) : invitation?.huntLeaderEmail && invitation?.huntLeaderName ? (
-            /* Fallback to legacy hunt leader fields if huntHosts is empty */
             <div className="host-signature">
               <Mail className="mail-icon" size={16} />
               <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
@@ -399,7 +562,6 @@ Varmt välkommen!`}
               </a>
             </div>
           ) : (
-            /* Show when no hunt hosts are configured yet */
             <div className="host-signature" style={{ textAlign: 'center', fontSize: '14px', color: 'rgba(0, 0, 0, 0.6)' }}>
               <Mail className="mail-icon" size={16} />
               <span className="host-email-link">Konfigurera jaktvärdar i inbjudan</span>
@@ -408,13 +570,11 @@ Varmt välkommen!`}
         </div>
       </div>
       
-      {/* Footer section - logo and text at bottom */}
+      {/* Footer section */}
       <div className="footer-section">
-        {/* Huntbase logo */}
         <div className="huntbase-logo">
           <img src={huntbaseLogo} alt="Huntbase" />
         </div>
-        
         <div className="footer-text">
           Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntbase.se</a>
         </div>
