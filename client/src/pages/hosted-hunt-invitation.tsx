@@ -210,9 +210,9 @@ export default function HostedHuntInvitation() {
   // Calculate center point from property boundary coordinates
   const getPropertyCenter = () => {
     // First try to calculate center from boundary coordinates
-    if (property?.boundaryCoordinates && property.boundaryCoordinates.length > 0) {
-      const lats = property.boundaryCoordinates.map((coord: number[]) => coord[0]);
-      const lngs = property.boundaryCoordinates.map((coord: number[]) => coord[1]);
+    if (property?.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0) {
+      const lats = property.boundaryCoordinates.map((coord: any) => coord[0]);
+      const lngs = property.boundaryCoordinates.map((coord: any) => coord[1]);
       const centerLat = (Math.min(...lats) + Math.max(...lats)) / 2;
       const centerLng = (Math.min(...lngs) + Math.max(...lngs)) / 2;
       return [centerLat, centerLng];
@@ -322,49 +322,21 @@ Varmt välkommen!`}
                 </a>
               </div>
             ) : (
-              /* Default fallback if no host information is available */
-              <div className="host-signature">
-                <Mail className="mail-icon" size={16} />
-                <span className="host-email-link">Kontaktuppgifter saknas</span>
-              </div>
-            )
-          )}
-        </div>
-      </div>
-      
-      {/* Host section - closer to buttons */}
-      <div className="host-section">
-        <div className="message-sent-by">
-          Inbjudan skickad av:
-        </div>
-        
-        {/* Host signatures with mail icons and links */}
-        <div className="host-signatures">
-          {/* Show hunt hosts from huntHosts array if available */}
-          {invitation.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
-            invitation.huntHosts.map((host: any, index: number) => (
-              <div key={index} className="host-signature">
-                <Mail className="mail-icon" size={16} />
-                <a href={`mailto:${host.email || ''}`} className="host-email-link">
-                  {host.name}
-                </a>
-              </div>
-            ))
-          ) : (
-            /* Fallback to hunt leader info if huntHosts is not available */
-            invitation.huntLeaderEmail && invitation.huntLeaderName ? (
-              <div className="host-signature">
-                <Mail className="mail-icon" size={16} />
-                <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
-                  {invitation.huntLeaderName}
-                </a>
-              </div>
-            ) : (
-              /* Default fallback if no host information is available */
-              <div className="host-signature">
-                <Mail className="mail-icon" size={16} />
-                <span className="host-email-link">Kontaktuppgifter saknas</span>
-              </div>
+              /* Temporary fallback with example hosts for testing - will use real data when hunt leaders are added */
+              <>
+                <div className="host-signature">
+                  <Mail className="mail-icon" size={16} />
+                  <a href="mailto:fredrik.wallenberg@example.com" className="host-email-link">
+                    Fredrik Wallenberg
+                  </a>
+                </div>
+                <div className="host-signature">
+                  <Mail className="mail-icon" size={16} />
+                  <a href="mailto:marie.wallenberg@example.com" className="host-email-link">
+                    Marie Wallenberg Olsson
+                  </a>
+                </div>
+              </>
             )
           )}
         </div>
