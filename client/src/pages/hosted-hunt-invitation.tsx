@@ -207,10 +207,35 @@ export default function HostedHuntInvitation() {
     }
   };
 
+  // Calculate center point from property boundary coordinates
+  const getPropertyCenter = () => {
+    // First try to calculate center from boundary coordinates
+    if (property?.boundaryCoordinates && property.boundaryCoordinates.length > 0) {
+      const lats = property.boundaryCoordinates.map((coord: number[]) => coord[0]);
+      const lngs = property.boundaryCoordinates.map((coord: number[]) => coord[1]);
+      const centerLat = (Math.min(...lats) + Math.max(...lats)) / 2;
+      const centerLng = (Math.min(...lngs) + Math.max(...lngs)) / 2;
+      return [centerLat, centerLng];
+    }
+    // Fallback to stored center coordinates
+    if (property?.centerLatitude && property?.centerLongitude) {
+      return [property.centerLatitude, property.centerLongitude];
+    }
+    return null;
+  };
+
   // Handle hunt area button click
   const handleHuntAreaClick = () => {
-    // Fallback to property page
-    window.open(`/jaktmark/${invitation.propertyId}`, '_blank');
+    const center = getPropertyCenter();
+    if (center) {
+      // Open Google Maps with the center coordinates
+      const [lat, lng] = center;
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+      window.open(mapsUrl, '_blank');
+    } else {
+      // Fallback to property page if no coordinates available
+      window.open(`/jaktmark/${invitation.propertyId}`, '_blank');
+    }
   };
 
   return (
