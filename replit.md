@@ -27,6 +27,10 @@ Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting manageme
   - Removed personal message as separate content section - now exclusively used for name override
   - Enhanced email preview system to automatically display personal message when testing with specific recipients
   - Modified both paperless-post-email-template.ts and hunt-invitation-email-templates.ts for consistent behavior
+- **Hunt Invitation UI Enhancement**: Implemented selective transparency for better visual hierarchy
+  - Added subtle transparency (bg-white/90) to phase columns ("Bjud in", "Planera", "Genomför")
+  - Maintained solid white backgrounds for individual invitation cards for optimal readability
+  - Created improved visual separation between phase containers and content cards
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
