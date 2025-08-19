@@ -392,18 +392,21 @@ END:VCALENDAR`;
           alt="Hunting property"
         />
         
-        {/* Full invitation content positioned below image */}
-        <div className="full-invitation-content">
-          {/* Title and Date */}
-          <div className="full-invitation-header">
-            <h1 className="full-invitation-title">{invitation.title}</h1>
-            <div className="full-invitation-date">
-              {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
-            </div>
-            <div className="full-invitation-property">
-              {property?.name || 'Jaktfastighet'}
-            </div>
+        {/* Simple header overlay on image - similar to Save the Date */}
+        <div className="full-invitation-header-overlay">
+          <div className="full-invitation-badge">
+            <span className="full-invitation-badge-text">FULLSTÄNDIG INBJUDAN</span>
           </div>
+          <div className="full-invitation-main-date">
+            {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
+          </div>
+          <div className="full-invitation-hunt-title">
+            {invitation.title}
+          </div>
+        </div>
+
+        {/* Full invitation content positioned below image - no white background */}
+        <div className="full-invitation-content-transparent">
 
           {/* Description */}
           {invitation.description && (
@@ -499,7 +502,6 @@ END:VCALENDAR`;
                       <div className="contact-name">
                         {host.firstName} {host.lastName}
                       </div>
-                      <div className="contact-role">Jaktledare</div>
                       {host.email && (
                         <a href={`mailto:${host.email}`} className="contact-link">
                           {host.email}

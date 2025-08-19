@@ -2198,51 +2198,65 @@ h1, h2, h3, h4, h5, h6,
   }
 }
 
-/* Full Invitation Styles - Similar to Save the Date */
-.full-invitation-content {
+/* Full Invitation Header Overlay - Similar to Save the Date */
+.full-invitation-header-overlay {
   position: absolute;
-  top: 300px; /* Position below header image, same as Save the Date */
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 15;
+  width: 90%;
+  max-width: 600px;
+}
+
+.full-invitation-badge {
+  margin-bottom: 30px;
+}
+
+.full-invitation-badge-text {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1a1a1a;
+  padding: 8px 24px;
+  border-radius: 20px;
+  font-family: 'Georgia', serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.full-invitation-main-date {
+  font-family: 'Georgia', serif;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #1a1a1a;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+  margin-bottom: 15px;
+  line-height: 1.1;
+}
+
+.full-invitation-hunt-title {
+  font-family: 'Georgia', serif;
+  font-size: 1.8rem;
+  color: #1a1a1a;
+  font-weight: 400;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+  line-height: 1.3;
+}
+
+/* Full Invitation Content - No White Background */
+.full-invitation-content-transparent {
+  position: absolute;
+  top: 380px; /* Position below header overlay */
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
   max-width: 800px;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 20px;
-  padding: 40px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
   z-index: 10;
-}
-
-.full-invitation-header {
-  text-align: center;
-  margin-bottom: 40px;
-  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
-  padding-bottom: 30px;
-}
-
-.full-invitation-title {
-  font-family: 'Georgia', serif;
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: #1a1a1a;
-  margin: 0 0 15px 0;
-  line-height: 1.2;
-}
-
-.full-invitation-date {
-  font-family: 'Georgia', serif;
-  font-size: 1.5rem;
-  color: #666;
-  margin-bottom: 10px;
-  font-weight: 300;
-}
-
-.full-invitation-property {
-  font-family: 'Georgia', serif;
-  font-size: 1.2rem;
-  color: #888;
-  font-style: italic;
+  padding: 0 20px;
 }
 
 .full-invitation-description {
@@ -2257,10 +2271,11 @@ h1, h2, h3, h4, h5, h6,
 
 .full-invitation-section {
   margin-bottom: 40px;
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 15px;
   padding: 25px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
 }
 
 .full-invitation-section-title {
@@ -2290,10 +2305,11 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .schedule-day {
-  background: rgba(248, 250, 252, 0.8);
+  background: rgba(255, 255, 255, 0.25);
   border-radius: 12px;
   padding: 20px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
 }
 
 .schedule-day-header {
@@ -2518,18 +2534,23 @@ h1, h2, h3, h4, h5, h6,
 
 /* Mobile Responsive for Full Invitation */
 @media (max-width: 768px) {
-  .full-invitation-content {
+  .full-invitation-header-overlay {
     width: 95%;
-    padding: 25px;
-    top: 250px;
+    top: 100px;
   }
   
-  .full-invitation-title {
-    font-size: 2rem;
+  .full-invitation-main-date {
+    font-size: 2.2rem;
   }
   
-  .full-invitation-date {
-    font-size: 1.3rem;
+  .full-invitation-hunt-title {
+    font-size: 1.4rem;
+  }
+  
+  .full-invitation-content-transparent {
+    width: 95%;
+    padding: 0 15px;
+    top: 320px;
   }
   
   .contact-rsvp-grid {
