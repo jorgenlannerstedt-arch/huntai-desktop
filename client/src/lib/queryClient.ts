@@ -11,7 +11,7 @@ export async function apiRequest(
   url: string,
   method: string = "GET",
   body?: any
-): Promise<any> {
+): Promise<Response> {
   const options: RequestInit = {
     method,
     credentials: "include",
@@ -37,7 +37,7 @@ export async function apiRequest(
   const res = await fetch(url, options);
 
   await throwIfResNotOk(res);
-  return await res.json();
+  return res;
 }
 
 type UnauthorizedBehavior = "returnNull" | "throw";
