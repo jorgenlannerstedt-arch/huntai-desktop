@@ -14,6 +14,7 @@ interface SimplifiedEmailData {
   creator?: any;
   rsvpDeadline?: string;
   letterImageBase64?: string;
+  personalMessage?: string;
 }
 
 // Function to generate ICS calendar content

@@ -45,20 +45,20 @@ export default function Logo({ size = 'medium', className = '', type = 'horizont
   if (type === 'standing') {
     return (
       <div className={`${sizeClasses[size]} bg-forest rounded flex items-center justify-center ${className}`} style={{ aspectRatio: '2/3' }}>
-        <span className={`${textSizeClasses[size]} font-bold text-white`}>AH</span>
+        <span className={`${textSizeClasses[size]} font-bold text-white`}>HC</span>
       </div>
     );
   } else if (type === 'horizontal') {
     return (
       <div className={`${sizeClasses[size]} bg-forest rounded flex items-center justify-center ${className}`} style={{ aspectRatio: '2/1' }}>
-        <span className={`${textSizeClasses[size]} font-bold text-white`}>HB</span>
+        <span className={`${textSizeClasses[size]} font-bold text-white`}>HC</span>
       </div>
     );
   } else {
     // Legacy circular logo
     return (
       <div className={`${sizeClasses[size]} bg-forest rounded-full flex items-center justify-center ${className}`}>
-        <span className={`${textSizeClasses[size]} font-bold text-white`}>HB</span>
+        <span className={`${textSizeClasses[size]} font-bold text-white`}>HC</span>
       </div>
     );
   }

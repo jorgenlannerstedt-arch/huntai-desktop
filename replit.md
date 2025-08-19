@@ -10,6 +10,11 @@ Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting manageme
   - Updated email addresses and domain references throughout
   - Modified CSS classes and logo references
   - Updated email templates and admin interfaces
+  - **Logo Implementation**: Updated logos with new Huntcenter branding across application
+    - Implemented new hbResurs 3.svg horizontal logo
+    - Updated Huntbase_liggande.svg with proper Huntcenter branding
+    - Updated Huntbase_logo_vert.svg vertical logo for mobile components
+    - Changed default logo fallback text from "HB" to "HC" for Huntcenter
   - Maintained all existing functionality while updating brand identity
 
 ## User Preferences

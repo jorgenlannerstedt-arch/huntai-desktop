@@ -33,8 +33,8 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
     retry: false,
   });
 
-  const hasUpcomingHunts = upcomingHunts?.hasUpcomingHunts || false;
-  const todaysHunts = upcomingHunts?.todaysHunts || [];
+  const hasUpcomingHunts = (upcomingHunts as any)?.hasUpcomingHunts || false;
+  const todaysHunts = (upcomingHunts as any)?.todaysHunts || [];
 
   useEffect(() => {
     // Get current location with cross-platform support
@@ -147,7 +147,7 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
         userEmail: verificationResult.userEmail,
         userName: userName,
         message: `Jägare ${userName} behöver tillgång till jakten. E-post eller telefonnummer matchar inte inbjudan.`,
-        userLocation: currentLocation
+        userLocation: currentLocation || undefined
       });
 
       if (response.success) {
@@ -385,7 +385,6 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
           isOpen={showDialog}
           onClose={() => setShowDialog(false)}
           huntTitle={verificationResult.huntTitle}
-          huntDate={verificationResult.huntDate}
           userEmail={verificationResult.userEmail}
           mismatchReason={verificationResult.mismatchReason}
           onQRScan={handleQRScan}
@@ -397,6 +396,7 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
       {/* QR Scanner */}
       {showQRScanner && (
         <QRCodeScanner
+          isOpen={showQRScanner}
           onScanSuccess={handleQRScanSuccess}
           onScanError={handleQRScanError}
           onClose={handleQRScanClose}
