@@ -502,7 +502,7 @@ Varmt välkommen!`}
                       <p><strong>Kvoter:</strong></p>
                       {Object.entries(invitation.animalQuotas as Record<string, any>).map(([animal, quota]: [string, any]) => (
                         <div key={animal} className="quota-item">
-                          <strong>{animal}:</strong> {quota?.count || 0} st {quota?.details && `(${quota.details})`}
+                          <strong>{animal}:</strong> {String(quota?.count || 0)} st {quota?.details && `(${quota.details})`}
                         </div>
                       ))}
                     </div>
