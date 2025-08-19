@@ -2198,3 +2198,353 @@ h1, h2, h3, h4, h5, h6,
   }
 }
 
+/* Full Invitation Styles - Similar to Save the Date */
+.full-invitation-content {
+  position: absolute;
+  top: 300px; /* Position below header image, same as Save the Date */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 800px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+.full-invitation-header {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  padding-bottom: 30px;
+}
+
+.full-invitation-title {
+  font-family: 'Georgia', serif;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin: 0 0 15px 0;
+  line-height: 1.2;
+}
+
+.full-invitation-date {
+  font-family: 'Georgia', serif;
+  font-size: 1.5rem;
+  color: #666;
+  margin-bottom: 10px;
+  font-weight: 300;
+}
+
+.full-invitation-property {
+  font-family: 'Georgia', serif;
+  font-size: 1.2rem;
+  color: #888;
+  font-style: italic;
+}
+
+.full-invitation-description {
+  font-family: 'Georgia', serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 30px;
+  text-align: center;
+  font-style: italic;
+}
+
+.full-invitation-section {
+  margin-bottom: 40px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  padding: 25px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.full-invitation-section-title {
+  font-family: 'Georgia', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding-bottom: 10px;
+}
+
+.section-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  color: #2563eb;
+}
+
+/* Schedule Styles */
+.schedule-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.schedule-day {
+  background: rgba(248, 250, 252, 0.8);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.schedule-day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.schedule-day-name {
+  font-family: 'Georgia', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.schedule-day-date {
+  font-family: 'Georgia', serif;
+  color: #666;
+  margin: 5px 0 0 0;
+  text-transform: capitalize;
+}
+
+.schedule-time-badge {
+  background: #10b981;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.time-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.schedule-day-tags {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.schedule-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.arrival-tag {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.hunt-tag {
+  background: #fed7aa;
+  color: #c2410c;
+}
+
+.tag-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.schedule-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.location-icon {
+  width: 18px;
+  height: 18px;
+  color: #6b7280;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.location-details {
+  flex: 1;
+}
+
+.location-name {
+  font-weight: 600;
+  color: #1a1a1a;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.location-address {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 5px;
+}
+
+.maps-link {
+  color: #2563eb;
+  text-decoration: none;
+  margin-left: 8px;
+}
+
+.maps-link:hover {
+  text-decoration: underline;
+}
+
+.driving-instructions {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.no-schedule {
+  color: #6b7280;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Contact & RSVP Styles */
+.contact-rsvp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.contact-title, .rsvp-title {
+  font-family: 'Georgia', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 15px;
+}
+
+.contact-person {
+  margin-bottom: 20px;
+}
+
+.contact-name {
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 5px;
+}
+
+.contact-role {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.contact-link {
+  color: #2563eb;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+}
+
+.rsvp-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.rsvp-button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.accept-button {
+  background: #10b981;
+  color: white;
+}
+
+.accept-button:hover {
+  background: #059669;
+}
+
+.decline-button {
+  background: #6b7280;
+  color: white;
+}
+
+.decline-button:hover {
+  background: #4b5563;
+}
+
+.rsvp-status {
+  text-align: center;
+  padding: 15px;
+}
+
+.rsvp-accepted {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.rsvp-declined {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* Action Icons */
+.action-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+}
+
+/* Mobile Responsive for Full Invitation */
+@media (max-width: 768px) {
+  .full-invitation-content {
+    width: 95%;
+    padding: 25px;
+    top: 250px;
+  }
+  
+  .full-invitation-title {
+    font-size: 2rem;
+  }
+  
+  .full-invitation-date {
+    font-size: 1.3rem;
+  }
+  
+  .contact-rsvp-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .schedule-day-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .schedule-time-badge {
+    align-self: flex-start;
+  }
+}
+
