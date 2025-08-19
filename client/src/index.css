@@ -1587,6 +1587,199 @@ h1, h2, h3, h4, h5, h6,
   font-weight: 600;
 }
 
+/* Simple flowing sections for full invitation view */
+.hunt-schedule-simple {
+  position: absolute;
+  top: 520px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 80px);
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+  z-index: 2;
+}
+
+.day-config-simple {
+  margin-bottom: 15px;
+  padding: 15px;
+  background: rgba(248, 250, 252, 0.9);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.day-header-simple {
+  font-family: 'Georgia', serif;
+  font-weight: bold;
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.9);
+  margin-bottom: 8px;
+}
+
+.day-details-simple {
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.4;
+}
+
+.meeting-address, .driving-instructions {
+  margin-top: 5px;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-left: 10px;
+}
+
+.hunt-animals-simple {
+  position: absolute;
+  top: 680px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 80px);
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+  z-index: 2;
+}
+
+.hunt-radio-simple {
+  position: absolute;
+  top: 780px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 80px);
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+  z-index: 2;
+}
+
+.hunt-safety-simple {
+  position: absolute;
+  top: 880px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 80px);
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+  z-index: 2;
+}
+
+.hunt-notes-simple {
+  position: absolute;
+  top: 1080px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 80px);
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+  z-index: 2;
+}
+
+.rsvp-simple {
+  position: absolute;
+  top: 1280px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 80px);
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  margin-bottom: 40px;
+  z-index: 2;
+}
+
+.host-simple {
+  position: absolute;
+  top: 1600px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 80px);
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  z-index: 2;
+}
+
+.attendees-simple {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.attendee-title {
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.animals-content, .radio-content, .notes-content {
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.5;
+}
+
+.safety-content {
+  font-family: 'Georgia', serif;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+.safety-line {
+  margin-bottom: 5px;
+}
+
+.host-greeting {
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  color: rgba(0, 0, 0, 1);
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.host-name-sig {
+  font-family: 'Georgia', serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: rgba(0, 0, 0, 1);
+  margin-bottom: 5px;
+}
+
+.host-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 14px;
+}
+
 /* Flow-based sections to prevent overlap */
 .rsvp-section-flow {
   width: 90%;
