@@ -24,22 +24,6 @@ NÖDSITUATIONER:
 • Ha första hjälpen-utrustning tillgänglig
 • Känner alla till mötesplatsen för evakuerings
 
-ÄLGSÄKERHET (vid älgjakt):
-• Minsta skjutavstånd: 40 meter
-• Undvik skott i buskage eller dålig sikt
-• Rapportera alla träffar omedelbart
-
-VILDSVINSSÄKERHET (vid vildsvinsjakt):
-• Extra försiktighet - vildsvin kan vara aggressiva
-• Håll säkert avstånd efter skott
-• Var extra försiktig med suggor med kultingar
-
-HUNDARBETE:
-• Hundförare ansvarar för sin hund
-• Meddela när hund släpps
-• Håll koll på hundens position
-• Skjut aldrig när hund är i närheten
-
 VIKTIGT:
 • Alkohol och droger är STRIKT FÖRBJUDET
 • Använd reflexväst/orange kläder
