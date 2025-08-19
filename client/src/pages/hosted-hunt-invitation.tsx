@@ -92,6 +92,12 @@ export default function HostedHuntInvitation() {
     }
   };
 
+  const openPropertyMap = () => {
+    if (property?.id) {
+      window.open(`/property/${property.id}`, '_blank');
+    }
+  };
+
   if (isLoading) {
     console.log('🔍 Showing loading state');
     return (
@@ -619,7 +625,7 @@ END:VCALENDAR`;
     );
   }
 
-  // Regular Save the Date view starts here
+  // Regular Save the Date view - Simple version
   return (
     <div className="save-the-date-container">
       {/* Background */}
@@ -632,9 +638,9 @@ END:VCALENDAR`;
         alt="Hunting property"
       />
       
-      {/* INBJUDAN TILL JAKT text positioned below image */}
+      {/* SAVE THE DATE text positioned below image */}
       <div className="save-the-date-badge">
-        <span className="save-the-date-text">INBJUDAN TILL JAKT</span>
+        <span className="save-the-date-text">SAVE THE DATE</span>
       </div>
       
       {/* Main date */}
@@ -653,293 +659,71 @@ END:VCALENDAR`;
 
 Varmt välkommen!`}
       </div>
-
-      {/* Hunt schedule - Always visible, prominently displayed */}
-      <div className="hunt-schedule-always-visible">
-        {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && invitation.huntDayConfigs.length > 0 ? (
-          invitation.huntDayConfigs.map((dayConfig: any, index: number) => {
-            const date = new Date(dayConfig.date);
-            const dayName = date.toLocaleDateString('sv-SE', { weekday: 'long' }).toUpperCase();
-            const formattedDate = date.toLocaleDateString('sv-SE', { 
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric'
-            }).toUpperCase();
-
-            return (
-              <div key={index} className="hunt-day-display">
-                <div className="day-header-main">
-                  <div className="day-name-date">
-                    <span className="day-name-large">{dayName}</span>
-                    <span className="day-date-large">{formattedDate}</span>
-                  </div>
-                  <div className="day-time-large">
-                    <span className="time-badge-large">kl. {dayConfig.time}</span>
-                  </div>
-                </div>
-                
-                {/* Day type labels with icons */}
-                <div className="day-type-labels">
-                  {dayConfig.isArrivalDay && (
-                    <span className="day-type-label socialt">
-                      <Users size={16} className="day-type-icon" />
-                      Socialt
-                    </span>
-                  )}
-                  {dayConfig.isHuntDay && (
-                    <span className="day-type-label jaktdag">
-                      <Target size={16} className="day-type-icon" />
-                      Jaktdag
-                    </span>
-                  )}
-                </div>
-                
-                <div className="day-details-main">
-                  <div className="meeting-info-main">
-                    <span className="meeting-label">Mötesplats:</span>
-                    <span className="meeting-place">{dayConfig.meetingPoint}</span>
-                  </div>
-                  
-                  {dayConfig.googleMapsAddress && (
-                    <div className="address-info-main">
-                      <span className="address-label">Adress:</span>
-                      <span className="address-text">{dayConfig.googleMapsAddress}</span>
-                      {dayConfig.mapsUrl && (
-                        <a href={dayConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="maps-link">
-                          (Öppna i Google Maps)
-                        </a>
-                      )}
-                    </div>
-                  )}
-                  
-                  {dayConfig.drivingInstructions && (
-                    <div className="driving-info-main">
-                      <span className="driving-label">Körbeskrivning:</span>
-                      <span className="driving-text">{dayConfig.drivingInstructions}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })
-        ) : (
-          <div className="no-schedule">Ingen schema tillgänglig</div>
-        )}
+      
+      {/* Action buttons */}
+      <div className="action-buttons">
+        <button 
+          className="action-button save-date-btn"
+          onClick={handleSaveTheDate}
+        >
+          Save the date
+        </button>
+        <button 
+          className="action-button property-btn"
+          onClick={handleHuntAreaClick}
+        >
+          Se jaktmarken
+        </button>
       </div>
-
-      {/* Animal Hunting Information - Only show if data exists */}
-      {(invitation.allowedAnimals && invitation.allowedAnimals.length > 0) && (
-          <div className="animal-section collapsible-section">
-            <div className="section-header" onClick={() => toggleSection('animals')}>
-              <h3 className="section-title">Villebråd</h3>
-              {collapsedSections.animals ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
-            </div>
-            {!collapsedSections.animals && (
-              <div className="section-content">
-                <div className="animal-content">
-                  <p><strong>Klövvilt tillåtet:</strong></p>
-                  <ul>
-                    {invitation.allowedAnimals.map((animal: string, index: number) => (
-                      <li key={index}>{animal}</li>
-                    ))}
-                  </ul>
-                  {invitation.animalQuotas && typeof invitation.animalQuotas === 'object' && (
-                    <div className="animal-quotas">
-                      <p><strong>Kvoter:</strong></p>
-                      {Object.entries(invitation.animalQuotas as Record<string, any>).map(([animal, quota]: [string, any]) => (
-                        <div key={animal} className="quota-item">
-                          <strong>{animal}:</strong> {String(quota?.count || 0)} st {quota?.details && `(${quota.details})`}
-                        </div>
-                      ))}
-                    </div>
-                  )}
+      
+      {/* Host section */}
+      <div className="host-section">
+        <div className="message-sent-by">
+          Inbjudan skickad av:
+        </div>
+        
+        <div className="host-signatures">
+          {invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
+            invitation.huntHosts
+              .filter((host: any) => host.firstName && host.lastName && host.email)
+              .map((host: any, index: number) => (
+                <div key={index} className="host-signature">
+                  <Mail className="mail-icon" size={16} />
+                  <a href={`mailto:${host.email}`} className="host-email-link">
+                    {host.firstName} {host.lastName}
+                  </a>
                 </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Radio section - Only show if data exists */}
-        {(invitation.radioType || invitation.radioFrequency) && (
-          <div className="equipment-section collapsible-section">
-            <div className="section-header" onClick={() => toggleSection('equipment')}>
-              <h3 className="section-title">Radio</h3>
-              {collapsedSections.equipment ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
+              ))
+          ) : invitation?.huntLeaderEmail && invitation?.huntLeaderName ? (
+            <div className="host-signature">
+              <Mail className="mail-icon" size={16} />
+              <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
+                {invitation.huntLeaderName}
+              </a>
             </div>
-            {!collapsedSections.equipment && (
-              <div className="section-content">
-                <div className="equipment-content">
-                  {invitation.radioFrequency && (
-                    <p><strong>Radiofrekvens:</strong> {invitation.radioFrequency}</p>
-                  )}
-                  {invitation.radioType && (
-                    <p><strong>Radiotyp:</strong> {invitation.radioType}</p>
-                  )}
-                  <p><strong>Radiokontakt:</strong></p>
-                  <ul>
-                    <li>Obligatorisk radiokoll varje timme</li>
-                    <li>Rapportera alla observationer</li>
-                    <li>Meddela vid skott och träff</li>
-                    <li>Använd tydliga positionsangivelser</li>
-                  </ul>
-                  <p><strong>Nödfrekvens:</strong> Ring 112 vid akut nödsituation</p>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Safety information - Collapsible */}
-        {invitation.securityDetails && (
-          <div className="safety-section collapsible-section">
-            <div className="section-header" onClick={() => toggleSection('safety')}>
-              <h3 className="section-title">Säkerhet och regler</h3>
-              {collapsedSections.safety ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
-            </div>
-            {!collapsedSections.safety && (
-              <div className="section-content">
-                <div className="safety-content">
-                  {invitation.securityDetails.split('\n').map((line: string, index: number) => (
-                    <div key={index} className="safety-line">
-                      {line}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Hunt Details - Collapsible */}
-        <div className="notes-section collapsible-section">
-          <div className="section-header" onClick={() => toggleSection('notes')}>
-            <h3 className="section-title">Jaktdetaljer</h3>
-            {collapsedSections.notes ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
-          </div>
-          {!collapsedSections.notes && (
-            <div className="section-content">
-              <div className="notes-content">
-                {invitation.additionalNotes}
-              </div>
+          ) : (
+            <div className="host-signature" style={{ textAlign: 'center', fontSize: '14px', color: 'rgba(0, 0, 0, 0.6)' }}>
+              <Mail className="mail-icon" size={16} />
+              <span className="host-email-link">Konfigurera jaktvärdar i inbjudan</span>
             </div>
           )}
         </div>
-
-        {/* RSVP section with lines and buttons */}
-        <div className="rsvp-section-flow">
-          <div className="rsvp-line-top"></div>
-          <div className="rsvp-label">DITT SVAR</div>
-          
-          <div className="action-buttons">
-            {rsvpStatus === 'pending' && (
-              <>
-                <button 
-                  className="action-button rsvp-accept-btn orange-button"
-                  onClick={() => handleRSVP('accepted')}
-                >
-                  Ja, deltar gärna
-                </button>
-                <button 
-                  className="action-button rsvp-decline-btn orange-button"
-                  onClick={() => handleRSVP('declined')}
-                >
-                  Nej, kan tyvärr inte
-                </button>
-              </>
-            )}
-            {rsvpStatus !== 'pending' && (
-              <div className="rsvp-status">
-                {rsvpStatus === 'accepted' ? (
-                  <div className="status-accepted">Du har tackat ja till inbjudan</div>
-                ) : (
-                  <div className="status-declined">Du har tackat nej till inbjudan</div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* Comment text box */}
-          <div className="rsvp-comment-section">
-            <textarea 
-              className="rsvp-comment-box"
-              placeholder="Lämna gärna en kommentar..."
-              rows={3}
-            />
-          </div>
-          
-          <div className="rsvp-line-bottom"></div>
+      </div>
+      
+      {/* Footer section */}
+      <div className="footer-section">
+        <div className="huntbase-logo">
+          <img src={huntcenterLogo} alt="Huntcenter" />
         </div>
-
-        {/* Attendees section for those who answered Yes */}
-        {(participants && participants.filter((p: any) => p.status === 'accepted').length > 0) || true && (
-          <div className="attendees-section-flow">
-            <h3 className="section-title">Deltagare som tackat ja</h3>
-            <div className="attendees-list">
-              {/* Real participants who accepted */}
-              {participants && participants
-                .filter((p: any) => p.status === 'accepted')
-                .map((participant: any, index: number) => (
-                  <div key={index} className="attendee-item">
-                    {participant.recipientEmail}
-                  </div>
-                ))}
-              
-              {/* Demo RSVP responses for layout testing */}
-              <div className="attendee-item">erik.andersson@example.com</div>
-              <div className="attendee-item">maria.johansson@example.com</div>
-              <div className="attendee-item">lars.pettersson@example.com</div>
-            </div>
-          </div>
-        )}
-
-        {/* Footer section */}
-        <div className="footer-section">
-          <div className="huntcenter-logo">
-            <img src={huntcenterLogo} alt="Huntcenter" />
-          </div>
-          <div className="footer-text">
-            Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
-          </div>
+        <div className="footer-text">
+          Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
         </div>
-        
-        {/* Host section - moved to bottom */}
-        <div className="host-section-bottom-flow">
-          <div className="message-sent-by">
-            Inbjudan skickad av:
-          </div>
-          
-          <div className="host-signatures">
-            {invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
-              invitation.huntHosts
-                .filter((host: any) => host.firstName && host.lastName && host.email)
-                .map((host: any, index: number) => (
-                  <div key={index} className="host-signature">
-                    <Mail className="mail-icon" size={16} />
-                    <a href={`mailto:${host.email}`} className="host-email-link">
-                      {host.firstName} {host.lastName}
-                    </a>
-                  </div>
-                ))
-            ) : invitation?.huntLeaderEmail && invitation?.huntLeaderName ? (
-              <div className="host-signature">
-                <Mail className="mail-icon" size={16} />
-                <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
-                  {invitation.huntLeaderName}
-                </a>
-              </div>
-            ) : (
-              <div className="host-signature" style={{ textAlign: 'center', fontSize: '14px', color: 'rgba(0, 0, 0, 0.6)' }}>
-                <Mail className="mail-icon" size={16} />
-                <span className="host-email-link">Konfigurera jaktvärdar i inbjudan</span>
-              </div>
-            )}
-          </div>
-        </div>
-        
-        {/* Decorative birds */}
-        <div className="decorative-birds">
-          <img src={birdsImage} alt="Birds" />
-        </div>
+      </div>
+      
+      {/* Decorative birds */}
+      <div className="decorative-birds">
+        <img src={birdsImage} alt="Birds" />
+      </div>
     </div>
   );
 }
