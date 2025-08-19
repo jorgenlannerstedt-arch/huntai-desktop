@@ -5855,15 +5855,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         }
       }
       
-      // Log debug info
-      console.log('🔍 Email Preview Debug:', {
-        invitationId,
-        invitationType,
-        recipientEmail,
-        personalMessage,
-        recipientName,
-        foundRecipients: recipientEmail ? 'searched' : 'not searched'
-      });
+
       
       // Generate preview HTML with invitation type, personal message, and recipient name
       const previewHTML = generateEmailPreviewHTML(invitation, invitationType, personalMessage, recipientName);
