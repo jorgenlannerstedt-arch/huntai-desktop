@@ -422,7 +422,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       <div class="huntbase-logo-header">
         ${huntcenterLogo}
       </div>
-      <a href="${data.hostedUrl}" class="se-din-inbjudan">SE DIN INBJUDAN</a>
+      <a href="${data.hostedUrl}" target="_blank" rel="noopener noreferrer" class="se-din-inbjudan">SE DIN INBJUDAN</a>
     </div>
 
     <!-- Letter with Recipient Name -->
