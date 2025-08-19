@@ -17,13 +17,7 @@ export default function HostedHuntInvitation() {
   const recipientId = urlParams.get('recipient');
   const view = urlParams.get('view'); // 'full' for full invitation, default is save-the-date
   
-  console.log('🔍 HostedHuntInvitation component rendering');
-  console.log('🔍 Hunt ID:', huntId);
-  console.log('🔍 Location (wouter):', location);
-  console.log('🔍 Window location:', window.location.href);
-  console.log('🔍 Window search:', window.location.search);
-  console.log('🔍 View parameter:', view);
-  console.log('🔍 URL params:', urlParams.toString());
+
   
   const [rsvpStatus, setRsvpStatus] = useState<'pending' | 'accepted' | 'declined'>('pending');
   const [collapsedSections, setCollapsedSections] = useState({
@@ -40,7 +34,7 @@ export default function HostedHuntInvitation() {
     enabled: !!huntId
   });
   
-  console.log('🔍 Query state - isLoading:', isLoading, 'error:', error, 'invitation:', invitation);
+
 
   // Debug removed - data loading working
 
@@ -93,7 +87,6 @@ export default function HostedHuntInvitation() {
   };
 
   if (isLoading) {
-    console.log('🔍 Showing loading state');
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-xl font-georgia text-black">Laddar...</div>
@@ -102,7 +95,6 @@ export default function HostedHuntInvitation() {
   }
 
   if (!invitation) {
-    console.log('🔍 No invitation found, showing error state');
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-xl font-georgia text-black">Jakten kunde inte hittas</div>
@@ -374,18 +366,10 @@ END:VCALENDAR`;
 
   // Render Save the Date view or Full Invitation view based on URL parameter  
   const isFullView = view === 'full';
-  console.log('🔍 About to render, view parameter is:', view, 'Type:', typeof view, 'isFullView:', isFullView);
   
-  // Force full view for now to test the layout
-  const forceFullView = true;
-  
-  if (isFullView || forceFullView) {
-    console.log('🔍 Rendering FULL invitation view');
+  if (isFullView) {
     
-    // Test minimal render first
-    if (!invitation) {
-      return <div>Loading invitation data...</div>;
-    }
+
     
     return (
       <div className="save-the-date-container">
@@ -727,7 +711,6 @@ Varmt välkommen!`}
   }
 
   // Default Save the Date view
-  console.log('🔍 Rendering SAVE THE DATE view');
   return (
     <div className="save-the-date-container">
       {/* Background */}

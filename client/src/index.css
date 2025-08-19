@@ -1304,19 +1304,19 @@ h1, h2, h3, h4, h5, h6,
 
 /* Position each centered section vertically */
 .animal-section.centered-section {
-  top: 1250px;
+  top: 1000px;
 }
 
 .equipment-section.centered-section {
-  top: 1400px;
+  top: 1200px;
 }
 
 .safety-section.centered-section {
-  top: 1550px;
+  top: 1400px;
 }
 
 .notes-section.centered-section {
-  top: 1700px;
+  top: 1600px;
 }
 
 /* Attendee item with checkmark styling */
@@ -1340,7 +1340,7 @@ h1, h2, h3, h4, h5, h6,
 /* RSVP section styling */
 .rsvp-section-flow {
   position: absolute;
-  top: 730px;
+  top: 650px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 80px);
