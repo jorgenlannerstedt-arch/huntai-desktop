@@ -595,11 +595,6 @@ END:VCALENDAR`;
           </div>
         </div>
 
-        {/* Decorative birds at bottom */}
-        <div className="decorative-birds-bottom">
-          <img src={birdsImage} alt="Birds" />
-        </div>
-        
         {/* Footer section */}
         <div className="footer-section">
           <div className="huntbase-logo">
@@ -608,6 +603,11 @@ END:VCALENDAR`;
           <div className="footer-text">
             Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
           </div>
+        </div>
+        
+        {/* Decorative birds at very bottom of page */}
+        <div className="decorative-birds">
+          <img src={birdsImage} alt="Birds" />
         </div>
       </div>
     );
