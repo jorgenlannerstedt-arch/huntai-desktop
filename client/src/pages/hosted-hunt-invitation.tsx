@@ -581,7 +581,6 @@ END:VCALENDAR`;
               className="action-button save-date-btn"
               onClick={handleSaveTheDate}
             >
-              <Calendar className="action-icon" />
               Lägg till i kalender
             </button>
             
@@ -590,7 +589,6 @@ END:VCALENDAR`;
                 className="action-button property-btn"
                 onClick={openPropertyMap}
               >
-                <Target className="action-icon" />
                 Visa på karta
               </button>
             )}
