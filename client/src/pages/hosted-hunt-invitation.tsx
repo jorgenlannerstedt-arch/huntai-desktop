@@ -415,7 +415,7 @@ END:VCALENDAR`;
             </div>
           )}
 
-          {/* RSVP Section - moved above Program & Schema */}
+          {/* RSVP Section - moved under description */}
           <div className="rsvp-section">
             <h3 className="rsvp-title">OSA</h3>
             
@@ -449,12 +449,8 @@ END:VCALENDAR`;
             )}
           </div>
 
-          {/* Hunt Schedule Section */}
+          {/* Hunt Schedule Section - without heading */}
           <div className="full-invitation-section">
-            <h2 className="full-invitation-section-title">
-              <Calendar className="section-icon" />
-              Program & Schema
-            </h2>
             
             <div className="schedule-content">
               {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && invitation.huntDayConfigs.length > 0 ? (
@@ -531,7 +527,7 @@ END:VCALENDAR`;
               <div className="contact-section">
                 <h3 className="contact-title">Inbjudan skickad av:</h3>
                 <div className="contact-hosts">
-                  {invitation?.huntHosts && invitation.huntHosts.length > 0 ? (
+                  {invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
                     invitation.huntHosts.map((host: any, index: number) => (
                       <div key={index} className="contact-host">
                         <Mail className="contact-host-icon" />
