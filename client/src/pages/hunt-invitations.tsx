@@ -285,7 +285,7 @@ export default function HuntInvitations() {
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     {/* Column 1: Bjud in (Phase 1) */}
                     <div 
-                      className="bg-white rounded-lg p-4 shadow-sm border-2 border-red-200 transition-opacity duration-300"
+                      className="bg-white/90 rounded-lg p-4 shadow-sm border-2 border-red-200 transition-opacity duration-300"
                       style={{ opacity: phaseVisibility.phase1.opacity }}
                     >
                 <div className="flex items-center gap-4 mb-4">
@@ -322,7 +322,7 @@ export default function HuntInvitations() {
                     {/* Column 2: Planera (Phase 2) */}
                     {phaseVisibility.phase2.visible && (
                       <div 
-                        className="bg-white rounded-lg p-4 shadow-sm border-2 border-yellow-400 transition-opacity duration-300"
+                        className="bg-white/90 rounded-lg p-4 shadow-sm border-2 border-yellow-400 transition-opacity duration-300"
                         style={{ opacity: phaseVisibility.phase2.opacity }}
                       >
                 <div className="flex items-center gap-4 mb-4">
@@ -360,7 +360,7 @@ export default function HuntInvitations() {
                     {/* Column 3: Genomför (Phase 3) */}
                     {phaseVisibility.phase3.visible && (
                       <div 
-                        className="bg-white rounded-lg p-4 shadow-sm border-2 border-green-200 transition-opacity duration-300"
+                        className="bg-white/90 rounded-lg p-4 shadow-sm border-2 border-green-200 transition-opacity duration-300"
                         style={{ opacity: phaseVisibility.phase3.opacity }}
                       >
                 <div className="flex items-center gap-4 mb-4">
