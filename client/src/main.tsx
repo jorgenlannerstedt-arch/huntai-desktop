@@ -1,5 +1,4 @@
 import { createRoot } from "react-dom/client";
-import App from "./App";
 import "./index.css";
 
 try {
@@ -12,9 +11,17 @@ try {
   } else {
     console.log('main.tsx: Root element found, creating React root...');
     const root = createRoot(rootElement);
-    console.log('main.tsx: Rendering App component...');
-    root.render(<App />);
-    console.log('main.tsx: App rendered successfully');
+    console.log('main.tsx: Rendering simple test component...');
+    
+    // Simple test component first
+    root.render(
+      <div style={{ padding: '40px', fontFamily: 'Arial, sans-serif' }}>
+        <h1>React Test - Working!</h1>
+        <p>If you can see this, React is loading correctly.</p>
+        <p>Current URL: {window.location.href}</p>
+      </div>
+    );
+    console.log('main.tsx: Test component rendered successfully');
   }
 } catch (error) {
   console.error('main.tsx: Error rendering app:', error);
