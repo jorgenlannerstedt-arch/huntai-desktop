@@ -487,7 +487,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
   const totalRecipients = invitation.recipients.length;
 
   return (
-    <Card className="hover:shadow-md transition-shadow">
+    <Card className="hover:shadow-md transition-shadow bg-white/90">
       <CardContent className="p-4">
         <div className="space-y-3">
           {/* Header */}
