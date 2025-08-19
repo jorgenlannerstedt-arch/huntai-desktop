@@ -242,15 +242,24 @@ export default function HostedHuntInvitation() {
 
   // Handle hunt area button click
   const handleHuntAreaClick = () => {
+    console.log('🔍 Hunt area button clicked');
+    console.log('🔍 Property data:', property);
+    console.log('🔍 Invitation property ID:', invitation?.propertyId);
+    
     const center = getPropertyCenter();
+    console.log('🔍 Calculated center:', center);
+    
     if (center) {
       // Open Google Maps with the center coordinates
       const [lat, lng] = center;
       const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+      console.log('🔍 Opening maps URL:', mapsUrl);
       window.open(mapsUrl, '_blank');
     } else {
       // Fallback to property page if no coordinates available
-      window.open(`/jaktmark/${invitation.propertyId}`, '_blank');
+      const fallbackUrl = `/jaktmark/${invitation?.propertyId}`;
+      console.log('🔍 No coordinates found, using fallback URL:', fallbackUrl);
+      window.open(fallbackUrl, '_blank');
     }
   };
 
