@@ -529,42 +529,46 @@ END:VCALENDAR`;
             <div className="contact-rsvp-grid">
               {/* Contact Information */}
               <div className="contact-section">
-                <h3 className="contact-title">Kontaktinfo</h3>
-                {invitation?.huntHosts && invitation.huntHosts.length > 0 ? (
-                  invitation.huntHosts.map((host: any, index: number) => (
-                    <div key={index} className="contact-person">
-                      <div className="contact-name">
-                        {host.firstName} {host.lastName}
+                <h3 className="contact-title">Inbjudan skickad av:</h3>
+                <div className="contact-hosts">
+                  {invitation?.huntHosts && invitation.huntHosts.length > 0 ? (
+                    invitation.huntHosts.map((host: any, index: number) => (
+                      <div key={index} className="contact-host">
+                        <Mail className="contact-host-icon" />
+                        <div className="contact-host-name">
+                          {host.firstName} {host.lastName}
+                        </div>
+                        {invitation.huntLeaderPhone && (
+                          <a href={`tel:${invitation.huntLeaderPhone}`} className="contact-host-phone">
+                            {invitation.huntLeaderPhone}
+                          </a>
+                        )}
+                        {host.email && (
+                          <a href={`mailto:${host.email}`} className="contact-host-email">
+                            {host.email}
+                          </a>
+                        )}
                       </div>
-                      {host.email && (
-                        <a href={`mailto:${host.email}`} className="contact-link">
-                          {host.email}
-                        </a>
-                      )}
+                    ))
+                  ) : (
+                    <div className="contact-host">
+                      <Mail className="contact-host-icon" />
+                      <div className="contact-host-name">
+                        {invitation.huntLeaderName || 'Jaktvärd'}
+                      </div>
                       {invitation.huntLeaderPhone && (
-                        <a href={`tel:${invitation.huntLeaderPhone}`} className="contact-link">
+                        <a href={`tel:${invitation.huntLeaderPhone}`} className="contact-host-phone">
                           {invitation.huntLeaderPhone}
                         </a>
                       )}
+                      {invitation.huntLeaderEmail && (
+                        <a href={`mailto:${invitation.huntLeaderEmail}`} className="contact-host-email">
+                          {invitation.huntLeaderEmail}
+                        </a>
+                      )}
                     </div>
-                  ))
-                ) : (
-                  <div className="contact-person">
-                    {invitation.huntLeaderName && (
-                      <div className="contact-name">{invitation.huntLeaderName}</div>
-                    )}
-                    {invitation.huntLeaderPhone && (
-                      <a href={`tel:${invitation.huntLeaderPhone}`} className="contact-link">
-                        {invitation.huntLeaderPhone}
-                      </a>
-                    )}
-                    {invitation.huntLeaderEmail && (
-                      <a href={`mailto:${invitation.huntLeaderEmail}`} className="contact-link">
-                        {invitation.huntLeaderEmail}
-                      </a>
-                    )}
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
 
 
