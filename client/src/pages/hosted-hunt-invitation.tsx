@@ -375,114 +375,360 @@ END:VCALENDAR`;
   // Render Save the Date view or Full Invitation view based on URL parameter
   if (view === 'full') {
     return (
-      <div className="save-the-date-container">
-        {/* Background */}
-        <div className="background-layer"></div>
-        
-        {/* Header image */}
-        <img 
-          src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
-          className="header-image" 
-          alt="Hunting property"
-        />
-        
-        {/* INBJUDAN TILL JAKT text positioned below image */}
-        <div className="save-the-date-badge">
-          <span className="save-the-date-text">INBJUDAN TILL JAKT</span>
-        </div>
-        
-        {/* Main date */}
-        <div className="main-date">
-          {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
-        </div>
-        
-        {/* Hunt title */}
-        <div className="hunt-title">
-          {invitation.title || 'Klövviltsjakt på Bergvik'}
-        </div>
-        
-        {/* Description */}
-        <div className="hunt-description">
-          {invitation.description || `Vi hoppas att få se dig på som gäst på klövviltsjakt på Bergviks gård. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
+      <div className="min-h-screen bg-gray-50">
+        {/* Header */}
+        <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+          <div className="max-w-6xl mx-auto px-4 py-4">
+            <div className="flex items-center justify-between">
+              <img 
+                src={huntcenterLogo} 
+                alt="Huntcenter" 
+                className="h-8 md:h-10"
+              />
+              <div className="text-sm text-gray-600 font-medium">
+                Fullständig jaktinbjudan
+              </div>
+            </div>
+          </div>
+        </header>
 
-Varmt välkommen!`}
-        </div>
+        {/* Hero Section */}
+        <section className="bg-gradient-to-r from-green-700 to-green-800 text-white">
+          <div className="max-w-6xl mx-auto px-4 py-12">
+            <div className="text-center">
+              <h1 className="text-3xl md:text-4xl font-bold mb-4">{invitation.title}</h1>
+              <div className="text-xl md:text-2xl opacity-90 mb-4">
+                {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
+              </div>
+              <div className="text-lg md:text-xl opacity-80">
+                {property?.name || 'Jaktfastighet'}
+              </div>
+            </div>
+          </div>
+        </section>
 
-        {/* Hunt schedule - Always visible, prominently displayed */}
-        <div className="hunt-schedule-always-visible">
-          {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && invitation.huntDayConfigs.length > 0 ? (
-            invitation.huntDayConfigs.map((dayConfig: any, index: number) => {
-              const date = new Date(dayConfig.date);
-              const dayName = date.toLocaleDateString('sv-SE', { weekday: 'long' }).toUpperCase();
-              const formattedDate = date.toLocaleDateString('sv-SE', { 
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric'
-              }).toUpperCase();
+        {/* Main Content - Simple Stack Layout */}
+        <main className="max-w-4xl mx-auto px-4 py-8">
+          <div className="space-y-8">
+            
+            {/* Description Card */}
+            {invitation.description && (
+              <div className="bg-white rounded-lg shadow-sm p-6">
+                <div className="prose max-w-none">
+                  <p className="text-gray-700 leading-relaxed text-lg">
+                    {invitation.description}
+                  </p>
+                </div>
+              </div>
+            )}
 
-              return (
-                <div key={index} className="hunt-day-display">
-                  <div className="day-header-main">
-                    <div className="day-name-date">
-                      <span className="day-name-large">{dayName}</span>
-                      <span className="day-date-large">{formattedDate}</span>
-                    </div>
-                    <div className="day-time-large">
-                      <span className="time-badge-large">kl. {dayConfig.time}</span>
-                    </div>
-                  </div>
-                  
-                  {/* Day type labels with icons */}
-                  <div className="day-type-labels">
-                    {dayConfig.isArrivalDay && (
-                      <span className="day-type-label socialt">
-                        <Users size={16} className="day-type-icon" />
-                        Socialt
-                      </span>
-                    )}
-                    {dayConfig.isHuntDay && (
-                      <span className="day-type-label jaktdag">
-                        <Target size={16} className="day-type-icon" />
-                        Jaktdag
-                      </span>
-                    )}
-                  </div>
-                  
-                  <div className="day-details-main">
-                    <div className="meeting-info-main">
-                      <span className="meeting-label">Mötesplats:</span>
-                      <span className="meeting-place">{dayConfig.meetingPoint}</span>
-                    </div>
-                    
-                    {dayConfig.googleMapsAddress && (
-                      <div className="address-info-main">
-                        <span className="address-label">Adress:</span>
-                        <span className="address-text">{dayConfig.googleMapsAddress}</span>
-                        {dayConfig.mapsUrl && (
-                          <a href={dayConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="maps-link">
-                            (Öppna i Google Maps)
-                          </a>
+            {/* Hunt Schedule Card */}
+            <div className="bg-white rounded-lg shadow-sm">
+              <div className="p-6">
+                <h2 className="text-xl font-semibold text-gray-900 flex items-center mb-4">
+                  <Calendar className="h-6 w-6 mr-3 text-green-600" />
+                  Program & Schema
+                </h2>
+                
+                <div className="space-y-4">
+                  {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && invitation.huntDayConfigs.length > 0 ? (
+                    invitation.huntDayConfigs.map((dayConfig: any, index: number) => {
+                      const date = new Date(dayConfig.date);
+                      const dayName = date.toLocaleDateString('sv-SE', { weekday: 'long' });
+                      const formattedDate = date.toLocaleDateString('sv-SE', { 
+                        day: 'numeric',
+                        month: 'long'
+                      });
+
+                      return (
+                        <div key={index} className="bg-gray-50 rounded-lg p-6">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
+                            <div className="mb-2 sm:mb-0">
+                              <h3 className="text-lg font-semibold capitalize">{dayName}</h3>
+                              <p className="text-gray-600 capitalize">{formattedDate}</p>
+                            </div>
+                            <div className="inline-flex items-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium w-fit">
+                              <Calendar className="h-4 w-4 mr-1" />
+                              {dayConfig.time}
+                            </div>
+                          </div>
+                          
+                          <div className="flex flex-wrap gap-2 mb-4">
+                            {dayConfig.isArrivalDay && (
+                              <span className="inline-flex items-center bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">
+                                <Users className="h-4 w-4 mr-1" />
+                                Socialt
+                              </span>
+                            )}
+                            {dayConfig.isHuntDay && (
+                              <span className="inline-flex items-center bg-orange-100 text-orange-800 px-2 py-1 rounded text-sm">
+                                <Target className="h-4 w-4 mr-1" />
+                                Jaktdag
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="space-y-2">
+                            <div className="flex items-start text-gray-700">
+                              <Target className="h-4 w-4 mr-2 text-gray-500 mt-1 flex-shrink-0" />
+                              <div>
+                                <span className="font-medium">{dayConfig.meetingPoint}</span>
+                                {dayConfig.googleMapsAddress && (
+                                  <div className="text-sm text-gray-600 mt-1">
+                                    {dayConfig.googleMapsAddress}
+                                    {dayConfig.mapsUrl && (
+                                      <a href={dayConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="ml-2 text-blue-600 hover:text-blue-800">
+                                        (Öppna i Google Maps)
+                                      </a>
+                                    )}
+                                  </div>
+                                )}
+                                {dayConfig.drivingInstructions && (
+                                  <div className="text-sm text-gray-600 mt-1">
+                                    <strong>Körbeskrivning:</strong> {dayConfig.drivingInstructions}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })
+                  ) : (
+                    <p className="text-gray-600">Ingen detaljerad agenda tillgänglig</p>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Contact & RSVP Card */}
+            <div className="bg-white rounded-lg shadow-sm p-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                {/* Contact Information */}
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Kontaktinfo</h3>
+                  {invitation?.huntHosts && invitation.huntHosts.length > 0 ? (
+                    invitation.huntHosts.map((host: any, index: number) => (
+                      <div key={index} className="space-y-2">
+                        <div className="font-medium text-gray-900">
+                          {host.firstName} {host.lastName}
+                        </div>
+                        <div className="text-sm text-gray-600">
+                          Jaktledare
+                        </div>
+                        {host.email && (
+                          <div className="text-sm">
+                            <a href={`mailto:${host.email}`} className="text-blue-600 hover:text-blue-800">
+                              {host.email}
+                            </a>
+                          </div>
+                        )}
+                        {invitation.huntLeaderPhone && (
+                          <div className="text-sm">
+                            <a href={`tel:${invitation.huntLeaderPhone}`} className="text-blue-600 hover:text-blue-800">
+                              {invitation.huntLeaderPhone}
+                            </a>
+                          </div>
                         )}
                       </div>
-                    )}
-                    
-                    {dayConfig.drivingInstructions && (
-                      <div className="driving-info-main">
-                        <span className="driving-label">Körbeskrivning:</span>
-                        <span className="driving-text">{dayConfig.drivingInstructions}</span>
-                      </div>
-                    )}
+                    ))
+                  ) : (
+                    <div className="space-y-2">
+                      {invitation.huntLeaderName && (
+                        <div className="font-medium text-gray-900">{invitation.huntLeaderName}</div>
+                      )}
+                      {invitation.huntLeaderPhone && (
+                        <div className="text-sm">
+                          <a href={`tel:${invitation.huntLeaderPhone}`} className="text-blue-600 hover:text-blue-800">
+                            {invitation.huntLeaderPhone}
+                          </a>
+                        </div>
+                      )}
+                      {invitation.huntLeaderEmail && (
+                        <div className="text-sm">
+                          <a href={`mailto:${invitation.huntLeaderEmail}`} className="text-blue-600 hover:text-blue-800">
+                            {invitation.huntLeaderEmail}
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* RSVP Section */}
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">OSA</h3>
+                  
+                  {rsvpStatus === 'pending' ? (
+                    <div className="space-y-3">
+                      <button 
+                        className="w-full bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 transition-colors"
+                        onClick={() => handleRSVP('accepted')}
+                      >
+                        Ja, deltar gärna
+                      </button>
+                      <button 
+                        className="w-full bg-gray-600 text-white py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors"
+                        onClick={() => handleRSVP('declined')}
+                      >
+                        Nej, kan tyvärr inte
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="text-center py-4">
+                      {rsvpStatus === 'accepted' ? (
+                        <div className="text-green-600 font-medium">
+                          Du har tackat ja till inbjudan
+                        </div>
+                      ) : (
+                        <div className="text-gray-600 font-medium">
+                          Du har avböjt inbjudan
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button 
+                onClick={handleSaveTheDate}
+                className="flex items-center justify-center bg-orange-600 text-white py-3 px-4 rounded-lg hover:bg-orange-700 transition-colors"
+              >
+                <Calendar className="h-4 w-4 mr-2" />
+                Lägg till i kalender
+              </button>
+              
+              {property && (
+                <button 
+                  onClick={openPropertyMap}
+                  className="flex items-center justify-center bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 transition-colors"
+                >
+                  <Target className="h-4 w-4 mr-2" />
+                  Visa på karta
+                </button>
+              )}
+            </div>
+
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // Regular Save the Date view starts here
+  return (
+    <div className="save-the-date-container">
+      {/* Background */}
+      <div className="background-layer"></div>
+      
+      {/* Header image */}
+      <img 
+        src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
+        className="header-image" 
+        alt="Hunting property"
+      />
+      
+      {/* INBJUDAN TILL JAKT text positioned below image */}
+      <div className="save-the-date-badge">
+        <span className="save-the-date-text">INBJUDAN TILL JAKT</span>
+      </div>
+      
+      {/* Main date */}
+      <div className="main-date">
+        {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
+      </div>
+      
+      {/* Hunt title */}
+      <div className="hunt-title">
+        {invitation.title || 'Klövviltsjakt på Bergvik'}
+      </div>
+      
+      {/* Description */}
+      <div className="hunt-description">
+        {invitation.description || `Vi hoppas att få se dig på som gäst på klövviltsjakt på Bergviks gård. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
+
+Varmt välkommen!`}
+      </div>
+
+      {/* Hunt schedule - Always visible, prominently displayed */}
+      <div className="hunt-schedule-always-visible">
+        {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && invitation.huntDayConfigs.length > 0 ? (
+          invitation.huntDayConfigs.map((dayConfig: any, index: number) => {
+            const date = new Date(dayConfig.date);
+            const dayName = date.toLocaleDateString('sv-SE', { weekday: 'long' }).toUpperCase();
+            const formattedDate = date.toLocaleDateString('sv-SE', { 
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric'
+            }).toUpperCase();
+
+            return (
+              <div key={index} className="hunt-day-display">
+                <div className="day-header-main">
+                  <div className="day-name-date">
+                    <span className="day-name-large">{dayName}</span>
+                    <span className="day-date-large">{formattedDate}</span>
+                  </div>
+                  <div className="day-time-large">
+                    <span className="time-badge-large">kl. {dayConfig.time}</span>
                   </div>
                 </div>
-              );
-            })
-          ) : (
-            <div className="no-schedule">Ingen schema tillgänglig</div>
-          )}
-        </div>
+                
+                {/* Day type labels with icons */}
+                <div className="day-type-labels">
+                  {dayConfig.isArrivalDay && (
+                    <span className="day-type-label socialt">
+                      <Users size={16} className="day-type-icon" />
+                      Socialt
+                    </span>
+                  )}
+                  {dayConfig.isHuntDay && (
+                    <span className="day-type-label jaktdag">
+                      <Target size={16} className="day-type-icon" />
+                      Jaktdag
+                    </span>
+                  )}
+                </div>
+                
+                <div className="day-details-main">
+                  <div className="meeting-info-main">
+                    <span className="meeting-label">Mötesplats:</span>
+                    <span className="meeting-place">{dayConfig.meetingPoint}</span>
+                  </div>
+                  
+                  {dayConfig.googleMapsAddress && (
+                    <div className="address-info-main">
+                      <span className="address-label">Adress:</span>
+                      <span className="address-text">{dayConfig.googleMapsAddress}</span>
+                      {dayConfig.mapsUrl && (
+                        <a href={dayConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="maps-link">
+                          (Öppna i Google Maps)
+                        </a>
+                      )}
+                    </div>
+                  )}
+                  
+                  {dayConfig.drivingInstructions && (
+                    <div className="driving-info-main">
+                      <span className="driving-label">Körbeskrivning:</span>
+                      <span className="driving-text">{dayConfig.drivingInstructions}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        ) : (
+          <div className="no-schedule">Ingen schema tillgänglig</div>
+        )}
+      </div>
 
-        {/* Animal Hunting Information - Only show if data exists */}
-        {(invitation.allowedAnimals && invitation.allowedAnimals.length > 0) && (
+      {/* Animal Hunting Information - Only show if data exists */}
+      {(invitation.allowedAnimals && invitation.allowedAnimals.length > 0) && (
           <div className="animal-section collapsible-section">
             <div className="section-header" onClick={() => toggleSection('animals')}>
               <h3 className="section-title">Villebråd</h3>
@@ -694,109 +940,6 @@ Varmt välkommen!`}
         <div className="decorative-birds">
           <img src={birdsImage} alt="Birds" />
         </div>
-      </div>
-    );
-  }
-
-  // Default Save the Date view
-  return (
-    <div className="save-the-date-container">
-      {/* Background */}
-      <div className="background-layer"></div>
-      
-      {/* Header image */}
-      <img 
-        src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
-        className="header-image" 
-        alt="Hunting property"
-      />
-      
-      {/* SAVE THE DATE text positioned below image */}
-      <div className="save-the-date-badge">
-        <span className="save-the-date-text">SAVE THE DATE</span>
-      </div>
-      
-      {/* Main date */}
-      <div className="main-date">
-        {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
-      </div>
-      
-      {/* Hunt title */}
-      <div className="hunt-title">
-        {invitation.title || 'Klövviltsjakt på Bergvik'}
-      </div>
-      
-      {/* Description */}
-      <div className="hunt-description">
-        {invitation.description || `Vi hoppas att få se dig på som gäst på klövviltsjakt på Bergviks gård. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
-
-Varmt välkommen!`}
-      </div>
-      
-      {/* Action buttons */}
-      <div className="action-buttons">
-        <button 
-          className="action-button save-date-btn"
-          onClick={handleSaveTheDate}
-        >
-          Save the date
-        </button>
-        <button 
-          className="action-button property-btn"
-          onClick={handleHuntAreaClick}
-        >
-          Se jaktmarken
-        </button>
-      </div>
-      
-      {/* Host section */}
-      <div className="host-section">
-        <div className="message-sent-by">
-          Inbjudan skickad av:
-        </div>
-        
-        <div className="host-signatures">
-          {invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
-            invitation.huntHosts
-              .filter((host: any) => host.firstName && host.lastName && host.email)
-              .map((host: any, index: number) => (
-                <div key={index} className="host-signature">
-                  <Mail className="mail-icon" size={16} />
-                  <a href={`mailto:${host.email}`} className="host-email-link">
-                    {host.firstName} {host.lastName}
-                  </a>
-                </div>
-              ))
-          ) : invitation?.huntLeaderEmail && invitation?.huntLeaderName ? (
-            <div className="host-signature">
-              <Mail className="mail-icon" size={16} />
-              <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
-                {invitation.huntLeaderName}
-              </a>
-            </div>
-          ) : (
-            <div className="host-signature" style={{ textAlign: 'center', fontSize: '14px', color: 'rgba(0, 0, 0, 0.6)' }}>
-              <Mail className="mail-icon" size={16} />
-              <span className="host-email-link">Konfigurera jaktvärdar i inbjudan</span>
-            </div>
-          )}
-        </div>
-      </div>
-      
-      {/* Footer section */}
-      <div className="footer-section">
-        <div className="huntbase-logo">
-          <img src={huntcenterLogo} alt="Huntcenter" />
-        </div>
-        <div className="footer-text">
-          Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
-        </div>
-      </div>
-      
-      {/* Decorative birds */}
-      <div className="decorative-birds">
-        <img src={birdsImage} alt="Birds" />
-      </div>
     </div>
   );
 }
