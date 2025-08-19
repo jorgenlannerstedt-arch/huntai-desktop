@@ -5826,6 +5826,11 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
   // Email template preview routes
   app.get('/api/email-preview/hunt-invitation/:invitationId', isAuthenticated, async (req: any, res) => {
     try {
+      // Add cache-busting headers to prevent browser caching issues
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+      
       const invitationId = parseInt(req.params.invitationId);
       const userId = req.user.claims.sub;
       const invitationType = req.query.type || 'full'; // Default to full if not specified
