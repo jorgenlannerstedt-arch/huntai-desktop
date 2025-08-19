@@ -1281,6 +1281,30 @@ h1, h2, h3, h4, h5, h6,
   padding: 20px;
 }
 
+/* Centered sections styling */
+.centered-section {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Attendee item with checkmark styling */
+.attendee-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f3f4f6;
+  border-radius: 6px;
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.checkmark-icon {
+  color: #10b981; /* Green checkmark */
+  flex-shrink: 0;
+}
+
 /* RSVP section styling */
 .rsvp-section-flow {
   position: relative;

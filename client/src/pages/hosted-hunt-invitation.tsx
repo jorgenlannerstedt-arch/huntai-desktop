@@ -1,7 +1,7 @@
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Mail, Calendar, Download, ChevronDown, ChevronUp, Users, Target } from "lucide-react";
+import { Mail, Calendar, Download, ChevronDown, ChevronUp, Users, Target, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
 import huntcenterLogo from "@assets/Figma/Huntbase_liggande.svg";
@@ -408,6 +408,83 @@ END:VCALENDAR`;
 Varmt välkommen!`}
         </div>
 
+        {/* RSVP section - moved here right after description */}
+        <div className="rsvp-section-flow">
+          <div className="rsvp-line-top"></div>
+          <div className="rsvp-label">DITT SVAR</div>
+          
+          <div className="action-buttons">
+            {rsvpStatus === 'pending' && (
+              <>
+                <button 
+                  className="action-button rsvp-accept-btn orange-button"
+                  onClick={() => handleRSVP('accepted')}
+                >
+                  Ja, deltar gärna
+                </button>
+                <button 
+                  className="action-button rsvp-decline-btn orange-button"
+                  onClick={() => handleRSVP('declined')}
+                >
+                  Nej, kan tyvärr inte
+                </button>
+              </>
+            )}
+            {rsvpStatus !== 'pending' && (
+              <div className="rsvp-status">
+                {rsvpStatus === 'accepted' ? (
+                  <div className="status-accepted">Du har tackat ja till inbjudan</div>
+                ) : (
+                  <div className="status-declined">Du har tackat nej till inbjudan</div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Comment text box - moved above attendees */}
+          <div className="rsvp-comment-section">
+            <textarea 
+              className="rsvp-comment-box"
+              placeholder="Lämna gärna en kommentar..."
+              rows={3}
+            />
+          </div>
+
+          {/* Attendees section with green checkmarks - show names instead of emails */}
+          {(participants && participants.filter((p: any) => p.status === 'accepted').length > 0) || true && (
+            <div className="attendees-section-flow">
+              <h3 className="section-title">Deltagare som tackat ja</h3>
+              <div className="attendees-list">
+                {/* Real participants who accepted */}
+                {participants && participants
+                  .filter((p: any) => p.status === 'accepted')
+                  .map((participant: any, index: number) => (
+                    <div key={index} className="attendee-item">
+                      <Check className="checkmark-icon" size={16} />
+                      {participant.recipientName || participant.recipientEmail}
+                    </div>
+                  ))}
+                
+                {/* Demo RSVP responses for layout testing */}
+                <div className="attendee-item">
+                  <Check className="checkmark-icon" size={16} />
+                  Erik Andersson
+                </div>
+                <div className="attendee-item">
+                  <Check className="checkmark-icon" size={16} />
+                  Maria Johansson
+                </div>
+                <div className="attendee-item">
+                  <Check className="checkmark-icon" size={16} />
+                  Lars Pettersson
+                </div>
+              </div>
+            </div>
+          )}
+          
+          <div className="rsvp-line-bottom"></div>
+        </div>
+
         {/* Hunt schedule - Always visible, prominently displayed */}
         <div className="hunt-schedule-always-visible">
           {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && invitation.huntDayConfigs.length > 0 ? (
@@ -483,18 +560,17 @@ Varmt välkommen!`}
 
         {/* Animal Hunting Information - Only show if data exists */}
         {(invitation.allowedAnimals && invitation.allowedAnimals.length > 0) && (
-          <div className="animal-section collapsible-section">
+          <div className="animal-section collapsible-section centered-section">
             <div className="section-header" onClick={() => toggleSection('animals')}>
-              <h3 className="section-title">Villebråd</h3>
+              <h3 className="section-title">Vi jagar</h3>
               {collapsedSections.animals ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
             </div>
             {!collapsedSections.animals && (
               <div className="section-content">
                 <div className="animal-content">
-                  <p><strong>Klövvilt tillåtet:</strong></p>
                   <ul>
                     {invitation.allowedAnimals.map((animal: string, index: number) => (
-                      <li key={index}>{animal}</li>
+                      <li key={index}>{animal} <span className="underart">(underart)</span></li>
                     ))}
                   </ul>
                   {invitation.animalQuotas && typeof invitation.animalQuotas === 'object' && (
@@ -515,7 +591,7 @@ Varmt välkommen!`}
 
         {/* Radio section - Only show if data exists */}
         {(invitation.radioType || invitation.radioFrequency) && (
-          <div className="equipment-section collapsible-section">
+          <div className="equipment-section collapsible-section centered-section">
             <div className="section-header" onClick={() => toggleSection('equipment')}>
               <h3 className="section-title">Radio</h3>
               {collapsedSections.equipment ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
@@ -523,20 +599,12 @@ Varmt välkommen!`}
             {!collapsedSections.equipment && (
               <div className="section-content">
                 <div className="equipment-content">
-                  {invitation.radioFrequency && (
-                    <p><strong>Radiofrekvens:</strong> {invitation.radioFrequency}</p>
-                  )}
                   {invitation.radioType && (
-                    <p><strong>Radiotyp:</strong> {invitation.radioType}</p>
+                    <p><strong>Typ av radiokommunikation:</strong> {invitation.radioType}</p>
                   )}
-                  <p><strong>Radiokontakt:</strong></p>
-                  <ul>
-                    <li>Obligatorisk radiokoll varje timme</li>
-                    <li>Rapportera alla observationer</li>
-                    <li>Meddela vid skott och träff</li>
-                    <li>Använd tydliga positionsangivelser</li>
-                  </ul>
-                  <p><strong>Nödfrekvens:</strong> Ring 112 vid akut nödsituation</p>
+                  {invitation.radioFrequency && (
+                    <p><strong>Radiokanal:</strong> {invitation.radioFrequency}</p>
+                  )}
                 </div>
               </div>
             )}
@@ -545,7 +613,7 @@ Varmt välkommen!`}
 
         {/* Safety information - Collapsible */}
         {invitation.securityDetails && (
-          <div className="safety-section collapsible-section">
+          <div className="safety-section collapsible-section centered-section">
             <div className="section-header" onClick={() => toggleSection('safety')}>
               <h3 className="section-title">Säkerhet och regler</h3>
               {collapsedSections.safety ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
@@ -565,9 +633,9 @@ Varmt välkommen!`}
         )}
 
         {/* Hunt Details - Collapsible */}
-        <div className="notes-section collapsible-section">
+        <div className="notes-section collapsible-section centered-section">
           <div className="section-header" onClick={() => toggleSection('notes')}>
-            <h3 className="section-title">Jaktdetaljer</h3>
+            <h3 className="section-title">Ytterligare information</h3>
             {collapsedSections.notes ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
           </div>
           {!collapsedSections.notes && (
@@ -579,72 +647,7 @@ Varmt välkommen!`}
           )}
         </div>
 
-        {/* RSVP section with lines and buttons */}
-        <div className="rsvp-section-flow">
-          <div className="rsvp-line-top"></div>
-          <div className="rsvp-label">DITT SVAR</div>
-          
-          <div className="action-buttons">
-            {rsvpStatus === 'pending' && (
-              <>
-                <button 
-                  className="action-button rsvp-accept-btn orange-button"
-                  onClick={() => handleRSVP('accepted')}
-                >
-                  Ja, deltar gärna
-                </button>
-                <button 
-                  className="action-button rsvp-decline-btn orange-button"
-                  onClick={() => handleRSVP('declined')}
-                >
-                  Nej, kan tyvärr inte
-                </button>
-              </>
-            )}
-            {rsvpStatus !== 'pending' && (
-              <div className="rsvp-status">
-                {rsvpStatus === 'accepted' ? (
-                  <div className="status-accepted">Du har tackat ja till inbjudan</div>
-                ) : (
-                  <div className="status-declined">Du har tackat nej till inbjudan</div>
-                )}
-              </div>
-            )}
-          </div>
 
-          {/* Attendees section for those who answered Yes - moved here between buttons and comment */}
-          {(participants && participants.filter((p: any) => p.status === 'accepted').length > 0) || true && (
-            <div className="attendees-section-flow">
-              <h3 className="section-title">Deltagare som tackat ja</h3>
-              <div className="attendees-list">
-                {/* Real participants who accepted */}
-                {participants && participants
-                  .filter((p: any) => p.status === 'accepted')
-                  .map((participant: any, index: number) => (
-                    <div key={index} className="attendee-item">
-                      {participant.recipientEmail}
-                    </div>
-                  ))}
-                
-                {/* Demo RSVP responses for layout testing */}
-                <div className="attendee-item">erik.andersson@example.com</div>
-                <div className="attendee-item">maria.johansson@example.com</div>
-                <div className="attendee-item">lars.pettersson@example.com</div>
-              </div>
-            </div>
-          )}
-
-          {/* Comment text box */}
-          <div className="rsvp-comment-section">
-            <textarea 
-              className="rsvp-comment-box"
-              placeholder="Lämna gärna en kommentar..."
-              rows={3}
-            />
-          </div>
-          
-          <div className="rsvp-line-bottom"></div>
-        </div>
 
         {/* Footer section */}
         <div className="footer-section">
