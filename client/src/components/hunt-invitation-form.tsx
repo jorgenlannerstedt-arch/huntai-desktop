@@ -2739,7 +2739,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                   type="button" 
                   onClick={() => handleSendNow()}
                   disabled={sendInvitationMutation.isPending}
-                  className="bg-orange-500 hover:bg-orange-600"
+                  className="bg-orange-500 hover:bg-orange-600 font-bold"
                 >
                   {sendInvitationMutation.isPending ? "Skickar..." : "Skicka ut inbjudan"}
                 </Button>
