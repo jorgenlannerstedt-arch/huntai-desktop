@@ -179,7 +179,7 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inbjudan till jakt - ${data.huntTitle}</title>
+  <title>Exported Figma Design</title>
   <style>
     /* Add font files for Georgia */
     @font-face {
@@ -236,10 +236,6 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
       margin: 0 auto;
       min-height: 800px;
       padding: 40px;
-      background-image: url('data:image/png;base64,${letterImageBase64}');
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
     }
 
     /* Main container styles */
@@ -266,11 +262,12 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
       max-width: 150px;
     }
 
-    .se-din-inbjudan {
-      border: 1px solid #333;
+    .inbjudan-till-jakt-button {
+      background-color: #f97316;
+      color: white;
+      border: none;
       padding: 12px 24px;
       text-decoration: none;
-      color: #333;
       font-family: var(--font-family-helvetica-neue);
       font-size: 12px;
       letter-spacing: 0.2em;
@@ -343,68 +340,6 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
       font-style: italic;
     }
 
-    .letter-container {
-      max-width: 520px;
-      margin: 0 auto 20px auto;
-      position: relative;
-      background-image: url('data:image/jpeg;base64,${letterImageBase64}');
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      min-height: 400px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .recipient-name {
-      font-family: var(--font-family-georgia);
-      font-size: 18px;
-      color: #333;
-      text-align: center;
-      margin: 0;
-      font-weight: normal;
-    }
-
-    .hunt-details {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 520px;
-      margin: 0 auto 30px auto;
-      gap: 40px;
-    }
-
-    .hunt-location {
-      font-family: var(--font-family-georgia);
-      font-size: 16px;
-      color: #666;
-      margin-bottom: 20px;
-      font-style: italic;
-    }
-
-    .save-the-date-button {
-      background-color: #e5e5e5;
-      color: #555;
-      padding: 12px 24px;
-      border-radius: 25px;
-      font-family: var(--font-family-georgia);
-      font-size: 16px;
-      font-weight: 700;
-      display: inline-block;
-      margin-bottom: 30px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-      border: none;
-    }
-    
-    .save-the-date-button:hover {
-      background-color: #d0d0d0;
-      color: #333;
-      text-decoration: none;
-    }
-
     .footer-section {
       max-width: 520px;
       margin: 0 auto;
@@ -412,14 +347,6 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
     }
 
     .host-info {
-      font-family: var(--font-family-georgia);
-      font-size: 18px;
-      color: #333;
-      margin-bottom: 5px;
-      font-style: italic;
-    }
-
-    .hunt-description {
       font-family: var(--font-family-georgia);
       font-size: 18px;
       color: #333;
@@ -448,22 +375,6 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
       font-size: 12px;
       color: #666;
       margin: 5px 0;
-    }
-
-    .inbjudan-till-jakt-button {
-      background-color: #f97316;
-      color: white;
-      border: none;
-      padding: 12px 24px;
-      text-decoration: none;
-      font-family: var(--font-family-helvetica-neue);
-      font-size: 12px;
-      letter-spacing: 0.2em;
-      font-weight: 500;
-      display: inline-block;
-      text-align: center;
-      margin-bottom: 20px;
-      border-radius: 25px;
     }
 
     @media (max-width: 1440px) {
@@ -502,10 +413,8 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
       <div class="hunt-title">${data.huntTitle}</div>
     </div>
 
-    <!-- Save the Date Button -->
-    <a href="data:text/calendar;charset=utf8,${encodeURIComponent(generateICSContent(data))}" 
-       download="${data.huntTitle ? data.huntTitle.replace(/[^a-zA-Z0-9]/g, '_') : 'Hunt'}_${formattedDate.replace(/\s+/g, '_')}.ics"
-       class="save-the-date-button">Save the date</a>
+    <!-- Property Name -->
+    <div class="property-name">${data.propertyName}</div>
 
     <!-- Footer Section -->
     <div class="footer-section">
