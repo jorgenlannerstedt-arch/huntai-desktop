@@ -2431,8 +2431,8 @@ h1, h2, h3, h4, h5, h6,
 
 /* Contact & RSVP Styles */
 .contact-rsvp-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 30px;
 }
 
@@ -2526,37 +2526,41 @@ h1, h2, h3, h4, h5, h6,
 
 .rsvp-buttons {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 15px;
+  justify-content: center;
 }
 
 .rsvp-button {
-  padding: 12px 20px;
-  border-radius: 8px;
+  padding: 12px 24px;
+  border-radius: 25px;
   border: none;
   font-family: 'Georgia', serif;
   font-weight: 400;
   font-size: 1rem;
   cursor: pointer;
   transition: all 0.2s;
+  background: #f97316;
+  color: white;
+  min-width: 140px;
 }
 
 .accept-button {
-  background: #10b981;
+  background: #f97316;
   color: white;
 }
 
 .accept-button:hover {
-  background: #059669;
+  background: #ea580c;
 }
 
 .decline-button {
-  background: #6b7280;
+  background: #f97316;
   color: white;
 }
 
 .decline-button:hover {
-  background: #4b5563;
+  background: #ea580c;
 }
 
 .rsvp-status {
