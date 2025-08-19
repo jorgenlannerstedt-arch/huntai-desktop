@@ -751,11 +751,11 @@ export function generateHuntInvitationText(data: HuntInvitationData): string {
 
     return `Save the date
 
-Hej ${data.recipientName}!
+Hej ${data.personalMessage || data.recipientName}!
 
 Du är härmed inbjuden till ${data.huntTitle}.
 
-Länk till jaktsidan: ${data.rsvpLink || 'https://www.huntcenter.se'}
+Länk till jaktsidan: <${data.rsvpLink || 'https://www.huntcenter.se'}>
 
 Datum: ${formattedDate}
 
@@ -768,7 +768,7 @@ Mer detaljerad information följer närmare jaktdatumet.
 Hälsningar 
 ${huntHostSignatures}
 
-www.huntcenter.se - Ditt digitala jaktverktyg`;
+<https://www.huntcenter.se> - Ditt digitala jaktverktyg`;
   }
   
   // Full invitation text template (existing logic)
@@ -776,7 +776,7 @@ www.huntcenter.se - Ditt digitala jaktverktyg`;
 ${data.huntTitle}
 ${data.propertyName}
 
-Hej ${data.recipientName}!
+Hej ${data.personalMessage || data.recipientName}!
 
 Du är härmed inbjuden till ${data.huntTitle} på ${data.propertyName}. Vi ser fram emot att jaga tillsammans med dig!
 
@@ -805,11 +805,12 @@ E-post: ${data.huntLeaderEmail}
 
 ${data.rsvpLink ? `
 SVARA PÅ INBJUDAN:
-${data.rsvpLink}
+<${data.rsvpLink}>
 ${data.rsvpDeadline ? `Svara senast: ${new Date(data.rsvpDeadline).toLocaleDateString('sv-SE')}` : ''}
 ` : ''}
 
 Vi ser fram emot en säker och framgångsrik jakt tillsammans!
 
-Huntcenter - Ditt digitala jaktverktyg`;
+Huntcenter - Ditt digitala jaktverktyg
+<https://www.huntcenter.se>`;
 }
