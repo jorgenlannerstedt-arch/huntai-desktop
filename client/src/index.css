@@ -2534,7 +2534,9 @@ h1, h2, h3, h4, h5, h6,
   padding: 12px 20px;
   border-radius: 8px;
   border: none;
-  font-weight: 600;
+  font-family: 'Georgia', serif;
+  font-weight: 400;
+  font-size: 1rem;
   cursor: pointer;
   transition: all 0.2s;
 }
