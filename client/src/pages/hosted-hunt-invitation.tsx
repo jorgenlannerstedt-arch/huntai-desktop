@@ -163,12 +163,12 @@ END:VCALENDAR`;
     return <div className="flex justify-center items-center min-h-screen">Inbjudan kunde inte hittas</div>;
   }
 
-  // Render full invitation view
+  // Render full invitation view using FLOWING layout (same as save-the-date)
   const isFullView = view === 'full';
   
   if (isFullView) {
     return (
-      <div className="save-the-date-container">
+      <div className="save-the-date-container full-invitation-flow">
         {/* Background */}
         <div className="background-layer"></div>
         
@@ -210,36 +210,42 @@ END:VCALENDAR`;
 Varmt välkommen!`}
         </div>
 
+        {/* FLOWING sections start here - positioned sequentially */}
+        
         {/* Hunt schedule section */}
-        <div className="hunt-schedule-simple">
+        <div className="content-section">
           <div className="section-title">JAKTENS PROGRAM</div>
-          {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && (invitation.huntDayConfigs as any[]).map((dayConfig: any, index: number) => (
-            <div key={index} className="day-config-simple">
-              <div className="day-header-simple">
-                {new Date(dayConfig.date).toLocaleDateString('sv-SE', {
-                  weekday: 'long',
-                  day: 'numeric',
-                  month: 'long'
-                }).replace(/^\w/, (c: string) => c.toUpperCase())}
-              </div>
-              <div className="day-details-simple">
-                <strong>{dayConfig.time}</strong> - {dayConfig.meetingPoint}
-                {dayConfig.googleMapsAddress && (
-                  <div className="meeting-address">{dayConfig.googleMapsAddress}</div>
-                )}
-                {dayConfig.drivingInstructions && (
-                  <div className="driving-instructions">{dayConfig.drivingInstructions}</div>
-                )}
-              </div>
-            </div>
-          ))}
+          <div>
+            {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) ? 
+              invitation.huntDayConfigs.map((dayConfig: any, index: number) => (
+                <div key={index} className="day-config">
+                  <div className="day-header">
+                    {new Date(dayConfig.date).toLocaleDateString('sv-SE', {
+                      weekday: 'long',
+                      day: 'numeric',
+                      month: 'long'
+                    }).replace(/^\w/, (c: string) => c.toUpperCase())}
+                  </div>
+                  <div className="day-details">
+                    <strong>{dayConfig.time}</strong> - {dayConfig.meetingPoint}
+                    {dayConfig.googleMapsAddress && (
+                      <div className="meeting-address">{dayConfig.googleMapsAddress}</div>
+                    )}
+                    {dayConfig.drivingInstructions && (
+                      <div className="driving-instructions">{dayConfig.drivingInstructions}</div>
+                    )}
+                  </div>
+                </div>
+              )) : null
+            }
+          </div>
         </div>
 
         {/* What we hunt section */}
         {invitation?.allowedAnimals && (
-          <div className="hunt-animals-simple">
+          <div className="content-section">
             <div className="section-title">VI JAGAR</div>
-            <div className="animals-content">
+            <div className="section-content">
               {invitation.allowedAnimals}
             </div>
           </div>
@@ -247,9 +253,9 @@ Varmt välkommen!`}
 
         {/* Radio section */}
         {invitation?.radioFrequency && (
-          <div className="hunt-radio-simple">
+          <div className="content-section">
             <div className="section-title">RADIO</div>
-            <div className="radio-content">
+            <div className="section-content">
               Frekvens: {invitation.radioFrequency}
             </div>
           </div>
@@ -257,9 +263,9 @@ Varmt välkommen!`}
 
         {/* Safety section */}
         {invitation?.securityDetails && (
-          <div className="hunt-safety-simple">
+          <div className="content-section">
             <div className="section-title">SÄKERHET OCH REGLER</div>
-            <div className="safety-content">
+            <div className="section-content safety-details">
               {invitation.securityDetails.split('\n').map((line: string, index: number) => (
                 <div key={index} className="safety-line">{line}</div>
               ))}
@@ -269,30 +275,30 @@ Varmt välkommen!`}
 
         {/* Additional notes */}
         {invitation?.additionalNotes && (
-          <div className="hunt-notes-simple">
+          <div className="content-section">
             <div className="section-title">YTTERLIGARE INFORMATION</div>
-            <div className="notes-content">
+            <div className="section-content">
               {invitation.additionalNotes}
             </div>
           </div>
         )}
 
-        {/* RSVP section at the bottom */}
-        <div className="rsvp-simple">
-          <div className="rsvp-line-top"></div>
-          <div className="rsvp-label">DITT SVAR</div>
+        {/* RSVP section */}
+        <div className="content-section rsvp-section">
+          <div className="section-divider"></div>
+          <div className="section-title">DITT SVAR</div>
           
           <div className="action-buttons">
             {rsvpStatus === 'pending' && (
               <>
                 <button 
-                  className="action-button rsvp-accept-btn orange-button"
+                  className="action-button rsvp-accept-btn"
                   onClick={() => handleRSVP('accepted')}
                 >
                   Ja, deltar gärna
                 </button>
                 <button 
-                  className="action-button rsvp-decline-btn orange-button"
+                  className="action-button rsvp-decline-btn"
                   onClick={() => handleRSVP('declined')}
                 >
                   Nej, kan tyvärr inte
@@ -321,7 +327,7 @@ Varmt välkommen!`}
 
           {/* Attendees section with green checkmarks */}
           {participants && participants.filter((p: any) => p.status === 'accepted').length > 0 && (
-            <div className="attendees-simple">
+            <div className="attendees-list-section">
               <h3 className="attendee-title">Deltagare som tackat ja</h3>
               <div className="attendees-list">
                 {participants
@@ -337,14 +343,16 @@ Varmt välkommen!`}
           )}
         </div>
 
-        {/* Host signatures at the bottom */}
-        <div className="host-simple">
-          <div className="host-greeting">Med vänliga hälsningar,</div>
+        {/* Host signatures section */}
+        <div className="host-section-bottom">
+          <div className="host-greeting">
+            Med vänliga hälsningar,
+          </div>
           <div className="host-signatures">
             {invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
               invitation.huntHosts.map((host: any, index: number) => (
                 <div key={index} className="host-signature">
-                  <div className="host-name-sig">{host.firstName} {host.lastName}</div>
+                  <div className="host-name">{host.firstName} {host.lastName}</div>
                   <div className="host-contact">
                     <Mail size={14} className="mail-icon" />
                     <a href={`mailto:${host.email}`} className="host-email-link">
@@ -355,7 +363,7 @@ Varmt välkommen!`}
               ))
             ) : (
               <div className="host-signature">
-                <div className="host-name-sig">{invitation?.huntLeaderName || 'Jörgen Lannerstedt'}</div>
+                <div className="host-name">{invitation?.huntLeaderName || 'Jörgen Lannerstedt'}</div>
                 <div className="host-contact">
                   <Mail size={14} className="mail-icon" />
                   <a href={`mailto:${invitation?.huntLeaderEmail || 'lannerstedt@me.com'}`} className="host-email-link">
@@ -367,7 +375,16 @@ Varmt välkommen!`}
           </div>
         </div>
 
-        {/* Decorative birds at bottom */}
+        {/* Footer and decorative birds */}
+        <div className="footer-section">
+          <div className="huntcenter-logo">
+            <img src={huntcenterLogo} alt="Huntcenter" />
+          </div>
+          <div className="footer-text">
+            Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
+          </div>
+        </div>
+        
         <div className="decorative-birds">
           <img src={birdsImage} alt="Decorative birds" />
         </div>
