@@ -372,8 +372,21 @@ END:VCALENDAR`;
     window.URL.revokeObjectURL(url);
   };
 
-  // Render Save the Date view or Full Invitation view based on URL parameter
-  if (view === 'full') {
+  // Render Save the Date view or Full Invitation view based on URL parameter  
+  const isFullView = view === 'full';
+  console.log('🔍 About to render, view parameter is:', view, 'Type:', typeof view, 'isFullView:', isFullView);
+  
+  // Force full view for now to test the layout
+  const forceFullView = true;
+  
+  if (isFullView || forceFullView) {
+    console.log('🔍 Rendering FULL invitation view');
+    
+    // Test minimal render first
+    if (!invitation) {
+      return <div>Loading invitation data...</div>;
+    }
+    
     return (
       <div className="save-the-date-container">
         {/* Background */}
@@ -393,7 +406,7 @@ END:VCALENDAR`;
         
         {/* Main date */}
         <div className="main-date">
-          {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
+          {formatDate(invitation?.huntDate, invitation?.huntEndDate) || '29-30 augusti 2025'}
         </div>
         
         {/* Hunt title */}
@@ -585,11 +598,14 @@ Varmt välkommen!`}
                   {invitation.animalQuotas && typeof invitation.animalQuotas === 'object' && (
                     <div className="animal-quotas">
                       <p><strong>Kvoter:</strong></p>
-                      {Object.entries(invitation.animalQuotas as Record<string, any>).map(([animal, quota]: [string, any]) => (
-                        <div key={animal} className="quota-item">
-                          <strong>{animal}:</strong> {String(quota?.count || 0)} st {quota?.details && `(${quota.details})`}
-                        </div>
-                      ))}
+                      {Object.entries(invitation.animalQuotas as Record<string, any>).map(([animal, quota]: [string, any]) => {
+                        const quotaObj = quota as { count?: number; details?: string };
+                        return (
+                          <div key={animal} className="quota-item">
+                            <strong>{animal}:</strong> {String(quotaObj?.count || 0)} st {quotaObj?.details && `(${quotaObj.details})`}
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -711,6 +727,7 @@ Varmt välkommen!`}
   }
 
   // Default Save the Date view
+  console.log('🔍 Rendering SAVE THE DATE view');
   return (
     <div className="save-the-date-container">
       {/* Background */}
