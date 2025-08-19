@@ -1,0 +1,116 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=AEifZEhltIKW' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=AEifZEhltIKW
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 449)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 450)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 451)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 452)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 370)
+[Log] Router component rendered (App.tsx, line 64)
+[Error] Failed to load resource: the server responded with a status of 403 () (css2, line 0)
+[Error] Notification prompting can only be done from a user gesture.
+	(anonym funktion) (useNotifications.ts:7)
+	commitHookEffectListMount (chunk-RPCDYKBN.js:16915)
+	commitPassiveMountOnFiber (chunk-RPCDYKBN.js:18156)
+	commitPassiveMountEffects_complete (chunk-RPCDYKBN.js:18129)
+	commitPassiveMountEffects_begin (chunk-RPCDYKBN.js:18119)
+	commitPassiveMountEffects (chunk-RPCDYKBN.js:18109)
+	flushPassiveEffectsImpl (chunk-RPCDYKBN.js:19490)
+	flushPassiveEffects (chunk-RPCDYKBN.js:19447)
+	commitRootImpl (chunk-RPCDYKBN.js:19416)
+	commitRoot (chunk-RPCDYKBN.js:19277)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18895)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Log] 🔄 Client: Checking initialData for huntDayConfigs: – Object (hunt-invitation-form.tsx, line 153)
+Object
+[Log] 🔄 Client: initialData?.huntDayConfigs: – Array (2) (hunt-invitation-form.tsx, line 154)
+Array (2)
+[Log] 🔄 Client: typeof huntDayConfigs: – "object" (hunt-invitation-form.tsx, line 155)
+[Log] 🔄 Client: Array.isArray(huntDayConfigs): – true (hunt-invitation-form.tsx, line 156)
+[Log] 🔄 Client: Initializing huntDayConfigs from initialData: – Array (2) (hunt-invitation-form.tsx, line 158)
+Array (2)
+[Log] 🔄 Client: DETAILED huntDayConfigs: – "[↵  {↵    \"date\": \"2025-08-29\",↵    \"time\": \"18:00\",↵    \"mapsUrl\": \"https://www.google.com/maps/search/?api=1&query=Hanstaviksv%C3%A4gen%20…" (hunt-invitation-form.tsx, line 159)
+"[
+  {
+    \"date\": \"2025-08-29\",
+    \"time\": \"18:00\",
+    \"mapsUrl\": \"https://www.google.com/maps/search/?api=1&query=Hanstaviksv%C3%A4gen%2010\",
+    \"isHuntDay\": false,
+    \"sameAsAbove\": false,
+    \"isArrivalDay\": true,
+    \"meetingPoint\": \"Hemma hos Marie\",
+    \"googleMapsAddress\": \"Hanstaviksvägen 10\",
+    \"drivingInstructions\": \"Ta vänster vid grinden\"
+  },
+  {
+    \"date\": \"2025-08-30\",
+    \"time\": \"07:00\",
+    \"mapsUrl\": \"https://www.google.com/maps/search/?api=1&query=Bergviksg%C3%A5rdsv%C3%A4gen%206\",
+    \"isHuntDay\": true,
+    \"sameAsAbove\": false,
+    \"isArrivalDay\": false,
+    \"meetingPoint\": \"Stallen\",
+    \"googleMapsAddress\": \"Bergviksgårdsvägen 6\",
+    \"drivingInstructions\": \"Parkera vid tennisbanan\"
+  }
+]"
+[Log] 🔄 Client: huntDayConfigs state changed: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔄 Client: Updating existing huntDayConfigs for new date range (hunt-invitation-form.tsx, line 318)
+[Warning] Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}. (chunk-VJ3UOMAK.js, line 337)
+[Log] 🔄 Client: huntDayConfigs state changed: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔄 Client: Checking initialData for huntDayConfigs: – Object (hunt-invitation-form.tsx, line 153)
+Object
+[Log] 🔄 Client: initialData?.huntDayConfigs: – Array (2) (hunt-invitation-form.tsx, line 154)
+Array (2)
+[Log] 🔄 Client: typeof huntDayConfigs: – "object" (hunt-invitation-form.tsx, line 155)
+[Log] 🔄 Client: Array.isArray(huntDayConfigs): – true (hunt-invitation-form.tsx, line 156)
+[Log] 🔄 Client: Initializing huntDayConfigs from initialData: – Array (2) (hunt-invitation-form.tsx, line 158)
+Array (2)
+[Log] 🔄 Client: DETAILED huntDayConfigs: – "[↵  {↵    \"date\": \"2025-08-29\",↵    \"time\": \"18:00\",↵    \"mapsUrl\": \"https://www.google.com/maps/search/?api=1&query=Hanstaviksv%C3%A4gen%20…" (hunt-invitation-form.tsx, line 159)
+"[
+  {
+    \"date\": \"2025-08-29\",
+    \"time\": \"18:00\",
+    \"mapsUrl\": \"https://www.google.com/maps/search/?api=1&query=Hanstaviksv%C3%A4gen%2010\",
+    \"isHuntDay\": false,
+    \"sameAsAbove\": false,
+    \"isArrivalDay\": true,
+    \"meetingPoint\": \"Hemma hos Marie\",
+    \"googleMapsAddress\": \"Hanstaviksvägen 10\",
+    \"drivingInstructions\": \"Ta vänster vid grinden\"
+  },
+  {
+    \"date\": \"2025-08-30\",
+    \"time\": \"07:00\",
+    \"mapsUrl\": \"https://www.google.com/maps/search/?api=1&query=Bergviksg%C3%A5rdsv%C3%A4gen%206\",
+    \"isHuntDay\": true,
+    \"sameAsAbove\": false,
+    \"isArrivalDay\": false,
+    \"meetingPoint\": \"Stallen\",
+    \"googleMapsAddress\": \"Bergviksgårdsvägen 6\",
+    \"drivingInstructions\": \"Parkera vid tennisbanan\"
+  }
+]"
+[Log] 🔄 Client: huntDayConfigs state changed: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
+[Log] 🔄 Client: Updating existing huntDayConfigs for new date range (hunt-invitation-form.tsx, line 318)
+[Warning] Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}. (chunk-VJ3UOMAK.js, line 337)
+[Log] 🔄 Client: huntDayConfigs state changed: – Array (2) (hunt-invitation-form.tsx, line 200)
+Array (2)
