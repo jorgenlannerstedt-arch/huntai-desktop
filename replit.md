@@ -20,6 +20,13 @@ Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting manageme
     - Corrected apiRequest function to properly handle Response objects
     - Logo upload functionality in admin interface now working correctly
   - Maintained all existing functionality while updating brand identity
+- **Personal Message Envelope Override**: Successfully implemented personal message functionality for couple invitations
+  - Personal message field now overrides recipient name on email envelopes and greetings
+  - Save the Date template: Shows personal message (e.g., "Jörgen & Marie") on letter envelope instead of individual name
+  - Full invitation template: Shows personal message in greeting (e.g., "Hej Jörgen & Marie!") instead of individual name
+  - Removed personal message as separate content section - now exclusively used for name override
+  - Enhanced email preview system to automatically display personal message when testing with specific recipients
+  - Modified both paperless-post-email-template.ts and hunt-invitation-email-templates.ts for consistent behavior
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
