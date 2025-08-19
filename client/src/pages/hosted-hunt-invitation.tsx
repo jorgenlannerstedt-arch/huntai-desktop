@@ -392,10 +392,10 @@ END:VCALENDAR`;
           alt="Hunting property"
         />
         
-        {/* Simple header overlay on image - similar to Save the Date */}
-        <div className="full-invitation-header-overlay">
+        {/* Header content positioned below image */}
+        <div className="full-invitation-header-below">
           <div className="full-invitation-badge">
-            <span className="full-invitation-badge-text">FULLSTÄNDIG INBJUDAN</span>
+            <span className="full-invitation-badge-text">INBJUDAN TILL JAKT</span>
           </div>
           <div className="full-invitation-main-date">
             {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
@@ -405,7 +405,7 @@ END:VCALENDAR`;
           </div>
         </div>
 
-        {/* Full invitation content positioned below image - no white background */}
+        {/* Full invitation content positioned below header */}
         <div className="full-invitation-content-transparent">
 
           {/* Description */}
@@ -591,7 +591,12 @@ END:VCALENDAR`;
           </div>
         </div>
 
-        {/* Footer section - same as Save the Date */}
+        {/* Decorative birds at bottom */}
+        <div className="decorative-birds-bottom">
+          <img src={birdsImage} alt="Birds" />
+        </div>
+        
+        {/* Footer section */}
         <div className="footer-section">
           <div className="huntbase-logo">
             <img src={huntcenterLogo} alt="Huntcenter" />
@@ -599,11 +604,6 @@ END:VCALENDAR`;
           <div className="footer-text">
             Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
           </div>
-        </div>
-        
-        {/* Decorative birds */}
-        <div className="decorative-birds">
-          <img src={birdsImage} alt="Birds" />
         </div>
       </div>
     );

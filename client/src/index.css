@@ -2198,10 +2198,10 @@ h1, h2, h3, h4, h5, h6,
   }
 }
 
-/* Full Invitation Header Overlay - Similar to Save the Date */
-.full-invitation-header-overlay {
+/* Full Invitation Header Below Image */
+.full-invitation-header-below {
   position: absolute;
-  top: 120px;
+  top: 320px; /* Position below the header image */
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
@@ -2250,7 +2250,7 @@ h1, h2, h3, h4, h5, h6,
 /* Full Invitation Content - No White Background */
 .full-invitation-content-transparent {
   position: absolute;
-  top: 380px; /* Position below header overlay */
+  top: 480px; /* Position below header content */
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
@@ -2532,11 +2532,26 @@ h1, h2, h3, h4, h5, h6,
   margin-right: 8px;
 }
 
+/* Decorative Birds at Bottom */
+.decorative-birds-bottom {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  opacity: 0.6;
+}
+
+.decorative-birds-bottom img {
+  width: 200px;
+  height: auto;
+}
+
 /* Mobile Responsive for Full Invitation */
 @media (max-width: 768px) {
-  .full-invitation-header-overlay {
+  .full-invitation-header-below {
     width: 95%;
-    top: 100px;
+    top: 270px;
   }
   
   .full-invitation-main-date {
@@ -2550,7 +2565,7 @@ h1, h2, h3, h4, h5, h6,
   .full-invitation-content-transparent {
     width: 95%;
     padding: 0 15px;
-    top: 320px;
+    top: 420px;
   }
   
   .contact-rsvp-grid {
@@ -2566,6 +2581,14 @@ h1, h2, h3, h4, h5, h6,
   
   .schedule-time-badge {
     align-self: flex-start;
+  }
+  
+  .decorative-birds-bottom {
+    bottom: 80px;
+  }
+  
+  .decorative-birds-bottom img {
+    width: 150px;
   }
 }
 
