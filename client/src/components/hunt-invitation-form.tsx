@@ -2470,7 +2470,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                     )}
                   </div>
                   
-                  <div className="space-y-2 max-h-64 overflow-y-auto">
+                  <div className="space-y-2 max-h-96 overflow-y-auto">
                     {recipients
                       .sort((a, b) => {
                         const roleOrder = { "Skytt": 1, "Hundförare": 2, "Drev": 3 };

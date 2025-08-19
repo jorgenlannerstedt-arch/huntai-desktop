@@ -178,7 +178,7 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
       </div>
       
       <div class="tab-content" id="text-tab">
-        <div class="text-preview">${textPreview}</div>
+        <pre class="text-preview">${textPreview.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/&lt;(https?:\/\/[^&]+)&gt;/g, '<a href="$1" target="_blank" style="color: #4a7c59; text-decoration: underline;">$1</a>')}</pre>
       </div>
       
       <div class="actions">
