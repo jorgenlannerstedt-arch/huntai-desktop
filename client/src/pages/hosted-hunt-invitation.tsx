@@ -272,23 +272,23 @@ export default function HostedHuntInvitation() {
     const startDate = formatICSDateAllDay(invitation.huntDate);
     const endDate = invitation.huntEndDate 
       ? formatICSDateAllDay(invitation.huntEndDate)
-      : formatICSDateAllDay(new Date(new Date(invitation.huntDate).getTime() + 24 * 60 * 60 * 1000));
+      : formatICSDateAllDay(invitation.huntDate ? new Date(new Date(invitation.huntDate).getTime() + 24 * 60 * 60 * 1000) : new Date());
     
     // For all-day events, end date should be the day after the last day
     const actualEndDate = invitation.huntEndDate 
-      ? formatICSDateAllDay(new Date(new Date(invitation.huntEndDate).getTime() + 24 * 60 * 60 * 1000))
-      : formatICSDateAllDay(new Date(new Date(invitation.huntDate).getTime() + 24 * 60 * 60 * 1000));
+      ? formatICSDateAllDay(invitation.huntEndDate ? new Date(new Date(invitation.huntEndDate).getTime() + 24 * 60 * 60 * 1000) : new Date())
+      : formatICSDateAllDay(invitation.huntDate ? new Date(new Date(invitation.huntDate).getTime() + 24 * 60 * 60 * 1000) : new Date());
     
     const title = invitation.title || 'Klövviltsjakt på Bergvik';
     const description = invitation.description || 'Klövviltsjakt - mer information kommer via e-post';
     const location = property?.name || 'Jaktmark';
     
     // Get organizer info
-    const organizer = invitation?.huntHosts && invitation.huntHosts.length > 0 
+    const organizer = invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 
       ? `${invitation.huntHosts[0].firstName} ${invitation.huntHosts[0].lastName}`
       : invitation?.huntLeaderName || 'Jaktvärd';
     
-    const organizerEmail = invitation?.huntHosts && invitation.huntHosts.length > 0
+    const organizerEmail = invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0
       ? invitation.huntHosts[0].email
       : invitation?.huntLeaderEmail || '';
 
@@ -367,7 +367,7 @@ Varmt välkommen!`}
 
         {/* Hunt schedule - Always visible, prominently displayed */}
         <div className="hunt-schedule-always-visible">
-          {invitation?.huntDayConfigs && invitation.huntDayConfigs.length > 0 ? (
+          {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && invitation.huntDayConfigs.length > 0 ? (
             invitation.huntDayConfigs.map((dayConfig: any, index: number) => {
               const date = new Date(dayConfig.date);
               const dayName = date.toLocaleDateString('sv-SE', { weekday: 'long' }).toUpperCase();
@@ -454,12 +454,12 @@ Varmt välkommen!`}
                       <li key={index}>{animal}</li>
                     ))}
                   </ul>
-                  {invitation.animalQuotas && (
+                  {invitation.animalQuotas && typeof invitation.animalQuotas === 'object' && (
                     <div className="animal-quotas">
                       <p><strong>Kvoter:</strong></p>
-                      {Object.entries(invitation.animalQuotas as any).map(([animal, quota]: [string, any]) => (
+                      {Object.entries(invitation.animalQuotas as Record<string, any>).map(([animal, quota]: [string, any]) => (
                         <div key={animal} className="quota-item">
-                          <strong>{animal}:</strong> {quota.count} st {quota.details && `(${quota.details})`}
+                          <strong>{animal}:</strong> {quota?.count || 0} st {quota?.details && `(${quota.details})`}
                         </div>
                       ))}
                     </div>
@@ -743,10 +743,10 @@ Varmt välkommen!`}
       {/* Footer section */}
       <div className="footer-section">
         <div className="huntbase-logo">
-          <img src={huntbaseLogo} alt="Huntbase" />
+          <img src={huntcenterLogo} alt="Huntcenter" />
         </div>
         <div className="footer-text">
-          Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntbase.se</a>
+          Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
         </div>
       </div>
       
