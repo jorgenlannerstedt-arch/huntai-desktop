@@ -4,12 +4,14 @@
 Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting management application. It facilitates hunting property management, guest hunter invitations via QR codes, hunt tracking, social interactions, and real-time communication. The project aims to deliver a production-ready, highly reliable, and user-centric native mobile platform, transitioning from a web prototype. Key capabilities include universal QR code deep-linking for hunt access, advanced shot detection, AI-assisted species classification, sophisticated dog tracking, and efficient communication, setting a new standard for digital hunting tools.
 
 ## Recent Changes (August 19, 2025)
-- **Full Invitation Email Template Fixed**: Successfully resolved browser caching issue and implemented envelope design
+- **Full Invitation Email Template Fixed & "Jaktmark" Text Removed**: Successfully resolved browser caching issue and implemented clean envelope design
   - Full Invitation template now uses identical envelope design as Save the Date (without Save the Date button)
   - Orange "INBJUDAN TILL JAKT" button correctly displays in Full Invitation emails
+  - **COMPLETED**: Removed all "Jaktmark" text from email envelope templates for cleaner design
+  - Fixed frontend-backend parameter mismatch (frontend sending 'full' vs server expecting 'full-invitation')
   - Added cache-busting headers to email preview endpoint to prevent future caching issues
   - Server-side template generation confirmed working correctly with envelope design
-  - Both Save the Date and Full Invitation emails now share consistent envelope aesthetics
+  - Both Save the Date and Full Invitation emails now share consistent envelope aesthetics without property name text
 - **Complete Application Rebranding**: Successfully completed full rebranding from "Huntbase" to "Huntcenter" across entire application
   - Updated all client components, mobile interfaces, and server files
   - Changed all URL references from huntbase.se to huntcenter.se
