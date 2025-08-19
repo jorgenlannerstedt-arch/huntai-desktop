@@ -1,5 +1,6 @@
 import { generateHuntInvitationHTML, generateHuntInvitationText } from './hunt-invitation-email-templates';
 import { generateCleanEmailHTML } from './paperless-post-email-template';
+import { generateFullInvitationEmailHTML } from './full-invitation-email-template';
 
 export function generateEmailPreviewHTML(huntInvitationData: any, invitationType: string = 'full', personalMessage: string = '', recipientName: string = ''): string {
   // Parse hunt hosts data
@@ -61,12 +62,15 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     headerImageUrl: huntInvitationData.headerImageUrl,
     rsvpDeadline: fixDate(huntInvitationData.rsvpDeadline),
     rsvpLink: (process.env.BASE_URL || 'https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev') + '/rsvp/preview',
-    hostedUrl: (process.env.BASE_URL || 'https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev') + `/jakt/${huntInvitationData.id || 'preview'}/inbjudan`,
+    hostedUrl: (process.env.BASE_URL || 'https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev') + `/hosted-hunt-invitation/${huntInvitationData.id || 'preview'}`,
+    fullInvitationUrl: (process.env.BASE_URL || 'https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev') + `/hosted-hunt-invitation/${huntInvitationData.id || 'preview'}?view=full`,
     invitationType: invitationType
   };
 
   const previewHTML = invitationType === 'save-the-date' 
     ? generateCleanEmailHTML(templateData)
+    : invitationType === 'full-invitation'
+    ? generateFullInvitationEmailHTML(templateData)
     : generateHuntInvitationHTML(templateData);
 
   const textPreview = generateHuntInvitationText(templateData);
