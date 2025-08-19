@@ -51,7 +51,6 @@ import HuntQRCode from "@/pages/mobile/HuntQRCode";
 import HuntLeaderAdmin from "@/pages/mobile/HuntLeaderAdmin";
 import VoiceRecognitionTest from "@/pages/mobile/VoiceRecognitionTest";
 import HostedHuntInvitation from "@/pages/hosted-hunt-invitation";
-import HostedHuntInvitationSimple from "@/pages/hosted-hunt-invitation-simple";
 
 function Router() {
   console.log('Router component rendered');
