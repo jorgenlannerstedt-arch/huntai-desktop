@@ -1138,7 +1138,9 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     }
     
     // Include invitation type and optionally recipient email in preview URL
-    let previewUrl = `/api/email-preview/hunt-invitation/${invitationId}?type=${invitationType}`;
+    // Map 'full' to 'full-invitation' for the email preview
+    const emailType = invitationType === 'full' ? 'full-invitation' : invitationType;
+    let previewUrl = `/api/email-preview/hunt-invitation/${invitationId}?type=${emailType}`;
     if (recipientEmail) {
       previewUrl += `&recipient=${encodeURIComponent(recipientEmail)}`;
     }
