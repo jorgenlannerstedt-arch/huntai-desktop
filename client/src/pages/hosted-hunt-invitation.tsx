@@ -224,19 +224,47 @@ export default function HostedHuntInvitation() {
 
   // Function to get property center coordinates for map linking
   const getPropertyCenter = () => {
+    console.log('🔍 getPropertyCenter called with property:', property);
+    
     // If property has boundary coordinates, calculate center
     if (property?.boundaryCoordinates && property.boundaryCoordinates.length > 0) {
+      console.log('🔍 Found boundary coordinates:', property.boundaryCoordinates.length, 'points');
       const coords = property.boundaryCoordinates;
-      const lats = coords.map((coord: any) => coord.lat);
-      const lngs = coords.map((coord: any) => coord.lng);
-      const centerLat = (Math.min(...lats) + Math.max(...lats)) / 2;
-      const centerLng = (Math.min(...lngs) + Math.max(...lngs)) / 2;
-      return [centerLat, centerLng];
+      
+      // Filter out invalid coordinates and ensure proper structure
+      const validCoords = coords.filter((coord: any) => 
+        coord && 
+        typeof coord === 'object' && 
+        (coord.lat || coord.latitude) && 
+        (coord.lng || coord.longitude) &&
+        !isNaN(parseFloat(coord.lat || coord.latitude)) &&
+        !isNaN(parseFloat(coord.lng || coord.longitude))
+      );
+      
+      console.log('🔍 Valid coordinates:', validCoords.length, 'out of', coords.length);
+      
+      if (validCoords.length > 0) {
+        const lats = validCoords.map((coord: any) => parseFloat(coord.lat || coord.latitude));
+        const lngs = validCoords.map((coord: any) => parseFloat(coord.lng || coord.longitude));
+        const centerLat = (Math.min(...lats) + Math.max(...lats)) / 2;
+        const centerLng = (Math.min(...lngs) + Math.max(...lngs)) / 2;
+        
+        console.log('🔍 Calculated center from boundaries:', [centerLat, centerLng]);
+        return [centerLat, centerLng];
+      }
     }
+    
     // Fallback to stored center coordinates
     if (property?.centerLatitude && property?.centerLongitude) {
-      return [property.centerLatitude, property.centerLongitude];
+      const centerLat = parseFloat(property.centerLatitude);
+      const centerLng = parseFloat(property.centerLongitude);
+      if (!isNaN(centerLat) && !isNaN(centerLng)) {
+        console.log('🔍 Using stored center coordinates:', [centerLat, centerLng]);
+        return [centerLat, centerLng];
+      }
     }
+    
+    console.log('🔍 No valid coordinates found');
     return null;
   };
 
@@ -249,16 +277,22 @@ export default function HostedHuntInvitation() {
     const center = getPropertyCenter();
     console.log('🔍 Calculated center:', center);
     
-    if (center) {
+    if (center && center.length === 2 && !isNaN(center[0]) && !isNaN(center[1])) {
       // Open Google Maps with the center coordinates
       const [lat, lng] = center;
       const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
       console.log('🔍 Opening maps URL:', mapsUrl);
       window.open(mapsUrl, '_blank');
+    } else if (property?.name) {
+      // Fallback to search by property name
+      const searchQuery = encodeURIComponent(property.name);
+      const searchUrl = `https://www.google.com/maps/search/?api=1&query=${searchQuery}`;
+      console.log('🔍 No valid coordinates, searching by property name:', searchUrl);
+      window.open(searchUrl, '_blank');
     } else {
-      // Fallback to property page if no coordinates available
+      // Final fallback to property page
       const fallbackUrl = `/jaktmark/${invitation?.propertyId}`;
-      console.log('🔍 No coordinates found, using fallback URL:', fallbackUrl);
+      console.log('🔍 No coordinates or property name, using fallback URL:', fallbackUrl);
       window.open(fallbackUrl, '_blank');
     }
   };
