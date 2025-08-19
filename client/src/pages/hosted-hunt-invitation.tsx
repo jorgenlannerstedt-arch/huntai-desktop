@@ -1,7 +1,7 @@
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Mail, Calendar, Download, ChevronDown, ChevronUp, Users, Target } from "lucide-react";
+import { Mail, Calendar, Download, ChevronDown, ChevronUp, Users, Target, Trees, UtensilsCrossed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
 import huntcenterLogo from "@assets/Figma/Huntbase_liggande.svg";
@@ -448,13 +448,13 @@ END:VCALENDAR`;
                       <div className="schedule-day-tags">
                         {dayConfig.isArrivalDay && (
                           <span className="schedule-tag arrival-tag">
-                            <Users className="tag-icon" />
+                            <UtensilsCrossed className="tag-icon" />
                             Socialt
                           </span>
                         )}
                         {dayConfig.isHuntDay && (
                           <span className="schedule-tag hunt-tag">
-                            <Target className="tag-icon" />
+                            <Trees className="tag-icon" />
                             Jaktdag
                           </span>
                         )}
