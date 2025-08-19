@@ -4859,6 +4859,7 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
           recipientName: r.name || null, // Keep for backward compatibility
           recipientPhone: r.phone || null,
           recipientRole: r.role || 'Skytt',
+          personalMessage: r.personalMessage || null,
           assignedStands: r.assignedStands && r.assignedStands.length > 0 ? r.assignedStands : null,
           status: 'pending'
         }));

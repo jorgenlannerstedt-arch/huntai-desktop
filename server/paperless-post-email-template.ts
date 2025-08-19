@@ -164,8 +164,8 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     ? data.huntHosts.map(host => `${host.firstName || 'Fredrik'}`).join(' & ')
     : 'Fredrik & Marie';
 
-  // Recipient name exactly as in Figma - use personalMessage if provided and not empty, otherwise use recipientName
-  const recipientDisplayName = (data.personalMessage && data.personalMessage.trim()) || data.recipientName || 'Jörgen Lannerstedt';
+  // Recipient name exactly as in Figma
+  const recipientDisplayName = data.recipientName || 'Jörgen Lannerstedt';
 
   // Hunt host signatures for footer
   const huntHostSignatures = data.huntHosts && data.huntHosts.length > 0 
@@ -436,6 +436,13 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       <div class="hunt-date">${formattedDate}</div>
       <div class="hunt-title">${data.huntTitle}</div>
     </div>
+
+    ${data.personalMessage ? `
+    <!-- Personal Message -->
+    <div style="max-width: 520px; margin: 0 auto 30px auto; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border-left: 4px solid #e97316;">
+      <h3 style="font-family: var(--font-family-georgia); font-size: 16px; color: #333; margin: 0 0 10px 0; font-weight: 600;">Personligt meddelande:</h3>
+      <p style="font-family: var(--font-family-georgia); font-size: 14px; color: #555; margin: 0; line-height: 1.5;">${data.personalMessage}</p>
+    </div>` : ''}
 
     <!-- Save the Date Button -->
     <a href="data:text/calendar;charset=utf8,${encodeURIComponent(generateICSContent(data))}" 

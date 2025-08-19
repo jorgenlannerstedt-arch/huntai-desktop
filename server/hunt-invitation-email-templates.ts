@@ -586,6 +586,17 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
       
       <p>Du är härmed inbjuden till <strong>${data.huntTitle}</strong> på ${data.propertyName}. Vi ser fram emot att jaga tillsammans med dig!</p>
       
+      ${data.personalMessage ? `
+      <!-- Personal Message -->
+      <div class="info-section" style="background-color: #f9f9f9; border-left: 4px solid #e97316; padding: 20px; margin: 20px 0;">
+        <div class="info-title">
+          <span class="info-icon">💬</span>
+          Personligt meddelande
+        </div>
+        <p style="color: #555; font-size: 14px; line-height: 1.6; margin: 10px 0 0 0;">${data.personalMessage}</p>
+      </div>
+      ` : ''}
+      
       <!-- Hunt Details -->
       <div class="info-section">
         <div class="info-title">
@@ -753,7 +764,7 @@ Hej ${data.recipientName}!
 
 Du är härmed inbjuden till ${data.huntTitle}.
 
-Länk till jaktsidan: ${data.hostedUrl || data.rsvpLink || 'https://www.huntcenter.se'}
+Länk till jaktsidan: ${data.rsvpLink || 'https://www.huntcenter.se'}
 
 Datum: ${formattedDate}
 

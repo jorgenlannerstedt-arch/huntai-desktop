@@ -1086,6 +1086,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       huntHosts,
       huntDayConfigs, // Include hunt day configurations
       radioType: radioTypeForDb, // Convert to database format
+      recipients, // Include recipients with personal messages
       ...(headerImage && { headerImageUrl: headerImage }),
       ...(mapsUrl && { mapsUrl }),
     };
@@ -2740,7 +2741,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                   disabled={sendInvitationMutation.isPending}
                   className="bg-orange-500 hover:bg-orange-600"
                 >
-                  {sendInvitationMutation.isPending ? "Skickar..." : "Skicka nu"}
+                  {sendInvitationMutation.isPending ? "Skickar..." : "Skicka ut inbjudan"}
                 </Button>
               )}
             </div>
