@@ -335,11 +335,87 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
       margin: 0;
     }
 
+    .property-name {
+      font-family: var(--font-family-georgia);
+      font-size: 20px;
+      color: #666;
+      margin: 5px 0 0 0;
+      font-style: italic;
+    }
+
+    .letter-container {
+      max-width: 520px;
+      margin: 0 auto 20px auto;
+      position: relative;
+      background-image: url('data:image/jpeg;base64,${letterImageBase64}');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .recipient-name {
+      font-family: var(--font-family-georgia);
+      font-size: 18px;
+      color: #333;
+      text-align: center;
+      margin: 0;
+      font-weight: normal;
+    }
+
+    .hunt-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 520px;
+      margin: 0 auto 30px auto;
+      gap: 40px;
+    }
+
     .hunt-location {
       font-family: var(--font-family-georgia);
       font-size: 16px;
       color: #666;
       margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .save-the-date-button {
+      background-color: #e5e5e5;
+      color: #555;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-family: var(--font-family-georgia);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 30px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      border: none;
+    }
+    
+    .save-the-date-button:hover {
+      background-color: #d0d0d0;
+      color: #333;
+      text-decoration: none;
+    }
+
+    .footer-section {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .host-info {
+      font-family: var(--font-family-georgia);
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 5px;
       font-style: italic;
     }
 
@@ -412,7 +488,7 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
       <div class="huntbase-logo-header">
         ${huntcenterLogo}
       </div>
-      <a href="${data.fullInvitationUrl}" target="_blank" rel="noopener noreferrer" class="se-din-inbjudan">FULLSTÄNDIG INBJUDAN</a>
+      <a href="${data.fullInvitationUrl}" target="_blank" rel="noopener noreferrer" class="inbjudan-till-jakt-button">INBJUDAN TILL JAKT</a>
     </div>
 
     <!-- Letter with Recipient Name -->
@@ -426,10 +502,10 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
       <div class="hunt-title">${data.huntTitle}</div>
     </div>
 
-    <!-- Inbjudan till Jakt Button -->
+    <!-- Save the Date Button -->
     <a href="data:text/calendar;charset=utf8,${encodeURIComponent(generateICSContent(data))}" 
        download="${data.huntTitle ? data.huntTitle.replace(/[^a-zA-Z0-9]/g, '_') : 'Hunt'}_${formattedDate.replace(/\s+/g, '_')}.ics"
-       class="inbjudan-till-jakt-button">INBJUDAN TILL JAKT</a>
+       class="save-the-date-button">Save the date</a>
 
     <!-- Footer Section -->
     <div class="footer-section">
