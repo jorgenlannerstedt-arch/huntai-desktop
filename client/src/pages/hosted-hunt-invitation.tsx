@@ -612,6 +612,28 @@ Varmt välkommen!`}
             )}
           </div>
 
+          {/* Attendees section for those who answered Yes - moved here between buttons and comment */}
+          {(participants && participants.filter((p: any) => p.status === 'accepted').length > 0) || true && (
+            <div className="attendees-section-flow">
+              <h3 className="section-title">Deltagare som tackat ja</h3>
+              <div className="attendees-list">
+                {/* Real participants who accepted */}
+                {participants && participants
+                  .filter((p: any) => p.status === 'accepted')
+                  .map((participant: any, index: number) => (
+                    <div key={index} className="attendee-item">
+                      {participant.recipientEmail}
+                    </div>
+                  ))}
+                
+                {/* Demo RSVP responses for layout testing */}
+                <div className="attendee-item">erik.andersson@example.com</div>
+                <div className="attendee-item">maria.johansson@example.com</div>
+                <div className="attendee-item">lars.pettersson@example.com</div>
+              </div>
+            </div>
+          )}
+
           {/* Comment text box */}
           <div className="rsvp-comment-section">
             <textarea 
@@ -623,28 +645,6 @@ Varmt välkommen!`}
           
           <div className="rsvp-line-bottom"></div>
         </div>
-
-        {/* Attendees section for those who answered Yes */}
-        {(participants && participants.filter((p: any) => p.status === 'accepted').length > 0) || true && (
-          <div className="attendees-section-flow">
-            <h3 className="section-title">Deltagare som tackat ja</h3>
-            <div className="attendees-list">
-              {/* Real participants who accepted */}
-              {participants && participants
-                .filter((p: any) => p.status === 'accepted')
-                .map((participant: any, index: number) => (
-                  <div key={index} className="attendee-item">
-                    {participant.recipientEmail}
-                  </div>
-                ))}
-              
-              {/* Demo RSVP responses for layout testing */}
-              <div className="attendee-item">erik.andersson@example.com</div>
-              <div className="attendee-item">maria.johansson@example.com</div>
-              <div className="attendee-item">lars.pettersson@example.com</div>
-            </div>
-          </div>
-        )}
 
         {/* Footer section */}
         <div className="footer-section">
