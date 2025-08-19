@@ -3,9 +3,11 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Mail, Calendar, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
-import huntcenterLogo from "@assets/Figma/Huntbase_liggande.svg";
 import type { HuntInvitation, HuntInvitationRecipient } from "@shared/schema";
+
+// Remove problematic asset imports for now
+const birdsImage = "/save-the-date-images/bigbird.jpg";
+const huntcenterLogo = "/save-the-date-images/huntcenter-logo.svg";
 
 export default function HostedHuntInvitationWorking() {
   const { huntId } = useParams<{ huntId: string }>();
