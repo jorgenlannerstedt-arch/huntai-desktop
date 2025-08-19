@@ -15,6 +15,10 @@ Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting manageme
     - Updated Huntbase_liggande.svg with proper Huntcenter branding
     - Updated Huntbase_logo_vert.svg vertical logo for mobile components
     - Changed default logo fallback text from "HB" to "HC" for Huntcenter
+  - **Admin Access & Logo Upload Fix**: Resolved admin authentication and logo upload functionality
+    - Fixed admin email reference from huntcenter.se to gmail.com for proper admin access
+    - Corrected apiRequest function to properly handle Response objects
+    - Logo upload functionality in admin interface now working correctly
   - Maintained all existing functionality while updating brand identity
 
 ## User Preferences
