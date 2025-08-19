@@ -1,7 +1,7 @@
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Mail, Calendar, Download, ChevronDown, ChevronUp, Users, Target, Trees, UtensilsCrossed } from "lucide-react";
+import { Mail, Calendar, Download, ChevronDown, ChevronUp, Users, Target, Trees, UtensilsCrossed, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
 import huntcenterLogo from "@assets/Figma/Huntbase_liggande.svg";
@@ -474,7 +474,7 @@ END:VCALENDAR`;
                           <p className="schedule-day-date">{formattedDate}</p>
                         </div>
                         <div className="schedule-time-badge">
-                          <Calendar className="time-icon" />
+                          <Clock className="time-icon" />
                           {dayConfig.time}
                         </div>
                       </div>
