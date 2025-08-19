@@ -51,6 +51,7 @@ import HuntQRCode from "@/pages/mobile/HuntQRCode";
 import HuntLeaderAdmin from "@/pages/mobile/HuntLeaderAdmin";
 import VoiceRecognitionTest from "@/pages/mobile/VoiceRecognitionTest";
 import HostedHuntInvitation from "@/pages/hosted-hunt-invitation";
+import FullHuntInvitation from "@/pages/full-hunt-invitation";
 
 function Router() {
   console.log('Router component rendered');
@@ -61,6 +62,7 @@ function Router() {
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
       <Route path="/jakt/:huntId/inbjudan" component={HostedHuntInvitation} />
       <Route path="/hosted-hunt-invitation/:huntId" component={HostedHuntInvitation} />
+      <Route path="/jakt/:huntId/fullstandig" component={FullHuntInvitation} />
       <Route path="/mobile" component={NavigateToStandPage} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
       <Route path="/hunt-navigation-test" component={HuntNavigationTest} />

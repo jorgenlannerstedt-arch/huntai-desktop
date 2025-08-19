@@ -4909,8 +4909,9 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
                                  ? `${recipient.recipientFirstName} ${recipient.recipientLastName}` 
                                  : recipient.recipientEmail);
 
-          // Generate hosted invitation URL
+          // Generate hosted invitation URLs
           const hostedUrl = `${process.env.BASE_URL || 'https://huntcenter.se'}/hosted-hunt-invitation/${invitationId}?recipient=${recipient.id}`;
+          const fullInvitationUrl = `${process.env.BASE_URL || 'https://huntcenter.se'}/jakt/${invitationId}/fullstandig?recipient=${recipient.id}`;
           
           // Use simplified Paperless Post template
           const { generatePaperlessPostEmail } = require('./paperless-post-email-template');
@@ -4920,6 +4921,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
             propertyName: invitation.property?.name || 'Jaktmark',
             recipientName: recipientName,
             hostedUrl: hostedUrl,
+            fullInvitationUrl: fullInvitationUrl,
             creator: invitation.creator
           };
           
@@ -4932,7 +4934,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
             from: "onboarding@resend.dev",
             subject: subject,
             html: emailContent,
-            text: `Du är inbjuden till ${invitation.title}! Besök ${hostedUrl} för att se den fullständiga inbjudan och svara.`
+            text: `Du är inbjuden till ${invitation.title}!\n\nSave the Date: ${hostedUrl}\nFullständig inbjudan: ${fullInvitationUrl}\n\nBesök länkarna ovan för att se inbjudan och svara.`
           });
           
           console.log(`Email send result for ${recipient.recipientEmail}: ${emailSent}`);

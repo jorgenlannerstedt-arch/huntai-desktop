@@ -31,6 +31,13 @@ Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting manageme
   - Added subtle transparency (bg-white/90) to phase columns ("Bjud in", "Planera", "Genomför")
   - Maintained solid white backgrounds for individual invitation cards for optimal readability
   - Created improved visual separation between phase containers and content cards
+- **Dual Hunt Invitation System**: Implemented separate invitation pages for different use cases
+  - **Save the Date** (`/hosted-hunt-invitation/:huntId`): Simple invitation with basic information, working perfectly
+  - **Fullständig jaktinbjudan** (`/jakt/:huntId/fullstandig`): Comprehensive invitation with detailed hunt information
+  - Updated email system to include links to both invitation types
+  - Full invitation displays collapsible sections for: Hunt Schedule, Game/Animals, Radio Communication, Safety Rules, Additional Notes
+  - Enhanced email templates to include links to both save-the-date and full invitation versions
+  - Text email format now includes both URLs for better accessibility
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
