@@ -55,11 +55,11 @@ function generateICSContent(data: SimplifiedEmailData): string {
   
   return `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Huntbase//Hunt Invitation//EN
+PRODID:-//Huntcenter//Hunt Invitation//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:hunt-${now.getTime()}@huntbase.se
+UID:hunt-${now.getTime()}@huntcenter.se
 DTSTAMP:${dtStamp}
 DTSTART;VALUE=DATE:${dtStart}
 DTEND;VALUE=DATE:${dtEnd}
@@ -85,15 +85,15 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     letterImageBase64 = '';
   }
 
-  // Load the Huntbase logo SVG
-  let huntbaseLogo = '';
+  // Load the Huntcenter logo SVG
+  let huntcenterLogo = '';
   try {
     const logoPath = 'attached_assets/Figma/Huntbase_liggande.svg';
-    huntbaseLogo = fs.readFileSync(logoPath, 'utf8');
+    huntcenterLogo = fs.readFileSync(logoPath, 'utf8');
   } catch (error) {
-    console.error('Error loading Huntbase logo:', error);
+    console.error('Error loading Huntcenter logo:', error);
     // Fallback SVG if logo not found
-    huntbaseLogo = '<svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><text x="60" y="25" text-anchor="middle" fill="rgba(249, 115, 21, 1)" font-family="Georgia" font-size="16" font-weight="bold">HUNTBASE</text></svg>';
+    huntcenterLogo = '<svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><text x="60" y="25" text-anchor="middle" fill="rgba(249, 115, 21, 1)" font-family="Georgia" font-size="16" font-weight="bold">HUNTCENTER</text></svg>';
   }
 
   // Format the hunt date with support for date ranges: "29-30 augusti 2025"
@@ -416,10 +416,10 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
 </head>
 <body>
   <div class="email-wrapper">
-    <!-- Huntbase Header -->
+    <!-- Huntcenter Header -->
     <div class="huntbase-header">
       <div class="huntbase-logo-header">
-        ${huntbaseLogo}
+        ${huntcenterLogo}
       </div>
       <a href="${data.hostedUrl}" class="se-din-inbjudan">SE DIN INBJUDAN</a>
     </div>
@@ -443,7 +443,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     <!-- Footer Section -->
     <div class="footer-section">
       <div class="footer-text">Inbjudan skickat av: ${huntHostSignatures}</div>
-      <div class="footer-signature">Inbjudan skapad i <a href="${data.hostedUrl}" style="color: #666; text-decoration: underline;">Huntbase</a></div>
+      <div class="footer-signature">Inbjudan skapad i <a href="${data.hostedUrl}" style="color: #666; text-decoration: underline;">Huntcenter</a></div>
     </div>
   </div>
 </body>

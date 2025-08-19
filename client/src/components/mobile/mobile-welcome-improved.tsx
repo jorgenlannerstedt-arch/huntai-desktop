@@ -21,7 +21,7 @@ export default function MobileWelcomeImproved({
       <div className="absolute inset-0">
         <img 
           src={MobSplashBg} 
-          alt="Huntbase Mobile Background" 
+          alt="Huntcenter Mobile Background" 
           className="w-full h-full object-cover min-h-screen"
         />
       </div>

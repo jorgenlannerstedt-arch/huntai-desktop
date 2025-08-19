@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Mail, Calendar, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
-import huntbaseLogo from "@assets/Figma/Huntbase_liggande.svg";
+import huntcenterLogo from "@assets/Figma/Huntcenter_liggande.svg";
 import type { HuntInvitation, HuntInvitationRecipient } from "@shared/schema";
 
 export default function HostedHuntInvitation() {
@@ -287,11 +287,11 @@ export default function HostedHuntInvitation() {
 
     const icsContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Huntbase//Hunt Invitation//EN
+PRODID:-//Huntcenter//Hunt Invitation//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:hunt-${invitation.id}-${Date.now()}@huntbase.se
+UID:hunt-${invitation.id}-${Date.now()}@huntcenter.se
 DTSTART;VALUE=DATE:${startDate}
 DTEND;VALUE=DATE:${actualEndDate}
 SUMMARY:${title}
@@ -487,11 +487,11 @@ Varmt välkommen!`}
         
         {/* Footer section */}
         <div className="footer-section">
-          <div className="huntbase-logo">
-            <img src={huntbaseLogo} alt="Huntbase" />
+          <div className="huntcenter-logo">
+            <img src={huntcenterLogo} alt="Huntcenter" />
           </div>
           <div className="footer-text">
-            Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntbase.se</a>
+            Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
           </div>
         </div>
         
@@ -591,10 +591,10 @@ Varmt välkommen!`}
       {/* Footer section */}
       <div className="footer-section">
         <div className="huntbase-logo">
-          <img src={huntbaseLogo} alt="Huntbase" />
+          <img src={huntbaseLogo} alt="Huntcenter" />
         </div>
         <div className="footer-text">
-          Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntbase.se</a>
+          Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
         </div>
       </div>
       
@@ -694,10 +694,10 @@ Varmt välkommen!`}
       {/* Footer section */}
       <div className="footer-section">
         <div className="huntbase-logo">
-          <img src={huntbaseLogo} alt="Huntbase" />
+          <img src={huntbaseLogo} alt="Huntcenter" />
         </div>
         <div className="footer-text">
-          Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntbase.se</a>
+          Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
         </div>
       </div>
       

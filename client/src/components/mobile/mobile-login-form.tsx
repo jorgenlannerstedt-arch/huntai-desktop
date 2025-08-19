@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Lock, Eye, EyeOff, ChevronLeft } from 'lucide-react';
 import MobSplashBg from '@assets/Figma/mobsplash.jpg';
-import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
+import HuntcenterLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface MobileLoginFormProps {
   onBack: () => void;
@@ -34,7 +34,7 @@ export default function MobileLoginForm({
       <div className="absolute inset-0">
         <img 
           src={MobSplashBg} 
-          alt="Huntbase Mobile Background" 
+          alt="Huntcenter Mobile Background" 
           className="w-full h-full object-cover min-h-screen"
         />
       </div>
@@ -55,8 +55,8 @@ export default function MobileLoginForm({
         {/* Logo */}
         <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
           <img 
-            src={HuntbaseLogoVertical} 
-            alt="Huntbase Logo"
+            src={HuntcenterLogoVertical} 
+            alt="Huntcenter Logo"
             className="w-32 h-auto"
           />
         </div>
@@ -196,7 +196,7 @@ export default function MobileLoginForm({
                fontSize: '12px',
                fontWeight: 'normal'
              }}>
-            © 2025 Huntbase
+            © 2025 Huntcenter
           </p>
         </div>
       </div>

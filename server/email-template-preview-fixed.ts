@@ -51,7 +51,7 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     personalMessage: personalMessage, // Add personal message to template data
     huntLeaderName: huntInvitationData.huntLeaderName || 'Jaktledaren',
     huntLeaderPhone: huntInvitationData.huntLeaderPhone || '070-123 45 67',
-    huntLeaderEmail: huntInvitationData.huntLeaderEmail || 'jaktledare@huntbase.se',
+    huntLeaderEmail: huntInvitationData.huntLeaderEmail || 'jaktledare@huntcenter.se',
     huntHosts: huntHosts,
     allowedAnimals: huntInvitationData.allowedAnimals || ['Älg', 'Rådjur', 'Vildsvin'],
     securityDetails: huntInvitationData.securityDetails || 'Följ alla säkerhetsregler...',

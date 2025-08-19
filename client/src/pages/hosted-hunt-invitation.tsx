@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Mail, Calendar, Download, ChevronDown, ChevronUp, Users, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
-import huntbaseLogo from "@assets/Figma/Huntbase_liggande.svg";
+import huntcenterLogo from "@assets/Figma/Huntbase_liggande.svg";
 import type { HuntInvitation, HuntInvitationRecipient } from "@shared/schema";
 
 export default function HostedHuntInvitation() {
@@ -605,11 +605,11 @@ Varmt välkommen!`}
 
         {/* Footer section */}
         <div className="footer-section">
-          <div className="huntbase-logo">
-            <img src={huntbaseLogo} alt="Huntbase" />
+          <div className="huntcenter-logo">
+            <img src={huntcenterLogo} alt="Huntcenter" />
           </div>
           <div className="footer-text">
-            Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntbase.se</a>
+            Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
           </div>
         </div>
         

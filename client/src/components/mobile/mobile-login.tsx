@@ -3,7 +3,7 @@ import { Mail, Lock, ChevronLeft } from 'lucide-react';
 import googleIcon from '@assets/Figma/google-color-svgrepo-com.svg';
 import appleIcon from '@assets/Figma/apple-logo-svgrepo-com.svg';
 import MobSplashBg from '@assets/Figma/mobsplash.jpg';
-import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
+import HuntcenterLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface MobileLoginProps {
   onBack: () => void;
@@ -20,7 +20,7 @@ export default function MobileLogin({
       <div className="absolute inset-0">
         <img 
           src={MobSplashBg} 
-          alt="Huntbase Mobile Background" 
+          alt="Huntcenter Mobile Background" 
           className="w-full h-full object-cover min-h-screen"
         />
       </div>
@@ -41,8 +41,8 @@ export default function MobileLogin({
         {/* Logo at the top - slightly smaller than welcome screen */}
         <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
           <img 
-            src={HuntbaseLogoVertical} 
-            alt="Huntbase Logo" 
+            src={HuntcenterLogoVertical} 
+            alt="Huntcenter Logo" 
             className="h-32 w-auto"
           />
         </div>
@@ -151,7 +151,7 @@ export default function MobileLogin({
                fontSize: '10px',
                fontWeight: 'normal'
              }}>
-            © 2025 Huntbase
+            © 2025 Huntcenter
           </p>
         </div>
       </div>

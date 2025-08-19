@@ -394,13 +394,13 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       try {
         await sendEmail(process.env.SENDGRID_API_KEY!, {
           to: email,
-          from: 'noreply@huntbase.se',
-          subject: 'Återställ ditt lösenord - Huntbase',
+          from: 'noreply@huntcenter.se',
+          subject: 'Återställ ditt lösenord - Huntcenter',
           html: `
             <div style="font-family: 'Rockwell', serif; max-width: 600px; margin: 0 auto; padding: 20px;">
               <h2 style="color: #000; font-size: 24px; margin-bottom: 20px;">Återställ ditt lösenord</h2>
               <p style="color: #000; font-size: 16px; line-height: 1.5; margin-bottom: 20px;">
-                Vi har fått en begäran om att återställa lösenordet för ditt Huntbase-konto.
+                Vi har fått en begäran om att återställa lösenordet för ditt Huntcenter-konto.
               </p>
               <p style="color: #000; font-size: 16px; line-height: 1.5; margin-bottom: 30px;">
                 Klicka på länken nedan för att skapa ett nytt lösenord:
@@ -414,7 +414,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
                 Länken är giltig i 24 timmar.
               </p>
               <p style="color: #666; font-size: 12px; margin-top: 20px;">
-                © 2025 Huntbase
+                © 2025 Huntcenter
               </p>
             </div>
           `
@@ -521,16 +521,16 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       
       const success = await sendEmail({
         to: testEmail,
-        from: 'huntbase@resend.dev',
-        subject: 'Test från Huntbase - Kontrollera e-postleverans',
+        from: 'huntcenter@resend.dev',
+        subject: 'Test från Huntcenter - Kontrollera e-postleverans',
         html: `
           <h2>Test av e-postfunktion</h2>
           <p>Hej ${testName}!</p>
           <p>Om du får detta meddelande fungerar e-postleveransen korrekt.</p>
           <p><strong>Tid:</strong> ${new Date().toLocaleString('sv-SE')}</p>
-          <p>Vänliga hälsningar,<br>Huntbase System</p>
+          <p>Vänliga hälsningar,<br>Huntcenter System</p>
         `,
-        text: `Test av e-postfunktion\n\nHej ${testName}!\n\nOm du får detta meddelande fungerar e-postleveransen korrekt.\n\nTid: ${new Date().toLocaleString('sv-SE')}\n\nVänliga hälsningar,\nHuntbase System`
+        text: `Test av e-postfunktion\n\nHej ${testName}!\n\nOm du får detta meddelande fungerar e-postleveransen korrekt.\n\nTid: ${new Date().toLocaleString('sv-SE')}\n\nVänliga hälsningar,\nHuntcenter System`
       });
 
       res.json({ 
@@ -5199,7 +5199,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         // Create demo user if it doesn't exist
         await db.insert(users).values({
           id: demoUserId,
-          email: "demo@huntbase.se",
+          email: "demo@huntcenter.se",
           firstName: "Demo",
           lastName: "Hunter",
           profileImageUrl: null,
@@ -5958,11 +5958,11 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Huntbase//Huntbase Calendar//EN',
+        'PRODID:-//Huntcenter//Huntcenter Calendar//EN',
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
         'BEGIN:VEVENT',
-        `UID:${Date.now()}@huntbase.com`,
+        `UID:${Date.now()}@huntcenter.se`,
         `DTSTART:${formatICSDate(eventDate)}`,
         `DTEND:${formatICSDate(endDate)}`,
         `SUMMARY:${title || 'Jaktinbjudan'}`,

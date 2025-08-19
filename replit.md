@@ -1,7 +1,16 @@
-# Huntbase - Hunting Management System
+# Huntcenter - Hunting Management System
 
 ## Overview
-Huntbase is a comprehensive, cross-platform (iOS and Android) hunting management application. It facilitates hunting property management, guest hunter invitations via QR codes, hunt tracking, social interactions, and real-time communication. The project aims to deliver a production-ready, highly reliable, and user-centric native mobile platform, transitioning from a web prototype. Key capabilities include universal QR code deep-linking for hunt access, advanced shot detection, AI-assisted species classification, sophisticated dog tracking, and efficient communication, setting a new standard for digital hunting tools.
+Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting management application. It facilitates hunting property management, guest hunter invitations via QR codes, hunt tracking, social interactions, and real-time communication. The project aims to deliver a production-ready, highly reliable, and user-centric native mobile platform, transitioning from a web prototype. Key capabilities include universal QR code deep-linking for hunt access, advanced shot detection, AI-assisted species classification, sophisticated dog tracking, and efficient communication, setting a new standard for digital hunting tools.
+
+## Recent Changes (August 19, 2025)
+- **Complete Application Rebranding**: Successfully completed full rebranding from "Huntbase" to "Huntcenter" across entire application
+  - Updated all client components, mobile interfaces, and server files
+  - Changed all URL references from huntbase.se to huntcenter.se
+  - Updated email addresses and domain references throughout
+  - Modified CSS classes and logo references
+  - Updated email templates and admin interfaces
+  - Maintained all existing functionality while updating brand identity
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.

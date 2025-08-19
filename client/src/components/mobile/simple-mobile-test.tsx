@@ -15,7 +15,7 @@ export default function SimpleMobileTest() {
       justifyContent: 'center',
       alignItems: 'center'
     }}>
-      <h1 style={{ marginBottom: '20px' }}>Huntbase Mobile</h1>
+      <h1 style={{ marginBottom: '20px' }}>Huntcenter Mobile</h1>
       <p style={{ marginBottom: '10px' }}>Phone Interface Working</p>
       <p style={{ fontSize: '18px', opacity: 0.8 }}>This confirms React is rendering on mobile</p>
       

@@ -95,7 +95,7 @@ export default function MobileShowcase() {
           <HuntVerification 
             user={{
               id: 'demo-user',
-              email: 'demo@huntbase.se',
+              email: 'demo@huntcenter.se',
               firstName: 'Demo',
               lastName: 'Användare'
             }}

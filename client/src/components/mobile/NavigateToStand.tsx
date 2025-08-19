@@ -10,7 +10,7 @@ import TheBox from './TheBox';
 // import { ShotDetector } from './ShotDetector';
 // import { useShotDetection } from '../../hooks/useShotDetection';
 import { GPSLockedCompass } from './GPSLockedCompass';
-import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
+import HuntcenterLogo from '@assets/Figma/Huntbase_liggande.svg';
 import MenuLogo from '@assets/Figma/hbResurs 3.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 import RestBackground from '@assets/Figma/rest.jpg';

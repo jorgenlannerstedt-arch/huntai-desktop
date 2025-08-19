@@ -726,12 +726,12 @@ export default function TheBox({
                     >
                       Tack för denna gång! Glöm inte att gå till{' '}
                       <a 
-                        href="https://www.huntbase.se" 
+                        href="https://www.huntcenter.se" 
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="text-orange-300 font-bold underline hover:text-orange-200 transition-colors"
                       >
-                        www.huntbase.se
+                        www.huntcenter.se
                       </a>{' '}
                       om du vill lägga till ditt vilt.
                     </div>

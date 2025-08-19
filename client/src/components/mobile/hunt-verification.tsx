@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import HuntVerificationDialog from './hunt-verification-dialog';
 import QRCodeScanner from './qr-code-scanner';
 import verifyBgPath from '@assets/Figma/verify.jpg';
-import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
+import HuntcenterLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface HuntVerificationProps {
   user: {
@@ -239,7 +239,7 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
       <div className="absolute inset-0">
         <img 
           src={verifyBgPath} 
-          alt="Huntbase Hunt Verification Background" 
+          alt="Huntcenter Hunt Verification Background" 
           className="w-full h-full object-cover min-h-screen"
         />
       </div>
@@ -260,8 +260,8 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
         {/* Logo */}
         <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
           <img 
-            src={HuntbaseLogoVertical} 
-            alt="Huntbase Logo"
+            src={HuntcenterLogoVertical} 
+            alt="Huntcenter Logo"
             className="w-32 h-auto"
           />
         </div>

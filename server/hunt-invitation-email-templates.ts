@@ -572,7 +572,7 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
     <!-- Header -->
     <div class="header">
       <div class="header-content">
-        ${data.logoUrl ? `<img src="${data.logoUrl}" alt="Huntbase" class="logo">` : ''}
+        ${data.logoUrl ? `<img src="${data.logoUrl}" alt="Huntcenter" class="logo">` : ''}
         <h1 class="hunt-title">${data.huntTitle}</h1>
         <p class="hunt-subtitle">${data.propertyName}</p>
       </div>
@@ -715,9 +715,9 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
     
     <!-- Footer -->
     <div class="footer">
-      ${data.logoUrl ? `<img src="${data.logoUrl}" alt="Huntbase" class="footer-logo">` : ''}
-      <p style="margin: 0;">Huntbase - Ditt digitala jaktverktyg</p>
-      <p style="margin: 5px 0 0 0; opacity: 0.7; font-size: 12px;">Detta meddelande skickades från Huntbase</p>
+      ${data.logoUrl ? `<img src="${data.logoUrl}" alt="Huntcenter" class="footer-logo">` : ''}
+      <p style="margin: 0;">Huntcenter - Ditt digitala jaktverktyg</p>
+      <p style="margin: 5px 0 0 0; opacity: 0.7; font-size: 12px;">Detta meddelande skickades från Huntcenter</p>
     </div>
   </div>
 </body>
@@ -753,7 +753,7 @@ Hej ${data.recipientName}!
 
 Du är härmed inbjuden till ${data.huntTitle}.
 
-Länk till jaktsidan: ${data.hostedUrl || data.rsvpLink || 'https://www.huntbase.se'}
+Länk till jaktsidan: ${data.hostedUrl || data.rsvpLink || 'https://www.huntcenter.se'}
 
 Datum: ${formattedDate}
 
@@ -766,7 +766,7 @@ Mer detaljerad information följer närmare jaktdatumet.
 Hälsningar 
 ${huntHostSignatures}
 
-www.huntbase.se - Ditt digitala jaktverktyg`;
+www.huntcenter.se - Ditt digitala jaktverktyg`;
   }
   
   // Full invitation text template (existing logic)
@@ -809,5 +809,5 @@ ${data.rsvpDeadline ? `Svara senast: ${new Date(data.rsvpDeadline).toLocaleDateS
 
 Vi ser fram emot en säker och framgångsrik jakt tillsammans!
 
-Huntbase - Ditt digitala jaktverktyg`;
+Huntcenter - Ditt digitala jaktverktyg`;
 }

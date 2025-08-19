@@ -12,7 +12,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
       {/* SVG Background */}
       <img 
         src={welcomeSvg} 
-        alt="Huntbase Welcome" 
+        alt="Huntcenter Welcome" 
         className="w-full h-full object-cover min-h-screen"
       />
       
@@ -34,7 +34,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
         }}
       >
         <p className="m-0 break-words">
-          Huntbase är det optimala jaktverktyget för jägare, jaktledare och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
+          Huntcenter är det optimala jaktverktyget för jägare, jaktledare och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
         </p>
       </div>
 
@@ -73,7 +73,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
           maxWidth: '70%'     // Prevent text from extending too far
         }}
       >
-        © 2025 Huntbase
+        © 2025 Huntcenter
       </div>
 
       {/* Invisible clickable areas positioned over the SVG buttons */}
@@ -94,7 +94,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
           aria-label="Skapa konto"
         />
         
-        {/* Login Button - positioned over "Login to Huntbase" rectangle in SVG (x="34" y="316" width="321" height="62") */}
+        {/* Login Button - positioned over "Login to Huntcenter" rectangle in SVG (x="34" y="316" width="321" height="62") */}
         <button
           onClick={onLogin}
           className="absolute bg-transparent border-0 cursor-pointer hover:bg-white hover:bg-opacity-10 transition-colors rounded-md mobile-touch-target"
@@ -107,7 +107,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
             maxWidth: '320px',          // Prevent button from becoming too wide
             touchAction: 'manipulation' // Prevent double-tap zoom on mobile
           }}
-          aria-label="Logga in på Huntbase"
+          aria-label="Logga in på Huntcenter"
         />
       </div>
     </div>

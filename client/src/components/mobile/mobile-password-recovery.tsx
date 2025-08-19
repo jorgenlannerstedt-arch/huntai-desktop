@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, ChevronLeft, Check } from 'lucide-react';
 import CreateAccountBg from '@assets/Figma/create_account.jpg';
-import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
+import HuntcenterLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface MobilePasswordRecoveryProps {
   onBack: () => void;
@@ -60,8 +60,8 @@ export default function MobilePasswordRecovery({
           {/* Logo */}
           <div className="mb-4">
             <img 
-              src={HuntbaseLogoVertical} 
-              alt="Huntbase Logo" 
+              src={HuntcenterLogoVertical} 
+              alt="Huntcenter Logo" 
               className="mx-auto"
               style={{ height: '80px', width: 'auto' }}
             />
@@ -208,7 +208,7 @@ export default function MobilePasswordRecovery({
             fontWeight: 'normal',
             color: 'black'
           }}>
-            © 2025 Huntbase
+            © 2025 Huntcenter
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import WelcomeOverlay from './WelcomeOverlay';
-import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
+import HuntcenterLogo from '@assets/Figma/Huntbase_liggande.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 
 interface NavigateToStandProps {
