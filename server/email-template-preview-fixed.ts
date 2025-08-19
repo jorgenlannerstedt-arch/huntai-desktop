@@ -2,6 +2,9 @@ import { generateHuntInvitationHTML, generateHuntInvitationText } from './hunt-i
 import { generateCleanEmailHTML } from './paperless-post-email-template';
 
 export function generateEmailPreviewHTML(huntInvitationData: any, invitationType: string = 'full', personalMessage: string = '', recipientName: string = ''): string {
+  // Debug log
+  console.log('🔍 Email Template Debug:', { personalMessage, recipientName, invitationType });
+  
   // Parse hunt hosts data
   let huntHosts = [];
   if (huntInvitationData.huntHosts) {

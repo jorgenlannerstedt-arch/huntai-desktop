@@ -5845,7 +5845,25 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           personalMessage = recipient.personalMessage || recipient.personal_message || '';
           recipientName = recipient.recipientName || recipient.recipient_name || '';
         }
+      } else {
+        // If no specific recipient, get the first recipient with a personal message for preview
+        const recipients = await storage.getHuntInvitationRecipients(invitationId);
+        const recipientWithMessage = recipients.find(r => (r.personalMessage || r.personal_message || '').trim() !== '');
+        if (recipientWithMessage) {
+          personalMessage = recipientWithMessage.personalMessage || recipientWithMessage.personal_message || '';
+          recipientName = recipientWithMessage.recipientName || recipientWithMessage.recipient_name || '';
+        }
       }
+      
+      // Log debug info
+      console.log('🔍 Email Preview Debug:', {
+        invitationId,
+        invitationType,
+        recipientEmail,
+        personalMessage,
+        recipientName,
+        foundRecipients: recipientEmail ? 'searched' : 'not searched'
+      });
       
       // Generate preview HTML with invitation type, personal message, and recipient name
       const previewHTML = generateEmailPreviewHTML(invitation, invitationType, personalMessage, recipientName);
