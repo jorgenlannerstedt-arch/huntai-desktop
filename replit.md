@@ -16,6 +16,7 @@ Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting manageme
   - Eliminated "VIKTIGA SÄKERHETSREGLER" and "SÄKERHETSREGLER FÖR JAKT" sections from Full Invitation text emails
   - HTML email template retains safety rules for those who prefer detailed formatting
   - Text email now focuses on essential hunt information without lengthy safety content
+  - Replaced generic closing phrase with proper signature including hunt leader name and email
 - **Complete Application Rebranding**: Successfully completed full rebranding from "Huntbase" to "Huntcenter" across entire application
   - Updated all client components, mobile interfaces, and server files
   - Changed all URL references from huntbase.se to huntcenter.se

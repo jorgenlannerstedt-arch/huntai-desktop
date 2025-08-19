@@ -796,7 +796,9 @@ SVARA PÅ INBJUDAN:
 ${data.rsvpDeadline ? `Svara senast: ${new Date(data.rsvpDeadline).toLocaleDateString('sv-SE')}` : ''}
 ` : ''}
 
-Vi ser fram emot en säker och framgångsrik jakt tillsammans!
+Med vänliga hälsningar,
+${data.huntLeaderName}
+${data.huntLeaderEmail}
 
 Huntcenter - Ditt digitala jaktverktyg
 <https://www.huntcenter.se>`;
