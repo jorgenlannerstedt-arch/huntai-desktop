@@ -424,7 +424,6 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
         ${huntcenterLogo}
       </div>
       <a href="${data.hostedUrl}" target="_blank" rel="noopener noreferrer" class="se-din-inbjudan">SE DIN INBJUDAN</a>
-      ${data.fullInvitationUrl ? `<a href="${data.fullInvitationUrl}" target="_blank" rel="noopener noreferrer" class="se-din-inbjudan" style="margin-left: 10px; background-color: #2563eb;">FULLSTÄNDIG INBJUDAN</a>` : ''}
     </div>
 
     <!-- Letter with Recipient Name -->
@@ -450,7 +449,6 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       <div class="footer-text">Inbjudan skickat av: ${huntHostSignatures}</div>
       <div class="footer-signature">
         Inbjudan skapad i <a href="${data.hostedUrl}" style="color: #666; text-decoration: underline;">Huntcenter</a>
-        ${data.fullInvitationUrl ? ` | <a href="${data.fullInvitationUrl}" style="color: #666; text-decoration: underline;">Fullständig information</a>` : ''}
       </div>
     </div>
   </div>
