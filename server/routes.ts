@@ -4909,7 +4909,7 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
                                  : recipient.recipientEmail);
 
           // Generate hosted invitation URL
-          const hostedUrl = `${process.env.BASE_URL || 'https://huntbase.com'}/hosted-invitation/${invitationId}?recipient=${recipient.id}`;
+          const hostedUrl = `${process.env.BASE_URL || 'https://huntcenter.se'}/hosted-hunt-invitation/${invitationId}?recipient=${recipient.id}`;
           
           // Use simplified Paperless Post template
           const { generatePaperlessPostEmail } = require('./paperless-post-email-template');
