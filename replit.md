@@ -12,6 +12,10 @@ Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting manageme
   - Added cache-busting headers to email preview endpoint to prevent future caching issues
   - Server-side template generation confirmed working correctly with envelope design
   - Both Save the Date and Full Invitation emails now share consistent envelope aesthetics without property name text
+- **Safety Rules Removed from Full Invitation Text Email**: Successfully removed detailed safety rules section from text email template
+  - Eliminated "VIKTIGA SÄKERHETSREGLER" and "SÄKERHETSREGLER FÖR JAKT" sections from Full Invitation text emails
+  - HTML email template retains safety rules for those who prefer detailed formatting
+  - Text email now focuses on essential hunt information without lengthy safety content
 - **Complete Application Rebranding**: Successfully completed full rebranding from "Huntbase" to "Huntcenter" across entire application
   - Updated all client components, mobile interfaces, and server files
   - Changed all URL references from huntbase.se to huntcenter.se

@@ -783,10 +783,7 @@ VÄGBESKRIVNING:
 ${data.drivingInstructions}
 ` : ''}
 
-${data.securityDetails ? `
-VIKTIGA SÄKERHETSREGLER:
-${data.securityDetails}
-` : ''}
+
 
 JAKTLEDARE:
 ${data.huntLeaderName}
