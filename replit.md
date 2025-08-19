@@ -31,6 +31,13 @@ Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting manageme
   - Added subtle transparency (bg-white/90) to phase columns ("Bjud in", "Planera", "Genomför")
   - Maintained solid white backgrounds for individual invitation cards for optimal readability
   - Created improved visual separation between phase containers and content cards
+- **Hunt Invitation Layout Fix**: Resolved major overlapping issues on hosted-hunt-invitation page
+  - Fixed RSVP section positioning to prevent overlap with description text
+  - Implemented proper absolute positioning for all sections: description (520px), RSVP (650px), hunt schedule (850px)
+  - Positioned collapsible sections sequentially (Vi jagar: 1100px, Radio: 1250px, Säkerhet: 1400px, Ytterligare info: 1550px)
+  - Updated container minimum height to 2200px to accommodate all content
+  - Added mobile-responsive positioning for all sections to prevent overlaps on mobile devices
+  - Maintained orange button theme for RSVP actions and proper visual hierarchy
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
