@@ -1145,11 +1145,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       previewUrl += `&recipient=${encodeURIComponent(recipientEmail)}`;
     }
     
-    console.log('🔍 Email Preview Debug:');
-    console.log('  invitationType:', invitationType);
-    console.log('  emailType:', emailType);
-    console.log('  previewUrl:', previewUrl);
-    
+
     window.open(previewUrl, '_blank', 'width=900,height=700,scrollbars=yes,resizable=yes');
   };
 

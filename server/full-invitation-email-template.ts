@@ -52,7 +52,7 @@ function generateICSContent(data: FullInvitationEmailData): string {
   const dtEnd = formatDateOnly(endDate);
   
   const summary = data.huntTitle || 'Jaktinbjudan';
-  const description = `Jakt på ${data.propertyName || 'jaktmark'}\\n\\nMötesplats: ${data.meetingPoint || 'Se inbjudan'}\\n\\nArrangör: ${data.huntHosts && data.huntHosts.length > 0 ? data.huntHosts.map(h => `${h.firstName} ${h.lastName}`).join(', ') : 'Fredrik & Marie'}`;
+  const description = `Jakt på ${data.propertyName}\\n\\nMötesplats: ${data.meetingPoint || 'Se inbjudan'}\\n\\nArrangör: ${data.huntHosts && data.huntHosts.length > 0 ? data.huntHosts.map(h => `${h.firstName} ${h.lastName}`).join(', ') : 'Fredrik & Marie'}`;
   const location = data.meetingPoint || data.propertyName || 'Se inbjudan för detaljer';
   
   return `BEGIN:VCALENDAR
@@ -413,8 +413,7 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
       <div class="hunt-title">${data.huntTitle}</div>
     </div>
 
-    <!-- Property Name -->
-    <div class="property-name">${data.propertyName}</div>
+
 
     <!-- Footer Section -->
     <div class="footer-section">
