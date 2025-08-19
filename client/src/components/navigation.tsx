@@ -55,7 +55,7 @@ export default function Navigation() {
     enabled: !!user,
   });
 
-  const isHuntcenterAdmin = user?.email === "jorgen.lannerstedt@huntcenter.se";
+  const isHuntcenterAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
   const hasActiveHunt = !!activeHunt;
   const canConnectToHunt = huntEligibilityMutation.data?.canConnect || false;
 
