@@ -415,6 +415,40 @@ END:VCALENDAR`;
             </div>
           )}
 
+          {/* RSVP Section - moved above Program & Schema */}
+          <div className="rsvp-section">
+            <h3 className="rsvp-title">OSA</h3>
+            
+            {rsvpStatus === 'pending' ? (
+              <div className="rsvp-buttons">
+                <button 
+                  className="rsvp-button accept-button"
+                  onClick={() => handleRSVP('accepted')}
+                >
+                  Ja, deltar gärna
+                </button>
+                <button 
+                  className="rsvp-button decline-button"
+                  onClick={() => handleRSVP('declined')}
+                >
+                  Nej, kan tyvärr inte
+                </button>
+              </div>
+            ) : (
+              <div className="rsvp-status">
+                {rsvpStatus === 'accepted' ? (
+                  <div className="rsvp-accepted">
+                    Du har tackat ja till inbjudan
+                  </div>
+                ) : (
+                  <div className="rsvp-declined">
+                    Du har avböjt inbjudan
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
           {/* Hunt Schedule Section */}
           <div className="full-invitation-section">
             <h2 className="full-invitation-section-title">
@@ -533,39 +567,7 @@ END:VCALENDAR`;
                 )}
               </div>
 
-              {/* RSVP Section */}
-              <div className="rsvp-section">
-                <h3 className="rsvp-title">OSA</h3>
-                
-                {rsvpStatus === 'pending' ? (
-                  <div className="rsvp-buttons">
-                    <button 
-                      className="rsvp-button accept-button"
-                      onClick={() => handleRSVP('accepted')}
-                    >
-                      Ja, deltar gärna
-                    </button>
-                    <button 
-                      className="rsvp-button decline-button"
-                      onClick={() => handleRSVP('declined')}
-                    >
-                      Nej, kan tyvärr inte
-                    </button>
-                  </div>
-                ) : (
-                  <div className="rsvp-status">
-                    {rsvpStatus === 'accepted' ? (
-                      <div className="rsvp-accepted">
-                        Du har tackat ja till inbjudan
-                      </div>
-                    ) : (
-                      <div className="rsvp-declined">
-                        Du har avböjt inbjudan
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
+
             </div>
           </div>
 

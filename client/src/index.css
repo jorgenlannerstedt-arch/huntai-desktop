@@ -2215,25 +2215,20 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .full-invitation-badge-text {
-  background: rgba(255, 255, 255, 0.95);
   color: #1a1a1a;
-  padding: 8px 24px;
-  border-radius: 20px;
   font-family: 'Georgia', serif;
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 2px;
   text-transform: uppercase;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  backdrop-filter: blur(10px);
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
 }
 
 .full-invitation-main-date {
   font-family: 'Georgia', serif;
   font-size: 3rem;
-  font-weight: bold;
+  font-weight: 500;
   color: #1a1a1a;
-  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
   margin-bottom: 15px;
   line-height: 1.1;
 }
@@ -2243,8 +2238,8 @@ h1, h2, h3, h4, h5, h6,
   font-size: 1.8rem;
   color: #1a1a1a;
   font-weight: 400;
-  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
   line-height: 1.3;
+  margin-top: 25px;
 }
 
 /* Full Invitation Content - No White Background */
