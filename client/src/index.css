@@ -885,7 +885,7 @@ h1, h2, h3, h4, h5, h6,
 .save-the-date-container {
   position: relative;
   width: 100%;
-  min-height: 2200px;
+  min-height: 2400px;
   max-width: 1200px;
   margin: 0 auto;
   background-color: rgba(255, 255, 255, 1);
@@ -1028,7 +1028,7 @@ h1, h2, h3, h4, h5, h6,
 
 .hunt-description {
   position: absolute;
-  top: 520px;
+  top: 560px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 80px);
@@ -1076,7 +1076,7 @@ h1, h2, h3, h4, h5, h6,
 .host-section,
 .host-section-bottom-flow {
   position: absolute;
-  top: 1950px;
+  top: 2100px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 40px);
@@ -1086,7 +1086,7 @@ h1, h2, h3, h4, h5, h6,
 
 .footer-section {
   position: absolute;
-  top: 1800px;
+  top: 1950px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 40px);
@@ -1304,19 +1304,19 @@ h1, h2, h3, h4, h5, h6,
 
 /* Position each centered section vertically */
 .animal-section.centered-section {
-  top: 1100px;
-}
-
-.equipment-section.centered-section {
   top: 1250px;
 }
 
-.safety-section.centered-section {
+.equipment-section.centered-section {
   top: 1400px;
 }
 
-.notes-section.centered-section {
+.safety-section.centered-section {
   top: 1550px;
+}
+
+.notes-section.centered-section {
+  top: 1700px;
 }
 
 /* Attendee item with checkmark styling */
@@ -1340,7 +1340,7 @@ h1, h2, h3, h4, h5, h6,
 /* RSVP section styling */
 .rsvp-section-flow {
   position: absolute;
-  top: 650px;
+  top: 730px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 80px);
@@ -1682,7 +1682,7 @@ h1, h2, h3, h4, h5, h6,
 /* Hunt schedule always visible */
 .hunt-schedule-always-visible {
   position: absolute;
-  top: 850px;
+  top: 980px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 80px);
@@ -1869,44 +1869,50 @@ h1, h2, h3, h4, h5, h6,
     line-height: 16px;
   }
 
+  .hunt-location {
+    top: 430px;
+    width: calc(100% - 40px);
+    margin: 3px 0;
+  }
+
   .hunt-description {
     font-size: 18px;
     line-height: 24px;
-    top: 400px;
+    top: 480px;
     width: calc(100% - 40px);
     margin: 5px 0 40px 0;
     padding-bottom: 30px;
   }
   
   .rsvp-section-flow {
-    top: 580px;
+    top: 650px;
     width: calc(100% - 40px);
     padding: 20px;
   }
   
   .hunt-schedule-always-visible {
-    top: 750px;
+    top: 850px;
     width: calc(100% - 40px);
     padding: 15px;
   }
   
   .animal-section.centered-section {
-    top: 950px;
+    top: 1050px;
     width: calc(100% - 40px);
   }
 
   .equipment-section.centered-section {
-    top: 1100px;
+    top: 1200px;
     width: calc(100% - 40px);
   }
 
   .safety-section.centered-section {
-    top: 1250px;
+    top: 1350px;
     width: calc(100% - 40px);
   }
 
   .notes-section.centered-section {
-    top: 1400px;
+    top: 1500px;
     width: calc(100% - 40px);
   }
   

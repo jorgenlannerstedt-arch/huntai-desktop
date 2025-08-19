@@ -401,6 +401,15 @@ END:VCALENDAR`;
           {invitation.title || 'Klövviltsjakt på Bergvik'}
         </div>
         
+        {/* Hunt location */}
+        {property && (
+          <div className="hunt-location">
+            <div className="location-label">Jaktmark:</div>
+            <div className="location-property">{property.name}</div>
+            <div className="location-address">{property.address || ''}</div>
+          </div>
+        )}
+        
         {/* Description */}
         <div className="hunt-description">
           {invitation.description || `Vi hoppas att få se dig på som gäst på klövviltsjakt på Bergviks gård. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
