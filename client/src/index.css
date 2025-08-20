@@ -1250,6 +1250,13 @@ h1, h2, h3, h4, h5, h6,
   z-index: 0;
 }
 
+/* Hide birds on screens smaller than 1052px */
+@media (max-width: 1051px) {
+  .full-invitation-container .decorative-birds {
+    display: none;
+  }
+}
+
 /* Styles for full invitation additional sections */
 .full-invitation-section {
   width: calc(100% - 80px);
