@@ -923,7 +923,10 @@ Varmt välkommen!`}
         </div>
       </div>
       
-
+      {/* Decorative birds */}
+      <div className="decorative-birds">
+        <img src={birdsImage} alt="Birds" />
+      </div>
     </div>
   );
 }
