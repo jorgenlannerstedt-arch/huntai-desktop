@@ -918,7 +918,7 @@ END:VCALENDAR`;
         </div>
         
         {/* Decorative birds */}
-        <div className="full-invitation-birds-bottom">
+        <div className="decorative-birds">
           <img src={birdsImage} alt="Birds" />
         </div>
       </div>
