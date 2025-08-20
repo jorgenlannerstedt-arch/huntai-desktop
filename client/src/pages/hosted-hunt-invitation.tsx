@@ -400,7 +400,7 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - Positioned after description with proper spacing */}
+        {/* OSA Section - Transparent with black outline */}
         <div style={{ 
           position: 'absolute',
           top: '620px',
@@ -408,10 +408,9 @@ END:VCALENDAR`;
           transform: 'translateX(-50%)',
           textAlign: 'center', 
           padding: '25px',
-          backgroundColor: 'rgba(255,255,255,0.95)',
-          border: '1px solid rgba(0,0,0,0.1)',
+          backgroundColor: 'transparent',
+          border: '1px solid #000000',
           borderRadius: '12px',
-          boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
           maxWidth: '600px',
           width: 'calc(100% - 80px)',
           zIndex: '3'
