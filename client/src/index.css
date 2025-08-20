@@ -1261,7 +1261,7 @@ h1, h2, h3, h4, h5, h6,
 .full-invitation-section {
   width: calc(100% - 80px);
   max-width: 600px;
-  margin: 40px auto;
+  margin: 20px auto;
 }
 
 .schedule-content {
