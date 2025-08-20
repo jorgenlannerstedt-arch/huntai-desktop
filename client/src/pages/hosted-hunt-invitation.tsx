@@ -801,7 +801,7 @@ END:VCALENDAR`;
               {!collapsedSections.huntInfo && (
                 <div style={{ padding: '0 20px 20px 20px' }}>
                   <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', color: '#666', textAlign: 'center', marginBottom: '20px' }}>
-                    Här hittar du viktig information om jakten som kan vara bra att veta innan dagen.
+                    Här hittar du viktig information om jakten som kan vara bra att veta.
                   </p>
                   
                   {/* Hunt Details */}
