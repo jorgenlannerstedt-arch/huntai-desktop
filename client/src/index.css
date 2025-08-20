@@ -1204,6 +1204,8 @@ h1, h2, h3, h4, h5, h6,
 .host-email-link {
   color: rgba(0, 0, 0, 1);
   text-decoration: none;
+  position: relative;
+  z-index: 20;
 }
 
 .host-email-link:hover {
@@ -1217,7 +1219,7 @@ h1, h2, h3, h4, h5, h6,
   position: absolute;
   bottom: 0;
   left: 20px;
-  z-index: 0;
+  z-index: -1;
 }
 
 .decorative-birds img {
@@ -2794,7 +2796,7 @@ h1, h2, h3, h4, h5, h6,
   bottom: 120px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 0;
+  z-index: -1;
   opacity: 0.6;
 }
 
