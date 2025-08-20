@@ -377,6 +377,11 @@ END:VCALENDAR`;
   if (view === 'full') {
     return (
       <div className="full-invitation-container">
+        {/* Decorative birds - moved to beginning so they render behind content */}
+        <div className="decorative-birds">
+          <img src={birdsImage} alt="Birds" />
+        </div>
+        
         {/* Header image - same as Save the Date */}
         <img 
           src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
@@ -915,11 +920,6 @@ END:VCALENDAR`;
           <div className="footer-text">
             Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
           </div>
-        </div>
-        
-        {/* Decorative birds */}
-        <div className="decorative-birds">
-          <img src={birdsImage} alt="Birds" />
         </div>
       </div>
     </div>
