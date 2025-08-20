@@ -403,60 +403,47 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - Always visible with clear styling */}
-        <div className="osa-section-clean" style={{
-          display: 'block !important', 
-          visibility: 'visible !important',
-          position: 'static',
-          margin: '30px auto',
-          textAlign: 'center',
-          maxWidth: '600px',
-          padding: '20px'
-        }}>
-          <h3 className="osa-title" style={{
-            fontSize: '1.5rem',
-            fontWeight: '400',
+        {/* OSA Section - Simple and clean */}
+        <div style={{ textAlign: 'center', margin: '40px 0', padding: '0 20px' }}>
+          <h3 style={{ 
+            fontSize: '24px', 
+            fontFamily: 'Georgia, serif', 
+            fontWeight: 'normal', 
             marginBottom: '20px',
-            color: '#1f2937',
-            fontFamily: 'georgia, serif'
-          }}>OSA</h3>
-          
-          <div className="osa-buttons" style={{
-            display: 'flex !important',
-            gap: '20px',
-            justifyContent: 'center',
-            marginTop: '20px'
+            color: '#333'
           }}>
+            OSA
+          </h3>
+          
+          <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button 
-              className="osa-button accept-button"
               onClick={() => handleRSVP('accepted')}
               style={{
                 padding: '12px 24px',
-                borderRadius: '30px',
-                fontWeight: '600',
+                borderRadius: '25px',
                 border: 'none',
                 background: '#10b981',
                 color: 'white',
+                fontSize: '16px',
+                fontWeight: '600',
                 cursor: 'pointer',
-                minWidth: '150px',
-                fontSize: '14px'
+                minWidth: '160px'
               }}
             >
               Ja, deltar gärna
             </button>
             <button 
-              className="osa-button decline-button"
               onClick={() => handleRSVP('declined')}
               style={{
                 padding: '12px 24px',
-                borderRadius: '30px',
-                fontWeight: '600',
+                borderRadius: '25px',
                 border: 'none',
                 background: '#dc2626',
                 color: 'white',
+                fontSize: '16px',
+                fontWeight: '600',
                 cursor: 'pointer',
-                minWidth: '150px',
-                fontSize: '14px'
+                minWidth: '160px'
               }}
             >
               Nej, kan tyvärr inte
