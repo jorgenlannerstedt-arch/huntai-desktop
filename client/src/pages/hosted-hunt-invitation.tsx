@@ -431,17 +431,25 @@ END:VCALENDAR`;
             <button 
               onClick={() => handleRSVP('accepted')}
               style={{
-                padding: '15px 30px',
-                borderRadius: '8px',
+                padding: '12px 24px',
+                borderRadius: '20px',
                 border: 'none',
                 background: '#10b981',
                 color: 'white',
-                fontSize: '18px',
+                fontSize: '16px',
                 fontFamily: 'Georgia, serif',
-                fontWeight: 'normal',
+                fontWeight: '700',
                 cursor: 'pointer',
-                minWidth: '180px',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+                minWidth: '160px',
+                transition: 'all 0.2s ease'
+              }}
+              onMouseOver={(e) => {
+                e.currentTarget.style.backgroundColor = '#059669';
+                e.currentTarget.style.transform = 'translateY(-1px)';
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.backgroundColor = '#10b981';
+                e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
               Ja, deltar gärna
@@ -449,17 +457,25 @@ END:VCALENDAR`;
             <button 
               onClick={() => handleRSVP('declined')}
               style={{
-                padding: '15px 30px',
-                borderRadius: '8px',
+                padding: '12px 24px',
+                borderRadius: '20px',
                 border: 'none',
                 background: '#dc2626',
                 color: 'white',
-                fontSize: '18px',
+                fontSize: '16px',
                 fontFamily: 'Georgia, serif',
-                fontWeight: 'normal',
+                fontWeight: '700',
                 cursor: 'pointer',
-                minWidth: '180px',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+                minWidth: '160px',
+                transition: 'all 0.2s ease'
+              }}
+              onMouseOver={(e) => {
+                e.currentTarget.style.backgroundColor = '#b91c1c';
+                e.currentTarget.style.transform = 'translateY(-1px)';
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.backgroundColor = '#dc2626';
+                e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
               Nej, kan tyvärr inte
