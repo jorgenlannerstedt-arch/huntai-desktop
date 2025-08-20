@@ -494,7 +494,7 @@ END:VCALENDAR`;
           </div>
           
           <h3 className="osa-heading">
-            OSA
+            O.S.A.
           </h3>
           
           <div style={{
