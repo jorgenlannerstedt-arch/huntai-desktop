@@ -400,10 +400,10 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - Positioned closer to description */}
+        {/* OSA Section - Positioned after description with proper spacing */}
         <div style={{ 
           position: 'absolute',
-          top: '550px',
+          top: '620px',
           left: '50%',
           transform: 'translateX(-50%)',
           textAlign: 'center', 
@@ -481,6 +481,22 @@ END:VCALENDAR`;
               Nej, kan tyvärr inte
             </button>
           </div>
+          
+          {invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) && (
+            <div style={{
+              marginTop: '20px',
+              fontSize: '14px',
+              fontFamily: 'Georgia, serif',
+              color: '#666666',
+              fontStyle: 'italic'
+            }}>
+              Sista svarsdatum: {new Date(invitation.rsvpDeadline).toLocaleDateString('sv-SE', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+              })}
+            </div>
+          )}
         </div>
 
         {/* Hunt Schedule Section */}
