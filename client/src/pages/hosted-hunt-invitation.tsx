@@ -475,7 +475,7 @@ END:VCALENDAR`;
                 color: '#000000',
                 fontSize: '16px',
                 fontFamily: 'Georgia, serif',
-                fontWeight: '700',
+                fontWeight: '500',
                 cursor: 'pointer',
                 width: '220px',
                 transition: 'all 0.2s ease'
@@ -489,7 +489,7 @@ END:VCALENDAR`;
                 e.currentTarget.style.color = '#000000';
               }}
             >
-              Ja, deltar gärna
+              Ja, tack!
             </button>
             <button 
               onClick={() => handleRSVP('declined')}
@@ -501,7 +501,7 @@ END:VCALENDAR`;
                 color: '#000000',
                 fontSize: '16px',
                 fontFamily: 'Georgia, serif',
-                fontWeight: '700',
+                fontWeight: '500',
                 cursor: 'pointer',
                 width: '220px',
                 transition: 'all 0.2s ease'
@@ -517,6 +517,34 @@ END:VCALENDAR`;
             >
               Nej, kan tyvärr inte
             </button>
+          </div>
+          
+          {/* Comment field */}
+          <div style={{ marginTop: '20px' }}>
+            <label style={{ 
+              display: 'block',
+              marginBottom: '8px',
+              fontSize: '14px',
+              fontFamily: 'Georgia, serif',
+              color: '#666'
+            }}>
+              Meddelande:
+            </label>
+            <textarea
+              placeholder="Valfritt meddelande..."
+              style={{
+                width: '100%',
+                maxWidth: '460px',
+                minHeight: '80px',
+                padding: '10px',
+                border: '1px solid #ccc',
+                borderRadius: '8px',
+                fontFamily: 'Georgia, serif',
+                fontSize: '14px',
+                resize: 'vertical',
+                backgroundColor: 'white'
+              }}
+            />
           </div>
         </div>
 
