@@ -415,14 +415,7 @@ END:VCALENDAR`;
           width: 'calc(100% - 80px)',
           zIndex: '3'
         }}>
-          <h3 style={{ 
-            fontSize: '24px', 
-            fontFamily: 'Georgia, serif', 
-            fontWeight: 'normal', 
-            marginBottom: '8px',
-            color: '#1a1a1a',
-            letterSpacing: '1px'
-          }}>
+          <h3 className="osa-heading">
             OSA
           </h3>
           

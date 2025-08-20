@@ -3,6 +3,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0');
 @import url('https://fonts.googleapis.com/css2?family=Georgia:wght@400;700&display=swap');
 
+/* OSA heading specific styling to ensure Georgia font */
+.osa-heading {
+  font-family: Georgia, "Times New Roman", Times, serif !important;
+  font-size: 24px !important;
+  font-weight: normal !important;
+  margin-bottom: 8px !important;
+  color: #1a1a1a !important;
+  letter-spacing: 1px !important;
+  text-transform: none !important;
+  line-height: 1.2 !important;
+}
+
 /* Ensure hunting stand markers are clickable */
 .hunting-stand-marker {
   pointer-events: auto !important;
