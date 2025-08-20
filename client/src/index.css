@@ -320,7 +320,7 @@ html, body {
   margin: 0;
   padding: 0;
   height: 100%;
-  background-color: rgba(255, 255, 243, 1);
+  background-color: #efeddf;
   overflow-x: hidden;
 }
 
@@ -366,7 +366,7 @@ html, body {
 
 #root {
   height: 100%;
-  background-color: rgba(255, 255, 243, 1);
+  background-color: #efeddf;
 }
 
 /* Leaflet map cursor styles for boundary drawing */
