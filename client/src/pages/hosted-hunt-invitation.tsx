@@ -666,7 +666,7 @@ END:VCALENDAR`;
                   color: '#ffffff',
                   fontSize: '14px',
                   fontFamily: 'Georgia, serif',
-                  fontWeight: '500',
+                  fontWeight: '600',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
                   minWidth: '100px',
