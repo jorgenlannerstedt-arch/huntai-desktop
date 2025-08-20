@@ -651,24 +651,29 @@ END:VCALENDAR`;
                   }
                 }}
                 style={{
-                  padding: '8px 20px',
-                  borderRadius: '20px',
-                  border: '1px solid #000000',
-                  backgroundColor: 'transparent',
-                  color: '#000000',
-                  fontSize: '14px',
+                  padding: '16px 32px',
+                  borderRadius: '30px',
+                  border: '2px solid #f97316',
+                  backgroundColor: '#f97316',
+                  color: '#ffffff',
+                  fontSize: '18px',
                   fontFamily: 'Georgia, serif',
-                  fontWeight: '500',
+                  fontWeight: 'bold',
                   cursor: 'pointer',
-                  transition: 'all 0.2s ease'
+                  transition: 'all 0.2s ease',
+                  boxShadow: '0 4px 12px rgba(249, 115, 22, 0.3)',
+                  transform: 'scale(1)',
+                  minWidth: '120px'
                 }}
                 onMouseOver={(e) => {
-                  e.currentTarget.style.backgroundColor = '#000000';
-                  e.currentTarget.style.color = '#ffffff';
+                  e.currentTarget.style.backgroundColor = '#ea580c';
+                  e.currentTarget.style.transform = 'scale(1.05)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(249, 115, 22, 0.4)';
                 }}
                 onMouseOut={(e) => {
-                  e.currentTarget.style.backgroundColor = 'transparent';
-                  e.currentTarget.style.color = '#000000';
+                  e.currentTarget.style.backgroundColor = '#f97316';
+                  e.currentTarget.style.transform = 'scale(1)';
+                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(249, 115, 22, 0.3)';
                 }}
               >
                 Skicka
