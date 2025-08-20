@@ -464,37 +464,19 @@ END:VCALENDAR`;
                 }
                 
                 if (recipient) {
-                  // Use personal message if available, otherwise use name
-                  if (recipient.personalMessage) {
-                    return recipient.personalMessage;
-                  }
-                  if (recipient.recipientName) {
-                    return recipient.recipientName;
-                  }
-                  // Extract name from email as fallback
-                  if (recipient.recipientEmail) {
-                    const emailName = recipient.recipientEmail.split('@')[0];
-                    return emailName.charAt(0).toUpperCase() + emailName.slice(1);
-                  }
+                  // Use EXACT same logic as envelope: personalMessage || recipientName || fallback
+                  return recipient.personalMessage || recipient.recipientName || "Hej!";
                 }
               }
               
-              // If no specific recipient, try to show first participant or generic greeting
+              // If no specific recipient, try to show first participant using same envelope logic
               if (participants.length > 0) {
                 const firstParticipant = participants[0];
-                if (firstParticipant.personalMessage) {
-                  return firstParticipant.personalMessage;
-                }
-                if (firstParticipant.recipientName) {
-                  return firstParticipant.recipientName;
-                }
-                if (firstParticipant.recipientEmail) {
-                  const emailName = firstParticipant.recipientEmail.split('@')[0];
-                  return emailName.charAt(0).toUpperCase() + emailName.slice(1);
-                }
+                // Use EXACT same logic as envelope: personalMessage || recipientName || fallback
+                return firstParticipant.personalMessage || firstParticipant.recipientName || "Hej!";
               }
               
-              // Final fallback - don't show specific names
+              // Final fallback
               return "Hej!";
             })()}
           </div>
