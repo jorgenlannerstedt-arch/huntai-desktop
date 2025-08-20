@@ -897,7 +897,7 @@ h1, h2, h3, h4, h5, h6,
 .save-the-date-container {
   position: relative;
   width: 100%;
-  min-height: 650px; /* Tight fit for Save the Date content */
+  min-height: 750px; /* Proper height to avoid overlapping */
   max-width: 1200px;
   margin: 0 auto;
   background-color: rgba(255, 255, 255, 1);
