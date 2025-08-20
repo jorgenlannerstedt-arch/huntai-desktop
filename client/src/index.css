@@ -1194,10 +1194,10 @@ h1, h2, h3, h4, h5, h6,
 
 
 .decorative-birds {
-  position: absolute;
-  bottom: 150px; /* Move higher up in Save the Date */
-  left: 20px;
-  z-index: 1;
+  position: absolute !important;
+  bottom: 200px !important; /* Move higher up in Save the Date */
+  left: 20px !important;
+  z-index: 10 !important;
 }
 
 .decorative-birds img {
@@ -1864,8 +1864,8 @@ h1, h2, h3, h4, h5, h6,
   }
   
   .decorative-birds {
-    bottom: 150px;
-    left: 10px;
+    bottom: 200px !important;
+    left: 10px !important;
   }
 }
 
