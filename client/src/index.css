@@ -2081,8 +2081,12 @@ h1, h2, h3, h4, h5, h6,
   max-width: 600px;
   position: static;
   z-index: auto;
-  background: transparent;
+  background: rgba(255, 255, 0, 0.2);
+  border: 2px solid red;
   border-radius: 0;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-height: 200px;
 }
 
 .osa-title {
@@ -2102,6 +2106,8 @@ h1, h2, h3, h4, h5, h6,
   margin-top: 20px;
   position: static;
   z-index: auto;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 .osa-button {
@@ -2117,6 +2123,9 @@ h1, h2, h3, h4, h5, h6,
   z-index: auto;
   min-width: 150px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: inline-block !important;
 }
 
 .osa-button.accept-button {
