@@ -400,14 +400,21 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - Simple and clean */}
-        <div style={{ textAlign: 'center', margin: '40px 0', padding: '0 20px' }}>
+        {/* OSA Section - Simple and clean - Updated v2.0 */}
+        <div style={{ 
+          textAlign: 'center', 
+          margin: '40px 0', 
+          padding: '0 20px',
+          backgroundColor: 'rgba(255,255,255,0.95)',
+          borderRadius: '10px'
+        }}>
           <h3 style={{ 
-            fontSize: '24px', 
+            fontSize: '28px', 
             fontFamily: 'Georgia, serif', 
             fontWeight: 'normal', 
-            marginBottom: '20px',
-            color: '#333'
+            marginBottom: '25px',
+            color: '#1a1a1a',
+            letterSpacing: '1px'
           }}>
             OSA
           </h3>
