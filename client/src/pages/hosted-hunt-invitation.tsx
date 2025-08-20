@@ -407,7 +407,7 @@ END:VCALENDAR`;
           {invitation.title}
         </div>
         
-        {/* Description - same styling as Save the Date */}
+        {/* Description - Full version for Full Invitation */}
         <div className="hunt-description">
           {invitation.description}
         </div>
