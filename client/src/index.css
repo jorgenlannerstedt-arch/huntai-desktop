@@ -2074,11 +2074,10 @@ h1, h2, h3, h4, h5, h6,
 /* OSA Section - Clean styling without blue box */
 .osa-section-clean {
   text-align: center;
-  margin: 40px auto;
-  padding: 30px;
+  margin: 30px auto 20px auto;
+  padding: 20px;
   display: block;
-  background: rgba(255, 255, 255, 0.8);
-  border-radius: 8px;
+  max-width: 600px;
 }
 
 .osa-title {

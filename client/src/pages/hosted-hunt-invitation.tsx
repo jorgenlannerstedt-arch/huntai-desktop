@@ -412,10 +412,7 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* Divider line under text */}
-        <div className="content-divider" style={{display: 'block', visibility: 'visible'}}></div>
-
-        {/* OSA Section - Clean styling without blue box */}
+        {/* OSA Section - Clean styling without blue box, directly under text */}
         <div className="osa-section-clean" style={{display: 'block', visibility: 'visible'}}>
           <h3 className="osa-title">OSA</h3>
           
