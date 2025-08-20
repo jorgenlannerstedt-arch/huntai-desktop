@@ -400,24 +400,27 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - CACHE BUSTER v3.0 - BROWSER REFRESH NEEDED */}
+        {/* OSA Section - FORCE VISIBLE */}
         <div style={{ 
           textAlign: 'center', 
           margin: '40px 0', 
-          padding: '0 20px',
-          backgroundColor: 'rgba(255,255,255,0.95)',
-          borderRadius: '10px'
+          padding: '40px 20px',
+          backgroundColor: '#ffff00',
+          border: '5px solid #ff0000',
+          borderRadius: '10px',
+          position: 'relative',
+          zIndex: '9999'
         }}>
           <h3 style={{ 
-            fontSize: '32px', 
+            fontSize: '48px', 
             fontFamily: 'Georgia, serif', 
             fontWeight: 'bold', 
             marginBottom: '25px',
             color: '#ff0000',
-            letterSpacing: '2px',
-            textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
+            letterSpacing: '3px',
+            textShadow: '3px 3px 6px rgba(0,0,0,0.5)'
           }}>
-OSA - WORKING IN DEV
+            OSA - SUPER VISIBLE
           </h3>
           
           <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
