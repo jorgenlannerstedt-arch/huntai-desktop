@@ -429,7 +429,7 @@ END:VCALENDAR`;
           {/* Recipient name above OSA line */}
           <div style={{
             position: 'absolute',
-            top: '-45px',
+            top: '-30px',
             left: '50%',
             transform: 'translateX(-50%)',
             fontFamily: 'Georgia, serif',
@@ -438,9 +438,9 @@ END:VCALENDAR`;
             color: '#000000',
             textAlign: 'center',
             width: '100%',
-            marginBottom: '15px',
-            paddingTop: '25px',
-            paddingBottom: '10px'
+            marginBottom: '10px',
+            paddingTop: '5px',
+            paddingBottom: '8px'
           }}>
             {(() => {
               // Check URL parameters for recipient information
