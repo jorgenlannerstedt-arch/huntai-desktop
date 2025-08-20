@@ -27,7 +27,8 @@ export default function HostedHuntInvitation() {
     safety: true,
     notes: true,
     equipment: true,
-    animals: false  // Start expanded for animal section
+    animals: false,  // Start expanded for animal section
+    huntInfo: true   // Information om jakten section
   });
 
   // Fetch hunt invitation data
@@ -760,6 +761,65 @@ END:VCALENDAR`;
               )}
             </div>
         </div>
+
+          {/* Information om jakten Section */}
+          <div className="full-invitation-section">
+            <div className="collapsible-section">
+              <div 
+                className="section-header"
+                onClick={() => setCollapsedSections(prev => ({ ...prev, huntInfo: !prev.huntInfo }))}
+              >
+                <h3 className="section-title">Information om jakten</h3>
+                <ChevronDown 
+                  className={`transition-transform duration-200 ${collapsedSections.huntInfo ? 'transform rotate-0' : 'transform rotate-180'}`}
+                  size={24}
+                />
+              </div>
+              {!collapsedSections.huntInfo && (
+                <div className="section-content">
+                  <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', color: '#666', textAlign: 'center', marginBottom: '20px' }}>
+                    Här hittar du viktig information om jakten som kan vara bra att veta innan dagen.
+                  </p>
+                  
+                  {/* Hunt Details */}
+                  {invitation?.description && (
+                    <div style={{ marginBottom: '20px' }}>
+                      <h4 style={{ fontFamily: 'Georgia, serif', fontSize: '16px', fontWeight: 'bold', marginBottom: '10px' }}>
+                        Beskrivning
+                      </h4>
+                      <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.6', whiteSpace: 'pre-line' }}>
+                        {invitation.description}
+                      </p>
+                    </div>
+                  )}
+                  
+                  {/* Additional Notes */}
+                  {invitation?.additionalNotes && (
+                    <div style={{ marginBottom: '20px' }}>
+                      <h4 style={{ fontFamily: 'Georgia, serif', fontSize: '16px', fontWeight: 'bold', marginBottom: '10px' }}>
+                        Övrig information
+                      </h4>
+                      <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.6', whiteSpace: 'pre-line' }}>
+                        {invitation.additionalNotes}
+                      </p>
+                    </div>
+                  )}
+                  
+                  {/* Max Participants */}
+                  {invitation?.maxParticipants && (
+                    <div style={{ marginBottom: '20px' }}>
+                      <h4 style={{ fontFamily: 'Georgia, serif', fontSize: '16px', fontWeight: 'bold', marginBottom: '10px' }}>
+                        Antal deltagare
+                      </h4>
+                      <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.6' }}>
+                        Maximalt {invitation.maxParticipants} jägare
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
 
           {/* Contact & RSVP Section */}
           <div className="full-invitation-section" style={{ margin: '20px auto', width: 'calc(100% - 80px)', maxWidth: '600px' }}>
