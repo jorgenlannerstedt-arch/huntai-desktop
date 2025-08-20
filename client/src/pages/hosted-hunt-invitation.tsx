@@ -440,7 +440,7 @@ END:VCALENDAR`;
                 fontFamily: 'Georgia, serif',
                 fontWeight: '700',
                 cursor: 'pointer',
-                minWidth: '160px',
+                width: '180px',
                 transition: 'all 0.2s ease'
               }}
               onMouseOver={(e) => {
@@ -466,7 +466,7 @@ END:VCALENDAR`;
                 fontFamily: 'Georgia, serif',
                 fontWeight: '700',
                 cursor: 'pointer',
-                minWidth: '160px',
+                width: '180px',
                 transition: 'all 0.2s ease'
               }}
               onMouseOver={(e) => {
