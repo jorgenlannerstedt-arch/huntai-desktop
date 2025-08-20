@@ -399,11 +399,6 @@ END:VCALENDAR`;
           <div className="hunt-title">
             {invitation.title}
           </div>
-          
-          {/* Description - Full version for Full Invitation */}
-          <div className="hunt-description">
-            {invitation.description}
-          </div>
 
           {/* OSA Section - Using flexbox */}
           <div style={{ 
@@ -677,6 +672,11 @@ END:VCALENDAR`;
                 Skicka
               </button>
             </div>
+          </div>
+          
+          {/* Description - Moved below OSA Section */}
+          <div className="hunt-description" style={{ margin: '30px auto', width: 'calc(100% - 80px)', maxWidth: '600px', textAlign: 'center' }}>
+            {invitation.description}
           </div>
         </div>
 
