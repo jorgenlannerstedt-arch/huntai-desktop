@@ -2488,21 +2488,13 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .schedule-day-name {
-  font-family: 'Georgia', serif;
+  font-family: 'Georgia', serif !important;
   font-size: 1.2rem;
-  font-weight: 600;
+  font-weight: 400;
   color: #1a1a1a;
-  margin: 0 8px 0 0;
-  text-transform: capitalize;
-  display: inline;
-}
-
-.schedule-day-date {
-  font-family: 'Georgia', serif;
-  color: #666;
   margin: 0;
   text-transform: capitalize;
-  display: inline;
+  display: block;
 }
 
 .schedule-time-badge {

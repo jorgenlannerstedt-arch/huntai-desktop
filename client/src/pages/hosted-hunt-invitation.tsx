@@ -696,8 +696,7 @@ END:VCALENDAR`;
                     <div key={index} className="schedule-day">
                       <div className="schedule-day-header">
                         <div className="schedule-day-info">
-                          <h3 className="schedule-day-name">{dayName}</h3>
-                          <p className="schedule-day-date">{formattedDate}</p>
+                          <h3 className="schedule-day-name">{dayName} – {formattedDate}</h3>
                         </div>
                         <div className="schedule-time-badge">
                           <Clock className="time-icon" />
