@@ -630,9 +630,13 @@ END:VCALENDAR`;
         {invitation.title || 'Klövviltsjakt på Bergvik'}
       </div>
       
-      {/* Description */}
+      {/* Description - Shorter version for Save the Date */}
       <div className="hunt-description">
-        {invitation.description || `Vi hoppas att få se dig på som gäst på klövviltsjakt på Bergviks gård. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
+        {/* Use first paragraph or shorter version for Save the Date */}
+        {invitation.description ? 
+          invitation.description.split('\n\n')[0] + (invitation.description.includes('\n\n') ? '...' : '')
+          : 
+          `Vi hoppas att få se dig på som gäst på klövviltsjakt på Bergviks gård. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
 
 Varmt välkommen!`}
       </div>
