@@ -897,11 +897,12 @@ h1, h2, h3, h4, h5, h6,
 .save-the-date-container {
   position: relative;
   width: 100%;
-  min-height: 1400px;
+  min-height: 100vh; /* Use viewport height for flexible growth */
   max-width: 1200px;
   margin: 0 auto;
   background-color: rgba(255, 255, 255, 1);
   padding: 0;
+  padding-bottom: 450px; /* Space for footer and illustration */
   overflow-x: hidden;
   /* Double border effect - outer thin, inner thicker */
   border: 1px solid rgba(0, 0, 0, 0.2);
@@ -1096,7 +1097,7 @@ h1, h2, h3, h4, h5, h6,
 
 .footer-section {
   position: absolute;
-  bottom: 20px;
+  bottom: 420px; /* Position above the decorative birds */
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 40px);
@@ -1189,7 +1190,7 @@ h1, h2, h3, h4, h5, h6,
 
 .decorative-birds {
   position: absolute;
-  bottom: 0px;
+  bottom: 20px; /* Small margin from very bottom */
   left: 20px;
   z-index: 1;
 }

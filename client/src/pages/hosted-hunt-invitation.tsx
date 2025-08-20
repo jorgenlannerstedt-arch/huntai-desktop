@@ -406,14 +406,15 @@ END:VCALENDAR`;
         </div>
         
         {/* Description - Full version for Full Invitation */}
-        <div className="hunt-description">
+        <div className="hunt-description" style={{ marginBottom: '60px' }}>
           {invitation.description}
         </div>
 
         {/* OSA Section - Thin lines top and bottom */}
         <div style={{ 
-          position: 'absolute',
-          top: '620px',
+          position: 'relative',
+          marginTop: '40px',
+          marginBottom: '40px',
           left: '50%',
           transform: 'translateX(-50%)',
           textAlign: 'center', 
@@ -745,7 +746,7 @@ END:VCALENDAR`;
         </div>
 
         {/* Contact & RSVP Section */}
-        <div className="full-invitation-section">
+        <div className="full-invitation-section" style={{ marginTop: '60px', marginBottom: '100px' }}>
           <div className="contact-rsvp-grid">
               {/* Contact Information */}
               <div className="contact-section">
