@@ -1364,6 +1364,20 @@ h1, h2, h3, h4, h5, h6,
   font-weight: bold !important;
 }
 
+/* Ensure all section titles use Georgia font */
+.section-title {
+  font-family: 'Georgia', serif !important;
+  font-weight: bold !important;
+  font-size: 18px !important;
+}
+
+/* Override any heading fonts in information section */
+.full-invitation-section h3,
+.full-invitation-section h4 {
+  font-family: 'Georgia', serif !important;
+  font-weight: bold !important;
+}
+
 /* RSVP section styling */
 .rsvp-section-flow {
   position: relative;
