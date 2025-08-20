@@ -942,7 +942,7 @@ h1, h2, h3, h4, h5, h6,
 
 .save-the-date-badge {
   text-align: center;
-  margin-top: 20px;
+  margin-top: 15px;
   background-color: transparent;
   border-radius: 0;
   padding: 0;
@@ -960,7 +960,7 @@ h1, h2, h3, h4, h5, h6,
 
 .main-date {
   text-align: center;
-  margin-top: 15px;
+  margin-top: 10px;
   font-family: 'Georgia', serif;
   font-weight: normal;
   font-size: 43px;
@@ -971,7 +971,7 @@ h1, h2, h3, h4, h5, h6,
 
 .hunt-title {
   text-align: center;
-  margin-top: 15px;
+  margin-top: 8px;
   font-family: 'Georgia', serif;
   font-weight: normal;
   font-size: 29px;
@@ -1046,7 +1046,7 @@ h1, h2, h3, h4, h5, h6,
 .hunt-description {
   width: calc(100% - 80px);
   max-width: 600px;
-  margin: 20px auto 0;
+  margin: 15px auto 0;
   font-family: 'Georgia', serif;
   font-weight: normal;
   font-size: 18px;
@@ -1061,7 +1061,7 @@ h1, h2, h3, h4, h5, h6,
   display: flex;
   gap: 20px;
   justify-content: center;
-  margin: 30px auto 0;
+  margin: 25px auto 0;
   z-index: 2;
 }
 
@@ -1086,7 +1086,7 @@ h1, h2, h3, h4, h5, h6,
 .host-section {
   width: calc(100% - 40px);
   max-width: 800px;
-  margin: 30px auto 0;
+  margin: 25px auto 0;
   z-index: 2;
 }
 
@@ -1148,7 +1148,7 @@ h1, h2, h3, h4, h5, h6,
   display: flex;
   justify-content: center;
   gap: 40px;
-  margin-bottom: 20px;
+  margin-bottom: 40px;
 }
 
 .host-signature {
