@@ -897,8 +897,7 @@ h1, h2, h3, h4, h5, h6,
 .save-the-date-container {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  max-width: 1200px;
+  width: 1200px;
   margin: 0 auto;
   background-color: rgba(255, 255, 243, 1);
   overflow-x: hidden;
@@ -913,8 +912,7 @@ h1, h2, h3, h4, h5, h6,
 .full-invitation-container {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  max-width: 1200px;
+  width: 1200px;
   margin: 0 auto;
   background-color: rgba(255, 255, 243, 1);
   overflow-x: hidden;
