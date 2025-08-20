@@ -394,7 +394,7 @@ END:VCALENDAR`;
         
         {/* Full Invitation badge instead of Save the Date */}
         <div className="save-the-date-badge">
-          <span className="save-the-date-text">INBJUDAN TILL JAKT</span>
+          <span className="save-the-date-text">– INBJUDAN TILL JAKT –</span>
         </div>
         
         {/* Main date - same styling as Save the Date */}
@@ -617,7 +617,7 @@ END:VCALENDAR`;
       
       {/* SAVE THE DATE text positioned below image */}
       <div className="save-the-date-badge">
-        <span className="save-the-date-text">SAVE THE DATE</span>
+        <span className="save-the-date-text">– SAVE THE DATE –</span>
       </div>
       
       {/* Main date */}
