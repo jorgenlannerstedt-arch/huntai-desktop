@@ -750,7 +750,7 @@ END:VCALENDAR`;
         </div>
 
           {/* Contact & RSVP Section */}
-          <div className="full-invitation-section" style={{ margin: '40px auto', width: 'calc(100% - 80px)', maxWidth: '600px' }}>
+          <div className="full-invitation-section" style={{ margin: '20px auto', width: 'calc(100% - 80px)', maxWidth: '600px' }}>
             <div className="contact-rsvp-grid">
               {/* Contact Information */}
               <div className="contact-section">
