@@ -420,7 +420,7 @@ END:VCALENDAR`;
           textAlign: 'center', 
           padding: '25px',
           backgroundColor: 'transparent',
-          border: '1px solid #000000',
+          border: '1px solid #d3d3d3',
           borderLeft: 'none',
           borderRight: 'none',
           maxWidth: '600px',
