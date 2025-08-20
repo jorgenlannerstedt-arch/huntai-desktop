@@ -909,8 +909,28 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* Full invitation gets additional content */
-.save-the-date-container.full-invitation-view {
-  /* Let flexbox handle height naturally */
+/* Full Invitation specific container - separate from Save the Date */
+.full-invitation-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #efeddf;
+  overflow-x: hidden;
+  /* Double border effect - outer thin, inner thicker */
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 0 0 8px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.full-invitation-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: #efeddf;
+  padding-bottom: 0;
 }
 
 .background-layer {

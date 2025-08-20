@@ -376,7 +376,7 @@ END:VCALENDAR`;
   // Render Save the Date view or Full Invitation view based on URL parameter
   if (view === 'full') {
     return (
-      <div className="save-the-date-container">
+      <div className="full-invitation-container">
         {/* Header image - same as Save the Date */}
         <img 
           src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
@@ -384,7 +384,7 @@ END:VCALENDAR`;
           alt="Hunting property"
         />
         
-        <div className="save-the-date-content">
+        <div className="full-invitation-content">
           {/* Full Invitation badge instead of Save the Date */}
           <div className="save-the-date-badge">
             <span className="save-the-date-text">– INBJUDAN TILL JAKT –</span>
