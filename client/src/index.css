@@ -561,7 +561,7 @@ html, body {
 
 /* Global body styling */
 body {
-  background-color: #d9d6c4;
+  background-color: #efeddf !important;
 }
 
 /* Animation for anchor points */
@@ -587,7 +587,7 @@ body {
     background-attachment: scroll !important;
     background-size: cover !important;
     background-position: center center !important;
-    background-color: #d9d6c4 !important;
+    background-color: #efeddf !important;
   }
   
   /* Improve mobile navigation visibility */
@@ -1193,6 +1193,8 @@ h1, h2, h3, h4, h5, h6,
   line-height: 22px;
   color: rgba(0, 0, 0, 1);
   text-align: center;
+  position: relative;
+  z-index: 15;
 }
 
 .mail-icon {
