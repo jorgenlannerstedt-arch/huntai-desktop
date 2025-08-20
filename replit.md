@@ -10,6 +10,7 @@ Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting manageme
 - **Gap Elimination**: Removed all unwanted white space under bird illustration through precise padding and positioning adjustments
 - **Maintainable Design Achieved**: New layout is responsive, reliable, and easy to modify without breaking other elements
 - **User Satisfaction Confirmed**: Layout now works perfectly with content positioned correctly right under header image
+- **CRITICAL USER REQUIREMENT**: Save the Date page layout must remain untouched when making changes to Full Invitation view
 
 ## Previous Working Changes (August 19, 2025)
 - **Full Invitation Email Template Fixed & "Jaktmark" Text Removed**: Successfully resolved browser caching issue and implemented clean envelope design
