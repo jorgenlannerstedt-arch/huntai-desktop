@@ -429,7 +429,7 @@ END:VCALENDAR`;
           {/* Recipient name above OSA line */}
           <div style={{
             position: 'absolute',
-            top: '-30px',
+            top: '-50px',
             left: '50%',
             transform: 'translateX(-50%)',
             fontFamily: 'Georgia, serif',
@@ -438,9 +438,9 @@ END:VCALENDAR`;
             color: '#000000',
             textAlign: 'center',
             width: '100%',
-            marginBottom: '10px',
-            paddingTop: '5px',
-            paddingBottom: '8px'
+            marginBottom: '15px',
+            paddingTop: '8px',
+            paddingBottom: '5px'
           }}>
             {(() => {
               // Check URL parameters for recipient information
@@ -488,16 +488,14 @@ END:VCALENDAR`;
           </h3>
           
           <div style={{
-            marginBottom: '40px',
-            marginTop: '45px',
+            marginBottom: '20px',
+            marginTop: '15px',
             fontSize: '15px',
             fontFamily: 'Georgia, serif',
             color: '#666666',
             fontStyle: 'italic',
             textAlign: 'center',
-            lineHeight: '1.6',
-            paddingTop: '15px',
-            paddingBottom: '20px'
+            lineHeight: '1.4'
           }}>
             {(() => {
               // Try to use rsvpDeadline first
@@ -651,29 +649,23 @@ END:VCALENDAR`;
                   }
                 }}
                 style={{
-                  padding: '16px 32px',
-                  borderRadius: '30px',
-                  border: '2px solid #f97316',
-                  backgroundColor: '#f97316',
+                  padding: '10px 20px',
+                  borderRadius: '20px',
+                  border: '1px solid #000000',
+                  backgroundColor: '#000000',
                   color: '#ffffff',
-                  fontSize: '18px',
+                  fontSize: '14px',
                   fontFamily: 'Georgia, serif',
-                  fontWeight: 'bold',
+                  fontWeight: '500',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
-                  boxShadow: '0 4px 12px rgba(249, 115, 22, 0.3)',
-                  transform: 'scale(1)',
-                  minWidth: '120px'
+                  minWidth: '100px'
                 }}
                 onMouseOver={(e) => {
-                  e.currentTarget.style.backgroundColor = '#ea580c';
-                  e.currentTarget.style.transform = 'scale(1.05)';
-                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(249, 115, 22, 0.4)';
+                  e.currentTarget.style.backgroundColor = '#333333';
                 }}
                 onMouseOut={(e) => {
-                  e.currentTarget.style.backgroundColor = '#f97316';
-                  e.currentTarget.style.transform = 'scale(1)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(249, 115, 22, 0.3)';
+                  e.currentTarget.style.backgroundColor = '#000000';
                 }}
               >
                 Skicka
