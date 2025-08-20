@@ -1148,7 +1148,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .message-sent-by {
-  font-family: 'Georgia', serif;
+  font-family: 'Georgia', serif !important;
   font-weight: normal;
   font-size: 17px;
   line-height: 22px;
@@ -2615,7 +2615,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .contact-title, .rsvp-title {
-  font-family: 'Georgia', serif;
+  font-family: 'Georgia', serif !important;
   font-size: 1.2rem;
   font-weight: 400;
   color: #1a1a1a;
