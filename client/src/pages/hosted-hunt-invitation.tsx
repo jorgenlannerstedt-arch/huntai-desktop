@@ -417,7 +417,7 @@ END:VCALENDAR`;
           zIndex: '3'
         }}>
           <h3 style={{ 
-            fontSize: '28px', 
+            fontSize: '24px', 
             fontFamily: 'Georgia, serif', 
             fontWeight: 'normal', 
             marginBottom: '25px',
@@ -430,21 +430,53 @@ END:VCALENDAR`;
           <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button 
               onClick={() => handleRSVP('accepted')}
-              className="action-button"
               style={{
-                backgroundColor: 'rgba(249, 115, 21, 1)'
+                padding: '12px 24px',
+                borderRadius: '20px',
+                border: '2px solid #10b981',
+                backgroundColor: 'transparent',
+                color: '#000000',
+                fontSize: '16px',
+                fontFamily: 'Georgia, serif',
+                fontWeight: '700',
+                cursor: 'pointer',
+                minWidth: '160px',
+                transition: 'all 0.2s ease'
               }}
-
+              onMouseOver={(e) => {
+                e.currentTarget.style.backgroundColor = '#10b981';
+                e.currentTarget.style.color = '#ffffff';
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent';
+                e.currentTarget.style.color = '#000000';
+              }}
             >
               Ja, deltar gärna
             </button>
             <button 
               onClick={() => handleRSVP('declined')}
-              className="action-button"
               style={{
-                backgroundColor: '#dc2626'
+                padding: '12px 24px',
+                borderRadius: '20px',
+                border: '2px solid #dc2626',
+                backgroundColor: 'transparent',
+                color: '#000000',
+                fontSize: '16px',
+                fontFamily: 'Georgia, serif',
+                fontWeight: '700',
+                cursor: 'pointer',
+                minWidth: '160px',
+                transition: 'all 0.2s ease'
               }}
-
+              onMouseOver={(e) => {
+                e.currentTarget.style.backgroundColor = '#dc2626';
+                e.currentTarget.style.color = '#ffffff';
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent';
+                e.currentTarget.style.color = '#000000';
+              }}
             >
               Nej, kan tyvärr inte
             </button>
