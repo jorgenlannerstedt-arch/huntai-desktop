@@ -1046,7 +1046,7 @@ h1, h2, h3, h4, h5, h6,
 .hunt-description {
   width: calc(100% - 80px);
   max-width: 600px;
-  margin: 15px auto 0;
+  margin: 30px auto;
   font-family: 'Georgia', serif;
   font-weight: normal;
   font-size: 18px;
