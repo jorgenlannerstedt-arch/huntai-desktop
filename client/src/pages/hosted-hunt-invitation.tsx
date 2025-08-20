@@ -558,35 +558,57 @@ END:VCALENDAR`;
             />
             
             {/* Send button */}
-            <button
-              onClick={() => {
-                // Handle comment submission here if needed
-                console.log('Comment:', comment);
-              }}
-              style={{
-                marginTop: '10px',
-                padding: '8px 20px',
-                borderRadius: '20px',
-                border: '1px solid #2563eb',
-                backgroundColor: 'transparent',
-                color: '#2563eb',
-                fontSize: '14px',
-                fontFamily: 'Georgia, serif',
-                fontWeight: '500',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease'
-              }}
-              onMouseOver={(e) => {
-                e.currentTarget.style.backgroundColor = '#2563eb';
-                e.currentTarget.style.color = '#ffffff';
-              }}
-              onMouseOut={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.color = '#2563eb';
-              }}
-            >
-              Skicka
-            </button>
+            <div style={{ textAlign: 'center', marginTop: '15px' }}>
+              <button
+                onClick={async () => {
+                  if (!comment.trim()) return;
+                  
+                  try {
+                    const res = await fetch(`/api/hunt-invitations/${huntId}/comment`, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ 
+                        comment: comment.trim(),
+                        token, 
+                        recipientId 
+                      })
+                    });
+                    
+                    if (res.ok) {
+                      setComment(''); // Clear comment after successful submission
+                      alert('Meddelande skickat!');
+                    } else {
+                      alert('Kunde inte skicka meddelande. Försök igen.');
+                    }
+                  } catch (error) {
+                    console.error('Error sending comment:', error);
+                    alert('Kunde inte skicka meddelande. Försök igen.');
+                  }
+                }}
+                style={{
+                  padding: '8px 20px',
+                  borderRadius: '20px',
+                  border: '1px solid #000000',
+                  backgroundColor: 'transparent',
+                  color: '#000000',
+                  fontSize: '14px',
+                  fontFamily: 'Georgia, serif',
+                  fontWeight: '500',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.backgroundColor = '#000000';
+                  e.currentTarget.style.color = '#ffffff';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                  e.currentTarget.style.color = '#000000';
+                }}
+              >
+                Skicka
+              </button>
+            </div>
           </div>
         </div>
 

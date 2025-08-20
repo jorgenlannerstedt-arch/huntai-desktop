@@ -2027,6 +2027,71 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
+  app.post("/api/hunt-invitations/:huntId/comment", async (req, res) => {
+    try {
+      const huntId = parseInt(req.params.huntId);
+      const { comment, token, recipientId } = req.body;
+      
+      if (!comment || !comment.trim()) {
+        return res.status(400).json({ message: "Comment is required" });
+      }
+
+      // Get hunt invitation details
+      const invitation = await storage.getHuntInvitation(huntId);
+      if (!invitation) {
+        return res.status(404).json({ message: "Hunt invitation not found" });
+      }
+
+      // Get recipient details if provided
+      let recipientName = "Okänd deltagare";
+      if (recipientId) {
+        const recipients = await storage.getHuntInvitationRecipients(huntId);
+        const recipient = recipients.find(r => r.id === parseInt(recipientId));
+        if (recipient) {
+          recipientName = recipient.name || recipient.email;
+        }
+      }
+
+      // Send email to hunt leader
+      const emailSubject = `Meddelande från inbjudningsidan - ${invitation.title}`;
+      const emailBody = `
+Hej ${invitation.huntLeaderName || 'Jaktledare'},
+
+Du har fått ett meddelande från inbjudningssidan för jakten "${invitation.title}":
+
+Från: ${recipientName}
+Meddelande: ${comment.trim()}
+
+Detta meddelande skickades från jaktinbjudningssidan.
+
+Med vänliga hälsningar,
+Huntcenter
+      `.trim();
+
+      // Send email using the email system
+      try {
+        const huntLeaderEmail = invitation.huntLeaderEmail || 'noreply@huntcenter.se';
+        await sendEmail({
+          to: huntLeaderEmail,
+          from: 'noreply@huntcenter.se',
+          subject: emailSubject,
+          text: emailBody,
+          html: emailBody.replace(/\n/g, '<br>')
+        });
+        
+        console.log(`Comment email sent to hunt leader: ${huntLeaderEmail}`);
+      } catch (emailError) {
+        console.error("Failed to send comment email:", emailError);
+        // Don't fail the request if email fails, but log it
+      }
+      
+      res.json({ success: true, message: "Comment sent successfully" });
+    } catch (error) {
+      console.error("Error sending comment:", error);
+      res.status(500).json({ message: "Failed to send comment" });
+    }
+  });
+
   // Public endpoint for property background
   app.get("/api/property-background", async (req: any, res) => {
     try {
