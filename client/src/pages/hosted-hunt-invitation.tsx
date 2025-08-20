@@ -403,38 +403,65 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - Clean styling without blue box, directly under text */}
-        <div className="osa-section-clean" style={{display: 'block', visibility: 'visible'}}>
-          <h3 className="osa-title">OSA</h3>
+        {/* OSA Section - Always visible with clear styling */}
+        <div className="osa-section-clean" style={{
+          display: 'block !important', 
+          visibility: 'visible !important',
+          position: 'static',
+          margin: '30px auto',
+          textAlign: 'center',
+          maxWidth: '600px',
+          padding: '20px'
+        }}>
+          <h3 className="osa-title" style={{
+            fontSize: '1.5rem',
+            fontWeight: '400',
+            marginBottom: '20px',
+            color: '#1f2937',
+            fontFamily: 'georgia, serif'
+          }}>OSA</h3>
           
-          {rsvpStatus === 'pending' ? (
-            <div className="osa-buttons">
-              <button 
-                className="osa-button accept-button"
-                onClick={() => handleRSVP('accepted')}
-              >
-                Ja, deltar gärna
-              </button>
-              <button 
-                className="osa-button decline-button"
-                onClick={() => handleRSVP('declined')}
-              >
-                Nej, kan tyvärr inte
-              </button>
-            </div>
-          ) : (
-            <div className="osa-status">
-              {rsvpStatus === 'accepted' ? (
-                <div className="osa-accepted">
-                  Du har tackat ja till inbjudan
-                </div>
-              ) : (
-                <div className="osa-declined">
-                  Du har avböjt inbjudan
-                </div>
-              )}
-            </div>
-          )}
+          <div className="osa-buttons" style={{
+            display: 'flex !important',
+            gap: '20px',
+            justifyContent: 'center',
+            marginTop: '20px'
+          }}>
+            <button 
+              className="osa-button accept-button"
+              onClick={() => handleRSVP('accepted')}
+              style={{
+                padding: '12px 24px',
+                borderRadius: '30px',
+                fontWeight: '600',
+                border: 'none',
+                background: '#10b981',
+                color: 'white',
+                cursor: 'pointer',
+                minWidth: '150px',
+                fontSize: '14px'
+              }}
+            >
+              Ja, deltar gärna
+            </button>
+            <button 
+              className="osa-button decline-button"
+              onClick={() => handleRSVP('declined')}
+              style={{
+                padding: '12px 24px',
+                borderRadius: '30px',
+                fontWeight: '600',
+                border: 'none',
+                background: '#dc2626',
+                color: 'white',
+                cursor: 'pointer',
+                minWidth: '150px',
+                fontSize: '14px'
+              }}
+            >
+              Nej, kan tyvärr inte
+            </button>
+          </div>
         </div>
 
         {/* Hunt Schedule Section */}
