@@ -400,16 +400,21 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section */}
+        {/* OSA Section - Positioned with absolute positioning like other elements */}
         <div style={{ 
+          position: 'absolute',
+          top: '680px',
+          left: '50%',
+          transform: 'translateX(-50%)',
           textAlign: 'center', 
-          margin: '40px auto',
           padding: '25px',
-          backgroundColor: 'white',
+          backgroundColor: 'rgba(255,255,255,0.95)',
+          border: '1px solid rgba(0,0,0,0.1)',
           borderRadius: '12px',
           boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
           maxWidth: '600px',
-          width: '90%'
+          width: 'calc(100% - 80px)',
+          zIndex: '3'
         }}>
           <h3 style={{ 
             fontSize: '28px', 
