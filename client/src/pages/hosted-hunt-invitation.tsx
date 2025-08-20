@@ -440,7 +440,7 @@ END:VCALENDAR`;
             width: '100%',
             marginBottom: '10px'
           }}>
-            Marie Lannerstedt
+            Jörgen & Marie
           </div>
           
           <h3 className="osa-heading">
