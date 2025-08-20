@@ -897,7 +897,8 @@ h1, h2, h3, h4, h5, h6,
 .save-the-date-container {
   display: flex;
   flex-direction: column;
-  width: 1200px;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
   background-color: rgba(255, 255, 243, 1);
   overflow-x: hidden;
@@ -912,7 +913,8 @@ h1, h2, h3, h4, h5, h6,
 .full-invitation-container {
   display: flex;
   flex-direction: column;
-  width: 1200px;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
   background-color: rgba(255, 255, 243, 1);
   overflow-x: hidden;
@@ -920,6 +922,14 @@ h1, h2, h3, h4, h5, h6,
   border: 1px solid rgba(0, 0, 0, 0.2);
   box-shadow: inset 0 0 0 8px rgba(0, 0, 0, 0.15);
   position: relative;
+}
+
+/* Desktop specific styling for Full Invitation only */
+@media (min-width: 1200px) {
+  .full-invitation-container {
+    width: 1200px;
+    max-width: none;
+  }
 }
 
 .full-invitation-content {
