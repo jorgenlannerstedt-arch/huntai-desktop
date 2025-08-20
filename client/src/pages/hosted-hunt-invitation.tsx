@@ -21,6 +21,7 @@ export default function HostedHuntInvitation() {
   
   const [rsvpStatus, setRsvpStatus] = useState<'pending' | 'accepted' | 'declined'>('pending');
   const [comment, setComment] = useState<string>('');
+  const [osaSelection, setOsaSelection] = useState<'accepted' | 'declined' | null>(null);
   const [collapsedSections, setCollapsedSections] = useState({
     schedule: false,
     safety: true,
@@ -379,7 +380,7 @@ END:VCALENDAR`;
   // Render Save the Date view or Full Invitation view based on URL parameter
   if (view === 'full') {
     return (
-      <div className="save-the-date-container">
+      <div className="save-the-date-container full-invitation-view">
         {/* Background */}
         <div className="background-layer"></div>
         
@@ -530,13 +531,13 @@ END:VCALENDAR`;
           
           <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button 
-              onClick={() => handleRSVP('accepted')}
+              onClick={() => setOsaSelection('accepted')}
               style={{
                 padding: '12px 24px',
                 borderRadius: '20px',
                 border: '1px solid #10b981',
-                backgroundColor: rsvpStatus === 'accepted' ? '#10b981' : 'transparent',
-                color: rsvpStatus === 'accepted' ? '#ffffff' : '#000000',
+                backgroundColor: osaSelection === 'accepted' ? '#10b981' : 'transparent',
+                color: osaSelection === 'accepted' ? '#ffffff' : '#000000',
                 fontSize: '16px',
                 fontFamily: 'Georgia, serif',
                 fontWeight: '500',
@@ -545,13 +546,13 @@ END:VCALENDAR`;
                 transition: 'all 0.2s ease'
               }}
               onMouseOver={(e) => {
-                if (rsvpStatus !== 'accepted') {
+                if (osaSelection !== 'accepted') {
                   e.currentTarget.style.backgroundColor = '#10b981';
                   e.currentTarget.style.color = '#ffffff';
                 }
               }}
               onMouseOut={(e) => {
-                if (rsvpStatus !== 'accepted') {
+                if (osaSelection !== 'accepted') {
                   e.currentTarget.style.backgroundColor = 'transparent';
                   e.currentTarget.style.color = '#000000';
                 }
@@ -560,13 +561,13 @@ END:VCALENDAR`;
               Ja, tack!
             </button>
             <button 
-              onClick={() => handleRSVP('declined')}
+              onClick={() => setOsaSelection('declined')}
               style={{
                 padding: '12px 24px',
                 borderRadius: '20px',
                 border: '1px solid #dc2626',
-                backgroundColor: rsvpStatus === 'declined' ? '#dc2626' : 'transparent',
-                color: rsvpStatus === 'declined' ? '#ffffff' : '#000000',
+                backgroundColor: osaSelection === 'declined' ? '#dc2626' : 'transparent',
+                color: osaSelection === 'declined' ? '#ffffff' : '#000000',
                 fontSize: '16px',
                 fontFamily: 'Georgia, serif',
                 fontWeight: '500',
@@ -575,13 +576,13 @@ END:VCALENDAR`;
                 transition: 'all 0.2s ease'
               }}
               onMouseOver={(e) => {
-                if (rsvpStatus !== 'declined') {
+                if (osaSelection !== 'declined') {
                   e.currentTarget.style.backgroundColor = '#dc2626';
                   e.currentTarget.style.color = '#ffffff';
                 }
               }}
               onMouseOut={(e) => {
-                if (rsvpStatus !== 'declined') {
+                if (osaSelection !== 'declined') {
                   e.currentTarget.style.backgroundColor = 'transparent';
                   e.currentTarget.style.color = '#000000';
                 }
@@ -659,13 +660,18 @@ END:VCALENDAR`;
                   fontWeight: '500',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
-                  minWidth: '100px'
+                  minWidth: '100px',
+                  opacity: osaSelection ? '1' : '0.6'
                 }}
                 onMouseOver={(e) => {
-                  e.currentTarget.style.backgroundColor = '#333333';
+                  if (osaSelection) {
+                    e.currentTarget.style.backgroundColor = '#333333';
+                  }
                 }}
                 onMouseOut={(e) => {
-                  e.currentTarget.style.backgroundColor = '#000000';
+                  if (osaSelection) {
+                    e.currentTarget.style.backgroundColor = '#000000';
+                  }
                 }}
               >
                 Skicka
