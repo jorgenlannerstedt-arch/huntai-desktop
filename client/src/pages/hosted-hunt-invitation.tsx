@@ -767,7 +767,7 @@ END:VCALENDAR`;
             <div style={{ 
               position: 'relative',
               backgroundColor: 'transparent',
-              borderRadius: '12px',
+              borderRadius: '0px',
               marginBottom: '20px',
               border: '1px solid #d3d3d3',
               borderLeft: 'none',
