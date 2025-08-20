@@ -2447,7 +2447,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                     )}
                   </div>
                   
-                  <div className="space-y-2 max-h-96 overflow-y-auto">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-96 overflow-y-auto">
                     {recipients
                       .sort((a, b) => {
                         const roleOrder = { "Skytt": 1, "Hundförare": 2, "Drev": 3 };
@@ -2559,7 +2559,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                     <Send className="h-4 w-4" />
                     Nya deltagare att skicka inbjudan till ({newRecipients.length})
                   </h4>
-                  <div className="space-y-2">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {newRecipients
                       .sort((a, b) => {
                         const roleOrder = { "Skytt": 1, "Hundförare": 2, "Drev": 3 };
