@@ -440,7 +440,7 @@ END:VCALENDAR`;
                 fontFamily: 'Georgia, serif',
                 fontWeight: '700',
                 cursor: 'pointer',
-                width: '180px',
+                width: '200px',
                 transition: 'all 0.2s ease'
               }}
               onMouseOver={(e) => {
@@ -466,7 +466,7 @@ END:VCALENDAR`;
                 fontFamily: 'Georgia, serif',
                 fontWeight: '700',
                 cursor: 'pointer',
-                width: '180px',
+                width: '200px',
                 transition: 'all 0.2s ease'
               }}
               onMouseOver={(e) => {
@@ -482,21 +482,23 @@ END:VCALENDAR`;
             </button>
           </div>
           
-          {invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) && (
-            <div style={{
-              marginTop: '20px',
-              fontSize: '14px',
-              fontFamily: 'Georgia, serif',
-              color: '#666666',
-              fontStyle: 'italic'
-            }}>
-              Sista svarsdatum: {new Date(invitation.rsvpDeadline).toLocaleDateString('sv-SE', {
+          <div style={{
+            marginTop: '15px',
+            fontSize: '14px',
+            fontFamily: 'Georgia, serif',
+            color: '#666666',
+            fontStyle: 'italic'
+          }}>
+            {invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? (
+              <>Sista svarsdatum: {new Date(invitation.rsvpDeadline).toLocaleDateString('sv-SE', {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric'
-              })}
-            </div>
-          )}
+              })}</>
+            ) : (
+              <>Sista svarsdatum: Se inbjudan</>
+            )}
+          </div>
         </div>
 
         {/* Hunt Schedule Section */}
