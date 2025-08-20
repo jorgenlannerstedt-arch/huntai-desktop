@@ -20,6 +20,7 @@ export default function HostedHuntInvitation() {
 
   
   const [rsvpStatus, setRsvpStatus] = useState<'pending' | 'accepted' | 'declined'>('pending');
+  const [comment, setComment] = useState<string>('');
   const [collapsedSections, setCollapsedSections] = useState({
     schedule: false,
     safety: true,
@@ -418,7 +419,7 @@ END:VCALENDAR`;
             fontSize: '24px', 
             fontFamily: 'Georgia, serif', 
             fontWeight: 'normal', 
-            marginBottom: '15px',
+            marginBottom: '8px',
             color: '#1a1a1a',
             letterSpacing: '1px'
           }}>
@@ -471,8 +472,8 @@ END:VCALENDAR`;
                 padding: '12px 24px',
                 borderRadius: '20px',
                 border: '1px solid #10b981',
-                backgroundColor: 'transparent',
-                color: '#000000',
+                backgroundColor: rsvpStatus === 'accepted' ? '#10b981' : 'transparent',
+                color: rsvpStatus === 'accepted' ? '#ffffff' : '#000000',
                 fontSize: '16px',
                 fontFamily: 'Georgia, serif',
                 fontWeight: '500',
@@ -481,12 +482,16 @@ END:VCALENDAR`;
                 transition: 'all 0.2s ease'
               }}
               onMouseOver={(e) => {
-                e.currentTarget.style.backgroundColor = '#10b981';
-                e.currentTarget.style.color = '#ffffff';
+                if (rsvpStatus !== 'accepted') {
+                  e.currentTarget.style.backgroundColor = '#10b981';
+                  e.currentTarget.style.color = '#ffffff';
+                }
               }}
               onMouseOut={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.color = '#000000';
+                if (rsvpStatus !== 'accepted') {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                  e.currentTarget.style.color = '#000000';
+                }
               }}
             >
               Ja, tack!
@@ -497,8 +502,8 @@ END:VCALENDAR`;
                 padding: '12px 24px',
                 borderRadius: '20px',
                 border: '1px solid #dc2626',
-                backgroundColor: 'transparent',
-                color: '#000000',
+                backgroundColor: rsvpStatus === 'declined' ? '#dc2626' : 'transparent',
+                color: rsvpStatus === 'declined' ? '#ffffff' : '#000000',
                 fontSize: '16px',
                 fontFamily: 'Georgia, serif',
                 fontWeight: '500',
@@ -507,12 +512,16 @@ END:VCALENDAR`;
                 transition: 'all 0.2s ease'
               }}
               onMouseOver={(e) => {
-                e.currentTarget.style.backgroundColor = '#dc2626';
-                e.currentTarget.style.color = '#ffffff';
+                if (rsvpStatus !== 'declined') {
+                  e.currentTarget.style.backgroundColor = '#dc2626';
+                  e.currentTarget.style.color = '#ffffff';
+                }
               }}
               onMouseOut={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.color = '#000000';
+                if (rsvpStatus !== 'declined') {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                  e.currentTarget.style.color = '#000000';
+                }
               }}
             >
               Nej, kan tyvärr inte
@@ -531,6 +540,8 @@ END:VCALENDAR`;
               Meddelande:
             </label>
             <textarea
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
               placeholder="Valfritt meddelande..."
               style={{
                 width: '100%',
@@ -545,6 +556,37 @@ END:VCALENDAR`;
                 backgroundColor: 'white'
               }}
             />
+            
+            {/* Send button */}
+            <button
+              onClick={() => {
+                // Handle comment submission here if needed
+                console.log('Comment:', comment);
+              }}
+              style={{
+                marginTop: '10px',
+                padding: '8px 20px',
+                borderRadius: '20px',
+                border: '1px solid #2563eb',
+                backgroundColor: 'transparent',
+                color: '#2563eb',
+                fontSize: '14px',
+                fontFamily: 'Georgia, serif',
+                fontWeight: '500',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease'
+              }}
+              onMouseOver={(e) => {
+                e.currentTarget.style.backgroundColor = '#2563eb';
+                e.currentTarget.style.color = '#ffffff';
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent';
+                e.currentTarget.style.color = '#2563eb';
+              }}
+            >
+              Skicka
+            </button>
           </div>
         </div>
 
