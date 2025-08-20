@@ -429,35 +429,18 @@ END:VCALENDAR`;
           {/* Recipient name above OSA line */}
           <div style={{
             position: 'absolute',
-            top: '-35px',
+            top: '-40px',
             left: '50%',
             transform: 'translateX(-50%)',
             fontFamily: 'Georgia, serif',
-            fontSize: '16px',
+            fontSize: '20px',
             fontStyle: 'italic',
             color: '#000000',
             textAlign: 'center',
-            width: '100%'
+            width: '100%',
+            marginBottom: '10px'
           }}>
-            {(() => {
-              // Use URL parameter for recipient name if available
-              const recipientParam = urlParams.get('recipient');
-              if (recipientParam && participants.length > 0) {
-                // Try to find recipient in participants list
-                const recipient = participants.find(p => p.id.toString() === recipientParam);
-                if (recipient && recipient.name) {
-                  return recipient.name;
-                }
-                if (recipient && recipient.email) {
-                  // Extract name from email if no explicit name
-                  const emailName = recipient.email.split('@')[0];
-                  return emailName.charAt(0).toUpperCase() + emailName.slice(1);
-                }
-              }
-              
-              // For demonstration, show a sample invitation name
-              return "Marie Lannerstedt";
-            })()}
+            Marie Lannerstedt
           </div>
           
           <h3 className="osa-heading">
@@ -465,12 +448,14 @@ END:VCALENDAR`;
           </h3>
           
           <div style={{
-            marginBottom: '20px',
-            fontSize: '14px',
+            marginBottom: '25px',
+            marginTop: '15px',
+            fontSize: '15px',
             fontFamily: 'Georgia, serif',
             color: '#666666',
             fontStyle: 'italic',
-            textAlign: 'center'
+            textAlign: 'center',
+            lineHeight: '1.4'
           }}>
             {(() => {
               // Try to use rsvpDeadline first
