@@ -450,9 +450,16 @@ END:VCALENDAR`;
                 return decodeURIComponent(personalMessageParam);
               }
               
-              // Try to find recipient in participants list
+              // Try to find recipient in participants list by email instead of ID
               if (recipientParam && participants.length > 0) {
-                const recipient = participants.find(p => p.id.toString() === recipientParam);
+                // First try to find by email (most common case)
+                let recipient = participants.find(p => p.email === decodeURIComponent(recipientParam));
+                
+                // Fallback: try to find by ID if email doesn't work
+                if (!recipient) {
+                  recipient = participants.find(p => p.id.toString() === recipientParam);
+                }
+                
                 if (recipient) {
                   // Use personal message if available, otherwise use name
                   if (recipient.personalMessage) {
@@ -469,8 +476,8 @@ END:VCALENDAR`;
                 }
               }
               
-              // Default fallback for demonstration
-              return "Till inbjuden gäst";
+              // For demonstration purposes when no recipient is specified, show couple name
+              return "Jörgen & Marie";
             })()}
           </div>
           
