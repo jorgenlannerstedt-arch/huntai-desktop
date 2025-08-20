@@ -82,12 +82,8 @@ export default function HostedHuntInvitation() {
         console.log('Demo mode: RSVP status updated locally only');
       }
       
-      if (true) { // Always update UI for demo
-        // Refetch participants to update the list
-        window.location.reload();
-      } else {
-        console.error('RSVP failed:', data);
-      }
+      // Always update UI for demo mode
+      window.location.reload();
     } catch (error) {
       console.error('RSVP error:', error);
     }
@@ -380,10 +376,7 @@ END:VCALENDAR`;
   // Render Save the Date view or Full Invitation view based on URL parameter
   if (view === 'full') {
     return (
-      <div className="save-the-date-container full-invitation-view">
-        {/* Background */}
-        <div className="background-layer"></div>
-        
+      <div className="save-the-date-container">
         {/* Header image - same as Save the Date */}
         <img 
           src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
@@ -391,58 +384,56 @@ END:VCALENDAR`;
           alt="Hunting property"
         />
         
-        {/* Full Invitation badge instead of Save the Date */}
-        <div className="save-the-date-badge">
-          <span className="save-the-date-text">– INBJUDAN TILL JAKT –</span>
-        </div>
-        
-        {/* Main date - same styling as Save the Date */}
-        <div className="main-date">
-          {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
-        </div>
-        
-        {/* Hunt title - same styling as Save the Date */}
-        <div className="hunt-title">
-          {invitation.title}
-        </div>
-        
-        {/* Description - Full version for Full Invitation */}
-        <div className="hunt-description" style={{ marginBottom: '60px' }}>
-          {invitation.description}
-        </div>
+        <div className="save-the-date-content">
+          {/* Full Invitation badge instead of Save the Date */}
+          <div className="save-the-date-badge">
+            <span className="save-the-date-text">– INBJUDAN TILL JAKT –</span>
+          </div>
+          
+          {/* Main date - same styling as Save the Date */}
+          <div className="main-date">
+            {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
+          </div>
+          
+          {/* Hunt title - same styling as Save the Date */}
+          <div className="hunt-title">
+            {invitation.title}
+          </div>
+          
+          {/* Description - Full version for Full Invitation */}
+          <div className="hunt-description">
+            {invitation.description}
+          </div>
 
-        {/* OSA Section - Thin lines top and bottom */}
-        <div style={{ 
-          position: 'absolute',
-          top: '680px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          textAlign: 'center', 
-          padding: '25px',
-          backgroundColor: 'transparent',
-          border: '1px solid #d3d3d3',
-          borderLeft: 'none',
-          borderRight: 'none',
-          maxWidth: '600px',
-          width: 'calc(100% - 80px)',
-          zIndex: '3'
-        }}>
-          {/* Recipient name above OSA line */}
-          <div style={{
-            position: 'absolute',
-            top: '-50px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            fontFamily: 'Georgia, serif',
-            fontSize: '20px',
-            fontStyle: 'italic',
-            color: '#000000',
-            textAlign: 'center',
-            width: '100%',
-            marginBottom: '15px',
-            paddingTop: '8px',
-            paddingBottom: '5px'
+          {/* OSA Section - Using flexbox */}
+          <div style={{ 
+            margin: '40px auto',
+            textAlign: 'center', 
+            padding: '25px',
+            backgroundColor: 'transparent',
+            border: '1px solid #d3d3d3',
+            borderLeft: 'none',
+            borderRight: 'none',
+            maxWidth: '600px',
+            width: 'calc(100% - 80px)',
+            position: 'relative'
           }}>
+            {/* Recipient name above OSA line */}
+            <div style={{
+              position: 'absolute',
+              top: '-50px',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              fontFamily: 'Georgia, serif',
+              fontSize: '20px',
+              fontStyle: 'italic',
+              color: '#000000',
+              textAlign: 'center',
+              width: '100%',
+              marginBottom: '15px',
+              paddingTop: '8px',
+              paddingBottom: '5px'
+            }}>
             {(() => {
               // Check URL parameters for recipient information
               const recipientParam = urlParams.get('recipient');
@@ -689,9 +680,9 @@ END:VCALENDAR`;
           </div>
         </div>
 
-        {/* Hunt Schedule Section */}
-        <div className="full-invitation-section">
-          <div className="schedule-content">
+          {/* Hunt Schedule Section */}
+          <div className="full-invitation-section">
+            <div className="schedule-content">
               {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && invitation.huntDayConfigs.length > 0 ? (
                 invitation.huntDayConfigs.map((dayConfig: any, index: number) => {
                   const date = new Date(dayConfig.date);
@@ -759,9 +750,9 @@ END:VCALENDAR`;
             </div>
         </div>
 
-        {/* Contact & RSVP Section */}
-        <div className="full-invitation-section" style={{ position: 'absolute', top: '1200px', left: '50%', transform: 'translateX(-50%)', width: 'calc(100% - 80px)', maxWidth: '600px' }}>
-          <div className="contact-rsvp-grid">
+          {/* Contact & RSVP Section */}
+          <div className="full-invitation-section" style={{ margin: '40px auto', width: 'calc(100% - 80px)', maxWidth: '600px' }}>
+            <div className="contact-rsvp-grid">
               {/* Contact Information */}
               <div className="contact-section">
                 <h3 className="contact-title">Inbjudan skickad av:</h3>
@@ -810,19 +801,20 @@ END:VCALENDAR`;
         
         {/* Action buttons removed per user request */}
         
-        {/* Footer section */}
-        <div className="footer-section">
-          <div className="huntbase-logo">
-            <img src={huntcenterLogo} alt="Huntcenter" />
+          {/* Footer section */}
+          <div className="footer-section">
+            <div className="huntbase-logo">
+              <img src={huntcenterLogo} alt="Huntcenter" />
+            </div>
+            <div className="footer-text">
+              Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
+            </div>
           </div>
-          <div className="footer-text">
-            Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
+          
+          {/* Decorative birds at very bottom of page */}
+          <div className="decorative-birds">
+            <img src={birdsImage} alt="Birds" />
           </div>
-        </div>
-        
-        {/* Decorative birds at very bottom of page */}
-        <div className="decorative-birds">
-          <img src={birdsImage} alt="Birds" />
         </div>
       </div>
     );
