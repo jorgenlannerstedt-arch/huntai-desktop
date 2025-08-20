@@ -1195,6 +1195,16 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* Styles for full invitation additional sections */
+.full-invitation-section {
+  width: calc(100% - 80px);
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+.schedule-content {
+  text-align: center;
+}
+
 .schedule-section {
   width: calc(100% - 80px);
   max-width: 600px;
