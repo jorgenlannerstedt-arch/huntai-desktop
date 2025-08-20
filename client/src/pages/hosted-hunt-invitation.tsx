@@ -403,53 +403,22 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - Simple and clean */}
-        <div style={{ textAlign: 'center', margin: '40px 0', padding: '0 20px' }}>
-          <h3 style={{ 
-            fontSize: '24px', 
-            fontFamily: 'Georgia, serif', 
-            fontWeight: 'normal', 
-            marginBottom: '20px',
-            color: '#333'
-          }}>
-            OSA
-          </h3>
-          
-          <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button 
-              onClick={() => handleRSVP('accepted')}
-              style={{
-                padding: '12px 24px',
-                borderRadius: '25px',
-                border: 'none',
-                background: '#10b981',
-                color: 'white',
-                fontSize: '16px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                minWidth: '160px'
-              }}
-            >
-              Ja, deltar gärna
-            </button>
-            <button 
-              onClick={() => handleRSVP('declined')}
-              style={{
-                padding: '12px 24px',
-                borderRadius: '25px',
-                border: 'none',
-                background: '#dc2626',
-                color: 'white',
-                fontSize: '16px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                minWidth: '160px'
-              }}
-            >
-              Nej, kan tyvärr inte
-            </button>
-          </div>
+        <br />
+        <br />
+        
+        <div style={{ textAlign: 'center' }}>
+          <h2>OSA</h2>
+          <br />
+          <button onClick={() => handleRSVP('accepted')} style={{ margin: '10px', padding: '15px 30px', fontSize: '18px', backgroundColor: 'green', color: 'white', border: 'none', borderRadius: '25px', cursor: 'pointer' }}>
+            Ja, deltar gärna
+          </button>
+          <button onClick={() => handleRSVP('declined')} style={{ margin: '10px', padding: '15px 30px', fontSize: '18px', backgroundColor: 'red', color: 'white', border: 'none', borderRadius: '25px', cursor: 'pointer' }}>
+            Nej, kan tyvärr inte
+          </button>
         </div>
+
+        <br />
+        <br />
 
         {/* Hunt Schedule Section */}
         <div className="full-invitation-section">
