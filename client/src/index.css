@@ -2065,16 +2065,20 @@ h1, h2, h3, h4, h5, h6,
 /* Content divider line for Full Invitation */
 .content-divider {
   width: 60%;
-  height: 1px;
-  background-color: rgba(0, 0, 0, 0.2);
-  margin: 30px auto;
+  height: 2px;
+  background-color: rgba(0, 0, 0, 0.3);
+  margin: 40px auto;
+  display: block;
 }
 
 /* OSA Section - Clean styling without blue box */
 .osa-section-clean {
   text-align: center;
-  margin: 30px auto;
-  padding: 20px;
+  margin: 40px auto;
+  padding: 30px;
+  display: block;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
 }
 
 .osa-title {
