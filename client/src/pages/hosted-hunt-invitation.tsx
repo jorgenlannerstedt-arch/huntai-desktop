@@ -828,12 +828,9 @@ END:VCALENDAR`;
     );
   }
 
-  // Regular Save the Date view - Simple version
+  // Regular Save the Date view - New flexbox layout
   return (
     <div className="save-the-date-container">
-      {/* Background */}
-      <div className="background-layer"></div>
-      
       {/* Header image */}
       <img 
         src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
@@ -841,91 +838,91 @@ END:VCALENDAR`;
         alt="Hunting property"
       />
       
-      {/* SAVE THE DATE text positioned below image */}
-      <div className="save-the-date-badge">
-        <span className="save-the-date-text">– SAVE THE DATE –</span>
-      </div>
-      
-      {/* Main date */}
-      <div className="main-date">
-        {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
-      </div>
-      
-      {/* Hunt title */}
-      <div className="hunt-title">
-        {invitation.title || 'Klövviltsjakt på Bergvik'}
-      </div>
-      
-      {/* Description - Same text as Full Invitation */}
-      <div className="hunt-description">
-        {invitation.description || `Vi hoppas att få se dig på som gäst på klövviltsjakt på Bergviks gård. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
-
-Varmt välkommen!`}
-      </div>
-      
-      {/* Action buttons */}
-      <div className="action-buttons">
-        <button 
-          className="action-button save-date-btn"
-          onClick={handleSaveTheDate}
-        >
-          Save the date
-        </button>
-        <button 
-          className="action-button property-btn"
-          onClick={handleHuntAreaClick}
-        >
-          Se jaktmarken
-        </button>
-      </div>
-      
-      {/* Host section */}
-      <div className="host-section">
-        <div className="message-sent-by">
-          Inbjudan skickad av:
+      <div className="save-the-date-content">
+        {/* SAVE THE DATE text positioned below image */}
+        <div className="save-the-date-badge">
+          <span className="save-the-date-text">– SAVE THE DATE –</span>
         </div>
         
-        <div className="host-signatures">
-          {invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
-            invitation.huntHosts
-              .filter((host: any) => host.firstName && host.lastName && host.email)
-              .map((host: any, index: number) => (
-                <div key={index} className="host-signature">
-                  <Mail className="mail-icon" size={16} />
-                  <a href={`mailto:${host.email}`} className="host-email-link">
-                    {host.firstName} {host.lastName}
-                  </a>
-                </div>
-              ))
-          ) : invitation?.huntLeaderEmail && invitation?.huntLeaderName ? (
-            <div className="host-signature">
-              <Mail className="mail-icon" size={16} />
-              <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
-                {invitation.huntLeaderName}
-              </a>
-            </div>
-          ) : (
-            <div className="host-signature" style={{ textAlign: 'center', fontSize: '14px', color: 'rgba(0, 0, 0, 0.6)' }}>
-              <Mail className="mail-icon" size={16} />
-              <span className="host-email-link">Konfigurera jaktvärdar i inbjudan</span>
-            </div>
-          )}
+        {/* Main date */}
+        <div className="main-date">
+          {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
         </div>
-      </div>
-      
-      {/* Footer section */}
-      <div className="footer-section">
-        <div className="huntbase-logo">
-          <img src={huntcenterLogo} alt="Huntcenter" />
+        
+        {/* Hunt title */}
+        <div className="hunt-title">
+          {invitation.title || 'Klövviltsjakt på Bergvik'}
         </div>
-        <div className="footer-text">
-          Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
+        
+        {/* Description */}
+        <div className="hunt-description">
+          {invitation.description || `Välkomstmiddag på fredagen kl. 18:00 (Klädsel: Kavaj). Dagen efter jagar vi klövvilt på minst två såtar. Efter sått samlas vi för lunch, och därefter fortsätter vi med ytterligare ett såt. Allt med`}
         </div>
-      </div>
-      
-      {/* Decorative birds */}
-      <div className="decorative-birds">
-        <img src={birdsImage} alt="Birds" />
+        
+        {/* Action buttons */}
+        <div className="action-buttons">
+          <button 
+            className="action-button save-date-btn"
+            onClick={handleSaveTheDate}
+          >
+            Save the date
+          </button>
+          <button 
+            className="action-button property-btn"
+            onClick={handleHuntAreaClick}
+          >
+            Se jaktmarken
+          </button>
+        </div>
+        
+        {/* Host section */}
+        <div className="host-section">
+          <div className="message-sent-by">
+            Inbjudan skickad av:
+          </div>
+          
+          <div className="host-signatures">
+            {invitation?.huntHosts && Array.isArray(invitation.huntHosts) && invitation.huntHosts.length > 0 ? (
+              invitation.huntHosts
+                .filter((host: any) => host.firstName && host.lastName && host.email)
+                .map((host: any, index: number) => (
+                  <div key={index} className="host-signature">
+                    <Mail className="mail-icon" size={16} />
+                    <a href={`mailto:${host.email}`} className="host-email-link">
+                      {host.firstName} {host.lastName}
+                    </a>
+                  </div>
+                ))
+            ) : invitation?.huntLeaderEmail && invitation?.huntLeaderName ? (
+              <div className="host-signature">
+                <Mail className="mail-icon" size={16} />
+                <a href={`mailto:${invitation.huntLeaderEmail}`} className="host-email-link">
+                  {invitation.huntLeaderName}
+                </a>
+              </div>
+            ) : (
+              <div className="host-signature" style={{ textAlign: 'center', fontSize: '14px', color: 'rgba(0, 0, 0, 0.6)' }}>
+                <Mail className="mail-icon" size={16} />
+                <span className="host-email-link">Konfigurera jaktvärdar i inbjudan</span>
+              </div>
+            )}
+          </div>
+        </div>
+        
+        {/* Footer section */}
+        <div className="footer-section">
+          <div className="huntbase-logo">
+            <img src={huntcenterLogo} alt="Huntcenter" />
+          </div>
+          <div className="footer-text">
+            Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
+          </div>
+        </div>
+        
+        {/* Decorative birds */}
+        <div className="decorative-birds">
+          <img src={birdsImage} alt="Birds" />
+        </div>
       </div>
     </div>
   );
