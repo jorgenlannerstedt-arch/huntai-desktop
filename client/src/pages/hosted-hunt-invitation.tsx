@@ -400,15 +400,16 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - Now positioned correctly */}
+        {/* OSA Section */}
         <div style={{ 
           textAlign: 'center', 
-          margin: '40px 20px', 
-          padding: '30px 20px',
-          backgroundColor: 'rgba(255,255,255,0.95)',
-          borderRadius: '15px',
-          position: 'static',
-          clear: 'both'
+          margin: '40px auto',
+          padding: '25px',
+          backgroundColor: 'white',
+          borderRadius: '12px',
+          boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
+          maxWidth: '600px',
+          width: '90%'
         }}>
           <h3 style={{ 
             fontSize: '28px', 
