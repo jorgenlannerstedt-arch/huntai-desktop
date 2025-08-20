@@ -2537,7 +2537,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                                   });
                                   return;
                                 }
-                                const webPageUrl = `/hosted-hunt-invitation/${invitationId}?recipient=${encodeURIComponent(recipient.email)}`;
+                                const webPageUrl = `/hosted-hunt-invitation/${invitationId}?view=full&recipient=${encodeURIComponent(recipient.email)}`;
                                 window.open(webPageUrl, '_blank');
                               }}
                               className="border-green-500 text-green-600 hover:bg-green-50 text-xs"
@@ -2641,7 +2641,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                                       });
                                       return;
                                     }
-                                    const webPageUrl = `/hosted-hunt-invitation/${invitationId}?recipient=${encodeURIComponent(recipient.email)}`;
+                                    const webPageUrl = `/hosted-hunt-invitation/${invitationId}?view=full&recipient=${encodeURIComponent(recipient.email)}`;
                                     window.open(webPageUrl, '_blank');
                                   }}
                                   className="border-green-500 text-green-600 hover:bg-green-50 text-xs"
