@@ -2511,16 +2511,41 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         
                         {/* Preview Button for each recipient */}
                         <div className="mt-2">
-                          <Button 
-                            type="button" 
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handlePreviewEmail(recipient.email)}
-                            className="border-blue-500 text-blue-600 hover:bg-blue-50 text-xs"
-                          >
-                            <Eye className="h-3 w-3 mr-1" />
-                            Förhandsgranska inbjudan
-                          </Button>
+                          <div className="flex gap-2">
+                            <Button 
+                              type="button" 
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handlePreviewEmail(recipient.email)}
+                              className="border-blue-500 text-blue-600 hover:bg-blue-50 text-xs"
+                            >
+                              <Eye className="h-3 w-3 mr-1" />
+                              E-post förhandsgranskning
+                            </Button>
+                            <Button 
+                              type="button" 
+                              variant="outline"
+                              size="sm"
+                              onClick={() => {
+                                // Open actual web invitation page with recipient parameter
+                                const invitationId = currentInvitationId || initialData?.id;
+                                if (!invitationId) {
+                                  toast({
+                                    title: "Fel",
+                                    description: "Spara inbjudan först",
+                                    variant: "destructive"
+                                  });
+                                  return;
+                                }
+                                const webPageUrl = `/hosted-hunt-invitation/${invitationId}?recipient=${encodeURIComponent(recipient.email)}`;
+                                window.open(webPageUrl, '_blank');
+                              }}
+                              className="border-green-500 text-green-600 hover:bg-green-50 text-xs"
+                            >
+                              <Eye className="h-3 w-3 mr-1" />
+                              Se webbsida
+                            </Button>
+                          </div>
                         </div>
 
                       </div>
@@ -2590,16 +2615,41 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                             
                             {/* Preview Button for each recipient */}
                             <div className="mt-2">
-                              <Button 
-                                type="button" 
-                                variant="outline"
-                                size="sm"
-                                onClick={() => handlePreviewEmail(recipient.email)}
-                                className="border-blue-500 text-blue-600 hover:bg-blue-50 text-xs"
-                              >
-                                <Eye className="h-3 w-3 mr-1" />
-                                Förhandsgranska inbjudan
-                              </Button>
+                              <div className="flex gap-2">
+                                <Button 
+                                  type="button" 
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => handlePreviewEmail(recipient.email)}
+                                  className="border-blue-500 text-blue-600 hover:bg-blue-50 text-xs"
+                                >
+                                  <Eye className="h-3 w-3 mr-1" />
+                                  E-post förhandsgranskning
+                                </Button>
+                                <Button 
+                                  type="button" 
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => {
+                                    // Open actual web invitation page with recipient parameter
+                                    const invitationId = currentInvitationId || initialData?.id;
+                                    if (!invitationId) {
+                                      toast({
+                                        title: "Fel",
+                                        description: "Spara inbjudan först",
+                                        variant: "destructive"
+                                      });
+                                      return;
+                                    }
+                                    const webPageUrl = `/hosted-hunt-invitation/${invitationId}?recipient=${encodeURIComponent(recipient.email)}`;
+                                    window.open(webPageUrl, '_blank');
+                                  }}
+                                  className="border-green-500 text-green-600 hover:bg-green-50 text-xs"
+                                >
+                                  <Eye className="h-3 w-3 mr-1" />
+                                  Se webbsida
+                                </Button>
+                              </div>
                             </div>
                           </div>
                         </div>

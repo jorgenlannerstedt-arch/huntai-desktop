@@ -448,11 +448,6 @@ END:VCALENDAR`;
               const recipientParam = urlParams.get('recipient');
               const personalMessageParam = urlParams.get('personalMessage');
               
-              // DEBUG: Log the URL parameters and participants data
-              console.log('🔍 OSA DEBUG - URL recipient param:', recipientParam);
-              console.log('🔍 OSA DEBUG - Personal message param:', personalMessageParam);
-              console.log('🔍 OSA DEBUG - Participants:', participants);
-              
               // Use personal message from URL if available (for couple invitations)
               if (personalMessageParam) {
                 return decodeURIComponent(personalMessageParam);
@@ -463,19 +458,14 @@ END:VCALENDAR`;
                 // First try to find by email (most common case)
                 let recipient = participants.find(p => p.recipientEmail === decodeURIComponent(recipientParam));
                 
-                console.log('🔍 OSA DEBUG - Found recipient by email:', recipient);
-                
                 // Fallback: try to find by ID if email doesn't work
                 if (!recipient) {
                   recipient = participants.find(p => p.id.toString() === recipientParam);
-                  console.log('🔍 OSA DEBUG - Found recipient by ID:', recipient);
                 }
                 
                 if (recipient) {
                   // Use EXACT same logic as envelope: personalMessage || recipientName || fallback
-                  const displayName = recipient.personalMessage || recipient.recipientName || "Hej!";
-                  console.log('🔍 OSA DEBUG - Display name result:', displayName);
-                  return displayName;
+                  return recipient.personalMessage || recipient.recipientName || "Hej!";
                 }
               }
               
@@ -483,13 +473,10 @@ END:VCALENDAR`;
               if (participants.length > 0) {
                 const firstParticipant = participants[0];
                 // Use EXACT same logic as envelope: personalMessage || recipientName || fallback
-                const fallbackName = firstParticipant.personalMessage || firstParticipant.recipientName || "Hej!";
-                console.log('🔍 OSA DEBUG - Using first participant fallback:', fallbackName);
-                return fallbackName;
+                return firstParticipant.personalMessage || firstParticipant.recipientName || "Hej!";
               }
               
               // Final fallback
-              console.log('🔍 OSA DEBUG - Using final fallback');
               return "Hej!";
             })()}
           </div>
