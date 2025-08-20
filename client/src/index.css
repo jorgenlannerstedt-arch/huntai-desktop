@@ -1173,23 +1173,16 @@ h1, h2, h3, h4, h5, h6,
   text-align: center;
   margin-bottom: 10px;
   position: relative;
-  z-index: 20;
-  background-color: rgba(255, 255, 243, 0.95);
-  padding: 15px 25px;
-  border-radius: 8px;
-  display: inline-block;
+  z-index: 15;
 }
 
 .host-signatures {
   display: flex;
   justify-content: center;
   gap: 40px;
-  margin-bottom: 80px;
+  margin-bottom: 40px;
   position: relative;
-  z-index: 20;
-  background-color: rgba(255, 255, 243, 0.95);
-  padding: 30px;
-  border-radius: 8px;
+  z-index: 15;
 }
 
 .host-signature {
@@ -1237,6 +1230,11 @@ h1, h2, h3, h4, h5, h6,
   height: 380px;
   opacity: 0.7;
   pointer-events: none;
+}
+
+/* Hide birds in Full Invitation view only */
+.full-invitation-container .decorative-birds {
+  display: none;
 }
 
 /* Styles for full invitation additional sections */
