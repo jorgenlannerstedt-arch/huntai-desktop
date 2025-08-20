@@ -400,7 +400,7 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - Positioned with absolute positioning like other elements */}
+        {/* OSA Section - UPDATED STYLING v2.0 */}
         <div style={{ 
           position: 'absolute',
           top: '680px',
@@ -430,53 +430,21 @@ END:VCALENDAR`;
           <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button 
               onClick={() => handleRSVP('accepted')}
+              className="action-button"
               style={{
-                padding: '12px 24px',
-                borderRadius: '20px',
-                border: 'none',
-                background: '#10b981',
-                color: 'white',
-                fontSize: '16px',
-                fontFamily: 'Georgia, serif',
-                fontWeight: '700',
-                cursor: 'pointer',
-                minWidth: '160px',
-                transition: 'all 0.2s ease'
+                backgroundColor: 'rgba(249, 115, 21, 1)'
               }}
-              onMouseOver={(e) => {
-                e.currentTarget.style.backgroundColor = '#059669';
-                e.currentTarget.style.transform = 'translateY(-1px)';
-              }}
-              onMouseOut={(e) => {
-                e.currentTarget.style.backgroundColor = '#10b981';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
+
             >
               Ja, deltar gärna
             </button>
             <button 
               onClick={() => handleRSVP('declined')}
+              className="action-button"
               style={{
-                padding: '12px 24px',
-                borderRadius: '20px',
-                border: 'none',
-                background: '#dc2626',
-                color: 'white',
-                fontSize: '16px',
-                fontFamily: 'Georgia, serif',
-                fontWeight: '700',
-                cursor: 'pointer',
-                minWidth: '160px',
-                transition: 'all 0.2s ease'
+                backgroundColor: '#dc2626'
               }}
-              onMouseOver={(e) => {
-                e.currentTarget.style.backgroundColor = '#b91c1c';
-                e.currentTarget.style.transform = 'translateY(-1px)';
-              }}
-              onMouseOut={(e) => {
-                e.currentTarget.style.backgroundColor = '#dc2626';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
+
             >
               Nej, kan tyvärr inte
             </button>
