@@ -69,7 +69,6 @@ export default function HostedHuntInvitation() {
       });
       
       const data = await res.json();
-      console.log('🔍 RSVP response:', data);
       
       if (res.ok) {
         setRsvpStatus(response);
@@ -90,7 +89,6 @@ export default function HostedHuntInvitation() {
   };
 
   if (isLoading) {
-    console.log('🔍 Showing loading state');
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-xl font-georgia text-black">Laddar...</div>
@@ -99,7 +97,6 @@ export default function HostedHuntInvitation() {
   }
 
   if (!invitation) {
-    console.log('🔍 No invitation found, showing error state');
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-xl font-georgia text-black">Jakten kunde inte hittas</div>
