@@ -2556,6 +2556,7 @@ h1, h2, h3, h4, h5, h6,
   display: flex;
   align-items: flex-start;
   gap: 12px;
+  text-align: left;
 }
 
 .location-icon {
@@ -2568,6 +2569,7 @@ h1, h2, h3, h4, h5, h6,
 
 .location-details {
   flex: 1;
+  text-align: left;
 }
 
 .location-name {
