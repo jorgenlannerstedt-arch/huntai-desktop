@@ -1195,7 +1195,7 @@ h1, h2, h3, h4, h5, h6,
 
 .decorative-birds {
   position: absolute;
-  bottom: 20px; /* Small margin from very bottom */
+  bottom: 150px; /* Move higher up in Save the Date */
   left: 20px;
   z-index: 1;
 }
