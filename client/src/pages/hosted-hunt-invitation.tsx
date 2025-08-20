@@ -670,7 +670,7 @@ END:VCALENDAR`;
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
                   minWidth: '100px',
-                  opacity: osaSelection ? '1' : '0.6'
+                  opacity: osaSelection ? '1' : '0.3'
                 }}
                 onMouseOver={(e) => {
                   if (osaSelection) {
