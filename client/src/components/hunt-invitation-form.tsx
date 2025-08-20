@@ -1329,7 +1329,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="flex items-center gap-2">
-                      Beskrivning för Skyttar
+                      Text till inbjudan
                       <span className={`text-xs px-2 py-1 rounded-full ${
                         invitationType === 'save-the-date' 
                           ? 'bg-orange-100 text-orange-600' 
@@ -1353,25 +1353,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                 )}
               />
 
-              {invitationType === 'full' && (
-                <FormField
-                  control={form.control}
-                  name="huntForareDescription"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Beskrivning för Hundförare och Drev</FormLabel>
-                      <FormControl>
-                        <Textarea 
-                          placeholder="Detaljerad beskrivning för hundförare och drev - roller, ansvar, förväntningar..."
-                          className="min-h-[100px]"
-                          {...field} 
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              )}
+
 
             </CardContent>
           </Card>
