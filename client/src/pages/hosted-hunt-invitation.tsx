@@ -400,11 +400,6 @@ END:VCALENDAR`;
             {invitation.title}
           </div>
 
-          {/* Hunt description - moved above OSA */}
-          <div className="hunt-description" style={{ margin: '30px auto', width: 'calc(100% - 80px)', maxWidth: '600px', textAlign: 'center' }}>
-            {invitation.description}
-          </div>
-
           {/* OSA Section - Using flexbox */}
           <div style={{ 
             margin: '40px auto',
@@ -482,6 +477,18 @@ END:VCALENDAR`;
               console.log('🚨 OSA final fallback');
               return "Hej!";
             })()}
+          </div>
+
+          {/* Hunt description inside OSA box, above OSA heading */}
+          <div style={{ 
+            fontFamily: 'Georgia, serif',
+            fontSize: '16px',
+            color: '#000000',
+            textAlign: 'center',
+            margin: '0 0 20px 0',
+            lineHeight: '1.4'
+          }}>
+            {invitation.description}
           </div>
           
           <h3 className="osa-heading">
