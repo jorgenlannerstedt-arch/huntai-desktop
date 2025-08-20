@@ -1328,16 +1328,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      Text till inbjudan
-                      <span className={`text-xs px-2 py-1 rounded-full ${
-                        invitationType === 'save-the-date' 
-                          ? 'bg-orange-100 text-orange-600' 
-                          : 'bg-blue-100 text-blue-600'
-                      }`}>
-                        {invitationType === 'save-the-date' ? 'Save the Date' : 'Fullständig'}
-                      </span>
-                    </FormLabel>
+                    <FormLabel>Text till inbjudan</FormLabel>
                     <FormControl>
                       <Textarea 
                         placeholder={invitationType === 'save-the-date' ? 
