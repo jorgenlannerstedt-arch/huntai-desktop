@@ -924,16 +924,8 @@ Varmt välkommen!`}
       </div>
       
       {/* Decorative birds */}
-      <div 
-        className="decorative-birds"
-        style={{
-          position: 'absolute',
-          bottom: '250px',
-          left: '20px',
-          zIndex: 10
-        }}
-      >
-        <img src={birdsImage} alt="Birds" style={{ width: 'auto', height: '380px', opacity: 0.7 }} />
+      <div className="decorative-birds">
+        <img src={birdsImage} alt="Birds" />
       </div>
     </div>
   );

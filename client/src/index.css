@@ -1194,10 +1194,10 @@ h1, h2, h3, h4, h5, h6,
 
 
 .decorative-birds {
-  position: absolute !important;
-  bottom: 200px !important; /* Move higher up in Save the Date */
-  left: 20px !important;
-  z-index: 10 !important;
+  position: absolute;
+  bottom: 20px; /* Small margin from very bottom */
+  left: 20px;
+  z-index: 1;
 }
 
 .decorative-birds img {
@@ -1850,7 +1850,7 @@ h1, h2, h3, h4, h5, h6,
   }
   
   .save-the-date-container:not(.full-invitation-view) {
-    min-height: auto !important;
+    min-height: 600px !important;
   }
   
   .footer-section {
@@ -1864,8 +1864,8 @@ h1, h2, h3, h4, h5, h6,
   }
   
   .decorative-birds {
-    bottom: 200px !important;
-    left: 10px !important;
+    bottom: 0px;
+    left: 10px;
   }
 }
 
