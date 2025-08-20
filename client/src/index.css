@@ -2079,19 +2079,20 @@ h1, h2, h3, h4, h5, h6,
   padding: 20px;
   display: block !important;
   max-width: 600px;
-  position: relative;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 8px;
+  position: static;
+  z-index: auto;
+  background: transparent;
+  border-radius: 0;
 }
 
 .osa-title {
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 400;
   margin-bottom: 20px;
   color: #1f2937;
-  position: relative;
-  z-index: 101;
+  position: static;
+  z-index: auto;
+  font-family: georgia, serif;
 }
 
 .osa-buttons {
@@ -2099,41 +2100,41 @@ h1, h2, h3, h4, h5, h6,
   gap: 20px;
   justify-content: center;
   margin-top: 20px;
-  position: relative;
-  z-index: 102;
+  position: static;
+  z-index: auto;
 }
 
 .osa-button {
   padding: 12px 24px;
-  border-radius: 8px;
+  border-radius: 30px;
   font-weight: 600;
-  border: 2px solid;
-  background: white;
+  border: none;
+  background: #f97316;
+  color: white;
   cursor: pointer;
   transition: all 0.2s ease;
-  position: relative;
-  z-index: 103;
+  position: static;
+  z-index: auto;
   min-width: 150px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 }
 
 .osa-button.accept-button {
-  border-color: #10b981;
-  color: #10b981;
+  background: #10b981;
+  color: white;
 }
 
 .osa-button.accept-button:hover {
-  background-color: #10b981;
-  color: white;
+  background-color: #059669;
 }
 
 .osa-button.decline-button {
-  border-color: #dc2626;
-  color: #dc2626;
+  background: #dc2626;
+  color: white;
 }
 
 .osa-button.decline-button:hover {
-  background-color: #dc2626;
-  color: white;
+  background-color: #b91c1c;
 }
 
 .osa-status {
