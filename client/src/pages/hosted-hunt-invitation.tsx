@@ -400,7 +400,7 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - Transparent with black outline */}
+        {/* OSA Section - Thin line at top only */}
         <div style={{ 
           position: 'absolute',
           top: '620px',
@@ -409,8 +409,7 @@ END:VCALENDAR`;
           textAlign: 'center', 
           padding: '25px',
           backgroundColor: 'transparent',
-          border: '1px solid #000000',
-          borderRadius: '12px',
+          borderTop: '1px solid #000000',
           maxWidth: '600px',
           width: 'calc(100% - 80px)',
           zIndex: '3'
