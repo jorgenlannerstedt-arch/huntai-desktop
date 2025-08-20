@@ -2519,7 +2519,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                             className="border-blue-500 text-blue-600 hover:bg-blue-50 text-xs"
                           >
                             <Eye className="h-3 w-3 mr-1" />
-                            Förhandsgranska e-post
+                            Förhandsgranska inbjudan
                           </Button>
                         </div>
 
@@ -2598,7 +2598,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                                 className="border-blue-500 text-blue-600 hover:bg-blue-50 text-xs"
                               >
                                 <Eye className="h-3 w-3 mr-1" />
-                                Förhandsgranska e-post
+                                Förhandsgranska inbjudan
                               </Button>
                             </div>
                           </div>
