@@ -435,15 +435,35 @@ END:VCALENDAR`;
             fontStyle: 'italic',
             textAlign: 'center'
           }}>
-            {invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? (
-              <>Sista svarsdatum: {new Date(invitation.rsvpDeadline).toLocaleDateString('sv-SE', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-              })}</>
-            ) : (
-              <>Sista svarsdatum: Se inbjudan</>
-            )}
+            {(() => {
+              // Try to use rsvpDeadline first
+              if (invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime())) {
+                return <>Sista svarsdatum: {new Date(invitation.rsvpDeadline).toLocaleDateString('sv-SE', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
+                })}</>;
+              }
+              
+              // Fallback: use hunt date minus 3 days as reasonable deadline
+              if (invitation.huntDate && !isNaN(new Date(invitation.huntDate).getTime())) {
+                const huntDate = new Date(invitation.huntDate);
+                const deadlineDate = new Date(huntDate.getTime() - 3 * 24 * 60 * 60 * 1000); // 3 days before hunt
+                
+                // Make sure deadline is not in the past
+                const today = new Date();
+                const actualDeadline = deadlineDate > today ? deadlineDate : new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000); // 1 week from today if too late
+                
+                return <>Sista svarsdatum: {actualDeadline.toLocaleDateString('sv-SE', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
+                })}</>;
+              }
+              
+              // Final fallback
+              return <>Sista svarsdatum: Se inbjudan</>;
+            })()}
           </div>
           
           <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
