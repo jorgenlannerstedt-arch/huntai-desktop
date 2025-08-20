@@ -381,78 +381,74 @@ END:VCALENDAR`;
   // Render Save the Date view or Full Invitation view based on URL parameter
   if (view === 'full') {
     return (
-      <div className="full-invitation-flow-container">
+      <div className="save-the-date-container">
         {/* Background */}
         <div className="background-layer"></div>
         
-        {/* Header image */}
+        {/* Header image - same as Save the Date */}
         <img 
           src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
-          className="full-invitation-header-image" 
+          className="header-image" 
           alt="Hunting property"
         />
         
-        {/* Header content flows after image */}
-        <div className="full-invitation-header-content">
-          <div className="full-invitation-badge">
-            <span className="full-invitation-badge-text">INBJUDAN TILL JAKT</span>
-          </div>
-          <div className="full-invitation-main-date">
-            {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
-          </div>
-          <div className="full-invitation-hunt-title">
-            {invitation.title}
-          </div>
+        {/* Full Invitation badge instead of Save the Date */}
+        <div className="save-the-date-badge">
+          <span className="save-the-date-text">INBJUDAN TILL JAKT</span>
+        </div>
+        
+        {/* Main date - same styling as Save the Date */}
+        <div className="main-date">
+          {formatDate(invitation?.huntDate, invitation?.huntEndDate)}
+        </div>
+        
+        {/* Hunt title - same styling as Save the Date */}
+        <div className="hunt-title">
+          {invitation.title}
+        </div>
+        
+        {/* Description - same styling as Save the Date */}
+        <div className="hunt-description">
+          {invitation.description}
         </div>
 
-        {/* Content flows naturally below header */}
-        <div className="full-invitation-content-flow">
-
-          {/* Description */}
-          {invitation.description && (
-            <div className="full-invitation-description">
-              {invitation.description}
+        {/* OSA Section positioned under description */}
+        <div className="rsvp-section">
+          <h3 className="rsvp-title">OSA</h3>
+          
+          {rsvpStatus === 'pending' ? (
+            <div className="rsvp-buttons">
+              <button 
+                className="rsvp-button accept-button"
+                onClick={() => handleRSVP('accepted')}
+              >
+                Ja, deltar gärna
+              </button>
+              <button 
+                className="rsvp-button decline-button"
+                onClick={() => handleRSVP('declined')}
+              >
+                Nej, kan tyvärr inte
+              </button>
+            </div>
+          ) : (
+            <div className="rsvp-status">
+              {rsvpStatus === 'accepted' ? (
+                <div className="rsvp-accepted">
+                  Du har tackat ja till inbjudan
+                </div>
+              ) : (
+                <div className="rsvp-declined">
+                  Du har avböjt inbjudan
+                </div>
+              )}
             </div>
           )}
+        </div>
 
-          {/* RSVP Section - moved under description */}
-          <div className="rsvp-section">
-            <h3 className="rsvp-title">OSA</h3>
-            
-            {rsvpStatus === 'pending' ? (
-              <div className="rsvp-buttons">
-                <button 
-                  className="rsvp-button accept-button"
-                  onClick={() => handleRSVP('accepted')}
-                >
-                  Ja, deltar gärna
-                </button>
-                <button 
-                  className="rsvp-button decline-button"
-                  onClick={() => handleRSVP('declined')}
-                >
-                  Nej, kan tyvärr inte
-                </button>
-              </div>
-            ) : (
-              <div className="rsvp-status">
-                {rsvpStatus === 'accepted' ? (
-                  <div className="rsvp-accepted">
-                    Du har tackat ja till inbjudan
-                  </div>
-                ) : (
-                  <div className="rsvp-declined">
-                    Du har avböjt inbjudan
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* Hunt Schedule Section - without heading */}
-          <div className="full-invitation-section">
-            
-            <div className="schedule-content">
+        {/* Hunt Schedule Section */}
+        <div className="full-invitation-section">
+          <div className="schedule-content">
               {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && invitation.huntDayConfigs.length > 0 ? (
                 invitation.huntDayConfigs.map((dayConfig: any, index: number) => {
                   const date = new Date(dayConfig.date);
@@ -518,11 +514,11 @@ END:VCALENDAR`;
                 <p className="no-schedule">Ingen detaljerad agenda tillgänglig</p>
               )}
             </div>
-          </div>
+        </div>
 
-          {/* Contact & RSVP Section */}
-          <div className="full-invitation-section">
-            <div className="contact-rsvp-grid">
+        {/* Contact & RSVP Section */}
+        <div className="full-invitation-section">
+          <div className="contact-rsvp-grid">
               {/* Contact Information */}
               <div className="contact-section">
                 <h3 className="contact-title">Inbjudan skickad av:</h3>
@@ -566,33 +562,30 @@ END:VCALENDAR`;
                   )}
                 </div>
               </div>
-
-
             </div>
-          </div>
-
-          {/* Action buttons - same style as Save the Date */}
-          <div className="action-buttons">
-            <button 
-              className="action-button save-date-btn"
-              onClick={handleSaveTheDate}
-            >
-              Lägg till i kalender
-            </button>
-            
-            {property && (
-              <button 
-                className="action-button property-btn"
-                onClick={openPropertyMap}
-              >
-                Visa på karta
-              </button>
-            )}
-          </div>
         </div>
-
+        
+        {/* Action buttons - same style as Save the Date */}
+        <div className="action-buttons">
+          <button 
+            className="action-button save-date-btn"
+            onClick={handleSaveTheDate}
+          >
+            Lägg till i kalender
+          </button>
+          
+          {property && (
+            <button 
+              className="action-button property-btn"
+              onClick={openPropertyMap}
+            >
+              Visa på karta
+            </button>
+          )}
+        </div>
+        
         {/* Footer section */}
-        <div className="full-invitation-footer">
+        <div className="footer-section">
           <div className="huntbase-logo">
             <img src={huntcenterLogo} alt="Huntcenter" />
           </div>
@@ -602,7 +595,7 @@ END:VCALENDAR`;
         </div>
         
         {/* Decorative birds at very bottom of page */}
-        <div className="full-invitation-birds-bottom">
+        <div className="decorative-birds">
           <img src={birdsImage} alt="Birds" />
         </div>
       </div>
