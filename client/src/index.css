@@ -1823,6 +1823,31 @@ h1, h2, h3, h4, h5, h6,
     width: 200px;
   }
   
+  /* Full Invitation Mobile Positioning */
+  .save-the-date-container div[style*="top: 680px"] {
+    top: 520px !important; /* OSA section mobile position */
+    width: calc(100% - 40px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    padding: 15px !important;
+  }
+  
+  .save-the-date-container div[style*="top: 1000px"] {
+    top: 750px !important; /* Contact section mobile position */
+    width: calc(100% - 40px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+  
+  /* Mobile container height adjustment */
+  .save-the-date-container {
+    min-height: 1200px !important;
+  }
+  
+  .footer-section {
+    bottom: 350px !important; /* Adjust footer position for mobile */
+  }
+  
   .footer-section {
     bottom: 20px;
     width: calc(100% - 20px);
@@ -2767,6 +2792,16 @@ h1, h2, h3, h4, h5, h6,
     width: 95%;
     padding: 0 15px;
     top: 420px;
+  }
+  
+  /* OSA section mobile styles */
+  .osa-heading {
+    font-size: 24px !important;
+  }
+  
+  .save-the-date-container div[style*="top: -50px"] {
+    top: -35px !important; /* Recipient name mobile position */
+    font-size: 18px !important;
   }
   
   .contact-rsvp-grid {
