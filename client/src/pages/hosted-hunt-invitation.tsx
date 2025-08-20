@@ -400,7 +400,7 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - Simple and clean - Updated v2.0 */}
+        {/* OSA Section - CACHE BUSTER v3.0 - BROWSER REFRESH NEEDED */}
         <div style={{ 
           textAlign: 'center', 
           margin: '40px 0', 
@@ -409,14 +409,15 @@ END:VCALENDAR`;
           borderRadius: '10px'
         }}>
           <h3 style={{ 
-            fontSize: '28px', 
+            fontSize: '32px', 
             fontFamily: 'Georgia, serif', 
-            fontWeight: 'normal', 
+            fontWeight: 'bold', 
             marginBottom: '25px',
-            color: '#1a1a1a',
-            letterSpacing: '1px'
+            color: '#ff0000',
+            letterSpacing: '2px',
+            textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
           }}>
-            OSA
+            OSA - UPDATED
           </h3>
           
           <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
