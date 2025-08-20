@@ -420,12 +420,31 @@ END:VCALENDAR`;
             fontSize: '24px', 
             fontFamily: 'Georgia, serif', 
             fontWeight: 'normal', 
-            marginBottom: '25px',
+            marginBottom: '15px',
             color: '#1a1a1a',
             letterSpacing: '1px'
           }}>
             OSA
           </h3>
+          
+          <div style={{
+            marginBottom: '20px',
+            fontSize: '14px',
+            fontFamily: 'Georgia, serif',
+            color: '#666666',
+            fontStyle: 'italic',
+            textAlign: 'center'
+          }}>
+            {invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? (
+              <>Sista svarsdatum: {new Date(invitation.rsvpDeadline).toLocaleDateString('sv-SE', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+              })}</>
+            ) : (
+              <>Sista svarsdatum: Se inbjudan</>
+            )}
+          </div>
           
           <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button 
@@ -440,7 +459,7 @@ END:VCALENDAR`;
                 fontFamily: 'Georgia, serif',
                 fontWeight: '700',
                 cursor: 'pointer',
-                width: '200px',
+                width: '220px',
                 transition: 'all 0.2s ease'
               }}
               onMouseOver={(e) => {
@@ -466,7 +485,7 @@ END:VCALENDAR`;
                 fontFamily: 'Georgia, serif',
                 fontWeight: '700',
                 cursor: 'pointer',
-                width: '200px',
+                width: '220px',
                 transition: 'all 0.2s ease'
               }}
               onMouseOver={(e) => {
@@ -480,24 +499,6 @@ END:VCALENDAR`;
             >
               Nej, kan tyvärr inte
             </button>
-          </div>
-          
-          <div style={{
-            marginTop: '15px',
-            fontSize: '14px',
-            fontFamily: 'Georgia, serif',
-            color: '#666666',
-            fontStyle: 'italic'
-          }}>
-            {invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? (
-              <>Sista svarsdatum: {new Date(invitation.rsvpDeadline).toLocaleDateString('sv-SE', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-              })}</>
-            ) : (
-              <>Sista svarsdatum: Se inbjudan</>
-            )}
           </div>
         </div>
 
