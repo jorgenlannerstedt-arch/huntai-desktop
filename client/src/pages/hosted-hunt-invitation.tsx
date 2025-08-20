@@ -415,6 +415,40 @@ END:VCALENDAR`;
         {/* Divider line under text */}
         <div className="content-divider"></div>
 
+        {/* OSA Section - Clean styling without blue box */}
+        <div className="osa-section-clean">
+          <h3 className="osa-title">OSA</h3>
+          
+          {rsvpStatus === 'pending' ? (
+            <div className="osa-buttons">
+              <button 
+                className="osa-button accept-button"
+                onClick={() => handleRSVP('accepted')}
+              >
+                Ja, deltar gärna
+              </button>
+              <button 
+                className="osa-button decline-button"
+                onClick={() => handleRSVP('declined')}
+              >
+                Nej, kan tyvärr inte
+              </button>
+            </div>
+          ) : (
+            <div className="osa-status">
+              {rsvpStatus === 'accepted' ? (
+                <div className="osa-accepted">
+                  Du har tackat ja till inbjudan
+                </div>
+              ) : (
+                <div className="osa-declined">
+                  Du har avböjt inbjudan
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
         {/* Hunt Schedule Section */}
         <div className="full-invitation-section">
           <div className="schedule-content">

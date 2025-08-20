@@ -2068,8 +2068,80 @@ h1, h2, h3, h4, h5, h6,
   height: 1px;
   background-color: rgba(0, 0, 0, 0.2);
   margin: 30px auto;
-  position: relative;
-  z-index: 20;
+}
+
+/* OSA Section - Clean styling without blue box */
+.osa-section-clean {
+  text-align: center;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.osa-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #1f2937;
+}
+
+.osa-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.osa-button {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: 2px solid;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.osa-button.accept-button {
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.osa-button.accept-button:hover {
+  background-color: #10b981;
+  color: white;
+}
+
+.osa-button.decline-button {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.osa-button.decline-button:hover {
+  background-color: #dc2626;
+  color: white;
+}
+
+.osa-status {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.osa-accepted {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #10b981;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.osa-declined {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #dc2626;
+  padding: 15px;
+  border-radius: 8px;
 }
 
 /* Action buttons at bottom spacing */
