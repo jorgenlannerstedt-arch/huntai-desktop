@@ -565,24 +565,7 @@ END:VCALENDAR`;
             </div>
         </div>
         
-        {/* Action buttons moved to bottom before footer */}
-        <div className="action-buttons action-buttons-bottom">
-          <button 
-            className="action-button save-date-btn"
-            onClick={handleSaveTheDate}
-          >
-            Lägg till i kalender
-          </button>
-          
-          {property && (
-            <button 
-              className="action-button property-btn"
-              onClick={openPropertyMap}
-            >
-              Visa på karta
-            </button>
-          )}
-        </div>
+        {/* Action buttons removed per user request */}
         
         {/* Footer section */}
         <div className="footer-section">
