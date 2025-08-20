@@ -417,7 +417,7 @@ END:VCALENDAR`;
             letterSpacing: '2px',
             textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
           }}>
-            OSA - UPDATED
+OSA - WORKING IN DEV
           </h3>
           
           <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
