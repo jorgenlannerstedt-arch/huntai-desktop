@@ -2081,12 +2081,11 @@ h1, h2, h3, h4, h5, h6,
   max-width: 600px;
   position: static;
   z-index: auto;
-  background: rgba(255, 255, 0, 0.2);
-  border: 2px solid red;
+  background: transparent;
+  border: none;
   border-radius: 0;
   visibility: visible !important;
   opacity: 1 !important;
-  min-height: 200px;
 }
 
 .osa-title {
@@ -2116,7 +2115,7 @@ h1, h2, h3, h4, h5, h6,
   font-weight: 600;
   border: none;
   background: #f97316;
-  color: white;
+  color: white !important;
   cursor: pointer;
   transition: all 0.2s ease;
   position: static;
@@ -2126,6 +2125,8 @@ h1, h2, h3, h4, h5, h6,
   visibility: visible !important;
   opacity: 1 !important;
   display: inline-block !important;
+  text-decoration: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .osa-button.accept-button {

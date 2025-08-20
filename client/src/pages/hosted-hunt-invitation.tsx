@@ -17,13 +17,7 @@ export default function HostedHuntInvitation() {
   const recipientId = urlParams.get('recipient');
   const view = urlParams.get('view'); // 'full' for full invitation, default is save-the-date
   
-  console.log('🔍 HostedHuntInvitation component rendering');
-  console.log('🔍 Hunt ID:', huntId);
-  console.log('🔍 Location (wouter):', location);
-  console.log('🔍 Window location:', window.location.href);
-  console.log('🔍 Window search:', window.location.search);
-  console.log('🔍 View parameter:', view);
-  console.log('🔍 URL params:', urlParams.toString());
+
   
   const [rsvpStatus, setRsvpStatus] = useState<'pending' | 'accepted' | 'declined'>('pending');
   const [collapsedSections, setCollapsedSections] = useState({
@@ -40,9 +34,7 @@ export default function HostedHuntInvitation() {
     enabled: !!huntId
   });
   
-  console.log('🔍 Query state - isLoading:', isLoading, 'error:', error, 'invitation:', invitation);
 
-  // Debug removed - data loading working
 
   // Fetch participants data
   const { data: participants = [] } = useQuery<HuntInvitationRecipient[]>({
@@ -65,7 +57,6 @@ export default function HostedHuntInvitation() {
 
   const handleRSVP = async (response: 'accepted' | 'declined') => {
     try {
-      console.log('🔍 RSVP attempt:', { response, huntId, recipientId });
       
       const res = await fetch(`/api/hunt-invitations/${huntId}/rsvp`, {
         method: 'POST',
