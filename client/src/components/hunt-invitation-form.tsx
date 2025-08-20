@@ -1640,7 +1640,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         {/* Meeting Point and Navigation on same line */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div>
-                            <label className="text-sm font-medium">Samlingsplats</label>
+                            <label className="text-sm font-medium">Plats</label>
                             <Input
                               placeholder="T.ex. Bergsvik skjutbana, parkering"
                               value={dayConfig.meetingPoint}
