@@ -1232,9 +1232,12 @@ h1, h2, h3, h4, h5, h6,
   pointer-events: none;
 }
 
-/* Hide birds in Full Invitation view only */
+/* Position birds correctly in Full Invitation view */
 .full-invitation-container .decorative-birds {
-  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: -10;
 }
 
 /* Styles for full invitation additional sections */
