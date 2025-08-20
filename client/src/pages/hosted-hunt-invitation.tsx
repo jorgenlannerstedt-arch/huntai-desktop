@@ -440,7 +440,38 @@ END:VCALENDAR`;
             width: '100%',
             marginBottom: '10px'
           }}>
-            Jörgen & Marie
+            {(() => {
+              // Check URL parameters for recipient information
+              const recipientParam = urlParams.get('recipient');
+              const personalMessageParam = urlParams.get('personalMessage');
+              
+              // Use personal message from URL if available (for couple invitations)
+              if (personalMessageParam) {
+                return decodeURIComponent(personalMessageParam);
+              }
+              
+              // Try to find recipient in participants list
+              if (recipientParam && participants.length > 0) {
+                const recipient = participants.find(p => p.id.toString() === recipientParam);
+                if (recipient) {
+                  // Use personal message if available, otherwise use name
+                  if (recipient.personalMessage) {
+                    return recipient.personalMessage;
+                  }
+                  if (recipient.name) {
+                    return recipient.name;
+                  }
+                  // Extract name from email as fallback
+                  if (recipient.email) {
+                    const emailName = recipient.email.split('@')[0];
+                    return emailName.charAt(0).toUpperCase() + emailName.slice(1);
+                  }
+                }
+              }
+              
+              // Default fallback for demonstration
+              return "Till inbjuden gäst";
+            })()}
           </div>
           
           <h3 className="osa-heading">
