@@ -456,7 +456,7 @@ END:VCALENDAR`;
               // Try to find recipient in participants list by email instead of ID
               if (recipientParam && participants.length > 0) {
                 // First try to find by email (most common case)
-                let recipient = participants.find(p => p.email === decodeURIComponent(recipientParam));
+                let recipient = participants.find(p => p.recipientEmail === decodeURIComponent(recipientParam));
                 
                 // Fallback: try to find by ID if email doesn't work
                 if (!recipient) {
@@ -468,19 +468,34 @@ END:VCALENDAR`;
                   if (recipient.personalMessage) {
                     return recipient.personalMessage;
                   }
-                  if (recipient.name) {
-                    return recipient.name;
+                  if (recipient.recipientName) {
+                    return recipient.recipientName;
                   }
                   // Extract name from email as fallback
-                  if (recipient.email) {
-                    const emailName = recipient.email.split('@')[0];
+                  if (recipient.recipientEmail) {
+                    const emailName = recipient.recipientEmail.split('@')[0];
                     return emailName.charAt(0).toUpperCase() + emailName.slice(1);
                   }
                 }
               }
               
-              // For demonstration purposes when no recipient is specified, show couple name
-              return "Jörgen & Marie";
+              // If no specific recipient, try to show first participant or generic greeting
+              if (participants.length > 0) {
+                const firstParticipant = participants[0];
+                if (firstParticipant.personalMessage) {
+                  return firstParticipant.personalMessage;
+                }
+                if (firstParticipant.recipientName) {
+                  return firstParticipant.recipientName;
+                }
+                if (firstParticipant.recipientEmail) {
+                  const emailName = firstParticipant.recipientEmail.split('@')[0];
+                  return emailName.charAt(0).toUpperCase() + emailName.slice(1);
+                }
+              }
+              
+              // Final fallback - don't show specific names
+              return "Hej!";
             })()}
           </div>
           
