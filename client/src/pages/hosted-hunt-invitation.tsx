@@ -632,13 +632,28 @@ END:VCALENDAR`;
       
       {/* Description - Shorter version for Save the Date */}
       <div className="hunt-description">
-        {/* Use first paragraph or shorter version for Save the Date */}
+        {/* Use first sentence or first 150 characters for Save the Date */}
         {invitation.description ? 
-          invitation.description.split('\n\n')[0] + (invitation.description.includes('\n\n') ? '...' : '')
+          (() => {
+            const text = invitation.description;
+            // Try to split by double newlines (paragraphs) first
+            const paragraphs = text.split('\n\n');
+            if (paragraphs.length > 1 && paragraphs[0].length > 20) {
+              return paragraphs[0] + '...';
+            }
+            // If no paragraphs, try to split by sentence
+            const sentences = text.split('.');
+            if (sentences.length > 1 && sentences[0].length > 20) {
+              return sentences[0] + '.';
+            }
+            // If still too long, truncate at 150 characters
+            if (text.length > 150) {
+              return text.substring(0, 150) + '...';
+            }
+            return text;
+          })()
           : 
-          `Vi hoppas att få se dig på som gäst på klövviltsjakt på Bergviks gård. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
-
-Varmt välkommen!`}
+          `Vi hoppas att få se dig på som gäst på klövviltsjakt på Bergviks gård. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter.`}
       </div>
       
       {/* Action buttons */}
