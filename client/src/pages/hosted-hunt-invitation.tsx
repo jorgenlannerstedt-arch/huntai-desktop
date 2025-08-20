@@ -381,19 +381,19 @@ END:VCALENDAR`;
   // Render Save the Date view or Full Invitation view based on URL parameter
   if (view === 'full') {
     return (
-      <div className="save-the-date-container">
+      <div className="full-invitation-flow-container">
         {/* Background */}
         <div className="background-layer"></div>
         
-        {/* Header image - same as Save the Date */}
+        {/* Header image */}
         <img 
           src={(property as any)?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
-          className="header-image" 
+          className="full-invitation-header-image" 
           alt="Hunting property"
         />
         
-        {/* Header content positioned below image */}
-        <div className="full-invitation-header-below">
+        {/* Header content flows after image */}
+        <div className="full-invitation-header-content">
           <div className="full-invitation-badge">
             <span className="full-invitation-badge-text">INBJUDAN TILL JAKT</span>
           </div>
@@ -405,8 +405,8 @@ END:VCALENDAR`;
           </div>
         </div>
 
-        {/* Full invitation content positioned below header */}
-        <div className="full-invitation-content-transparent">
+        {/* Content flows naturally below header */}
+        <div className="full-invitation-content-flow">
 
           {/* Description */}
           {invitation.description && (
@@ -592,7 +592,7 @@ END:VCALENDAR`;
         </div>
 
         {/* Footer section */}
-        <div className="footer-section">
+        <div className="full-invitation-footer">
           <div className="huntbase-logo">
             <img src={huntcenterLogo} alt="Huntcenter" />
           </div>
@@ -602,7 +602,7 @@ END:VCALENDAR`;
         </div>
         
         {/* Decorative birds at very bottom of page */}
-        <div className="decorative-birds">
+        <div className="full-invitation-birds-bottom">
           <img src={birdsImage} alt="Birds" />
         </div>
       </div>
