@@ -408,14 +408,14 @@ END:VCALENDAR`;
 
           {/* OSA Section - Using flexbox */}
           <div style={{ 
-            margin: '40px auto',
+            margin: '40px auto 20px auto',
             textAlign: 'center', 
             padding: '25px',
             backgroundColor: 'transparent',
             border: '1px solid #d3d3d3',
             borderLeft: 'none',
             borderRight: 'none',
-            maxWidth: '600px',
+            maxWidth: '700px',
             width: 'calc(100% - 80px)',
             position: 'relative'
           }}>
@@ -763,20 +763,43 @@ END:VCALENDAR`;
         </div>
 
           {/* Information om jakten Section */}
-          <div className="full-invitation-section">
-            <div className="collapsible-section">
+          <div className="full-invitation-section" style={{ margin: '10px auto 20px auto' }}>
+            <div style={{ 
+              position: 'relative',
+              backgroundColor: 'transparent',
+              borderRadius: '12px',
+              marginBottom: '20px',
+              border: '1px solid #d3d3d3',
+              borderLeft: 'none',
+              borderRight: 'none'
+            }}>
               <div 
-                className="section-header"
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  padding: '20px',
+                  cursor: 'pointer',
+                  fontFamily: 'Georgia, serif'
+                }}
                 onClick={() => setCollapsedSections(prev => ({ ...prev, huntInfo: !prev.huntInfo }))}
               >
-                <h3 className="section-title">Information om jakten</h3>
+                <h3 style={{ 
+                  fontFamily: 'Georgia, serif',
+                  fontWeight: 'bold',
+                  fontSize: '18px',
+                  color: 'rgba(0, 0, 0, 1)',
+                  margin: '0'
+                }}>
+                  Information om jakten
+                </h3>
                 <ChevronDown 
                   className={`transition-transform duration-200 ${collapsedSections.huntInfo ? 'transform rotate-0' : 'transform rotate-180'}`}
                   size={24}
                 />
               </div>
               {!collapsedSections.huntInfo && (
-                <div className="section-content">
+                <div style={{ padding: '0 20px 20px 20px' }}>
                   <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', color: '#666', textAlign: 'center', marginBottom: '20px' }}>
                     Här hittar du viktig information om jakten som kan vara bra att veta innan dagen.
                   </p>
