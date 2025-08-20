@@ -941,10 +941,8 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .save-the-date-badge {
-  position: absolute;
-  top: 320px;
-  left: 50%;
-  transform: translateX(-50%);
+  text-align: center;
+  margin-top: 20px;
   background-color: transparent;
   border-radius: 0;
   padding: 0;
@@ -961,29 +959,23 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .main-date {
-  position: absolute;
-  top: 360px;
-  left: 50%;
-  transform: translateX(-50%);
+  text-align: center;
+  margin-top: 15px;
   font-family: 'Georgia', serif;
   font-weight: normal;
   font-size: 43px;
   color: rgba(0, 0, 0, 1);
-  text-align: center;
   white-space: nowrap;
   z-index: 2;
 }
 
 .hunt-title {
-  position: absolute;
-  top: 420px;
-  left: 50%;
-  transform: translateX(-50%);
+  text-align: center;
+  margin-top: 15px;
   font-family: 'Georgia', serif;
   font-weight: normal;
   font-size: 29px;
   color: rgba(0, 0, 0, 1);
-  text-align: center;
   white-space: nowrap;
   z-index: 2;
 }
@@ -1052,12 +1044,9 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .hunt-description {
-  position: absolute;
-  top: 480px;
-  left: 50%;
-  transform: translateX(-50%);
   width: calc(100% - 80px);
   max-width: 600px;
+  margin: 20px auto 0;
   font-family: 'Georgia', serif;
   font-weight: normal;
   font-size: 18px;
@@ -1066,16 +1055,13 @@ h1, h2, h3, h4, h5, h6,
   text-align: center;
   white-space: pre-line;
   z-index: 2;
-  margin: 5px 0;
 }
 
 .action-buttons {
-  position: absolute;
-  top: 650px;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
   gap: 20px;
+  justify-content: center;
+  margin: 30px auto 0;
   z-index: 2;
 }
 
@@ -1098,12 +1084,9 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .host-section {
-  position: absolute;
-  top: 750px;
-  left: 50%;
-  transform: translateX(-50%);
   width: calc(100% - 40px);
   max-width: 800px;
+  margin: 30px auto 0;
   z-index: 2;
 }
 
