@@ -470,7 +470,7 @@ END:VCALENDAR`;
               style={{
                 padding: '12px 24px',
                 borderRadius: '20px',
-                border: '2px solid #10b981',
+                border: '1px solid #10b981',
                 backgroundColor: 'transparent',
                 color: '#000000',
                 fontSize: '16px',
@@ -496,7 +496,7 @@ END:VCALENDAR`;
               style={{
                 padding: '12px 24px',
                 borderRadius: '20px',
-                border: '2px solid #dc2626',
+                border: '1px solid #dc2626',
                 backgroundColor: 'transparent',
                 color: '#000000',
                 fontSize: '16px',
