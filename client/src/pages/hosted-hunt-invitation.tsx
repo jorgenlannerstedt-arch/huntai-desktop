@@ -464,7 +464,7 @@ END:VCALENDAR`;
             })()}
           </div>
           
-          <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button 
               onClick={() => handleRSVP('accepted')}
               style={{
