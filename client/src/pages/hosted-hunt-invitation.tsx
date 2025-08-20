@@ -400,10 +400,10 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - UPDATED STYLING v2.0 */}
+        {/* OSA Section - Positioned closer to description */}
         <div style={{ 
           position: 'absolute',
-          top: '680px',
+          top: '550px',
           left: '50%',
           transform: 'translateX(-50%)',
           textAlign: 'center', 
