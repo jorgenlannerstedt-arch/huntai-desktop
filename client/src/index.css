@@ -2062,6 +2062,22 @@ h1, h2, h3, h4, h5, h6,
   padding: 20px;
 }
 
+/* Content divider line for Full Invitation */
+.content-divider {
+  width: 60%;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.2);
+  margin: 30px auto;
+  position: relative;
+  z-index: 20;
+}
+
+/* Action buttons at bottom spacing */
+.action-buttons-bottom {
+  margin-top: 40px !important;
+  margin-bottom: 20px !important;
+}
+
 .rsvp-section {
   background: #f0f9ff;
   border: 2px solid #3b82f6;
