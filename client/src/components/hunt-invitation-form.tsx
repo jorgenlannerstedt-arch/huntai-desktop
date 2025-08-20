@@ -2522,31 +2522,33 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                               <Eye className="h-3 w-3 mr-1" />
                               Se e-mail
                             </Button>
-                            <Button 
-                              type="button" 
-                              variant="outline"
-                              size="sm"
-                              onClick={() => {
-                                // Open actual web invitation page with recipient parameter
-                                const invitationId = currentInvitationId || initialData?.id;
-                                if (!invitationId) {
-                                  toast({
-                                    title: "Fel",
-                                    description: "Spara inbjudan först",
-                                    variant: "destructive"
-                                  });
-                                  return;
-                                }
-                                // Use the current invitation type for the web page view
-                                const viewParam = invitationType === 'full' ? '?view=full&' : '?';
-                                const webPageUrl = `/hosted-hunt-invitation/${invitationId}${viewParam}recipient=${encodeURIComponent(recipient.email)}`;
-                                window.open(webPageUrl, '_blank');
-                              }}
-                              className="border-green-500 text-green-600 hover:bg-green-50 text-xs"
-                            >
-                              <Eye className="h-3 w-3 mr-1" />
-                              Se webbsida
-                            </Button>
+                            {invitationType === 'full' && (
+                              <Button 
+                                type="button" 
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  // Open actual web invitation page with recipient parameter
+                                  const invitationId = currentInvitationId || initialData?.id;
+                                  if (!invitationId) {
+                                    toast({
+                                      title: "Fel",
+                                      description: "Spara inbjudan först",
+                                      variant: "destructive"
+                                    });
+                                    return;
+                                  }
+                                  // Use the current invitation type for the web page view
+                                  const viewParam = invitationType === 'full' ? '?view=full&' : '?';
+                                  const webPageUrl = `/hosted-hunt-invitation/${invitationId}${viewParam}recipient=${encodeURIComponent(recipient.email)}`;
+                                  window.open(webPageUrl, '_blank');
+                                }}
+                                className="border-green-500 text-green-600 hover:bg-green-50 text-xs"
+                              >
+                                <Eye className="h-3 w-3 mr-1" />
+                                Se webbsida
+                              </Button>
+                            )}
                           </div>
                         </div>
 
@@ -2628,31 +2630,33 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                                   <Eye className="h-3 w-3 mr-1" />
                                   Se e-mail
                                 </Button>
-                                <Button 
-                                  type="button" 
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => {
-                                    // Open actual web invitation page with recipient parameter
-                                    const invitationId = currentInvitationId || initialData?.id;
-                                    if (!invitationId) {
-                                      toast({
-                                        title: "Fel",
-                                        description: "Spara inbjudan först",
-                                        variant: "destructive"
-                                      });
-                                      return;
-                                    }
-                                    // Use the current invitation type for the web page view
-                                    const viewParam = invitationType === 'full' ? '?view=full&' : '?';
-                                    const webPageUrl = `/hosted-hunt-invitation/${invitationId}${viewParam}recipient=${encodeURIComponent(recipient.email)}`;
-                                    window.open(webPageUrl, '_blank');
-                                  }}
-                                  className="border-green-500 text-green-600 hover:bg-green-50 text-xs"
-                                >
-                                  <Eye className="h-3 w-3 mr-1" />
-                                  Se webbsida
-                                </Button>
+                                {invitationType === 'full' && (
+                                  <Button 
+                                    type="button" 
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => {
+                                      // Open actual web invitation page with recipient parameter
+                                      const invitationId = currentInvitationId || initialData?.id;
+                                      if (!invitationId) {
+                                        toast({
+                                          title: "Fel",
+                                          description: "Spara inbjudan först",
+                                          variant: "destructive"
+                                        });
+                                        return;
+                                      }
+                                      // Use the current invitation type for the web page view
+                                      const viewParam = invitationType === 'full' ? '?view=full&' : '?';
+                                      const webPageUrl = `/hosted-hunt-invitation/${invitationId}${viewParam}recipient=${encodeURIComponent(recipient.email)}`;
+                                      window.open(webPageUrl, '_blank');
+                                    }}
+                                    className="border-green-500 text-green-600 hover:bg-green-50 text-xs"
+                                  >
+                                    <Eye className="h-3 w-3 mr-1" />
+                                    Se webbsida
+                                  </Button>
+                                )}
                               </div>
                             </div>
                           </div>
