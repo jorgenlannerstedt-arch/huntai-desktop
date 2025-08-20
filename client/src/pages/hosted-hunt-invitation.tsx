@@ -410,7 +410,7 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - Thin line at top only */}
+        {/* OSA Section - Thin lines top and bottom */}
         <div style={{ 
           position: 'absolute',
           top: '620px',
@@ -426,6 +426,40 @@ END:VCALENDAR`;
           width: 'calc(100% - 80px)',
           zIndex: '3'
         }}>
+          {/* Recipient name above OSA line */}
+          <div style={{
+            position: 'absolute',
+            top: '-35px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            fontFamily: 'Georgia, serif',
+            fontSize: '16px',
+            fontStyle: 'italic',
+            color: '#000000',
+            textAlign: 'center',
+            width: '100%'
+          }}>
+            {(() => {
+              // Use URL parameter for recipient name if available
+              const recipientParam = urlParams.get('recipient');
+              if (recipientParam && participants.length > 0) {
+                // Try to find recipient in participants list
+                const recipient = participants.find(p => p.id.toString() === recipientParam);
+                if (recipient && recipient.name) {
+                  return recipient.name;
+                }
+                if (recipient && recipient.email) {
+                  // Extract name from email if no explicit name
+                  const emailName = recipient.email.split('@')[0];
+                  return emailName.charAt(0).toUpperCase() + emailName.slice(1);
+                }
+              }
+              
+              // For demonstration, show a sample invitation name
+              return "Marie Lannerstedt";
+            })()}
+          </div>
+          
           <h3 className="osa-heading">
             OSA
           </h3>
