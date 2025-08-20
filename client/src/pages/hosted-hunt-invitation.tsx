@@ -429,7 +429,7 @@ END:VCALENDAR`;
           {/* Recipient name above OSA line */}
           <div style={{
             position: 'absolute',
-            top: '-75px',
+            top: '-45px',
             left: '50%',
             transform: 'translateX(-50%)',
             fontFamily: 'Georgia, serif',
@@ -438,9 +438,9 @@ END:VCALENDAR`;
             color: '#000000',
             textAlign: 'center',
             width: '100%',
-            marginBottom: '30px',
-            paddingTop: '20px',
-            paddingBottom: '25px'
+            marginBottom: '15px',
+            paddingTop: '25px',
+            paddingBottom: '10px'
           }}>
             {(() => {
               // Check URL parameters for recipient information
@@ -488,14 +488,16 @@ END:VCALENDAR`;
           </h3>
           
           <div style={{
-            marginBottom: '30px',
-            marginTop: '35px',
+            marginBottom: '40px',
+            marginTop: '45px',
             fontSize: '15px',
             fontFamily: 'Georgia, serif',
             color: '#666666',
             fontStyle: 'italic',
             textAlign: 'center',
-            lineHeight: '1.4'
+            lineHeight: '1.6',
+            paddingTop: '15px',
+            paddingBottom: '20px'
           }}>
             {(() => {
               // Try to use rsvpDeadline first
