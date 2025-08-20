@@ -448,8 +448,13 @@ END:VCALENDAR`;
               const recipientParam = urlParams.get('recipient');
               const personalMessageParam = urlParams.get('personalMessage');
               
+              console.log('🚨 OSA URL:', window.location.href);
+              console.log('🚨 OSA recipient param:', recipientParam);
+              console.log('🚨 OSA participants count:', participants.length);
+              
               // Use personal message from URL if available (for couple invitations)
               if (personalMessageParam) {
+                console.log('🚨 OSA using personal message:', personalMessageParam);
                 return decodeURIComponent(personalMessageParam);
               }
               
@@ -457,15 +462,19 @@ END:VCALENDAR`;
               if (recipientParam && participants.length > 0) {
                 // First try to find by email (most common case)
                 let recipient = participants.find(p => p.recipientEmail === decodeURIComponent(recipientParam));
+                console.log('🚨 OSA found recipient by email:', recipient);
                 
                 // Fallback: try to find by ID if email doesn't work
                 if (!recipient) {
                   recipient = participants.find(p => p.id.toString() === recipientParam);
+                  console.log('🚨 OSA found recipient by ID:', recipient);
                 }
                 
                 if (recipient) {
                   // Use EXACT same logic as envelope: personalMessage || recipientName || fallback
-                  return recipient.personalMessage || recipient.recipientName || "Hej!";
+                  const result = recipient.personalMessage || recipient.recipientName || "Hej!";
+                  console.log('🚨 OSA result:', result);
+                  return result;
                 }
               }
               
@@ -473,10 +482,13 @@ END:VCALENDAR`;
               if (participants.length > 0) {
                 const firstParticipant = participants[0];
                 // Use EXACT same logic as envelope: personalMessage || recipientName || fallback
-                return firstParticipant.personalMessage || firstParticipant.recipientName || "Hej!";
+                const fallback = firstParticipant.personalMessage || firstParticipant.recipientName || "Hej!";
+                console.log('🚨 OSA using fallback:', fallback);
+                return fallback;
               }
               
               // Final fallback
+              console.log('🚨 OSA final fallback');
               return "Hej!";
             })()}
           </div>
