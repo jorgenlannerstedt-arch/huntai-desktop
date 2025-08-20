@@ -897,7 +897,7 @@ h1, h2, h3, h4, h5, h6,
 .save-the-date-container {
   position: relative;
   width: 100%;
-  min-height: 1800px; /* Increased for more content space */
+  min-height: 2000px; /* Increased for more content space */
   max-width: 1200px;
   margin: 0 auto;
   background-color: rgba(255, 255, 255, 1);
@@ -1832,8 +1832,8 @@ h1, h2, h3, h4, h5, h6,
     padding: 15px !important;
   }
   
-  .save-the-date-container div[style*="top: 1000px"] {
-    top: 750px !important; /* Contact section mobile position */
+  .save-the-date-container div[style*="top: 1200px"] {
+    top: 850px !important; /* Contact section mobile position */
     width: calc(100% - 40px) !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
@@ -1841,7 +1841,7 @@ h1, h2, h3, h4, h5, h6,
   
   /* Mobile container height adjustment */
   .save-the-date-container {
-    min-height: 1200px !important;
+    min-height: 1400px !important;
   }
   
   .footer-section {
