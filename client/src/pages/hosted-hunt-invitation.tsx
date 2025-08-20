@@ -400,42 +400,42 @@ END:VCALENDAR`;
           {invitation.description}
         </div>
 
-        {/* OSA Section - FORCE VISIBLE */}
+        {/* OSA Section - Now positioned correctly */}
         <div style={{ 
           textAlign: 'center', 
-          margin: '40px 0', 
-          padding: '40px 20px',
-          backgroundColor: '#ffff00',
-          border: '5px solid #ff0000',
-          borderRadius: '10px',
-          position: 'relative',
-          zIndex: '9999'
+          margin: '40px 20px', 
+          padding: '30px 20px',
+          backgroundColor: 'rgba(255,255,255,0.95)',
+          borderRadius: '15px',
+          position: 'static',
+          clear: 'both'
         }}>
           <h3 style={{ 
-            fontSize: '48px', 
+            fontSize: '28px', 
             fontFamily: 'Georgia, serif', 
-            fontWeight: 'bold', 
+            fontWeight: 'normal', 
             marginBottom: '25px',
-            color: '#ff0000',
-            letterSpacing: '3px',
-            textShadow: '3px 3px 6px rgba(0,0,0,0.5)'
+            color: '#1a1a1a',
+            letterSpacing: '1px'
           }}>
-            OSA - SUPER VISIBLE
+            OSA
           </h3>
           
           <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button 
               onClick={() => handleRSVP('accepted')}
               style={{
-                padding: '12px 24px',
-                borderRadius: '25px',
+                padding: '15px 30px',
+                borderRadius: '8px',
                 border: 'none',
                 background: '#10b981',
                 color: 'white',
-                fontSize: '16px',
-                fontWeight: '600',
+                fontSize: '18px',
+                fontFamily: 'Georgia, serif',
+                fontWeight: 'normal',
                 cursor: 'pointer',
-                minWidth: '160px'
+                minWidth: '180px',
+                boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
               }}
             >
               Ja, deltar gärna
@@ -443,15 +443,17 @@ END:VCALENDAR`;
             <button 
               onClick={() => handleRSVP('declined')}
               style={{
-                padding: '12px 24px',
-                borderRadius: '25px',
+                padding: '15px 30px',
+                borderRadius: '8px',
                 border: 'none',
                 background: '#dc2626',
                 color: 'white',
-                fontSize: '16px',
-                fontWeight: '600',
+                fontSize: '18px',
+                fontFamily: 'Georgia, serif',
+                fontWeight: 'normal',
                 cursor: 'pointer',
-                minWidth: '160px'
+                minWidth: '180px',
+                boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
               }}
             >
               Nej, kan tyvärr inte
