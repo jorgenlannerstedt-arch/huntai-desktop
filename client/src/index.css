@@ -2201,7 +2201,7 @@ h1, h2, h3, h4, h5, h6,
   margin: 30px auto 20px auto;
   padding: 20px;
   display: block !important;
-  max-width: 600px;
+  max-width: 800px;
   position: static;
   z-index: auto;
   background: transparent;
@@ -2454,7 +2454,7 @@ h1, h2, h3, h4, h5, h6,
   text-align: center;
   padding: 40px 20px;
   width: 90%;
-  max-width: 600px;
+  max-width: 800px;
   margin: 0 auto;
 }
 
