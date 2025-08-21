@@ -67,22 +67,24 @@ export default function HostedHuntInvitation() {
       // For demo purposes, set status immediately since we don't have proper recipient context
       setRsvpStatus(response);
       
-      // Try to send RSVP if we have proper parameters
-      if (recipientId && token) {
-        const res = await fetch(`/api/hunt-invitations/${huntId}/rsvp`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ 
-            response, 
-            token, 
-            recipientId 
-          })
-        });
-        
-        const data = await res.json();
-        console.log('RSVP Response:', data);
+      // Always try to send RSVP - server will handle missing recipient parameters
+      const res = await fetch(`/api/hunt-invitations/${huntId}/rsvp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          response, 
+          token, 
+          recipientId 
+        })
+      });
+      
+      const data = await res.json();
+      console.log('RSVP Response:', data);
+      
+      if (res.ok) {
+        console.log('✅ RSVP updated successfully');
       } else {
-        console.log('Demo mode: RSVP status updated locally only');
+        console.error('❌ RSVP failed:', data.message);
       }
       
       // Always update UI for demo mode

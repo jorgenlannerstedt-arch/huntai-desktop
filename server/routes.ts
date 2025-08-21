@@ -2013,13 +2013,30 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const huntId = parseInt(req.params.huntId);
       const { response, token, recipientId } = req.body;
       
-      if (!response || !recipientId) {
+      if (!response) {
         return res.status(400).json({ message: "Missing required fields" });
       }
 
-      // Update recipient status
-      await storage.updateHuntInvitationRecipientStatus(parseInt(recipientId), response);
+      let finalRecipientId = recipientId;
       
+      // If recipientId is missing (development testing), try to find by current user
+      if (!recipientId && req.user) {
+        const recipients = await storage.getHuntInvitationRecipients(huntId);
+        const recipient = recipients.find(r => r.recipientEmail === req.user.email);
+        if (recipient) {
+          finalRecipientId = recipient.id;
+          console.log('🔧 RSVP fallback: Found recipient by email:', req.user.email, 'ID:', finalRecipientId);
+        }
+      }
+      
+      if (!finalRecipientId) {
+        return res.status(400).json({ message: "Could not identify recipient" });
+      }
+
+      // Update recipient status
+      await storage.updateHuntInvitationRecipientStatus(parseInt(finalRecipientId), response);
+      
+      console.log('✅ RSVP updated:', { huntId, recipientId: finalRecipientId, response });
       res.json({ success: true, status: response });
     } catch (error) {
       console.error("Error updating RSVP:", error);
