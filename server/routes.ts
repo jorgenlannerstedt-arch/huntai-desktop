@@ -2013,6 +2013,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const huntId = parseInt(req.params.huntId);
       const { response, token, recipientId, testAsEmail } = req.body;
       
+      console.log('🔧 RSVP Request:', { huntId, response, token, recipientId, testAsEmail });
+      
       if (!response) {
         return res.status(400).json({ message: "Missing required fields" });
       }
@@ -2049,18 +2051,27 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         return res.status(400).json({ message: "Could not identify recipient" });
       }
 
+      // Ensure finalRecipientId is a valid number
+      const recipientIdNum = typeof finalRecipientId === 'string' ? parseInt(finalRecipientId, 10) : finalRecipientId;
+      console.log('🔧 Final recipient ID before update:', finalRecipientId, 'parsed as:', recipientIdNum);
+      
+      if (isNaN(recipientIdNum)) {
+        console.error('❌ Invalid recipient ID:', finalRecipientId);
+        return res.status(400).json({ message: "Invalid recipient ID" });
+      }
+      
       // Update recipient status
-      await storage.updateHuntInvitationRecipientStatus(parseInt(finalRecipientId), response);
+      await storage.updateHuntInvitationRecipientStatus(recipientIdNum, response);
       
       // Get recipient details for notification
       const invitation = await storage.getHuntInvitation(huntId);
       if (invitation) {
         const recipients = await storage.getHuntInvitationRecipients(huntId);
-        const recipient = recipients.find(r => r.id === parseInt(finalRecipientId));
+        const recipient = recipients.find(r => r.id === recipientIdNum);
         
         if (recipient) {
           // Send RSVP notification to Jaktvärd (hunt wardens)
-          const recipientName = recipient.name || recipient.recipientEmail;
+          const recipientName = recipient.recipientName || recipient.recipientEmail;
           const statusText = response === 'yes' ? 'JAG KOMMER' : response === 'no' ? 'KOMMER EJ' : response;
           
           const emailSubject = `RSVP-svar för ${invitation.title} - ${recipientName}`;
@@ -2168,7 +2179,11 @@ Huntcenter
           const currentRecipient = recipients.find(r => r.id === parseInt(finalRecipientId));
           const currentStatus = currentRecipient?.status || 'pending';
           
-          await storage.updateRsvpStatus(parseInt(finalRecipientId), currentStatus, undefined, comment.trim());
+          // Ensure finalRecipientId is a valid number
+          const recipientIdNum = typeof finalRecipientId === 'string' ? parseInt(finalRecipientId, 10) : finalRecipientId;
+          if (!isNaN(recipientIdNum)) {
+            await storage.updateRsvpStatus(recipientIdNum, currentStatus, undefined, comment.trim());
+          }
           console.log('💬 Comment saved to database for recipient:', finalRecipientId);
         } catch (error) {
           console.error('Failed to save comment to database:', error);
