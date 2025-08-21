@@ -663,31 +663,39 @@ END:VCALENDAR`;
                 onClick={async () => {
                   if (!osaSelection) return;
                   
-                  // Submit RSVP first
-                  await handleRSVP(osaSelection);
-                  
-                  // Then submit comment if there is one
-                  if (comment.trim()) {
-                    try {
-                      const res = await fetch(`/api/hunt-invitations/${huntId}/comment`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ 
-                          comment: comment.trim(),
-                          token, 
-                          recipientId,
-                          testAsEmail: recipientEmail // Pass email for recipient identification
-                        })
-                      });
+                  try {
+                    // Submit RSVP with comment in single request
+                    const res = await fetch(`/api/hunt-invitations/${huntId}/rsvp`, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        response: osaSelection === 'accepted' ? 'yes' : 'no',
+                        comment: comment.trim(), // Include comment in RSVP submission
+                        token,
+                        recipientId,
+                        testAsEmail: recipientEmail
+                      })
+                    });
+
+                    if (res.ok) {
+                      console.log('✅ RSVP och meddelande skickat!');
                       
-                      if (res.ok) {
-                        console.log('✅ Comment sent successfully');
-                      } else {
-                        console.error('❌ Comment failed');
-                      }
-                    } catch (error) {
-                      console.error('Error sending comment:', error);
+                      // Clear form after successful submission
+                      setComment('');
+                      setOsaSelection(null);
+                      
+                      // Show success message and redirect after delay
+                      alert('Tack för ditt svar! Du omdirigeras nu...');
+                      setTimeout(() => {
+                        window.location.href = '/';
+                      }, 2000);
+                    } else {
+                      console.error('❌ RSVP failed');
+                      alert('Kunde inte skicka svar. Försök igen.');
                     }
+                  } catch (error) {
+                    console.error('Error submitting RSVP:', error);
+                    alert('Kunde inte skicka svar. Försök igen.');
                   }
                 }}
                 style={{

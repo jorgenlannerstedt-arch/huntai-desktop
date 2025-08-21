@@ -2011,7 +2011,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
   app.post("/api/hunt-invitations/:huntId/rsvp", async (req, res) => {
     try {
       const huntId = parseInt(req.params.huntId);
-      const { response, token, recipientId, testAsEmail } = req.body;
+      const { response, token, recipientId, testAsEmail, comment } = req.body;
       
       console.log('🔧 RSVP Request:', { huntId, response, token, recipientId, testAsEmail });
       
@@ -2060,8 +2060,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         return res.status(400).json({ message: "Invalid recipient ID" });
       }
       
-      // Update recipient status
-      await storage.updateHuntInvitationRecipientStatus(recipientIdNum, response);
+      // Update recipient status and comment
+      await storage.updateRsvpStatus(recipientIdNum, response, undefined, comment?.trim() || undefined);
       
       // Get recipient details for notification
       const invitation = await storage.getHuntInvitation(huntId);
@@ -2080,7 +2080,7 @@ Hej,
 
 ${recipientName} har svarat på inbjudan till jakten "${invitation.title}":
 
-Svar: ${statusText}
+Svar: ${statusText}${comment?.trim() ? `\n\nMeddelande: ${comment.trim()}` : ''}
 
 Detta svar kom från jaktinbjudningssidan.
 
