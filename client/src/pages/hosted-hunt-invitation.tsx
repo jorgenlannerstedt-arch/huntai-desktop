@@ -65,7 +65,7 @@ export default function HostedHuntInvitation() {
     try {
       // Convert UI response to database format
       const dbResponse = response === 'accepted' ? 'yes' : 'no';
-      console.log('RSVP Debug:', { response, dbResponse, token, recipientId, huntId });
+      console.log('🔧 RSVP Debug:', { response, dbResponse, token, recipientId, huntId, testAsEmail });
       
       // For demo purposes, set status immediately since we don't have proper recipient context
       setRsvpStatus(response);
@@ -91,8 +91,9 @@ export default function HostedHuntInvitation() {
         console.error('❌ RSVP failed:', data.message);
       }
       
-      // Always update UI for demo mode
-      window.location.reload();
+      // Always update UI for demo mode - preserve URL parameters
+      const currentUrl = window.location.href;
+      window.location.href = currentUrl;
     } catch (error) {
       console.error('RSVP error:', error);
     }
