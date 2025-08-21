@@ -1,5 +1,5 @@
 import { useParams, useLocation } from "wouter";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Mail, Calendar, Download, ChevronDown, ChevronUp, Users, Target, Trees, UtensilsCrossed, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import type { HuntInvitation, HuntInvitationRecipient } from "@shared/schema";
 export default function HostedHuntInvitation() {
   const { huntId } = useParams<{ huntId: string }>();
   const [location] = useLocation();
+  const queryClient = useQueryClient();
   
   // Fix URL parsing - check if location contains query parameters
   const urlParams = new URLSearchParams(window.location.search);
@@ -97,15 +98,17 @@ export default function HostedHuntInvitation() {
       
       if (res.ok) {
         console.log('✅ RSVP updated successfully');
+        
+        // Invalidate queries to refresh recipient data
+        queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/participants`] });
+        queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/recipients`] });
+        queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}`] }); // Also invalidate main invitation data
+        
         alert(`Svar skickat! Du har svarat: ${response === 'accepted' ? 'JAG KOMMER' : 'KOMMER EJ'}`);
       } else {
         console.error('❌ RSVP failed:', data.message);
         alert('Kunde inte skicka svar. Försök igen.');
       }
-      
-      // Always update UI for demo mode - preserve URL parameters
-      const currentUrl = window.location.href;
-      window.location.href = currentUrl;
     } catch (error) {
       console.error('RSVP error:', error);
     }
@@ -687,6 +690,11 @@ END:VCALENDAR`;
 
                     if (res.ok) {
                       console.log('✅ RSVP och meddelande skickat!');
+                      
+                      // Invalidate queries to refresh recipient data
+                      queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/participants`] });
+                      queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/recipients`] });
+                      queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}`] }); // Also invalidate main invitation data
                       
                       // Clear form after successful submission
                       setComment('');
