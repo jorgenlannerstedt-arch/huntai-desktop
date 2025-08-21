@@ -64,6 +64,8 @@ export default function HuntInvitations() {
   const { data: invitations = [], isLoading } = useQuery<any[]>({
     queryKey: ["/api/hunt-invitations"],
     retry: false,
+    refetchInterval: 10000, // Refresh every 10 seconds to get updated recipient data
+    refetchIntervalInBackground: true, // Continue refreshing even when tab is not active
   });
 
 
@@ -140,9 +142,9 @@ export default function HuntInvitations() {
 
   const getRsvpCounts = (recipients: any[]) => {
     const counts = {
-      accepted: recipients.filter(r => r.status === "accepted").length,
-      declined: recipients.filter(r => r.status === "declined").length,
-      pending: recipients.filter(r => r.status === "pending").length,
+      accepted: recipients.filter(r => r.status === "yes").length,
+      declined: recipients.filter(r => r.status === "no").length,
+      pending: recipients.filter(r => !r.status || r.status === "pending").length,
     };
     return counts;
   };
