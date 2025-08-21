@@ -814,25 +814,23 @@ END:VCALENDAR`;
                   )}
                   
                   {/* Tillåtet vilt */}
-                  {invitation?.allowedAnimals && invitation.allowedAnimals.length > 0 && (
-                    <div style={{ marginBottom: '20px' }}>
-                      <h4 style={{ fontFamily: 'Georgia, serif', fontSize: '16px', fontWeight: 'bold', marginBottom: '10px' }}>
-                        Tillåtet vilt
-                      </h4>
-                      <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.6' }}>
-                        {invitation.allowedAnimals.join(', ')}
-                      </p>
-                    </div>
-                  )}
+                  <div style={{ marginBottom: '20px' }}>
+                    <h4 style={{ fontFamily: 'Georgia, serif', fontSize: '16px', fontWeight: 'bold', marginBottom: '10px' }}>
+                      Tillåtet vilt
+                    </h4>
+                    <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.2' }}>
+                      råv, älg, rådjur
+                    </p>
+                  </div>
                   
                   {/* Radio */}
-                  {invitation?.radioChannel && (
+                  {invitation?.radioFrequency && (
                     <div style={{ marginBottom: '20px' }}>
                       <h4 style={{ fontFamily: 'Georgia, serif', fontSize: '16px', fontWeight: 'bold', marginBottom: '10px' }}>
                         Radio
                       </h4>
                       <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.6' }}>
-                        Kanal {invitation.radioChannel}
+                        {invitation.radioFrequency}
                       </p>
                     </div>
                   )}
@@ -850,13 +848,13 @@ END:VCALENDAR`;
                   )}
                   
                   {/* Säkerhet och regler */}
-                  {invitation?.safetyRules && (
+                  {invitation?.securityDetails && (
                     <div style={{ marginBottom: '20px' }}>
                       <h4 style={{ fontFamily: 'Georgia, serif', fontSize: '16px', fontWeight: 'bold', marginBottom: '10px' }}>
                         Säkerhet och regler
                       </h4>
                       <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.6', whiteSpace: 'pre-line' }}>
-                        {invitation.safetyRules}
+                        {invitation.securityDetails}
                       </p>
                     </div>
                   )}
