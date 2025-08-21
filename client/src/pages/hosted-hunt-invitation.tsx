@@ -1090,23 +1090,21 @@ END:VCALENDAR`;
               </div>
             </div>
           
-          {/* Footer section */}
-          <div className="footer-section">
-            <div className="huntbase-logo">
-              <img src={huntcenterLogo} alt="Huntcenter" />
-            </div>
-            <div className="footer-text">
-              Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
+            {/* Footer section */}
+            <div className="footer-section">
+              <div className="huntbase-logo">
+                <img src={huntcenterLogo} alt="Huntcenter" />
+              </div>
+              <div className="footer-text">
+                Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
+              </div>
             </div>
           </div>
-        </div>
-        </div>
-        </div>
-        </div>
-        
-        {/* Decorative birds at very bottom of page */}
-        <div className="decorative-birds">
-          <img src={birdsImage} alt="Birds" />
+          
+          {/* Decorative birds at very bottom of page */}
+          <div className="decorative-birds">
+            <img src={birdsImage} alt="Birds" />
+          </div>
         </div>
       </div>
     );
