@@ -559,13 +559,10 @@ END:VCALENDAR`;
           
           <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button 
-              onClick={async () => {
+              onClick={() => {
                 setOsaSelection('accepted');
                 setButtonPulse(true);
                 setTimeout(() => setButtonPulse(false), 300);
-                
-                // Submit RSVP immediately
-                await handleRSVP('accepted');
               }}
               style={{
                 padding: '12px 24px',
@@ -596,13 +593,10 @@ END:VCALENDAR`;
               Ja, tack!
             </button>
             <button 
-              onClick={async () => {
+              onClick={() => {
                 setOsaSelection('declined');
                 setButtonPulse(true);
                 setTimeout(() => setButtonPulse(false), 300);
-                
-                // Submit RSVP immediately
-                await handleRSVP('declined');
               }}
               style={{
                 padding: '12px 24px',
@@ -667,29 +661,33 @@ END:VCALENDAR`;
             <div style={{ textAlign: 'center', marginTop: '15px' }}>
               <button
                 onClick={async () => {
-                  if (!comment.trim()) return;
+                  if (!osaSelection) return;
                   
-                  try {
-                    const res = await fetch(`/api/hunt-invitations/${huntId}/comment`, {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({ 
-                        comment: comment.trim(),
-                        token, 
-                        recipientId,
-                        testAsEmail: recipientEmail // Pass email for recipient identification
-                      })
-                    });
-                    
-                    if (res.ok) {
-                      setComment(''); // Clear comment after successful submission
-                      alert('Meddelande skickat!');
-                    } else {
-                      alert('Kunde inte skicka meddelande. Försök igen.');
+                  // Submit RSVP first
+                  await handleRSVP(osaSelection);
+                  
+                  // Then submit comment if there is one
+                  if (comment.trim()) {
+                    try {
+                      const res = await fetch(`/api/hunt-invitations/${huntId}/comment`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                          comment: comment.trim(),
+                          token, 
+                          recipientId,
+                          testAsEmail: recipientEmail // Pass email for recipient identification
+                        })
+                      });
+                      
+                      if (res.ok) {
+                        console.log('✅ Comment sent successfully');
+                      } else {
+                        console.error('❌ Comment failed');
+                      }
+                    } catch (error) {
+                      console.error('Error sending comment:', error);
                     }
-                  } catch (error) {
-                    console.error('Error sending comment:', error);
-                    alert('Kunde inte skicka meddelande. Försök igen.');
                   }
                 }}
                 style={{
@@ -704,21 +702,21 @@ END:VCALENDAR`;
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
                   minWidth: '100px',
-                  opacity: comment.trim() ? '1' : '0.3',
+                  opacity: osaSelection ? '1' : '0.3',
                   transform: buttonPulse ? 'scale(1.1)' : 'scale(1)'
                 }}
                 onMouseOver={(e) => {
-                  if (comment.trim()) {
+                  if (osaSelection) {
                     e.currentTarget.style.backgroundColor = '#333333';
                   }
                 }}
                 onMouseOut={(e) => {
-                  if (comment.trim()) {
+                  if (osaSelection) {
                     e.currentTarget.style.backgroundColor = '#000000';
                   }
                 }}
               >
-                Skicka
+                Skicka ditt svar
               </button>
             </div>
           </div>
