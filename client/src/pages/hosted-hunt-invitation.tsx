@@ -801,14 +801,38 @@ END:VCALENDAR`;
               {!collapsedSections.huntInfo && (
                 <div style={{ padding: '0 20px 20px 20px' }}>
                   
-                  {/* Hunt Details */}
-                  {invitation?.description && (
+                  {/* Jaktmark */}
+                  {property?.name && (
                     <div style={{ marginBottom: '20px' }}>
                       <h4 style={{ fontFamily: 'Georgia, serif', fontSize: '16px', fontWeight: 'bold', marginBottom: '10px' }}>
-                        Beskrivning
+                        Jaktmark
                       </h4>
-                      <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.6', whiteSpace: 'pre-line' }}>
-                        {invitation.description}
+                      <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.6' }}>
+                        {property.name}
+                      </p>
+                    </div>
+                  )}
+                  
+                  {/* Tillåtet vilt */}
+                  {invitation?.allowedAnimals && invitation.allowedAnimals.length > 0 && (
+                    <div style={{ marginBottom: '20px' }}>
+                      <h4 style={{ fontFamily: 'Georgia, serif', fontSize: '16px', fontWeight: 'bold', marginBottom: '10px' }}>
+                        Tillåtet vilt
+                      </h4>
+                      <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.6' }}>
+                        {invitation.allowedAnimals.join(', ')}
+                      </p>
+                    </div>
+                  )}
+                  
+                  {/* Radio */}
+                  {invitation?.radioChannel && (
+                    <div style={{ marginBottom: '20px' }}>
+                      <h4 style={{ fontFamily: 'Georgia, serif', fontSize: '16px', fontWeight: 'bold', marginBottom: '10px' }}>
+                        Radio
+                      </h4>
+                      <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.6' }}>
+                        Kanal {invitation.radioChannel}
                       </p>
                     </div>
                   )}
@@ -825,14 +849,14 @@ END:VCALENDAR`;
                     </div>
                   )}
                   
-                  {/* Max Participants */}
-                  {invitation?.maxParticipants && (
+                  {/* Säkerhet och regler */}
+                  {invitation?.safetyRules && (
                     <div style={{ marginBottom: '20px' }}>
                       <h4 style={{ fontFamily: 'Georgia, serif', fontSize: '16px', fontWeight: 'bold', marginBottom: '10px' }}>
-                        Antal deltagare
+                        Säkerhet och regler
                       </h4>
-                      <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.6' }}>
-                        Maximalt {invitation.maxParticipants} jägare
+                      <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.6', whiteSpace: 'pre-line' }}>
+                        {invitation.safetyRules}
                       </p>
                     </div>
                   )}
