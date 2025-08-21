@@ -4,14 +4,15 @@
 Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting management application. It facilitates hunting property management, guest hunter invitations via QR codes, hunt tracking, social interactions, and real-time communication. The project aims to deliver a production-ready, highly reliable, and user-centric native mobile platform, transitioning from a web prototype. Key capabilities include universal QR code deep-linking for hunt access, advanced shot detection, AI-assisted species classification, sophisticated dog tracking, and efficient communication, setting a new standard for digital hunting tools.
 
 ## Recent Changes (August 21, 2025)
-- **CUSTOM BACKGROUND IMAGE SYSTEM - COMPLETED**: Successfully removed all bird illustrations and implemented comprehensive custom background image system
-- **Bird Illustrations Removed**: Completely eliminated all decorative bird references from CSS and invitation templates
-- **Dual Background Image Support**: Added two separate background image options:
-  - **Container Background**: Full-page background image behind entire invitation (recommended: 1920x1080px)
-  - **Content Background**: Specific background for content area with text/buttons (recommended: 800x1200px portrait)
-- **Database Schema Updated**: Added backgroundImageUrl and contentBackgroundImageUrl fields to hunt_invitations table
-- **Admin Interface Enhanced**: Created separate upload interfaces for both background image types in hunt invitation form
-- **CSS Background System**: Implemented CSS custom properties with proper opacity and z-index layering for subtle background effects
+- **ADMIN CONTENT BACKGROUND SYSTEM - COMPLETED**: Successfully implemented admin-controlled content background image system
+- **Content Background Upload Component**: Created ContentBackgroundUpload component in admin interface
+- **Server Endpoints Added**: Added full CRUD endpoints for content background image management (/api/admin/content-background)
+- **Hunt Invitation Integration**: Updated both Save the Date and Full Invitation views to use admin-uploaded content background instead of per-invitation images
+- **Schema Cleanup**: Deprecated contentBackgroundImageUrl field from hunt_invitations table in favor of centralized admin control
+- **Bird References Cleanup**: Removed final decorative birds reference that was causing LSP errors
+- **Background Image System Architecture**:
+  - **Container Background**: Full-page background image behind entire invitation (recommended: 1920x1080px) - still per-invitation
+  - **Content Background**: Centralized admin-controlled background for content area (recommended: 800x1200px portrait)
 - **CRITICAL USER REQUIREMENT**: Save the Date page layout must remain untouched when making changes to Full Invitation view
 
 ## Previous Working Changes (August 19, 2025)

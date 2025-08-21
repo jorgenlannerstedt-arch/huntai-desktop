@@ -1078,7 +1078,7 @@ export const huntInvitations = pgTable("hunt_invitations", {
   huntHosts: jsonb("hunt_hosts"), // [{ name: string, phone?: string, email?: string, isPrimaryContact: boolean }]
   headerImageUrl: varchar("header_image_url"),
   backgroundImageUrl: varchar("background_image_url"),
-  contentBackgroundImageUrl: varchar("content_background_image_url"),
+  // contentBackgroundImageUrl: varchar("content_background_image_url"), // Deprecated: Now using admin-controlled content background
   huntDate: timestamp("hunt_date"),
   huntEndDate: timestamp("hunt_end_date"),
   huntTime: varchar("hunt_time"),

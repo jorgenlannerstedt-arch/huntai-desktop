@@ -1908,6 +1908,56 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
+  // Content background image routes
+  app.post("/api/admin/content-background", isAuthenticated, upload.single('image'), async (req: any, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "Ingen bild uppladdad" });
+      }
+
+      // Convert image to base64
+      const base64Image = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+      
+      // Save as app setting
+      const setting = await storage.setAppSetting("content_background", base64Image);
+      res.json({ imageUrl: setting.value });
+    } catch (error) {
+      console.error("Error uploading content background:", error);
+      res.status(500).json({ message: "Misslyckades att ladda upp innehållsbakgrund" });
+    }
+  });
+
+  app.get("/api/admin/content-background", isAuthenticated, async (req: any, res) => {
+    try {
+      const imageSetting = await storage.getAppSetting("content_background");
+      res.json({ imageUrl: imageSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching content background:", error);
+      res.status(500).json({ message: "Misslyckades att hämta innehållsbakgrund" });
+    }
+  });
+
+  app.delete("/api/admin/content-background", isAuthenticated, async (req: any, res) => {
+    try {
+      await storage.setAppSetting("content_background", "");
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error removing content background:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort innehållsbakgrund" });
+    }
+  });
+
+  // Public endpoint for content background
+  app.get("/api/content-background", async (req: any, res) => {
+    try {
+      const imageSetting = await storage.getAppSetting("content_background");
+      res.json({ imageUrl: imageSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching content background:", error);
+      res.status(500).json({ message: "Misslyckades att hämta innehållsbakgrund" });
+    }
+  });
+
   // Admin hunt list background routes
   app.post("/api/admin/hunt-list-background", isAuthenticated, upload.single('image'), async (req: any, res) => {
     try {

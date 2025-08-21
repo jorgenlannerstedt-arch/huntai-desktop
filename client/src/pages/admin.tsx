@@ -15,6 +15,7 @@ import BackButton from "@/components/back-button";
 import GeneralBackgroundUpload from "@/components/general-background-upload";
 import FriendsBackgroundUpload from "@/components/friends-background-upload";
 import HuntInvitationsBackgroundUpload from "@/components/hunt-invitations-background-upload";
+import ContentBackgroundUpload from "@/components/content-background-upload";
 
 
 export default function Admin() {
@@ -123,6 +124,10 @@ export default function Admin() {
                 <div className="space-y-2">
                   <h3 className="text-sm font-medium text-gray-700">Jaktmarks</h3>
                   <PropertyBackgroundUpload />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-sm font-medium text-gray-700">Innehållsbakgrund</h3>
+                  <ContentBackgroundUpload />
                 </div>
               </div>
             </div>

@@ -58,6 +58,12 @@ export default function HostedHuntInvitation() {
     enabled: !!invitation?.propertyId
   });
 
+  // Fetch admin content background image
+  const { data: contentBackground } = useQuery<{ imageUrl?: string }>({
+    queryKey: ['/api/content-background'],
+    staleTime: 60000, // Cache for 1 minute
+  });
+
   const toggleSection = (section: keyof typeof collapsedSections) => {
     setCollapsedSections(prev => ({
       ...prev,
@@ -396,7 +402,7 @@ END:VCALENDAR`;
         className="full-invitation-container"
         style={{
           '--custom-bg-image': invitation?.backgroundImageUrl ? `url(${invitation.backgroundImageUrl})` : 'none',
-          '--content-bg-image': invitation?.contentBackgroundImageUrl ? `url(${invitation.contentBackgroundImageUrl})` : 'none'
+          '--content-bg-image': contentBackground?.imageUrl ? `url(${contentBackground.imageUrl})` : 'none'
         } as React.CSSProperties}
       >
         
@@ -1064,10 +1070,7 @@ END:VCALENDAR`;
             </div>
           </div>
           
-          {/* Decorative birds at very bottom of page */}
-          <div className="decorative-birds">
-            <img src={birdsImage} alt="Birds" />
-          </div>
+
         </div>
       </div>
     );
@@ -1079,7 +1082,7 @@ END:VCALENDAR`;
       className="save-the-date-container"
       style={{
         '--custom-bg-image': invitation?.backgroundImageUrl ? `url(${invitation.backgroundImageUrl})` : 'none',
-        '--content-bg-image': invitation?.contentBackgroundImageUrl ? `url(${invitation.contentBackgroundImageUrl})` : 'none'
+        '--content-bg-image': contentBackground?.imageUrl ? `url(${contentBackground.imageUrl})` : 'none'
       } as React.CSSProperties}
     >
       {/* Header image */}
