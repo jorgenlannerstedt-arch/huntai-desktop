@@ -393,12 +393,12 @@ END:VCALENDAR`;
   // Render Save the Date view or Full Invitation view based on URL parameter
   if (view === 'full') {
     return (
-      <>
-      <div className="full-invitation-container">
-        {/* Decorative birds - moved to beginning so they render behind content */}
-        <div className="decorative-birds">
-          <img src={birdsImage} alt="Birds" />
-        </div>
+      <div className="full-invitation-wrapper">
+        <div className="full-invitation-container">
+          {/* Decorative birds - moved to beginning so they render behind content */}
+          <div className="decorative-birds">
+            <img src={birdsImage} alt="Birds" />
+          </div>
         
         {/* Header image - same as Save the Date */}
         <img 
@@ -1100,16 +1100,14 @@ END:VCALENDAR`;
                 Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
               </div>
             </div>
+            
+            <div className="decorative-birds">
+              <img src={birdsImage} alt="Birds" />
+            </div>
           </div>
         </div>
         </div>
-        
-        <div className="decorative-birds">
-          <img src={birdsImage} alt="Birds" />
-        </div>
-        </div>
       </div>
-      </>
     );
   }
 
