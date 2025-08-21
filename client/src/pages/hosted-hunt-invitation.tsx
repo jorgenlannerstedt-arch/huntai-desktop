@@ -759,7 +759,7 @@ END:VCALENDAR`;
                           )}
                           {dayConfig.drivingInstructions && (
                             <div className="driving-instructions">
-                              <strong>Körbeskrivning:</strong> {dayConfig.drivingInstructions}
+                              <strong>Info:</strong> {dayConfig.drivingInstructions}
                             </div>
                           )}
                         </div>
