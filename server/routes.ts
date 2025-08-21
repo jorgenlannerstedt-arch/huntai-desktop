@@ -2036,6 +2036,54 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       // Update recipient status
       await storage.updateHuntInvitationRecipientStatus(parseInt(finalRecipientId), response);
       
+      // Get recipient details for notification
+      const invitation = await storage.getHuntInvitation(huntId);
+      if (invitation) {
+        const recipients = await storage.getHuntInvitationRecipients(huntId);
+        const recipient = recipients.find(r => r.id === parseInt(finalRecipientId));
+        
+        if (recipient) {
+          // Send RSVP notification to Jaktvärd (hunt wardens)
+          const recipientName = recipient.name || recipient.recipientEmail;
+          const statusText = response === 'yes' ? 'JAG KOMMER' : response === 'no' ? 'KOMMER EJ' : response;
+          
+          const emailSubject = `RSVP-svar för ${invitation.title} - ${recipientName}`;
+          const emailBody = `
+Hej,
+
+${recipientName} har svarat på inbjudan till jakten "${invitation.title}":
+
+Svar: ${statusText}
+
+Detta svar kom från jaktinbjudningssidan.
+
+Med vänliga hälsningar,
+Huntcenter
+          `.trim();
+
+          // Send email to all Jaktvärd
+          try {
+            if (invitation.huntHosts && invitation.huntHosts.length > 0) {
+              for (const host of invitation.huntHosts) {
+                if (host.email) {
+                  await sendEmail({
+                    to: host.email,
+                    from: 'noreply@huntcenter.se',
+                    subject: emailSubject,
+                    text: emailBody,
+                    html: emailBody.replace(/\n/g, '<br>')
+                  });
+                  console.log(`RSVP notification sent to Jaktvärd: ${host.email}`);
+                }
+              }
+            }
+          } catch (emailError) {
+            console.error("Failed to send RSVP notification email:", emailError);
+            // Don't fail the request if email fails
+          }
+        }
+      }
+      
       console.log('✅ RSVP updated:', { huntId, recipientId: finalRecipientId, response });
       res.json({ success: true, status: response });
     } catch (error) {
@@ -2069,10 +2117,10 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         }
       }
 
-      // Send email to hunt leader
+      // Send email to Jaktvärd (hunt wardens) instead of hunt leader
       const emailSubject = `Meddelande från inbjudningsidan - ${invitation.title}`;
       const emailBody = `
-Hej ${invitation.huntLeaderName || 'Jaktledare'},
+Hej,
 
 Du har fått ett meddelande från inbjudningssidan för jakten "${invitation.title}":
 
@@ -2085,18 +2133,28 @@ Med vänliga hälsningar,
 Huntcenter
       `.trim();
 
-      // Send email using the email system
+      // Send email to all Jaktvärd (hunt hosts)
       try {
-        const huntLeaderEmail = invitation.huntLeaderEmail || 'noreply@huntcenter.se';
-        await sendEmail({
-          to: huntLeaderEmail,
-          from: 'noreply@huntcenter.se',
-          subject: emailSubject,
-          text: emailBody,
-          html: emailBody.replace(/\n/g, '<br>')
-        });
+        let sentEmails = 0;
+        if (invitation.huntHosts && invitation.huntHosts.length > 0) {
+          for (const host of invitation.huntHosts) {
+            if (host.email) {
+              await sendEmail({
+                to: host.email,
+                from: 'noreply@huntcenter.se',
+                subject: emailSubject,
+                text: emailBody,
+                html: emailBody.replace(/\n/g, '<br>')
+              });
+              sentEmails++;
+              console.log(`Comment email sent to Jaktvärd: ${host.email}`);
+            }
+          }
+        }
         
-        console.log(`Comment email sent to hunt leader: ${huntLeaderEmail}`);
+        if (sentEmails === 0) {
+          console.warn('No Jaktvärd emails found, comment not sent');
+        }
       } catch (emailError) {
         console.error("Failed to send comment email:", emailError);
         // Don't fail the request if email fails, but log it
