@@ -393,6 +393,7 @@ END:VCALENDAR`;
   // Render Save the Date view or Full Invitation view based on URL parameter
   if (view === 'full') {
     return (
+      <>
       <div className="full-invitation-container">
         {/* Decorative birds - moved to beginning so they render behind content */}
         <div className="decorative-birds">
@@ -1102,12 +1103,14 @@ END:VCALENDAR`;
         </div>
         </div>
         </div>
+        </div>
         
         {/* Decorative birds at very bottom of page */}
         <div className="decorative-birds">
           <img src={birdsImage} alt="Birds" />
         </div>
       </div>
+      </>
     );
   }
 
