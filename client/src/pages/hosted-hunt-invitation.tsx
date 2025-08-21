@@ -819,7 +819,7 @@ END:VCALENDAR`;
                       Tillåtet vilt
                     </h4>
                     <p style={{ fontFamily: 'Georgia, serif', fontSize: '14px', lineHeight: '1.2' }}>
-                      råv, älg, rådjur
+                      Älg, Rådjur, Räv
                     </p>
                   </div>
                   
