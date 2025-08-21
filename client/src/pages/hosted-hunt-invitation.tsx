@@ -552,10 +552,13 @@ END:VCALENDAR`;
           
           <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button 
-              onClick={() => {
+              onClick={async () => {
                 setOsaSelection('accepted');
                 setButtonPulse(true);
                 setTimeout(() => setButtonPulse(false), 300);
+                
+                // Submit RSVP immediately
+                await handleRSVP('accepted');
               }}
               style={{
                 padding: '12px 24px',
@@ -586,10 +589,13 @@ END:VCALENDAR`;
               Ja, tack!
             </button>
             <button 
-              onClick={() => {
+              onClick={async () => {
                 setOsaSelection('declined');
                 setButtonPulse(true);
                 setTimeout(() => setButtonPulse(false), 300);
+                
+                // Submit RSVP immediately
+                await handleRSVP('declined');
               }}
               style={{
                 padding: '12px 24px',
