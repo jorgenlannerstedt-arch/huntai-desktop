@@ -30,7 +30,7 @@ export default function HostedHuntInvitation() {
     equipment: true,
     animals: false,  // Start expanded for animal section
     huntInfo: true,   // Information om jakten section
-    participants: false // Participants section - start expanded
+    participants: true // Participants section - start collapsed
   });
 
   // Fetch hunt invitation data
