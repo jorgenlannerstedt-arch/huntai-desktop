@@ -271,7 +271,10 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
         name: r.recipientName || undefined,
         phone: r.recipientPhone || undefined,
         role: r.recipientRole || "Skytt",
-        personalMessage: r.personalMessage || undefined
+        personalMessage: r.personalMessage || undefined,
+        status: r.status || 'pending',
+        specialRequests: r.specialRequests || undefined,
+        rsvpAt: r.rsvpAt || undefined
       }));
       setRecipients(formattedRecipients);
     }
@@ -2458,13 +2461,13 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                               {/* Show response status for sent/active invitations */}
                               {(initialData?.status === "sent" || initialData?.status === "skickad" || initialData?.status === "active" || initialData?.status === "aktiv") && (
                                 <div className="flex items-center gap-1">
-                                  {recipient.status === 'accepted' && (
+                                  {recipient.status === 'yes' && (
                                     <div className="flex items-center gap-1 text-green-600">
                                       <CheckCircle className="h-3 w-3" />
                                       <span className="text-xs font-medium">Ja</span>
                                     </div>
                                   )}
-                                  {recipient.status === 'declined' && (
+                                  {recipient.status === 'no' && (
                                     <div className="flex items-center gap-1 text-red-600">
                                       <XCircle className="h-3 w-3" />
                                       <span className="text-xs font-medium">Nej</span>
@@ -2484,6 +2487,25 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                             )}
                             {recipient.phone && (
                               <div className="text-xs text-gray-600">{recipient.phone}</div>
+                            )}
+                            {/* Show RSVP timestamp if available */}
+                            {recipient.rsvpAt && (
+                              <div className="text-xs text-gray-500">
+                                Svarade: {new Date(recipient.rsvpAt).toLocaleDateString('sv-SE', { 
+                                  year: 'numeric', 
+                                  month: 'short', 
+                                  day: 'numeric',
+                                  hour: '2-digit',
+                                  minute: '2-digit'
+                                })}
+                              </div>
+                            )}
+                            {/* Show comments/special requests if available */}
+                            {recipient.specialRequests && recipient.specialRequests.trim() && (
+                              <div className="mt-2 p-2 bg-blue-50 border border-blue-200 rounded text-xs">
+                                <div className="font-medium text-blue-800 mb-1">Meddelande:</div>
+                                <div className="text-blue-700">{recipient.specialRequests}</div>
+                              </div>
                             )}
                           </div>
                           <div className="flex items-center gap-2">
