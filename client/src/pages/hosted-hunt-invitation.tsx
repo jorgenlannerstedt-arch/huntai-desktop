@@ -1091,7 +1091,7 @@ END:VCALENDAR`;
                 </div>
               </div>
             </div>
-          
+            
             {/* Footer section */}
             <div className="footer-section">
               <div className="huntbase-logo">
