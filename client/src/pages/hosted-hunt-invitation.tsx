@@ -803,7 +803,7 @@ END:VCALENDAR`;
                     color: 'rgba(0, 0, 0, 1)',
                     margin: '0'
                   }}>
-                    Deltagare som kommit
+                    Deltagare
                   </h3>
                   <ChevronDown 
                     className={`transition-transform duration-200 ${collapsedSections.participants ? 'transform rotate-0' : 'transform rotate-180'}`}
