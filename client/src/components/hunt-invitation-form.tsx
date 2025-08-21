@@ -1679,7 +1679,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
 
                         {/* Driving Instructions */}
                         <div>
-                          <label className="text-sm font-medium">Körbeskrivning</label>
+                          <label className="text-sm font-medium">Körbeskrivning (eller annan information)</label>
                           <Textarea 
                             placeholder="Detaljerad beskrivning av hur man tar sig till platsen..."
                             className="min-h-[80px] mt-1"
