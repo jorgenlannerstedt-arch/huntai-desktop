@@ -395,7 +395,8 @@ END:VCALENDAR`;
       <div 
         className="full-invitation-container"
         style={{
-          '--custom-bg-image': invitation?.backgroundImageUrl ? `url(${invitation.backgroundImageUrl})` : 'none'
+          '--custom-bg-image': invitation?.backgroundImageUrl ? `url(${invitation.backgroundImageUrl})` : 'none',
+          '--content-bg-image': invitation?.contentBackgroundImageUrl ? `url(${invitation.contentBackgroundImageUrl})` : 'none'
         } as React.CSSProperties}
       >
         
@@ -1077,7 +1078,8 @@ END:VCALENDAR`;
     <div 
       className="save-the-date-container"
       style={{
-        '--custom-bg-image': invitation?.backgroundImageUrl ? `url(${invitation.backgroundImageUrl})` : 'none'
+        '--custom-bg-image': invitation?.backgroundImageUrl ? `url(${invitation.backgroundImageUrl})` : 'none',
+        '--content-bg-image': invitation?.contentBackgroundImageUrl ? `url(${invitation.contentBackgroundImageUrl})` : 'none'
       } as React.CSSProperties}
     >
       {/* Header image */}

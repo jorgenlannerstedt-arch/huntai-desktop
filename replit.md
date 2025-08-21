@@ -3,14 +3,15 @@
 ## Overview
 Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting management application. It facilitates hunting property management, guest hunter invitations via QR codes, hunt tracking, social interactions, and real-time communication. The project aims to deliver a production-ready, highly reliable, and user-centric native mobile platform, transitioning from a web prototype. Key capabilities include universal QR code deep-linking for hunt access, advanced shot detection, AI-assisted species classification, sophisticated dog tracking, and efficient communication, setting a new standard for digital hunting tools.
 
-## Recent Changes (August 20, 2025)
-- **FULL INVITATION BACKGROUND & Z-INDEX FIXES - COMPLETED**: Successfully resolved multi-color background issue and illustration overlap problems
-- **Uniform Background Color**: Fixed page background to use consistent beige (#efeddf) throughout entire page including mobile overrides
-- **Z-Index Layering Fixed**: Host names and signatures now properly display above decorative bird illustrations with z-index hierarchy
-- **Responsive Container Width**: Full Invitation container maintains 100% width with 1200px max-width for proper desktop display
-- **CSS Class Separation**: Created separate .full-invitation-container classes to avoid affecting Save the Date page styling
-- **Mobile Background Override**: Fixed mobile-specific background color rules that were causing inconsistent bottom colors
-- **Typography Visibility**: Host signatures, names, and email links now have proper z-index positioning (z-index: 10-15) above decorative elements (z-index: 0)
+## Recent Changes (August 21, 2025)
+- **CUSTOM BACKGROUND IMAGE SYSTEM - COMPLETED**: Successfully removed all bird illustrations and implemented comprehensive custom background image system
+- **Bird Illustrations Removed**: Completely eliminated all decorative bird references from CSS and invitation templates
+- **Dual Background Image Support**: Added two separate background image options:
+  - **Container Background**: Full-page background image behind entire invitation (recommended: 1920x1080px)
+  - **Content Background**: Specific background for content area with text/buttons (recommended: 800x1200px portrait)
+- **Database Schema Updated**: Added backgroundImageUrl and contentBackgroundImageUrl fields to hunt_invitations table
+- **Admin Interface Enhanced**: Created separate upload interfaces for both background image types in hunt invitation form
+- **CSS Background System**: Implemented CSS custom properties with proper opacity and z-index layering for subtle background effects
 - **CRITICAL USER REQUIREMENT**: Save the Date page layout must remain untouched when making changes to Full Invitation view
 
 ## Previous Working Changes (August 19, 2025)

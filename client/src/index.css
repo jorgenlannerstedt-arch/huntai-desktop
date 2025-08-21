@@ -2853,9 +2853,37 @@ h1, h2, h3, h4, h5, h6,
   pointer-events: none;
 }
 
+/* Content area background image */
+.save-the-date-content::before,
+.full-invitation-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: var(--content-bg-image, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.05;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
 .save-the-date-container,
-.full-invitation-container {
+.full-invitation-container,
+.save-the-date-content,
+.full-invitation-content {
   position: relative;
+}
+
+/* Ensure content text appears above background */
+.save-the-date-content > *,
+.full-invitation-content > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* Mobile Responsive for Full Invitation */
