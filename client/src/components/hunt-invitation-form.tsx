@@ -262,8 +262,11 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   const { data: freshRecipients, isLoading: recipientsLoading } = useQuery({
     queryKey: [`/api/hunt-invitations/${initialData?.id}/recipients`],
     enabled: !!(initialData?.id && (initialData?.status === "active" || initialData?.status === "skickad")),
-    refetchInterval: 30000, // Refetch every 30 seconds for active invitations
+    refetchInterval: 10000, // Refetch every 10 seconds for faster testing
     retry: false,
+    onSuccess: (data) => {
+      console.log('🔍 Raw API recipient data:', JSON.stringify(data, null, 2));
+    },
   });
 
   // Check if essential data is still loading
@@ -292,8 +295,10 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       // Log when we're using fresh data vs initial data
       if (freshRecipients) {
         console.log('🔄 Using fresh recipient data with updated RSVP status and comments');
+        console.log('🔍 Fresh recipient data:', JSON.stringify(formattedRecipients, null, 2));
       } else {
         console.log('📋 Using initial recipient data');
+        console.log('🔍 Initial recipient data:', JSON.stringify(formattedRecipients, null, 2));
       }
     }
   }, [initialData, freshRecipients]);
@@ -2497,6 +2502,9 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                               {/* Show response status for sent/active invitations */}
                               {(initialData?.status === "sent" || initialData?.status === "skickad" || initialData?.status === "active" || initialData?.status === "aktiv") && (
                                 <div className="flex items-center gap-1">
+                                  <div className="text-xs bg-gray-100 px-1 rounded">
+                                    Status: "{recipient.status}"
+                                  </div>
                                   {recipient.status === 'yes' && (
                                     <div className="flex items-center gap-1 text-green-600">
                                       <CheckCircle className="h-3 w-3" />

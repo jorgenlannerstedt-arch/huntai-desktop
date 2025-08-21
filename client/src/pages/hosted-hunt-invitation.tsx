@@ -684,11 +684,8 @@ END:VCALENDAR`;
                       setComment('');
                       setOsaSelection(null);
                       
-                      // Show success message and redirect after delay
-                      alert('Tack för ditt svar! Du omdirigeras nu...');
-                      setTimeout(() => {
-                        window.location.href = '/';
-                      }, 2000);
+                      // Show success message without redirect for testing
+                      alert('Tack för ditt svar! RSVP och meddelande har skickats.');
                     } else {
                       console.error('❌ RSVP failed');
                       alert('Kunde inte skicka svar. Försök igen.');
