@@ -62,7 +62,9 @@ export default function HostedHuntInvitation() {
 
   const handleRSVP = async (response: 'accepted' | 'declined') => {
     try {
-      console.log('RSVP Debug:', { response, token, recipientId, huntId });
+      // Convert UI response to database format
+      const dbResponse = response === 'accepted' ? 'yes' : 'no';
+      console.log('RSVP Debug:', { response, dbResponse, token, recipientId, huntId });
       
       // For demo purposes, set status immediately since we don't have proper recipient context
       setRsvpStatus(response);
@@ -72,7 +74,7 @@ export default function HostedHuntInvitation() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
-          response, 
+          response: dbResponse, 
           token, 
           recipientId 
         })

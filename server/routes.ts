@@ -2107,13 +2107,34 @@ Huntcenter
         return res.status(404).json({ message: "Hunt invitation not found" });
       }
 
-      // Get recipient details if provided
+      // Get recipient details and save comment
       let recipientName = "Okänd deltagare";
-      if (recipientId) {
+      let finalRecipientId = recipientId;
+      
+      // If recipientId is missing (development testing), try to find by current user
+      if (!recipientId && req.user) {
+        const recipients = await storage.getHuntInvitationRecipients(huntId);
+        const recipient = recipients.find(r => r.recipientEmail === req.user.email);
+        if (recipient) {
+          finalRecipientId = recipient.id;
+          recipientName = recipient.recipientName || recipient.recipientEmail;
+          console.log('🔧 Comment fallback: Found recipient by email:', req.user.email, 'ID:', finalRecipientId);
+        }
+      } else if (recipientId) {
         const recipients = await storage.getHuntInvitationRecipients(huntId);
         const recipient = recipients.find(r => r.id === parseInt(recipientId));
         if (recipient) {
-          recipientName = recipient.name || recipient.email;
+          recipientName = recipient.recipientName || recipient.recipientEmail;
+        }
+      }
+      
+      // Save comment to recipient's special requests field
+      if (finalRecipientId) {
+        try {
+          await storage.updateRsvpStatus(parseInt(finalRecipientId), undefined, undefined, comment.trim());
+          console.log('💬 Comment saved to database for recipient:', finalRecipientId);
+        } catch (error) {
+          console.error('Failed to save comment to database:', error);
         }
       }
 
