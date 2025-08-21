@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Mail, Calendar, Download, ChevronDown, ChevronUp, Users, Target, Trees, UtensilsCrossed, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
 import huntcenterLogo from "@assets/Figma/Huntbase_liggande.svg";
 import type { HuntInvitation, HuntInvitationRecipient } from "@shared/schema";
 
@@ -27,7 +28,6 @@ export default function HostedHuntInvitation() {
   const [comment, setComment] = useState<string>('');
   const [osaSelection, setOsaSelection] = useState<'accepted' | 'declined' | null>(null);
   const [buttonPulse, setButtonPulse] = useState<boolean>(false);
-  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [collapsedSections, setCollapsedSections] = useState({
     schedule: false,
     safety: true,
@@ -392,9 +392,11 @@ END:VCALENDAR`;
   // Render Save the Date view or Full Invitation view based on URL parameter
   if (view === 'full') {
     return (
-      <>
-      <div className="full-invitation-wrapper">
-        <div className="full-invitation-container">
+      <div className="full-invitation-container">
+        {/* Decorative birds - moved to beginning so they render behind content */}
+        <div className="decorative-birds">
+          <img src={birdsImage} alt="Birds" />
+        </div>
         
         {/* Header image - same as Save the Date */}
         <img 
@@ -555,144 +557,101 @@ END:VCALENDAR`;
             })()}
           </div>
           
-          {isSubmitted ? (
-            /* Show confirmation of submitted response */
-            <div style={{
-              textAlign: 'center',
-              padding: '20px',
-              backgroundColor: '#f0fdf4',
-              border: '1px solid #10b981',
-              borderRadius: '12px',
-              margin: '0 auto',
-              maxWidth: '460px'
-            }}>
-              <div style={{
-                fontSize: '18px',
-                fontFamily: 'Georgia, serif',
-                color: '#10b981',
-                fontWeight: '600',
-                marginBottom: '12px'
-              }}>
-                ✓ Ditt svar har skickats!
-              </div>
-              <div style={{
+          <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button 
+              onClick={() => {
+                setOsaSelection('accepted');
+                setButtonPulse(true);
+                setTimeout(() => setButtonPulse(false), 300);
+              }}
+              style={{
+                padding: '12px 24px',
+                borderRadius: '20px',
+                border: '1px solid #10b981',
+                backgroundColor: osaSelection === 'accepted' ? '#10b981' : 'transparent',
+                color: osaSelection === 'accepted' ? '#ffffff' : '#000000',
                 fontSize: '16px',
                 fontFamily: 'Georgia, serif',
-                color: '#333',
-                marginBottom: '8px'
-              }}>
-                Du svarade: <strong>{osaSelection === 'accepted' ? 'Ja, tack!' : 'Nej, kan tyvärr inte'}</strong>
-              </div>
-              {comment && (
-                <div style={{
-                  fontSize: '14px',
-                  fontFamily: 'Georgia, serif',
-                  color: '#666',
-                  fontStyle: 'italic'
-                }}>
-                  Meddelande: "{comment}"
-                </div>
-              )}
-            </div>
-          ) : (
-            /* Show normal RSVP buttons if not yet submitted */
-            <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <button 
-                onClick={() => {
-                  setOsaSelection('accepted');
-                  setButtonPulse(true);
-                  setTimeout(() => setButtonPulse(false), 300);
-                }}
-                style={{
-                  padding: '12px 24px',
-                  borderRadius: '20px',
-                  border: '1px solid #10b981',
-                  backgroundColor: osaSelection === 'accepted' ? '#10b981' : 'transparent',
-                  color: osaSelection === 'accepted' ? '#ffffff' : '#000000',
-                  fontSize: '16px',
-                  fontFamily: 'Georgia, serif',
-                  fontWeight: '500',
-                  cursor: 'pointer',
-                  width: '220px',
-                  transition: 'all 0.2s ease'
-                }}
-                onMouseOver={(e) => {
-                  if (osaSelection !== 'accepted') {
-                    e.currentTarget.style.backgroundColor = '#10b981';
-                    e.currentTarget.style.color = '#ffffff';
-                  }
-                }}
-                onMouseOut={(e) => {
-                  if (osaSelection !== 'accepted') {
-                    e.currentTarget.style.backgroundColor = 'transparent';
-                    e.currentTarget.style.color = '#000000';
-                  }
-                }}
-              >
-                Ja, tack!
-              </button>
-              <button 
-                onClick={() => {
-                  setOsaSelection('declined');
-                  setButtonPulse(true);
-                  setTimeout(() => setButtonPulse(false), 300);
-                }}
-                style={{
-                  padding: '12px 24px',
-                  borderRadius: '20px',
-                  border: '1px solid #dc2626',
-                  backgroundColor: osaSelection === 'declined' ? '#dc2626' : 'transparent',
-                  color: osaSelection === 'declined' ? '#ffffff' : '#000000',
-                  fontSize: '16px',
-                  fontFamily: 'Georgia, serif',
-                  fontWeight: '500',
-                  cursor: 'pointer',
-                  width: '220px',
-                  transition: 'all 0.2s ease'
-                }}
-                onMouseOver={(e) => {
-                  if (osaSelection !== 'declined') {
-                    e.currentTarget.style.backgroundColor = '#dc2626';
-                    e.currentTarget.style.color = '#ffffff';
-                  }
-                }}
-                onMouseOut={(e) => {
-                  if (osaSelection !== 'declined') {
-                    e.currentTarget.style.backgroundColor = 'transparent';
-                    e.currentTarget.style.color = '#000000';
-                  }
-                }}
-              >
-                Nej, kan tyvärr inte
-              </button>
-            </div>
-          )}
-          
-          {/* Comment field - only show if not submitted */}
-          {!isSubmitted && (
-            <div style={{ marginTop: '20px' }}>
-              <label style={{ 
-                display: 'block',
-                marginBottom: '8px',
-                fontSize: '14px',
+                fontWeight: '500',
+                cursor: 'pointer',
+                width: '220px',
+                transition: 'all 0.2s ease'
+              }}
+              onMouseOver={(e) => {
+                if (osaSelection !== 'accepted') {
+                  e.currentTarget.style.backgroundColor = '#10b981';
+                  e.currentTarget.style.color = '#ffffff';
+                }
+              }}
+              onMouseOut={(e) => {
+                if (osaSelection !== 'accepted') {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                  e.currentTarget.style.color = '#000000';
+                }
+              }}
+            >
+              Ja, tack!
+            </button>
+            <button 
+              onClick={() => {
+                setOsaSelection('declined');
+                setButtonPulse(true);
+                setTimeout(() => setButtonPulse(false), 300);
+              }}
+              style={{
+                padding: '12px 24px',
+                borderRadius: '20px',
+                border: '1px solid #dc2626',
+                backgroundColor: osaSelection === 'declined' ? '#dc2626' : 'transparent',
+                color: osaSelection === 'declined' ? '#ffffff' : '#000000',
+                fontSize: '16px',
                 fontFamily: 'Georgia, serif',
-                color: '#666'
-              }}>
-                Meddelande:
-              </label>
-              <textarea
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-                placeholder="Valfritt meddelande..."
-                style={{
-                  width: '100%',
-                  maxWidth: '460px',
-                  minHeight: '80px',
-                  padding: '10px',
-                  border: '1px solid #ccc',
-                  borderRadius: '8px',
-                  fontFamily: 'Georgia, serif',
-                  fontSize: '14px',
+                fontWeight: '500',
+                cursor: 'pointer',
+                width: '220px',
+                transition: 'all 0.2s ease'
+              }}
+              onMouseOver={(e) => {
+                if (osaSelection !== 'declined') {
+                  e.currentTarget.style.backgroundColor = '#dc2626';
+                  e.currentTarget.style.color = '#ffffff';
+                }
+              }}
+              onMouseOut={(e) => {
+                if (osaSelection !== 'declined') {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                  e.currentTarget.style.color = '#000000';
+                }
+              }}
+            >
+              Nej, kan tyvärr inte
+            </button>
+          </div>
+          
+          {/* Comment field */}
+          <div style={{ marginTop: '20px' }}>
+            <label style={{ 
+              display: 'block',
+              marginBottom: '8px',
+              fontSize: '14px',
+              fontFamily: 'Georgia, serif',
+              color: '#666'
+            }}>
+              Meddelande:
+            </label>
+            <textarea
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              placeholder="Valfritt meddelande..."
+              style={{
+                width: '100%',
+                maxWidth: '460px',
+                minHeight: '80px',
+                padding: '10px',
+                border: '1px solid #ccc',
+                borderRadius: '8px',
+                fontFamily: 'Georgia, serif',
+                fontSize: '14px',
                 resize: 'vertical',
                 backgroundColor: 'white'
               }}
@@ -721,11 +680,12 @@ END:VCALENDAR`;
                     if (res.ok) {
                       console.log('✅ RSVP och meddelande skickat!');
                       
-                      // Show success message and keep the form showing what was submitted
-                      alert('Tack för ditt svar! RSVP och meddelande har skickats.');
+                      // Clear form after successful submission
+                      setComment('');
+                      setOsaSelection(null);
                       
-                      // Mark form as submitted but keep values visible
-                      setIsSubmitted(true);
+                      // Show success message without redirect for testing
+                      alert('Tack för ditt svar! RSVP och meddelande har skickats.');
                     } else {
                       console.error('❌ RSVP failed');
                       alert('Kunde inte skicka svar. Försök igen.');
@@ -764,9 +724,10 @@ END:VCALENDAR`;
                 Skicka ditt svar
               </button>
             </div>
-          )}
-          
-          {/* Schedule Section */}
+          </div>
+        </div>
+
+          {/* Hunt Schedule Section */}
           <div className="full-invitation-section">
             <div className="schedule-content">
               {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && invitation.huntDayConfigs.length > 0 ? (
@@ -1087,20 +1048,26 @@ END:VCALENDAR`;
                 </div>
               </div>
             </div>
-            
-            {/* Footer section */}
-            <div className="footer-section">
-              <div className="huntbase-logo">
-                <img src={huntcenterLogo} alt="Huntcenter" />
-              </div>
-              <div className="footer-text">
-                Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
-              </div>
+        </div>
+        
+        {/* Action buttons removed per user request */}
+        
+          {/* Footer section */}
+          <div className="footer-section">
+            <div className="huntbase-logo">
+              <img src={huntcenterLogo} alt="Huntcenter" />
             </div>
+            <div className="footer-text">
+              Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
+            </div>
+          </div>
+          
+          {/* Decorative birds at very bottom of page */}
+          <div className="decorative-birds">
+            <img src={birdsImage} alt="Birds" />
           </div>
         </div>
       </div>
-      </>
     );
   }
 
@@ -1195,6 +1162,10 @@ END:VCALENDAR`;
           </div>
         </div>
         
+        {/* Decorative birds at very bottom of page */}
+        <div className="decorative-birds">
+          <img src={birdsImage} alt="Birds" />
+        </div>
       </div>
     </div>
   );

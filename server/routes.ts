@@ -5045,34 +5045,6 @@ Huntcenter
     }
   });
 
-  // GET endpoint to fetch recipients for a hunt invitation (for admin interface refresh)
-  app.get("/api/hunt-invitations/:id/recipients", isAuthenticated, async (req: any, res) => {
-    try {
-      const invitationId = parseInt(req.params.id);
-      const userId = req.user.claims.sub;
-      
-      // Check if the user owns this invitation
-      const existing = await storage.getHuntInvitation(invitationId);
-      if (!existing || existing.creatorId !== userId) {
-        return res.status(403).json({ message: "Access denied" });
-      }
-      
-      // Fetch current recipients with their status and comments
-      const recipients = await storage.getHuntInvitationRecipients(invitationId);
-      console.log(`📋 Fetching ${recipients.length} recipients for invitation ${invitationId}`);
-      
-      // Log individual recipient status for debugging
-      recipients.forEach((r, index) => {
-        console.log(`👤 Recipient ${index + 1}: ${r.recipientEmail} - Status: "${r.status}" - Comments: "${r.specialRequests || 'none'}"`);
-      });
-      
-      res.json(recipients);
-    } catch (error) {
-      console.error("Error fetching recipients:", error);
-      res.status(500).json({ message: "Failed to fetch recipients" });
-    }
-  });
-
   app.put("/api/hunt-invitations/:id/recipients", isAuthenticated, async (req: any, res) => {
     try {
       const invitationId = parseInt(req.params.id);
