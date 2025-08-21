@@ -775,12 +775,12 @@ END:VCALENDAR`;
 
           {/* Participants Section - only show if showParticipantsToAll is enabled */}
           {invitation?.showParticipantsToAll && (
-            <div className="full-invitation-section" style={{ margin: '10px auto 20px auto' }}>
+            <div className="full-invitation-section" style={{ margin: '10px auto 5px auto' }}>
               <div style={{ 
                 position: 'relative',
                 backgroundColor: 'transparent',
                 borderRadius: '0px',
-                marginBottom: '20px',
+                marginBottom: '5px',
                 border: '1px solid #d3d3d3',
                 borderLeft: 'none',
                 borderRight: 'none'
