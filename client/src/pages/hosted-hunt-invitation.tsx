@@ -14,9 +14,13 @@ export default function HostedHuntInvitation() {
   // Fix URL parsing - check if location contains query parameters
   const urlParams = new URLSearchParams(window.location.search);
   const token = urlParams.get('token');
-  const recipientId = urlParams.get('recipient');
+  const recipientParam = urlParams.get('recipient'); // Could be ID or email
   const view = urlParams.get('view'); // 'full' for full invitation, default is save-the-date
   const testAsEmail = urlParams.get('testAs'); // For testing: specify which recipient email to act as
+  
+  // Determine if recipientParam is email or ID
+  const recipientId = recipientParam && !recipientParam.includes('@') ? recipientParam : null;
+  const recipientEmail = recipientParam && recipientParam.includes('@') ? recipientParam : testAsEmail;
   
 
   
@@ -65,7 +69,7 @@ export default function HostedHuntInvitation() {
     try {
       // Convert UI response to database format
       const dbResponse = response === 'accepted' ? 'yes' : 'no';
-      console.log('🔧 RSVP Debug:', { response, dbResponse, token, recipientId, huntId, testAsEmail });
+      console.log('🔧 RSVP Debug:', { response, dbResponse, token, recipientId, recipientEmail, huntId });
       
       // For demo purposes, set status immediately since we don't have proper recipient context
       setRsvpStatus(response);
@@ -78,7 +82,7 @@ export default function HostedHuntInvitation() {
           response: dbResponse, 
           token, 
           recipientId,
-          testAsEmail // Include testing parameter
+          testAsEmail: recipientEmail // Pass email for recipient identification
         })
       });
       
@@ -673,7 +677,7 @@ END:VCALENDAR`;
                         comment: comment.trim(),
                         token, 
                         recipientId,
-                        testAsEmail // Include testing parameter
+                        testAsEmail: recipientEmail // Pass email for recipient identification
                       })
                     });
                     
