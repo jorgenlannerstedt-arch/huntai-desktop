@@ -29,7 +29,7 @@ VIKTIGT:
 • Använd reflexväst/orange kläder
 • Håll vapnet avladdat under förflyttning
 • Respektera naturens gränser och andra jägare
-• **Du behöver aldrig ångra ett ej avlossat skott!**
+• Du behöver aldrig ångra ett ej avlossat skott!
 
 Vid frågor eller osäkerhet - kontakta jaktledaren omedelbart!
 
