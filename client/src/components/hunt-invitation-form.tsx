@@ -258,13 +258,24 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     retry: false,
   });
 
+  // Fetch fresh recipient data for existing invitations to show updated RSVP status and comments
+  const { data: freshRecipients, isLoading: recipientsLoading } = useQuery({
+    queryKey: [`/api/hunt-invitations/${initialData?.id}/recipients`],
+    enabled: !!(initialData?.id && (initialData?.status === "active" || initialData?.status === "skickad")),
+    refetchInterval: 30000, // Refetch every 30 seconds for active invitations
+    retry: false,
+  });
+
   // Check if essential data is still loading
   const isFormLoading = propertiesLoading || securityLoading;
 
-  // Initialize recipients when editing existing invitation
+  // Initialize recipients when editing existing invitation, using fresh data if available
   useEffect(() => {
-    if (initialData?.recipients && Array.isArray(initialData.recipients)) {
-      const formattedRecipients = initialData.recipients.map((r: any) => ({
+    // Use fresh recipient data if available (for active invitations), otherwise use initial data
+    const recipientSource = freshRecipients || initialData?.recipients;
+    
+    if (recipientSource && Array.isArray(recipientSource)) {
+      const formattedRecipients = recipientSource.map((r: any) => ({
         email: r.recipientEmail,
         firstName: r.recipientFirstName || undefined,
         lastName: r.recipientLastName || undefined,
@@ -277,8 +288,15 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
         rsvpAt: r.rsvpAt || undefined
       }));
       setRecipients(formattedRecipients);
+      
+      // Log when we're using fresh data vs initial data
+      if (freshRecipients) {
+        console.log('🔄 Using fresh recipient data with updated RSVP status and comments');
+      } else {
+        console.log('📋 Using initial recipient data');
+      }
     }
-  }, [initialData]);
+  }, [initialData, freshRecipients]);
 
 
 
@@ -2422,18 +2440,36 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         `${recipients.length} mottagare tillagda`
                       }
                     </span>
-                    {(initialData?.status !== "active" && initialData?.status !== "skickad") && (
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setRecipients([])}
-                        className="text-red-600 hover:text-red-700"
-                      >
-                        <X className="h-4 w-4 mr-1" />
-                        Rensa alla
-                      </Button>
-                    )}
+                    <div className="flex gap-2">
+                      {/* Refresh button for active invitations to get latest RSVP data */}
+                      {(initialData?.status === "active" || initialData?.status === "skickad") && (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            console.log('🔄 Manual refresh of recipient data');
+                            queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${initialData?.id}/recipients`] });
+                          }}
+                          disabled={recipientsLoading}
+                        >
+                          <Settings className="h-4 w-4 mr-1" />
+                          {recipientsLoading ? 'Uppdaterar...' : 'Uppdatera status'}
+                        </Button>
+                      )}
+                      {(initialData?.status !== "active" && initialData?.status !== "skickad") && (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setRecipients([])}
+                          className="text-red-600 hover:text-red-700"
+                        >
+                          <X className="h-4 w-4 mr-1" />
+                          Rensa alla
+                        </Button>
+                      )}
+                    </div>
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-96 overflow-y-auto">
