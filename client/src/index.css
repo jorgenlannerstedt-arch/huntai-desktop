@@ -1174,10 +1174,6 @@ h1, h2, h3, h4, h5, h6,
   margin-bottom: 20px;
   position: relative;
   z-index: 999 !important;
-  background-color: rgba(255, 255, 243, 1);
-  padding: 15px 30px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .host-signatures {
@@ -1187,12 +1183,6 @@ h1, h2, h3, h4, h5, h6,
   margin-bottom: 40px;
   position: relative;
   z-index: 999 !important;
-  background-color: rgba(255, 255, 243, 1);
-  padding: 25px;
-  margin: 40px auto;
-  border-radius: 8px;
-  max-width: 600px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .host-signature {
