@@ -22,6 +22,7 @@ export default function HostedHuntInvitation() {
   const [rsvpStatus, setRsvpStatus] = useState<'pending' | 'accepted' | 'declined'>('pending');
   const [comment, setComment] = useState<string>('');
   const [osaSelection, setOsaSelection] = useState<'accepted' | 'declined' | null>(null);
+  const [buttonPulse, setButtonPulse] = useState<boolean>(false);
   const [collapsedSections, setCollapsedSections] = useState({
     schedule: false,
     safety: true,
@@ -544,7 +545,11 @@ END:VCALENDAR`;
           
           <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button 
-              onClick={() => setOsaSelection('accepted')}
+              onClick={() => {
+                setOsaSelection('accepted');
+                setButtonPulse(true);
+                setTimeout(() => setButtonPulse(false), 300);
+              }}
               style={{
                 padding: '12px 24px',
                 borderRadius: '20px',
@@ -574,7 +579,11 @@ END:VCALENDAR`;
               Ja, tack!
             </button>
             <button 
-              onClick={() => setOsaSelection('declined')}
+              onClick={() => {
+                setOsaSelection('declined');
+                setButtonPulse(true);
+                setTimeout(() => setButtonPulse(false), 300);
+              }}
               style={{
                 padding: '12px 24px',
                 borderRadius: '20px',
@@ -674,7 +683,8 @@ END:VCALENDAR`;
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
                   minWidth: '100px',
-                  opacity: osaSelection ? '1' : '0.3'
+                  opacity: osaSelection ? '1' : '0.3',
+                  transform: buttonPulse ? 'scale(1.1)' : 'scale(1)'
                 }}
                 onMouseOver={(e) => {
                   if (osaSelection) {
