@@ -87,8 +87,10 @@ export default function HostedHuntInvitation() {
       
       if (res.ok) {
         console.log('✅ RSVP updated successfully');
+        alert(`Svar skickat! Du har svarat: ${response === 'accepted' ? 'JAG KOMMER' : 'KOMMER EJ'}`);
       } else {
         console.error('❌ RSVP failed:', data.message);
+        alert('Kunde inte skicka svar. Försök igen.');
       }
       
       // Always update UI for demo mode - preserve URL parameters
@@ -698,16 +700,16 @@ END:VCALENDAR`;
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
                   minWidth: '100px',
-                  opacity: osaSelection ? '1' : '0.3',
+                  opacity: comment.trim() ? '1' : '0.3',
                   transform: buttonPulse ? 'scale(1.1)' : 'scale(1)'
                 }}
                 onMouseOver={(e) => {
-                  if (osaSelection) {
+                  if (comment.trim()) {
                     e.currentTarget.style.backgroundColor = '#333333';
                   }
                 }}
                 onMouseOut={(e) => {
-                  if (osaSelection) {
+                  if (comment.trim()) {
                     e.currentTarget.style.backgroundColor = '#000000';
                   }
                 }}
