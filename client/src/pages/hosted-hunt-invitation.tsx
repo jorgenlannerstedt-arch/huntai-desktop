@@ -16,6 +16,7 @@ export default function HostedHuntInvitation() {
   const token = urlParams.get('token');
   const recipientId = urlParams.get('recipient');
   const view = urlParams.get('view'); // 'full' for full invitation, default is save-the-date
+  const testAsEmail = urlParams.get('testAs'); // For testing: specify which recipient email to act as
   
 
   
@@ -76,7 +77,8 @@ export default function HostedHuntInvitation() {
         body: JSON.stringify({ 
           response: dbResponse, 
           token, 
-          recipientId 
+          recipientId,
+          testAsEmail // Include testing parameter
         })
       });
       
@@ -661,7 +663,8 @@ END:VCALENDAR`;
                       body: JSON.stringify({ 
                         comment: comment.trim(),
                         token, 
-                        recipientId 
+                        recipientId,
+                        testAsEmail // Include testing parameter
                       })
                     });
                     

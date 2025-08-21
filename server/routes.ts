@@ -2011,7 +2011,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
   app.post("/api/hunt-invitations/:huntId/rsvp", async (req, res) => {
     try {
       const huntId = parseInt(req.params.huntId);
-      const { response, token, recipientId } = req.body;
+      const { response, token, recipientId, testAsEmail } = req.body;
       
       if (!response) {
         return res.status(400).json({ message: "Missing required fields" });
@@ -2019,13 +2019,29 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
 
       let finalRecipientId = recipientId;
       
-      // If recipientId is missing (development testing), try to find by current user
-      if (!recipientId && req.user) {
+      // If recipientId is missing (development testing), try to find by current user or testAsEmail
+      if (!recipientId) {
         const recipients = await storage.getHuntInvitationRecipients(huntId);
-        const recipient = recipients.find(r => r.recipientEmail === req.user.email);
+        let recipient = null;
+        
+        // First try testAsEmail if provided
+        if (testAsEmail) {
+          recipient = recipients.find(r => r.recipientEmail === testAsEmail);
+          if (recipient) {
+            console.log('🧪 RSVP test mode: Using testAsEmail:', testAsEmail, 'ID:', recipient.id);
+          }
+        }
+        
+        // Fallback to current user email
+        if (!recipient && req.user) {
+          recipient = recipients.find(r => r.recipientEmail === req.user.email);
+          if (recipient) {
+            console.log('🔧 RSVP fallback: Found recipient by user email:', req.user.email, 'ID:', recipient.id);
+          }
+        }
+        
         if (recipient) {
           finalRecipientId = recipient.id;
-          console.log('🔧 RSVP fallback: Found recipient by email:', req.user.email, 'ID:', finalRecipientId);
         }
       }
       
@@ -2095,7 +2111,7 @@ Huntcenter
   app.post("/api/hunt-invitations/:huntId/comment", async (req, res) => {
     try {
       const huntId = parseInt(req.params.huntId);
-      const { comment, token, recipientId } = req.body;
+      const { comment, token, recipientId, testAsEmail } = req.body;
       
       if (!comment || !comment.trim()) {
         return res.status(400).json({ message: "Comment is required" });
@@ -2111,14 +2127,30 @@ Huntcenter
       let recipientName = "Okänd deltagare";
       let finalRecipientId = recipientId;
       
-      // If recipientId is missing (development testing), try to find by current user
-      if (!recipientId && req.user) {
+      // If recipientId is missing (development testing), try to find by testAsEmail or current user
+      if (!recipientId) {
         const recipients = await storage.getHuntInvitationRecipients(huntId);
-        const recipient = recipients.find(r => r.recipientEmail === req.user.email);
+        let recipient = null;
+        
+        // First try testAsEmail if provided
+        if (testAsEmail) {
+          recipient = recipients.find(r => r.recipientEmail === testAsEmail);
+          if (recipient) {
+            console.log('🧪 Comment test mode: Using testAsEmail:', testAsEmail, 'ID:', recipient.id);
+          }
+        }
+        
+        // Fallback to current user email
+        if (!recipient && req.user) {
+          recipient = recipients.find(r => r.recipientEmail === req.user.email);
+          if (recipient) {
+            console.log('🔧 Comment fallback: Found recipient by user email:', req.user.email, 'ID:', recipient.id);
+          }
+        }
+        
         if (recipient) {
           finalRecipientId = recipient.id;
           recipientName = recipient.recipientName || recipient.recipientEmail;
-          console.log('🔧 Comment fallback: Found recipient by email:', req.user.email, 'ID:', finalRecipientId);
         }
       } else if (recipientId) {
         const recipients = await storage.getHuntInvitationRecipients(huntId);
@@ -2131,7 +2163,12 @@ Huntcenter
       // Save comment to recipient's special requests field
       if (finalRecipientId) {
         try {
-          await storage.updateRsvpStatus(parseInt(finalRecipientId), undefined, undefined, comment.trim());
+          // Get current recipient status to preserve it
+          const recipients = await storage.getHuntInvitationRecipients(huntId);
+          const currentRecipient = recipients.find(r => r.id === parseInt(finalRecipientId));
+          const currentStatus = currentRecipient?.status || 'pending';
+          
+          await storage.updateRsvpStatus(parseInt(finalRecipientId), currentStatus, undefined, comment.trim());
           console.log('💬 Comment saved to database for recipient:', finalRecipientId);
         } catch (error) {
           console.error('Failed to save comment to database:', error);
