@@ -1001,6 +1001,11 @@ END:VCALENDAR`;
             Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
           </div>
         </div>
+        
+        {/* Decorative birds at very bottom of page */}
+        <div className="decorative-birds">
+          <img src={birdsImage} alt="Birds" />
+        </div>
       </div>
     </div>
   );
