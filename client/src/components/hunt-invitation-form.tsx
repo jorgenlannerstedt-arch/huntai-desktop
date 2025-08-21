@@ -264,7 +264,8 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   const { data: freshRecipients, isLoading: recipientsLoading } = useQuery({
     queryKey: [`/api/hunt-invitations/${initialData?.id}/recipients`],
     enabled: !!(initialData?.id && (initialData?.status === "active" || initialData?.status === "skickad")),
-    refetchInterval: 10000, // Refetch every 10 seconds for faster testing
+    refetchInterval: 5000, // Reduced to 5 seconds for more responsive updates
+    refetchIntervalInBackground: true, // Continue refreshing even when tab is not active
     retry: false,
     onSuccess: (data) => {
       console.log('🔍 Raw API recipient data:', JSON.stringify(data, null, 2));
@@ -2454,19 +2455,30 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                     <div className="flex gap-2">
                       {/* Refresh button for active invitations to get latest RSVP data */}
                       {(initialData?.status === "active" || initialData?.status === "skickad") && (
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => {
-                            console.log('🔄 Manual refresh of recipient data');
-                            queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${initialData?.id}/recipients`] });
-                          }}
-                          disabled={recipientsLoading}
-                        >
-                          <Settings className="h-4 w-4 mr-1" />
-                          {recipientsLoading ? 'Uppdaterar...' : 'Uppdatera status'}
-                        </Button>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              console.log('🔄 Manual refresh of recipient data');
+                              queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${initialData?.id}/recipients`] });
+                            }}
+                            disabled={recipientsLoading}
+                          >
+                            <Settings className="h-4 w-4 mr-1" />
+                            {recipientsLoading ? 'Uppdaterar...' : 'Uppdatera status'}
+                          </Button>
+                          {recipientsLoading && (
+                            <div className="flex items-center gap-1 text-blue-600 text-xs">
+                              <div className="w-3 h-3 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                              <span>Hämtar senaste svar...</span>
+                            </div>
+                          )}
+                          <div className="text-xs text-gray-500">
+                            Uppdateras automatiskt var 5:e sekund
+                          </div>
+                        </div>
                       )}
                       {(initialData?.status !== "active" && initialData?.status !== "skickad") && (
                         <Button
@@ -2507,26 +2519,33 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                               </Badge>
                               {/* Show response status for sent/active invitations */}
                               {(initialData?.status === "sent" || initialData?.status === "skickad" || initialData?.status === "active" || initialData?.status === "aktiv") && (
-                                <div className="flex items-center gap-1">
-                                  <div className="text-xs bg-gray-100 px-1 rounded">
-                                    Status: "{recipient.status}"
-                                  </div>
+                                <div className="flex items-center gap-2">
                                   {recipient.status === 'yes' && (
-                                    <div className="flex items-center gap-1 text-green-600">
-                                      <CheckCircle className="h-3 w-3" />
-                                      <span className="text-xs font-medium">Ja</span>
+                                    <div className="flex items-center gap-1 text-green-700 bg-green-50 px-2 py-1 rounded-md border border-green-200">
+                                      <CheckCircle className="h-4 w-4" />
+                                      <span className="text-sm font-medium">Kommer</span>
                                     </div>
                                   )}
                                   {recipient.status === 'no' && (
-                                    <div className="flex items-center gap-1 text-red-600">
-                                      <XCircle className="h-3 w-3" />
-                                      <span className="text-xs font-medium">Nej</span>
+                                    <div className="flex items-center gap-1 text-red-700 bg-red-50 px-2 py-1 rounded-md border border-red-200">
+                                      <XCircle className="h-4 w-4" />
+                                      <span className="text-sm font-medium">Kommer ej</span>
                                     </div>
                                   )}
                                   {(recipient.status === 'pending' || !recipient.status) && (
-                                    <div className="flex items-center gap-1 text-yellow-600">
-                                      <Clock4 className="h-3 w-3" />
-                                      <span className="text-xs font-medium">Väntar</span>
+                                    <div className="flex items-center gap-1 text-amber-700 bg-amber-50 px-2 py-1 rounded-md border border-amber-200">
+                                      <Clock4 className="h-4 w-4" />
+                                      <span className="text-sm font-medium">Väntar på svar</span>
+                                    </div>
+                                  )}
+                                  {recipient.rsvpAt && (
+                                    <div className="text-xs text-gray-500">
+                                      {new Date(recipient.rsvpAt).toLocaleDateString('sv-SE', { 
+                                        month: 'short', 
+                                        day: 'numeric',
+                                        hour: '2-digit',
+                                        minute: '2-digit'
+                                      })}
                                     </div>
                                   )}
                                 </div>
