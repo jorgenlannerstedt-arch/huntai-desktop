@@ -65,6 +65,17 @@ export default function HostedHuntInvitation() {
     staleTime: 60000, // Cache for 1 minute
   });
 
+  // Fetch current recipient's RSVP status
+  const { data: currentRecipient } = useQuery<HuntInvitationRecipient>({
+    queryKey: [`/api/hunt-invitations/${huntId}/recipient-status`],
+    enabled: !!huntId && !!recipientEmail,
+    queryFn: async () => {
+      const response = await fetch(`/api/hunt-invitations/${huntId}/recipient-status?email=${encodeURIComponent(recipientEmail || '')}`);
+      if (!response.ok) throw new Error('Failed to fetch recipient status');
+      return response.json();
+    }
+  });
+
   const toggleSection = (section: keyof typeof collapsedSections) => {
     setCollapsedSections(prev => ({
       ...prev,
@@ -103,6 +114,7 @@ export default function HostedHuntInvitation() {
         queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/participants`] });
         queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/recipients`] });
         queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}`] }); // Also invalidate main invitation data
+        queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/recipient-status`] }); // Invalidate recipient status
         
         alert(`Svar skickat! Du har svarat: ${response === 'accepted' ? 'JAG KOMMER' : 'KOMMER EJ'}`);
       } else {
@@ -568,6 +580,26 @@ END:VCALENDAR`;
             })()}
           </div>
           
+          {/* Current RSVP Status Indicator */}
+          {currentRecipient && currentRecipient.status && (
+            <div style={{ 
+              textAlign: 'center', 
+              margin: '20px 0 10px 0',
+              padding: '10px 20px',
+              borderRadius: '8px',
+              backgroundColor: currentRecipient.status === 'yes' ? '#10b981' : 
+                               currentRecipient.status === 'no' ? '#dc2626' : '#fbbf24',
+              color: 'white',
+              fontFamily: 'Georgia, serif',
+              fontSize: '14px',
+              fontWeight: '500'
+            }}>
+              {currentRecipient.status === 'yes' && '✓ Du har svarat JA på denna inbjudan'}
+              {currentRecipient.status === 'no' && '✗ Du har svarat NEJ på denna inbjudan'}
+              {(!currentRecipient.status || currentRecipient.status === 'pending') && '⏳ Väntar på ditt svar'}
+            </div>
+          )}
+          
           <div style={{ display: 'flex', gap: '30px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button 
               onClick={() => {
@@ -695,6 +727,7 @@ END:VCALENDAR`;
                       queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/participants`] });
                       queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/recipients`] });
                       queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}`] }); // Also invalidate main invitation data
+                      queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/recipient-status`] }); // Invalidate recipient status
                       
                       // Clear form after successful submission
                       setComment('');

@@ -2169,6 +2169,30 @@ Huntcenter
     }
   });
 
+  // Get recipient RSVP status by email
+  app.get("/api/hunt-invitations/:huntId/recipient-status", async (req, res) => {
+    try {
+      const huntId = parseInt(req.params.huntId);
+      const email = req.query.email as string;
+      
+      if (!email) {
+        return res.status(400).json({ message: "Email parameter required" });
+      }
+      
+      const recipients = await storage.getHuntInvitationRecipients(huntId);
+      const recipient = recipients.find(r => r.recipientEmail === email);
+      
+      if (!recipient) {
+        return res.status(404).json({ message: "Recipient not found" });
+      }
+      
+      res.json(recipient);
+    } catch (error) {
+      console.error("Error fetching recipient status:", error);
+      res.status(500).json({ message: "Failed to fetch recipient status" });
+    }
+  });
+
   app.post("/api/hunt-invitations/:huntId/comment", async (req, res) => {
     try {
       const huntId = parseInt(req.params.huntId);
