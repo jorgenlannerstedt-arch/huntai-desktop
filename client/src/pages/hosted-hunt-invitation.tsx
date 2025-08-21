@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Mail, Calendar, Download, ChevronDown, ChevronUp, Users, Target, Trees, UtensilsCrossed, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
 import huntcenterLogo from "@assets/Figma/Huntbase_liggande.svg";
 import type { HuntInvitation, HuntInvitationRecipient } from "@shared/schema";
 
@@ -393,12 +392,9 @@ END:VCALENDAR`;
   // Render Save the Date view or Full Invitation view based on URL parameter
   if (view === 'full') {
     return (
+      <>
       <div className="full-invitation-wrapper">
         <div className="full-invitation-container">
-          {/* Decorative birds - positioned at beginning for background rendering */}
-          <div className="decorative-birds">
-            <img src={birdsImage} alt="Birds" />
-          </div>
         
         {/* Header image - same as Save the Date */}
         <img 
@@ -1104,6 +1100,7 @@ END:VCALENDAR`;
           </div>
         </div>
       </div>
+      </>
     );
   }
 
@@ -1198,10 +1195,6 @@ END:VCALENDAR`;
           </div>
         </div>
         
-        {/* Decorative birds at very bottom of page */}
-        <div className="decorative-birds">
-          <img src={birdsImage} alt="Birds" />
-        </div>
       </div>
     </div>
   );
