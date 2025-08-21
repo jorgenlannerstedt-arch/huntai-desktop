@@ -395,7 +395,7 @@ END:VCALENDAR`;
     return (
       <div className="full-invitation-wrapper">
         <div className="full-invitation-container">
-          {/* Decorative birds - moved to beginning so they render behind content */}
+          {/* Decorative birds - positioned at beginning for background rendering */}
           <div className="decorative-birds">
             <img src={birdsImage} alt="Birds" />
           </div>
@@ -1100,11 +1100,8 @@ END:VCALENDAR`;
                 Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
               </div>
             </div>
-            
-            <div className="decorative-birds">
-              <img src={birdsImage} alt="Birds" />
-            </div>
           </div>
+        </div>
         </div>
         </div>
       </div>
