@@ -1077,6 +1077,7 @@ export const huntInvitations = pgTable("hunt_invitations", {
   huntForareDescription: text("hunt_forare_description"), // Description for Hundförare och Drev
   huntHosts: jsonb("hunt_hosts"), // [{ name: string, phone?: string, email?: string, isPrimaryContact: boolean }]
   headerImageUrl: varchar("header_image_url"),
+  backgroundImageUrl: varchar("background_image_url"),
   huntDate: timestamp("hunt_date"),
   huntEndDate: timestamp("hunt_end_date"),
   huntTime: varchar("hunt_time"),

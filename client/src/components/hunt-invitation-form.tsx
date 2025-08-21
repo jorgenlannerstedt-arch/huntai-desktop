@@ -83,6 +83,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const backgroundImageInputRef = useRef<HTMLInputElement>(null);
   const csvInputRef = useRef<HTMLInputElement>(null);
 
   const deleteMutation = useMutation({
@@ -107,6 +108,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   });
 
   const [headerImage, setHeaderImage] = useState<string | null>(initialData?.headerImageUrl || null);
+  const [backgroundImage, setBackgroundImage] = useState<string | null>(initialData?.backgroundImageUrl || null);
   const [recipients, setRecipients] = useState<Array<{ email: string; firstName?: string; lastName?: string; name?: string; phone?: string; role?: string; personalMessage?: string }>>([]);
   const [newRecipients, setNewRecipients] = useState<Array<{ email: string; firstName?: string; lastName?: string; name?: string; phone?: string; role?: string; personalMessage?: string }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
@@ -708,6 +710,29 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     }
   };
 
+  const handleBackgroundImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      processBackgroundImageFile(file);
+    }
+  };
+
+  const processBackgroundImageFile = (file: File) => {
+    if (file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setBackgroundImage(e.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      toast({
+        title: "Fel filtyp",
+        description: "Endast bildfiler (JPG, PNG, GIF) är tillåtna",
+        variant: "destructive",
+      });
+    }
+  };
+
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragOver(true);
@@ -1114,6 +1139,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       radioType: radioTypeForDb, // Convert to database format
       recipients, // Include recipients with personal messages
       ...(headerImage && { headerImageUrl: headerImage }),
+      ...(backgroundImage && { backgroundImageUrl: backgroundImage }),
       ...(mapsUrl && { mapsUrl }),
     };
     
@@ -1305,6 +1331,57 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
             type="file"
             accept="image/*"
             onChange={handleImageUpload}
+            className="hidden"
+          />
+        </CardContent>
+      </Card>
+
+      {/* Background Image Card */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-3">
+            <Trash2 className="h-5 w-5 -mt-1.5" />
+            Bakgrundsbild (Valfri)
+          </CardTitle>
+          <p className="text-sm text-gray-600">
+            Lägg till en bakgrundsbild som visas bakom inbjudan för en mer personlig touch
+          </p>
+        </CardHeader>
+        <CardContent>
+          {backgroundImage ? (
+            <div className="relative">
+              <img 
+                src={backgroundImage} 
+                alt="Bakgrund" 
+                className="w-full h-48 object-cover rounded-lg"
+              />
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                className="absolute top-2 right-2"
+                onClick={() => setBackgroundImage(null)}
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </div>
+          ) : (
+            <div 
+              className="border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors border-gray-300 hover:border-gray-400"
+              onClick={() => backgroundImageInputRef.current?.click()}
+            >
+              <Camera className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+              <p className="mb-2 text-gray-600">
+                Klicka eller dra och släpp en bakgrundsbild
+              </p>
+              <p className="text-sm text-gray-500">PNG, JPG upp till 10MB</p>
+            </div>
+          )}
+          <input
+            ref={backgroundImageInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleBackgroundImageUpload}
             className="hidden"
           />
         </CardContent>
