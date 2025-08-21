@@ -10,8 +10,10 @@ Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting manageme
   - Green confirmation box replaces OSA buttons and form after successful submission
   - Missing GET endpoint `/api/hunt-invitations/:id/recipients` added for admin interface data refresh
   - Admin interface now properly refreshes recipient status every 10 seconds
-  - **CRITICAL BLOCKER**: JSX syntax error "Adjacent JSX elements must be wrapped" prevents application from running
-  - RSVP logic is complete but cannot be tested due to JSX structural issue in hosted-hunt-invitation.tsx
+  - **PERSISTENT BLOCKER**: JSX syntax error "Adjacent JSX elements must be wrapped" in hosted-hunt-invitation.tsx prevents application startup
+  - Multiple systematic attempts to fix JSX structure (div balance, React Fragments, container wrapping) unsuccessful
+  - RSVP confirmation logic is complete and ready for testing once JSX structure is resolved
+  - Issue occurs at lines 1104-1108 where closing divs create adjacency with decorative birds section
 
 ## Previous Changes (August 20, 2025)
 - **FULL INVITATION BACKGROUND & Z-INDEX FIXES - COMPLETED**: Successfully resolved multi-color background issue and illustration overlap problems
