@@ -29,7 +29,8 @@ export default function HostedHuntInvitation() {
     notes: true,
     equipment: true,
     animals: false,  // Start expanded for animal section
-    huntInfo: true   // Information om jakten section
+    huntInfo: true,   // Information om jakten section
+    participants: false // Participants section - start expanded
   });
 
   // Fetch hunt invitation data
@@ -771,6 +772,110 @@ END:VCALENDAR`;
               )}
             </div>
         </div>
+
+          {/* Participants Section - only show if showParticipantsToAll is enabled */}
+          {invitation?.showParticipantsToAll && (
+            <div className="full-invitation-section" style={{ margin: '10px auto 20px auto' }}>
+              <div style={{ 
+                position: 'relative',
+                backgroundColor: 'transparent',
+                borderRadius: '0px',
+                marginBottom: '20px',
+                border: '1px solid #d3d3d3',
+                borderLeft: 'none',
+                borderRight: 'none'
+              }}>
+                <div 
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    padding: '20px',
+                    cursor: 'pointer',
+                    fontFamily: 'Georgia, serif'
+                  }}
+                  onClick={() => setCollapsedSections(prev => ({ ...prev, participants: !prev.participants }))}
+                >
+                  <h3 style={{ 
+                    fontFamily: 'Georgia, serif',
+                    fontWeight: 'bold',
+                    fontSize: '18px',
+                    color: 'rgba(0, 0, 0, 1)',
+                    margin: '0'
+                  }}>
+                    Deltagare som kommit
+                  </h3>
+                  <ChevronDown 
+                    className={`transition-transform duration-200 ${collapsedSections.participants ? 'transform rotate-0' : 'transform rotate-180'}`}
+                    size={24}
+                  />
+                </div>
+                {!collapsedSections.participants && (
+                  <div style={{ padding: '0 20px 20px 20px' }}>
+                    {participants.filter(p => p.status === 'accepted').length > 0 ? (
+                      <div>
+                        {participants
+                          .filter(p => p.status === 'accepted')
+                          .map((participant, index) => (
+                            <div 
+                              key={index}
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                padding: '8px 0',
+                                borderBottom: index < participants.filter(p => p.status === 'accepted').length - 1 ? '1px solid #f0f0f0' : 'none'
+                              }}
+                            >
+                              <div style={{
+                                width: '20px',
+                                height: '20px',
+                                backgroundColor: '#10b981',
+                                borderRadius: '50%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                marginRight: '12px'
+                              }}>
+                                <svg 
+                                  width="12" 
+                                  height="12" 
+                                  viewBox="0 0 24 24" 
+                                  fill="none" 
+                                  stroke="white" 
+                                  strokeWidth="3" 
+                                  strokeLinecap="round" 
+                                  strokeLinejoin="round"
+                                >
+                                  <polyline points="20,6 9,17 4,12"></polyline>
+                                </svg>
+                              </div>
+                              <span style={{
+                                fontFamily: 'Georgia, serif',
+                                fontSize: '14px',
+                                color: '#000000'
+                              }}>
+                                {participant.personalMessage || participant.recipientName || 'Deltagare'}
+                              </span>
+                            </div>
+                          ))}
+                      </div>
+                    ) : (
+                      <p style={{ 
+                        fontFamily: 'Georgia, serif', 
+                        fontSize: '14px', 
+                        color: '#666666',
+                        fontStyle: 'italic',
+                        textAlign: 'center',
+                        margin: '20px 0'
+                      }}>
+                        Inga bekräftelser ännu
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* Information om jakten Section */}
           <div className="full-invitation-section" style={{ margin: '10px auto 20px auto' }}>
