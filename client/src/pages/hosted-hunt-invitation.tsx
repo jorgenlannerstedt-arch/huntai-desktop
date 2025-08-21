@@ -770,6 +770,7 @@ END:VCALENDAR`;
             </div>
           )}
           
+          {/* Schedule Section */}
           <div className="full-invitation-section">
             <div className="schedule-content">
               {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && invitation.huntDayConfigs.length > 0 ? (
@@ -1101,8 +1102,6 @@ END:VCALENDAR`;
               </div>
             </div>
           </div>
-        </div>
-        </div>
         </div>
       </div>
     );
