@@ -1100,11 +1100,13 @@ END:VCALENDAR`;
               </div>
             </div>
           </div>
+        </div>
+        </div>
           
-          {/* Decorative birds at very bottom of page */}
-          <div className="decorative-birds">
-            <img src={birdsImage} alt="Birds" />
-          </div>
+        {/* Decorative birds at very bottom of page */}
+        <div className="decorative-birds">
+          <img src={birdsImage} alt="Birds" />
+        </div>
         </div>
       </div>
     );
