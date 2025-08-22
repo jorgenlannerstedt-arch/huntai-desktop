@@ -2157,14 +2157,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
 
 
 
-              {radioType === "öppen_kanal" && (
-                <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                  <p className="text-sm text-blue-800">
-                    <strong>Öppen kanal:</strong> All kommunikation sker på samma kanal. 
-                    Håll kommunikationen kort och tydlig. Vänta på paus innan du sänder.
-                  </p>
-                </div>
-              )}
+
             </CardContent>
           </Card>
           )}
