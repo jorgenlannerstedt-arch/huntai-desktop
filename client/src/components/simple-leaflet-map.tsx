@@ -96,14 +96,29 @@ export default function SimpleLeafletMap({
         const shotMarker = window.L.marker([shotPosition.lat, shotPosition.lng], {
           icon: window.L.divIcon({
             className: 'custom-marker',
-            html: `<svg width="32" height="32" viewBox="0 0 32 32" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); cursor: grab;">
-              <circle cx="16" cy="16" r="14" fill="#e01b1b" stroke="white" stroke-width="2"/>
-              <circle cx="16" cy="16" r="2.5" fill="white"/>
-              <line x1="16" y1="2" x2="16" y2="9" stroke="white" stroke-width="2"/>
-              <line x1="16" y1="23" x2="16" y2="30" stroke="white" stroke-width="2"/>
-              <line x1="2" y1="16" x2="9" y2="16" stroke="white" stroke-width="2"/>
-              <line x1="23" y1="16" x2="30" y2="16" stroke="white" stroke-width="2"/>
-            </svg>`,
+            html: `<div style="position: relative; width: 32px; height: 32px; cursor: grab;">
+              <svg width="32" height="32" viewBox="0 0 32 32" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+                <circle cx="16" cy="16" r="14" fill="#e01b1b" stroke="white" stroke-width="2"/>
+                <circle cx="16" cy="16" r="2.5" fill="white"/>
+                <line x1="16" y1="2" x2="16" y2="9" stroke="white" stroke-width="2"/>
+                <line x1="16" y1="23" x2="16" y2="30" stroke="white" stroke-width="2"/>
+                <line x1="2" y1="16" x2="9" y2="16" stroke="white" stroke-width="2"/>
+                <line x1="23" y1="16" x2="30" y2="16" stroke="white" stroke-width="2"/>
+              </svg>
+              <div class="direction-triangle" style="
+                position: absolute;
+                width: 0;
+                height: 0;
+                border-left: 4px solid transparent;
+                border-right: 4px solid transparent;
+                border-bottom: 8px solid #dc2626;
+                top: -10px;
+                left: 12px;
+                transform-origin: 50% 100%;
+                transition: transform 0.1s ease;
+                pointer-events: none;
+              "></div>
+            </div>`,
             iconSize: [32, 32],
             iconAnchor: [16, 16]
           }),
@@ -111,6 +126,31 @@ export default function SimpleLeafletMap({
         }).addTo(map);
 
         shotMarkerRef.current = shotMarker;
+
+        // Add mouse tracking for direction triangle
+        const updateDirectionTriangle = (e: any) => {
+          const markerElement = shotMarker.getElement();
+          if (!markerElement) return;
+          
+          const triangle = markerElement.querySelector('.direction-triangle') as HTMLElement;
+          if (!triangle) return;
+          
+          const rect = markerElement.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          
+          const mouseX = e.clientX;
+          const mouseY = e.clientY;
+          
+          const deltaX = mouseX - centerX;
+          const deltaY = mouseY - centerY;
+          
+          const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI) + 90;
+          triangle.style.transform = `rotate(${angle}deg)`;
+        };
+        
+        // Add mouse move event to map for direction tracking
+        map.on('mousemove', updateDirectionTriangle);
 
         // Add drag events for shot marker  
         shotMarker.on('dragstart', () => {
