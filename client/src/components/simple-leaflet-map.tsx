@@ -109,14 +109,16 @@ export default function SimpleLeafletMap({
                 position: absolute;
                 width: 0;
                 height: 0;
-                border-left: 4px solid transparent;
-                border-right: 4px solid transparent;
-                border-bottom: 8px solid #dc2626;
-                top: -10px;
-                left: 12px;
+                border-left: 6px solid transparent;
+                border-right: 6px solid transparent;
+                border-bottom: 12px solid #dc2626;
+                top: -14px;
+                left: 10px;
                 transform-origin: 50% 100%;
                 transition: transform 0.1s ease;
-                pointer-events: none;
+                cursor: pointer;
+                padding: 4px;
+                margin: -4px;
               "></div>
             </div>`,
             iconSize: [32, 32],
@@ -127,6 +129,9 @@ export default function SimpleLeafletMap({
 
         shotMarkerRef.current = shotMarker;
 
+        let isDraggingTriangle = false;
+        let savedAngle = 0;
+
         // Add mouse tracking for direction triangle
         const updateDirectionTriangle = (e: any) => {
           const markerElement = shotMarker.getElement();
@@ -134,6 +139,9 @@ export default function SimpleLeafletMap({
           
           const triangle = markerElement.querySelector('.direction-triangle') as HTMLElement;
           if (!triangle) return;
+          
+          // Don't update if triangle is being dragged
+          if (isDraggingTriangle) return;
           
           const rect = markerElement.getBoundingClientRect();
           const centerX = rect.left + rect.width / 2;
@@ -148,6 +156,57 @@ export default function SimpleLeafletMap({
           const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI) + 90;
           triangle.style.transform = `rotate(${angle}deg)`;
         };
+        
+        // Add triangle interaction after marker is added
+        setTimeout(() => {
+          const markerElement = shotMarker.getElement();
+          if (!markerElement) return;
+          
+          const triangle = markerElement.querySelector('.direction-triangle') as HTMLElement;
+          if (!triangle) return;
+          
+          // Triangle drag functionality
+          triangle.addEventListener('mousedown', (e: MouseEvent) => {
+            e.stopPropagation();
+            isDraggingTriangle = true;
+            triangle.style.cursor = 'grabbing';
+            console.log('🔺 Triangle drag started');
+            
+            const handleMouseMove = (moveEvent: MouseEvent) => {
+              const rect = markerElement.getBoundingClientRect();
+              const centerX = rect.left + rect.width / 2;
+              const centerY = rect.top + rect.height / 2;
+              
+              const deltaX = moveEvent.clientX - centerX;
+              const deltaY = moveEvent.clientY - centerY;
+              
+              const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI) + 90;
+              savedAngle = angle;
+              triangle.style.transform = `rotate(${angle}deg)`;
+            };
+            
+            const handleMouseUp = () => {
+              isDraggingTriangle = false;
+              triangle.style.cursor = 'pointer';
+              console.log('🔺 Triangle drag ended, saved angle:', savedAngle);
+              
+              document.removeEventListener('mousemove', handleMouseMove);
+              document.removeEventListener('mouseup', handleMouseUp);
+            };
+            
+            document.addEventListener('mousemove', handleMouseMove);
+            document.addEventListener('mouseup', handleMouseUp);
+          });
+          
+          // Triangle hover effects
+          triangle.addEventListener('mouseenter', () => {
+            triangle.style.borderBottomColor = '#b91c1c'; // Darker red on hover
+          });
+          
+          triangle.addEventListener('mouseleave', () => {
+            triangle.style.borderBottomColor = '#dc2626'; // Original red
+          });
+        }, 100);
         
         // Add mouse move event to map for direction tracking
         map.on('mousemove', updateDirectionTriangle);
