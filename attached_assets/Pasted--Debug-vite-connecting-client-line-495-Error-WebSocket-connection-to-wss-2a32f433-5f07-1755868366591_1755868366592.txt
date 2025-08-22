@@ -1,0 +1,102 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=Jec163pgsPhX' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=Jec163pgsPhX
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 449)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 450)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 451)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 452)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 370)
+[Log] Router component rendered (App.tsx, line 64)
+[Error] Failed to load resource: the server responded with a status of 403 () (css2, line 0)
+[Log] 🚨 OSA URL: – "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.…" (hosted-hunt-invitation.tsx, line 414)
+"https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.se"
+[Log] 🚨 OSA recipient param: – "ture@sventon.se" (hosted-hunt-invitation.tsx, line 415)
+[Log] 🚨 OSA participants count: – 5 (hosted-hunt-invitation.tsx, line 416)
+[Log] 🚨 OSA found recipient by email: – Object (hosted-hunt-invitation.tsx, line 423)
+Object
+[Log] 🚨 OSA result: – "Kära Ture" (hosted-hunt-invitation.tsx, line 430)
+[Log] 🚨 OSA URL: – "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.…" (hosted-hunt-invitation.tsx, line 414)
+"https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.se"
+[Log] 🚨 OSA recipient param: – "ture@sventon.se" (hosted-hunt-invitation.tsx, line 415)
+[Log] 🚨 OSA participants count: – 5 (hosted-hunt-invitation.tsx, line 416)
+[Log] 🚨 OSA found recipient by email: – Object (hosted-hunt-invitation.tsx, line 423)
+Object
+[Log] 🚨 OSA result: – "Kära Ture" (hosted-hunt-invitation.tsx, line 430)
+[Log] 🚨 OSA URL: – "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.…" (hosted-hunt-invitation.tsx, line 414)
+"https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.se"
+[Log] 🚨 OSA recipient param: – "ture@sventon.se" (hosted-hunt-invitation.tsx, line 415)
+[Log] 🚨 OSA participants count: – 5 (hosted-hunt-invitation.tsx, line 416)
+[Log] 🚨 OSA found recipient by email: – Object (hosted-hunt-invitation.tsx, line 423)
+Object
+[Log] 🚨 OSA result: – "Kära Ture" (hosted-hunt-invitation.tsx, line 430)
+[Log] 🚨 OSA URL: – "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.…" (hosted-hunt-invitation.tsx, line 414)
+"https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.se"
+[Log] 🚨 OSA recipient param: – "ture@sventon.se" (hosted-hunt-invitation.tsx, line 415)
+[Log] 🚨 OSA participants count: – 5 (hosted-hunt-invitation.tsx, line 416)
+[Log] 🚨 OSA found recipient by email: – Object (hosted-hunt-invitation.tsx, line 423)
+Object
+[Log] 🚨 OSA result: – "Kära Ture" (hosted-hunt-invitation.tsx, line 430)
+[Log] 🚨 OSA URL: – "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.…" (hosted-hunt-invitation.tsx, line 414)
+"https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.se"
+[Log] 🚨 OSA recipient param: – "ture@sventon.se" (hosted-hunt-invitation.tsx, line 415)
+[Log] 🚨 OSA participants count: – 5 (hosted-hunt-invitation.tsx, line 416)
+[Log] 🚨 OSA found recipient by email: – Object (hosted-hunt-invitation.tsx, line 423)
+Object
+[Log] 🚨 OSA result: – "Kära Ture" (hosted-hunt-invitation.tsx, line 430)
+[Log] 🚨 OSA URL: – "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.…" (hosted-hunt-invitation.tsx, line 414)
+"https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.se"
+[Log] 🚨 OSA recipient param: – "ture@sventon.se" (hosted-hunt-invitation.tsx, line 415)
+[Log] 🚨 OSA participants count: – 5 (hosted-hunt-invitation.tsx, line 416)
+[Log] 🚨 OSA found recipient by email: – Object (hosted-hunt-invitation.tsx, line 423)
+Object
+[Log] 🚨 OSA result: – "Kära Ture" (hosted-hunt-invitation.tsx, line 430)
+[Log] 🚨 OSA URL: – "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.…" (hosted-hunt-invitation.tsx, line 414)
+"https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.se"
+[Log] 🚨 OSA recipient param: – "ture@sventon.se" (hosted-hunt-invitation.tsx, line 415)
+[Log] 🚨 OSA participants count: – 5 (hosted-hunt-invitation.tsx, line 416)
+[Log] 🚨 OSA found recipient by email: – Object (hosted-hunt-invitation.tsx, line 423)
+Object
+[Log] 🚨 OSA result: – "Kära Ture" (hosted-hunt-invitation.tsx, line 430)
+[Log] 🚨 OSA URL: – "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.…" (hosted-hunt-invitation.tsx, line 414)
+"https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.se"
+[Log] 🚨 OSA recipient param: – "ture@sventon.se" (hosted-hunt-invitation.tsx, line 415)
+[Log] 🚨 OSA participants count: – 5 (hosted-hunt-invitation.tsx, line 416)
+[Log] 🚨 OSA found recipient by email: – Object (hosted-hunt-invitation.tsx, line 423)
+Object
+[Log] 🚨 OSA result: – "Kära Ture" (hosted-hunt-invitation.tsx, line 430)
+[Log] 🚨 OSA URL: – "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.…" (hosted-hunt-invitation.tsx, line 414)
+"https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.se"
+[Log] 🚨 OSA recipient param: – "ture@sventon.se" (hosted-hunt-invitation.tsx, line 415)
+[Log] 🚨 OSA participants count: – 5 (hosted-hunt-invitation.tsx, line 416)
+[Log] 🚨 OSA found recipient by email: – Object (hosted-hunt-invitation.tsx, line 423)
+Object
+[Log] 🚨 OSA result: – "Kära Ture" (hosted-hunt-invitation.tsx, line 430)
+[Log] 🚨 OSA URL: – "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.…" (hosted-hunt-invitation.tsx, line 414)
+"https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.se"
+[Log] 🚨 OSA recipient param: – "ture@sventon.se" (hosted-hunt-invitation.tsx, line 415)
+[Log] 🚨 OSA participants count: – 5 (hosted-hunt-invitation.tsx, line 416)
+[Log] 🚨 OSA found recipient by email: – Object (hosted-hunt-invitation.tsx, line 423)
+Object
+[Log] 🚨 OSA result: – "Kära Ture" (hosted-hunt-invitation.tsx, line 430)
+[Log] ✅ RSVP och meddelande skickat! (hosted-hunt-invitation.tsx, line 696)
+[Log] 🚨 OSA URL: – "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.…" (hosted-hunt-invitation.tsx, line 414)
+"https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/hosted-hunt-invitation/28?view=full&recipient=ture%40sventon.se"
+[Log] 🚨 OSA recipient param: – "ture@sventon.se" (hosted-hunt-invitation.tsx, line 415)
+[Log] 🚨 OSA participants count: – 5 (hosted-hunt-invitation.tsx, line 416)
+[Log] 🚨 OSA found recipient by email: – Object (hosted-hunt-invitation.tsx, line 423)
+Object
+[Log] 🚨 OSA result: – "Kära Ture" (hosted-hunt-invitation.tsx, line 430)

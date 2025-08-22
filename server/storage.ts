@@ -2056,15 +2056,32 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateRsvpStatus(recipientId: number, status: string, plusOnes?: number, specialRequests?: string): Promise<void> {
-    await db
-      .update(huntInvitationRecipients)
-      .set({ 
-        status, 
-        rsvpAt: new Date(),
-        ...(plusOnes !== undefined && { plusOnes }),
-        ...(specialRequests !== undefined && { specialRequests })
-      })
-      .where(eq(huntInvitationRecipients.id, recipientId));
+    console.log('🔧 updateRsvpStatus called with:', { recipientId, status, plusOnes, specialRequests });
+    
+    try {
+      const result = await db
+        .update(huntInvitationRecipients)
+        .set({ 
+          status, 
+          rsvpAt: new Date(),
+          ...(plusOnes !== undefined && { plusOnes }),
+          ...(specialRequests !== undefined && { specialRequests })
+        })
+        .where(eq(huntInvitationRecipients.id, recipientId))
+        .returning();
+        
+      console.log('🔧 updateRsvpStatus result:', result);
+      
+      if (result.length === 0) {
+        console.error('❌ No recipient found with ID:', recipientId);
+        throw new Error(`No recipient found with ID: ${recipientId}`);
+      }
+      
+      console.log('✅ updateRsvpStatus successfully updated recipient ID:', recipientId, 'with status:', status);
+    } catch (error) {
+      console.error('❌ Error in updateRsvpStatus:', error);
+      throw error;
+    }
   }
 
   async updateHuntInvitationRecipientStatus(recipientId: number, status: string): Promise<void> {

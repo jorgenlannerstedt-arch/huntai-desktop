@@ -2111,7 +2111,9 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       }
       
       // Update recipient status and comment
+      console.log('🔧 About to update RSVP status:', { recipientIdNum, response, comment: comment?.trim() });
       await storage.updateRsvpStatus(recipientIdNum, response, undefined, comment?.trim() || undefined);
+      console.log('🔧 RSVP status update completed');
       
       // Get recipient details for notification
       const invitation = await storage.getHuntInvitation(huntId);
