@@ -2405,16 +2405,6 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                       <Download className="h-4 w-4 mr-1" />
                       Ladda ner mall
                     </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={downloadRecipientsList}
-                      disabled={recipients.length === 0 && newRecipients.length === 0}
-                    >
-                      <Download className="h-4 w-4 mr-1" />
-                      Ladda ned mottagarlistan
-                    </Button>
                   </div>
                 </div>
                 
@@ -2485,11 +2475,11 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                           type="button"
                           variant="outline"
                           size="sm"
-                          onClick={() => setRecipients([])}
-                          className="text-red-600 hover:text-red-700"
+                          onClick={downloadRecipientsList}
+                          disabled={recipients.length === 0 && newRecipients.length === 0}
                         >
-                          <X className="h-4 w-4 mr-1" />
-                          Rensa alla
+                          <Download className="h-4 w-4 mr-1" />
+                          Ladda ned mottagarlistan
                         </Button>
                       )}
                     </div>
