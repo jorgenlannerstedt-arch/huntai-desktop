@@ -2505,6 +2505,11 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                       <div key={index} className={`border rounded-lg p-3 ${(initialData?.status === "active" || initialData?.status === "skickad") ? "bg-blue-50 border-blue-200" : "bg-gray-50"}`}>
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex-1">
+                            <div className="mb-1">
+                              <Badge variant="secondary" className="text-xs">
+                                {recipient.role || "Skytt"}
+                              </Badge>
+                            </div>
                             <div className="flex items-center gap-2">
                               <div className="font-bold text-sm">
                                 {recipient.firstName || recipient.lastName ? 
@@ -2512,9 +2517,6 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                                   recipient.name || recipient.email
                                 }
                               </div>
-                              <Badge variant="secondary" className="text-xs">
-                                {recipient.role || "Skytt"}
-                              </Badge>
                               {/* Show response status for sent/active invitations */}
                               {(initialData?.status === "sent" || initialData?.status === "skickad" || initialData?.status === "active" || initialData?.status === "aktiv") && (
                                 <div className="flex items-center gap-2">
