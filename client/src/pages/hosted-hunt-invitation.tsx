@@ -588,17 +588,32 @@ END:VCALENDAR`;
               textAlign: 'center', 
               margin: '20px 0 10px 0',
               padding: '10px 20px',
-              borderRadius: '8px',
-              backgroundColor: currentRecipient.status === 'yes' ? '#10b981' : 
-                               currentRecipient.status === 'no' ? '#dc2626' : '#fbbf24',
-              color: 'white',
+              color: 'black',
               fontFamily: 'Georgia, serif',
               fontSize: '14px',
-              fontWeight: '500'
+              fontWeight: '500',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px'
             }}>
-              {currentRecipient.status === 'yes' && '✓ Du har svarat JA på denna inbjudan'}
+              {currentRecipient.status === 'yes' && (
+                <>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2">
+                    <polyline points="20,6 9,17 4,12"></polyline>
+                  </svg>
+                  Du har svarat JA på denna inbjudan
+                </>
+              )}
               {currentRecipient.status === 'no' && '✗ Du har svarat NEJ på denna inbjudan'}
-              {(!currentRecipient.status || currentRecipient.status === 'pending') && '⏳ Väntar på ditt svar'}
+              {(!currentRecipient.status || currentRecipient.status === 'pending') && (
+                <>
+                  <svg xmlns="http://www.w3.org/2000/svg" height="16px" viewBox="0 -960 960 960" width="16px" fill="#1f1f1f">
+                    <path d="M316.15-160h327.7v-120q0-68.31-47.77-116.85-47.77-48.54-116.08-48.54t-116.08 48.54Q316.15-348.31 316.15-280v120ZM480-514.61q68.31 0 116.08-48.54 47.77-48.54 47.77-116.85v-120h-327.7v120q0 68.31 47.77 116.85 47.77 48.54 116.08 48.54ZM180-100v-60h76.16v-120q0-67.54 36.96-122.96 36.96-55.43 97.96-77.04-61-22-97.96-77.23-36.96-55.23-36.96-122.77v-120H180v-60h600v60h-76.16v120q0 67.54-36.96 122.77Q629.92-502 568.92-480q61 21.61 97.96 77.04 36.96 55.42 36.96 122.96v120H780v60H180Zm300-60Zm0-640Z"/>
+                  </svg>
+                  Väntar på ditt svar
+                </>
+              )}
             </div>
           )}
           
