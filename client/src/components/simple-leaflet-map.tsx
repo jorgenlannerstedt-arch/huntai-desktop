@@ -117,16 +117,10 @@ export default function SimpleLeafletMap({
           console.log('🔴 SHOT MARKER: Drag started');
           isDraggingRef.current = true;
           
-          // Add CSS class to make marker smaller during drag
+          // Change cursor during drag
           const markerElement = shotMarker.getElement();
           if (markerElement) {
-            // Get current transform and add scale to it
-            const currentTransform = markerElement.style.transform;
-            const scaleTransform = currentTransform.replace(/scale\([^)]*\)/g, '').trim() + ' scale(0.75)';
-            markerElement.style.transform = scaleTransform;
-            markerElement.style.transformOrigin = 'center center';
             markerElement.style.cursor = 'grabbing';
-            console.log('🔴 Applied scale transform:', scaleTransform);
           }
         });
         
@@ -136,15 +130,10 @@ export default function SimpleLeafletMap({
           setShotPosition({ lat: newPos.lat, lng: newPos.lng });
           isDraggingRef.current = false;
           
-          // Restore marker size and cursor
+          // Restore cursor
           const markerElement = shotMarker.getElement();
           if (markerElement) {
-            // Remove scale from current transform
-            const currentTransform = markerElement.style.transform;
-            const normalTransform = currentTransform.replace(/scale\([^)]*\)/g, '').trim();
-            markerElement.style.transform = normalTransform;
             markerElement.style.cursor = 'grab';
-            console.log('🔴 Restored scale transform:', normalTransform);
           }
           
           // Notify parent component of the shot location update
