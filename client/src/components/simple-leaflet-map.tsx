@@ -96,9 +96,9 @@ export default function SimpleLeafletMap({
         const shotMarker = window.L.marker([shotPosition.lat, shotPosition.lng], {
           icon: window.L.divIcon({
             className: 'custom-marker',
-            html: '<img src="/sight.svg" style="width: 20px; height: 20px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));" />',
-            iconSize: [20, 20],
-            iconAnchor: [10, 10]
+            html: '<img src="/sight.svg" style="width: 30px; height: 30px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));" />',
+            iconSize: [30, 30],
+            iconAnchor: [15, 15]
           }),
           draggable: true
         }).addTo(map);
