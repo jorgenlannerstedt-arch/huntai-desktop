@@ -96,16 +96,16 @@ export default function SimpleLeafletMap({
         const shotMarker = window.L.marker([shotPosition.lat, shotPosition.lng], {
           icon: window.L.divIcon({
             className: 'custom-marker',
-            html: `<svg width="40" height="40" viewBox="0 0 40 40" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
-              <circle cx="20" cy="20" r="18" fill="#e01b1b" stroke="white" stroke-width="2"/>
-              <circle cx="20" cy="20" r="3" fill="white"/>
-              <line x1="20" y1="2" x2="20" y2="12" stroke="white" stroke-width="2"/>
-              <line x1="20" y1="28" x2="20" y2="38" stroke="white" stroke-width="2"/>
-              <line x1="2" y1="20" x2="12" y2="20" stroke="white" stroke-width="2"/>
-              <line x1="28" y1="20" x2="38" y2="20" stroke="white" stroke-width="2"/>
+            html: `<svg width="32" height="32" viewBox="0 0 32 32" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+              <circle cx="16" cy="16" r="14" fill="#e01b1b" stroke="white" stroke-width="2"/>
+              <circle cx="16" cy="16" r="2.5" fill="white"/>
+              <line x1="16" y1="2" x2="16" y2="9" stroke="white" stroke-width="2"/>
+              <line x1="16" y1="23" x2="16" y2="30" stroke="white" stroke-width="2"/>
+              <line x1="2" y1="16" x2="9" y2="16" stroke="white" stroke-width="2"/>
+              <line x1="23" y1="16" x2="30" y2="16" stroke="white" stroke-width="2"/>
             </svg>`,
-            iconSize: [40, 40],
-            iconAnchor: [20, 20]
+            iconSize: [32, 32],
+            iconAnchor: [16, 16]
           }),
           draggable: true
         }).addTo(map);
@@ -322,7 +322,17 @@ export default function SimpleLeafletMap({
         </div>
 
         <div className="text-xs text-gray-500 space-y-1">
-          <p>🔴 Röd markör = Skottplats (där du sköt)</p>
+          <div className="flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 32 32">
+              <circle cx="16" cy="16" r="14" fill="#e01b1b" stroke="white" stroke-width="2"/>
+              <circle cx="16" cy="16" r="2.5" fill="white"/>
+              <line x1="16" y1="2" x2="16" y2="9" stroke="white" stroke-width="2"/>
+              <line x1="16" y1="23" x2="16" y2="30" stroke="white" stroke-width="2"/>
+              <line x1="2" y1="16" x2="9" y2="16" stroke="white" stroke-width="2"/>
+              <line x1="23" y1="16" x2="30" y2="16" stroke="white" stroke-width="2"/>
+            </svg>
+            <span>Röd markör = Skottplats (där du sköt)</span>
+          </div>
           <p>💡 Dra markören för att justera positionen</p>
         </div>
       </CardContent>
