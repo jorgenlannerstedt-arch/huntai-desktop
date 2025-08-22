@@ -96,7 +96,7 @@ export default function SimpleLeafletMap({
         const shotMarker = window.L.marker([shotPosition.lat, shotPosition.lng], {
           icon: window.L.divIcon({
             className: 'custom-marker',
-            html: `<svg width="32" height="32" viewBox="0 0 32 32" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+            html: `<svg width="32" height="32" viewBox="0 0 32 32" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); cursor: grab;">
               <circle cx="16" cy="16" r="14" fill="#e01b1b" stroke="white" stroke-width="2"/>
               <circle cx="16" cy="16" r="2.5" fill="white"/>
               <line x1="16" y1="2" x2="16" y2="9" stroke="white" stroke-width="2"/>
@@ -112,25 +112,17 @@ export default function SimpleLeafletMap({
 
         shotMarkerRef.current = shotMarker;
 
-        // Add drag events for shot marker
+        // Add drag events for shot marker  
         shotMarker.on('dragstart', () => {
           console.log('🔴 SHOT MARKER: Drag started');
           isDraggingRef.current = true;
           
-          // Make marker smaller during drag
-          shotMarker.setIcon(window.L.divIcon({
-            className: 'custom-marker',
-            html: `<svg width="24" height="24" viewBox="0 0 32 32" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
-              <circle cx="16" cy="16" r="14" fill="#e01b1b" stroke="white" stroke-width="2"/>
-              <circle cx="16" cy="16" r="2.5" fill="white"/>
-              <line x1="16" y1="2" x2="16" y2="9" stroke="white" stroke-width="2"/>
-              <line x1="16" y1="23" x2="16" y2="30" stroke="white" stroke-width="2"/>
-              <line x1="2" y1="16" x2="9" y2="16" stroke="white" stroke-width="2"/>
-              <line x1="23" y1="16" x2="30" y2="16" stroke="white" stroke-width="2"/>
-            </svg>`,
-            iconSize: [24, 24],
-            iconAnchor: [12, 12]
-          }));
+          // Add CSS class to make marker smaller during drag using transform
+          const markerElement = shotMarker.getElement();
+          if (markerElement) {
+            markerElement.style.transform = 'scale(0.75)';
+            markerElement.style.cursor = 'grabbing';
+          }
         });
         
         shotMarker.on('dragend', () => {
@@ -139,20 +131,12 @@ export default function SimpleLeafletMap({
           setShotPosition({ lat: newPos.lat, lng: newPos.lng });
           isDraggingRef.current = false;
           
-          // Restore marker to normal size
-          shotMarker.setIcon(window.L.divIcon({
-            className: 'custom-marker',
-            html: `<svg width="32" height="32" viewBox="0 0 32 32" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
-              <circle cx="16" cy="16" r="14" fill="#e01b1b" stroke="white" stroke-width="2"/>
-              <circle cx="16" cy="16" r="2.5" fill="white"/>
-              <line x1="16" y1="2" x2="16" y2="9" stroke="white" stroke-width="2"/>
-              <line x1="16" y1="23" x2="16" y2="30" stroke="white" stroke-width="2"/>
-              <line x1="2" y1="16" x2="9" y2="16" stroke="white" stroke-width="2"/>
-              <line x1="23" y1="16" x2="30" y2="16" stroke="white" stroke-width="2"/>
-            </svg>`,
-            iconSize: [32, 32],
-            iconAnchor: [16, 16]
-          }));
+          // Restore marker size and cursor
+          const markerElement = shotMarker.getElement();
+          if (markerElement) {
+            markerElement.style.transform = 'scale(1)';
+            markerElement.style.cursor = 'grab';
+          }
           
           // Notify parent component of the shot location update
           if (onLocationSelect) {
