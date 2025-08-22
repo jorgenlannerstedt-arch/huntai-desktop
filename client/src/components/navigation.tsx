@@ -20,6 +20,14 @@ export default function Navigation() {
   const [location] = useLocation();
   
   const { unreadCount, friendRequestCount } = useNotifications();
+
+  // Hunt invitation "Yes" responses count
+  const { data: unreadYesCount, refetch: refetchYesCount } = useQuery<{ count: number }>({
+    queryKey: ["/api/hunt-invitations/unread-yes-count"],
+    refetchInterval: 30000, // Check every 30 seconds
+    retry: false,
+    enabled: !!user,
+  });
   const { createShotSession } = useHuntingMode();
   const [shotDialogOpen, setShotDialogOpen] = useState(false);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
@@ -140,7 +148,15 @@ export default function Navigation() {
                 </a>
                 <a 
                   href="/hunt-invitations"
-                  className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
+                  onClick={() => {
+                    // Mark all responses as read when user clicks on Inbjudningar
+                    if (unreadYesCount?.count && unreadYesCount.count > 0) {
+                      apiRequest('/api/hunt-invitations/mark-all-responses-read', 'POST')
+                        .then(() => refetchYesCount())
+                        .catch(console.error);
+                    }
+                  }}
+                  className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg relative flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
                     isActive("/hunt-invitations") 
                       ? "bg-white/35 border-white/40" 
                       : "hover:bg-white/35 hover:border-white/40"
@@ -148,6 +164,11 @@ export default function Navigation() {
                 >
                   <Send className="w-4 h-4 mr-1.5" />
                   Inbjudningar
+                  {unreadYesCount?.count && unreadYesCount.count > 0 && (
+                    <Badge className="absolute -top-1 -right-1 bg-burnt-orange text-white text-xs h-5 w-5 flex items-center justify-center p-0 shadow-lg">
+                      {unreadYesCount.count}
+                    </Badge>
+                  )}
                 </a>
                 <a 
                   href="/friends"

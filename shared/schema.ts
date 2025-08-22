@@ -1124,6 +1124,7 @@ export const huntInvitationRecipients = pgTable("hunt_invitation_recipients", {
   assignedStands: jsonb("assigned_stands"), // Array of {standName: string, description: string, day?: number}
   status: varchar("status").default("pending"), // pending, accepted, declined
   rsvpAt: timestamp("rsvp_at"),
+  isReadByCreator: boolean("is_read_by_creator").default(false), // Track if creator has seen this RSVP response
   plusOnes: integer("plus_ones").default(0),
   specialRequests: text("special_requests"),
   createdAt: timestamp("created_at").defaultNow(),

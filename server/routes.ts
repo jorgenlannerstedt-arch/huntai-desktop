@@ -2015,6 +2015,69 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  // Get count of unread "Yes" RSVP responses for the current user's invitations
+  app.get('/api/hunt-invitations/unread-yes-count', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.hostname === 'localhost' || process.env.NODE_ENV === 'development' 
+        ? "43466662" 
+        : req.user?.claims?.sub;
+
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+
+      // Count unread "accepted" responses for invitations created by this user
+      const unreadCount = await db
+        .select({ count: sql<number>`count(*)` })
+        .from(huntInvitationRecipients)
+        .innerJoin(huntInvitations, eq(huntInvitationRecipients.invitationId, huntInvitations.id))
+        .where(
+          and(
+            eq(huntInvitations.creatorId, userId),
+            eq(huntInvitationRecipients.status, "accepted"),
+            eq(huntInvitationRecipients.isReadByCreator, false)
+          )
+        );
+
+      res.json({ count: unreadCount[0]?.count || 0 });
+    } catch (error) {
+      console.error("Error getting unread Yes count:", error);
+      res.status(500).json({ message: "Failed to get unread count" });
+    }
+  });
+
+  // Mark all "Yes" responses as read for all user's invitations
+  app.post('/api/hunt-invitations/mark-all-responses-read', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.hostname === 'localhost' || process.env.NODE_ENV === 'development' 
+        ? "43466662" 
+        : req.user?.claims?.sub;
+
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+
+      // Mark all unread "accepted" responses for user's invitations as read
+      await db
+        .update(huntInvitationRecipients)
+        .set({ isReadByCreator: true })
+        .where(
+          and(
+            sql`${huntInvitationRecipients.invitationId} IN (
+              SELECT id FROM ${huntInvitations} WHERE ${huntInvitations.creatorId} = ${userId}
+            )`,
+            eq(huntInvitationRecipients.status, "accepted"),
+            eq(huntInvitationRecipients.isReadByCreator, false)
+          )
+        );
+
+      res.json({ message: "All responses marked as read" });
+    } catch (error) {
+      console.error("Error marking all responses as read:", error);
+      res.status(500).json({ message: "Failed to mark all responses as read" });
+    }
+  });
+
   // Hosted hunt invitation endpoints (public access for Save the Date pages)
   app.get("/api/hunt-invitations/:huntId", async (req, res) => {
     try {
