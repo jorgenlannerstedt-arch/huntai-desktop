@@ -5666,7 +5666,7 @@ Huntcenter
           await storage.createNotification({
             userId: req.body.userId,
             type: "successful_shot",
-            title: "Lyckat skott detekterat",
+            title: "Fällt vilt noterat",
             message: `Du rapporterade ett lyckat skott${req.body.species ? ' på ' + req.body.species : ''}. Vill du lägga till detta som jaktminne?`,
             huntId: req.body.huntId
           });
@@ -5859,7 +5859,7 @@ Huntcenter
       await storage.createNotification({
         userId: userId,
         type: "successful_shot",
-        title: "Lyckat skott detekterat",
+        title: "Fällt vilt noterat",
         message: `Du rapporterade ett lyckat skott på ${species}. Vill du lägga till detta som jaktminne?`,
         huntId: null
       });

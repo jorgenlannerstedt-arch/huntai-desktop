@@ -58,7 +58,7 @@ export function SuccessfulShotDialog({ open, onOpenChange }: SuccessfulShotDialo
             </div>
           </div>
           <DialogTitle className="text-xl font-semibold text-charcoal">
-            Lyckat skott detekterat!
+            Fällt vilt noterat!
           </DialogTitle>
           <DialogDescription className="text-gray-600">
             Du rapporterade {shotDetails.length > 1 ? `${shotDetails.length} lyckade skott` : 'ett lyckat skott'} från mobilen.
