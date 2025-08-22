@@ -1,0 +1,94 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=b24ICNXG2ACF' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=b24ICNXG2ACF
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 449)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 450)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 451)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 452)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Error] Failed to load resource: the server responded with a status of 403 () (css2, line 0)
+[Log] App component rendered (App.tsx, line 370)
+[Log] Router component rendered (App.tsx, line 64)
+[Log] 🏞️ HUNT-FORM: Watching propertyId: – undefined (hunt-form.tsx, line 90)
+[Error] Warning: Invalid DOM property `stroke-width`. Did you mean `strokeWidth`?
+circle
+svg
+div
+div
+div
+_c9@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/ui/card.tsx:114:21
+div
+_c@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/ui/card.tsx:20:20
+SimpleLeafletMap@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/simple-leaflet-map.tsx:24:18
+div
+div
+form
+FormProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-4BFJKWC4.js:102:38
+div
+_c9@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/ui/card.tsx:114:21
+div
+_c@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/ui/card.tsx:20:20
+HuntForm@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/hunt-form.tsx:55:29
+main
+div
+div
+AddHunt@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/add-hunt.tsx:27:29
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:20
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:379:25
+HuntingModeProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/contexts/HuntingModeContext.tsx:29:47
+AuthenticatedRouter@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/App.tsx:204:55
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:20
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:379:25
+Router
+div
+TooltipProviderProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-E7IAXTU4.js:38:52
+TooltipProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js:66:12
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+	printWarning (chunk-RPCDYKBN.js:521)
+	error (chunk-RPCDYKBN.js:505)
+	validateProperty$1 (chunk-RPCDYKBN.js:3422)
+	warnUnknownProperties (chunk-RPCDYKBN.js:3459)
+	validateProperties$2 (chunk-RPCDYKBN.js:3478)
+	validatePropertiesInDevelopment (chunk-RPCDYKBN.js:7346)
+	setInitialProperties (chunk-RPCDYKBN.js:7535)
+	finalizeInitialChildren (chunk-RPCDYKBN.js:8345)
+	completeWork (chunk-RPCDYKBN.js:16293)
+	completeUnitOfWork (chunk-RPCDYKBN.js:19224)
+	performUnitOfWork (chunk-RPCDYKBN.js:19206)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18874)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Log] 🗺️ MAP INIT: Creating map with shot position: – {lat: 59.3293, lng: 18.0686} (simple-leaflet-map.tsx, line 65)
+[Log] 🗺️ MAP INIT: Creating shot marker at: – {lat: 59.3293, lng: 18.0686} (simple-leaflet-map.tsx, line 75)
+[Log] Simple map initialized successfully (simple-leaflet-map.tsx, line 124)
+[Log] 🗺️ MAP: Moving shot marker to: – {lat: 59.3293, lng: 18.0686} (simple-leaflet-map.tsx, line 144)
+[Log] 🏞️ HUNT-FORM: Watching propertyId: – undefined (hunt-form.tsx, line 90)
+[Log] 🏞️ HUNT-FORM: Watching propertyId: – undefined (hunt-form.tsx, line 90, x2)
+[Log] 🔴 SHOT MARKER: Drag started (simple-leaflet-map.tsx, line 94)
+[Log] 🔴 MARKER ELEMENT: –  (simple-leaflet-map.tsx, line 97)
+<div class="leaflet-marker-icon custom-marker leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" tabindex="0" role="button" style="margin-left: -16px; margin-top: -16px; width: 32px; height: 32px; transform: translate3d(258px, 190px, 0px); z-index: 191; outline-style: none; transform-origin: center center; transition: transform 0.1s; cursor: grabbing;">…</div>
+
+<div class="leaflet-marker-icon custom-marker leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" tabindex="0" role="button" style="margin-left: -16px; margin-top: -16px; width: 32px; height: 32px; transform: translate3d(258px, 190px, 0px); z-index: 191; outline-style: none; transform-origin: center center; transition: transform 0.1s; cursor: grabbing;">…</div>
+[Log] 🔴 Applied scale transform (simple-leaflet-map.tsx, line 103)
+[Log] 🔴 SHOT MARKER: Drag ended at: – {lat: 59.33093481094542, lng: 18.07062149047852} (simple-leaflet-map.tsx, line 110)
+[Log] 🔴 Restored scale transform (simple-leaflet-map.tsx, line 117)
+[Log] 🏞️ HUNT-FORM: Watching propertyId: – undefined (hunt-form.tsx, line 90)
+[Log] 🗺️ MAP: Updating shot position to – {lat: 59.33093481094542, lng: 18.07062149047852} (simple-leaflet-map.tsx, line 35)
+[Log] 🗺️ MAP: Moving shot marker to: – {lat: 59.33093481094542, lng: 18.07062149047852} (simple-leaflet-map.tsx, line 144)
+[Log] 🗺️ MAP: Moving shot marker to: – {lat: 59.33093481094542, lng: 18.07062149047852} (simple-leaflet-map.tsx, line 144)

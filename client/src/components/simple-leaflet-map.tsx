@@ -117,17 +117,16 @@ export default function SimpleLeafletMap({
           console.log('🔴 SHOT MARKER: Drag started');
           isDraggingRef.current = true;
           
-          // Add CSS class to make marker smaller during drag using transform
+          // Add CSS class to make marker smaller during drag
           const markerElement = shotMarker.getElement();
-          console.log('🔴 MARKER ELEMENT:', markerElement);
           if (markerElement) {
-            markerElement.style.transform = 'scale(0.75)';
+            // Get current transform and add scale to it
+            const currentTransform = markerElement.style.transform;
+            const scaleTransform = currentTransform.replace(/scale\([^)]*\)/g, '').trim() + ' scale(0.75)';
+            markerElement.style.transform = scaleTransform;
             markerElement.style.transformOrigin = 'center center';
-            markerElement.style.transition = 'transform 0.1s ease';
             markerElement.style.cursor = 'grabbing';
-            console.log('🔴 Applied scale transform');
-          } else {
-            console.log('🔴 No marker element found');
+            console.log('🔴 Applied scale transform:', scaleTransform);
           }
         });
         
@@ -140,9 +139,12 @@ export default function SimpleLeafletMap({
           // Restore marker size and cursor
           const markerElement = shotMarker.getElement();
           if (markerElement) {
-            markerElement.style.transform = 'scale(1)';
+            // Remove scale from current transform
+            const currentTransform = markerElement.style.transform;
+            const normalTransform = currentTransform.replace(/scale\([^)]*\)/g, '').trim();
+            markerElement.style.transform = normalTransform;
             markerElement.style.cursor = 'grab';
-            console.log('🔴 Restored scale transform');
+            console.log('🔴 Restored scale transform:', normalTransform);
           }
           
           // Notify parent component of the shot location update
