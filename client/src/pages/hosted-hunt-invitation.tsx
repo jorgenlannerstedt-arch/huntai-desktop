@@ -67,8 +67,10 @@ export default function HostedHuntInvitation() {
 
   // Fetch current recipient's RSVP status
   const { data: currentRecipient } = useQuery<HuntInvitationRecipient>({
-    queryKey: [`/api/hunt-invitations/${huntId}/recipient-status`],
+    queryKey: [`/api/hunt-invitations/${huntId}/recipient-status`, recipientEmail],
     enabled: !!huntId && !!recipientEmail,
+    refetchInterval: 3000, // Refresh every 3 seconds to show updated status
+    refetchIntervalInBackground: true,
     queryFn: async () => {
       const response = await fetch(`/api/hunt-invitations/${huntId}/recipient-status?email=${encodeURIComponent(recipientEmail || '')}`);
       if (!response.ok) throw new Error('Failed to fetch recipient status');
@@ -114,7 +116,7 @@ export default function HostedHuntInvitation() {
         queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/participants`] });
         queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/recipients`] });
         queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}`] }); // Also invalidate main invitation data
-        queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/recipient-status`] }); // Invalidate recipient status
+        queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/recipient-status`, recipientEmail] }); // Invalidate recipient status
         
         alert(`Svar skickat! Du har svarat: ${response === 'accepted' ? 'JAG KOMMER' : 'KOMMER EJ'}`);
       } else {
@@ -727,7 +729,7 @@ END:VCALENDAR`;
                       queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/participants`] });
                       queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/recipients`] });
                       queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}`] }); // Also invalidate main invitation data
-                      queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/recipient-status`] }); // Invalidate recipient status
+                      queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${huntId}/recipient-status`, recipientEmail] }); // Invalidate recipient status
                       
                       // Clear form after successful submission
                       setComment('');
