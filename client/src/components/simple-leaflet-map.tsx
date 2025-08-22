@@ -119,9 +119,15 @@ export default function SimpleLeafletMap({
           
           // Add CSS class to make marker smaller during drag using transform
           const markerElement = shotMarker.getElement();
+          console.log('🔴 MARKER ELEMENT:', markerElement);
           if (markerElement) {
             markerElement.style.transform = 'scale(0.75)';
+            markerElement.style.transformOrigin = 'center center';
+            markerElement.style.transition = 'transform 0.1s ease';
             markerElement.style.cursor = 'grabbing';
+            console.log('🔴 Applied scale transform');
+          } else {
+            console.log('🔴 No marker element found');
           }
         });
         
@@ -136,6 +142,7 @@ export default function SimpleLeafletMap({
           if (markerElement) {
             markerElement.style.transform = 'scale(1)';
             markerElement.style.cursor = 'grab';
+            console.log('🔴 Restored scale transform');
           }
           
           // Notify parent component of the shot location update
