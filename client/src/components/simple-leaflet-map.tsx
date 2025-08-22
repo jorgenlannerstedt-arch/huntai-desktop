@@ -290,15 +290,7 @@ export default function SimpleLeafletMap({
             style={{ minHeight: '384px' }}
           />
           
-          {distance !== null && (
-            <div className="absolute top-2 left-2 z-[1001] bg-white/95 backdrop-blur-sm p-3 rounded-lg border border-yellow-300 shadow-lg">
-              <p className="text-sm font-semibold text-yellow-800">
-                <strong>Skjutavstånd:</strong> {distance >= 1000 
-                  ? `${(distance / 1000).toFixed(1)} km`
-                  : `${Math.round(distance)} m`}
-              </p>
-            </div>
-          )}
+
 
           <div className="absolute top-2 right-2 flex flex-col gap-1 z-[1000]">
             <Button
@@ -324,8 +316,7 @@ export default function SimpleLeafletMap({
 
         <div className="text-xs text-gray-500 space-y-1">
           <p>🔴 Röd markör = Skottplats (där du sköt)</p>
-          <p>🟢 Grön markör = Vilt (där viltet låg)</p>
-          <p>💡 Dra markörerna för att justera positionerna</p>
+          <p>💡 Dra markören för att justera positionen</p>
         </div>
       </CardContent>
     </Card>
