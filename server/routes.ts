@@ -17,6 +17,7 @@ import { sendGuestInvitationEmail, sendEmail } from "./email-service";
 import { generateEmailPreview } from "./email-preview";
 import { generateEmailPreviewHTML } from "./email-template-preview-fixed";
 import { generateHuntInvitationHTML, generateHuntInvitationText } from "./hunt-invitation-email-templates";
+import { generateCleanEmailHTML } from "./paperless-post-email-template";
 import { parseGPXContent, convertGPXToHuntingArea, extractHuntingStands, extractWeHuntData } from "./gpx-parser";
 import { gpsTrackerService } from "./gps-tracker-service";
 import { WebSocketServer } from 'ws';
@@ -5272,7 +5273,6 @@ Huntcenter
           const fullInvitationUrl = `${process.env.BASE_URL || 'https://huntcenter.se'}/jakt/${invitationId}/fullstandig?recipient=${recipient.id}`;
           
           // Use simplified Paperless Post template
-          const { generatePaperlessPostEmail } = require('./paperless-post-email-template');
           const emailData = {
             huntTitle: invitation.title,
             huntDate: invitation.huntDate,
@@ -5284,7 +5284,7 @@ Huntcenter
           };
           
           const subject = `Save the Date: ${invitation.title}`;
-          const emailContent = generatePaperlessPostEmail(emailData);
+          const emailContent = generateCleanEmailHTML(emailData);
           
           console.log(`Attempting to send simplified email to: ${recipient.recipientEmail}`);
           const emailSent = await sendEmail({
