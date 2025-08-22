@@ -96,7 +96,7 @@ export default function SimpleLeafletMap({
         const shotMarker = window.L.marker([shotPosition.lat, shotPosition.lng], {
           icon: window.L.divIcon({
             className: 'custom-marker',
-            html: `<div style="position: relative; width: 32px; height: 32px; cursor: grab;">
+            html: `<div style="position: relative; width: 32px; height: 32px; cursor: grab; overflow: visible;">
               <svg width="32" height="32" viewBox="0 0 32 32" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
                 <circle cx="16" cy="16" r="14" fill="#e01b1b" stroke="white" stroke-width="2"/>
                 <circle cx="16" cy="16" r="2.5" fill="white"/>
@@ -107,19 +107,25 @@ export default function SimpleLeafletMap({
               </svg>
               <div class="direction-triangle" style="
                 position: absolute;
-                width: 0;
-                height: 0;
-                border-left: 6px solid transparent;
-                border-right: 6px solid transparent;
-                border-bottom: 12px solid #dc2626;
-                top: -14px;
+                width: 12px;
+                height: 12px;
+                top: -24px;
                 left: 10px;
-                transform-origin: 50% 100%;
+                transform-origin: 6px 40px;
                 transition: transform 0.1s ease;
                 cursor: pointer;
-                padding: 4px;
-                margin: -4px;
-              "></div>
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              ">
+                <div style="
+                  width: 0;
+                  height: 0;
+                  border-left: 6px solid transparent;
+                  border-right: 6px solid transparent;
+                  border-bottom: 12px solid #dc2626;
+                "></div>
+              </div>
             </div>`,
             iconSize: [32, 32],
             iconAnchor: [16, 16]
@@ -200,11 +206,17 @@ export default function SimpleLeafletMap({
           
           // Triangle hover effects
           triangle.addEventListener('mouseenter', () => {
-            triangle.style.borderBottomColor = '#b91c1c'; // Darker red on hover
+            const innerTriangle = triangle.querySelector('div') as HTMLElement;
+            if (innerTriangle) {
+              innerTriangle.style.borderBottomColor = '#b91c1c'; // Darker red on hover
+            }
           });
           
           triangle.addEventListener('mouseleave', () => {
-            triangle.style.borderBottomColor = '#dc2626'; // Original red
+            const innerTriangle = triangle.querySelector('div') as HTMLElement;
+            if (innerTriangle) {
+              innerTriangle.style.borderBottomColor = '#dc2626'; // Original red
+            }
           });
         }, 100);
         
