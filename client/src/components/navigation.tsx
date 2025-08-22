@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useNotifications } from "@/hooks/useNotifications";
+import { useSuccessfulShotNotifications } from "@/hooks/useSuccessfulShotNotifications";
 import { useHuntingMode } from "@/contexts/HuntingModeContext";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { useLocation, Link } from "wouter";
@@ -8,9 +9,10 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Menu, X, ChevronDown, Settings, Shield, LogOut, Target, Users, Send, BarChart3 } from "lucide-react";
+import { Menu, X, ChevronDown, Settings, Shield, LogOut, Target, Users, Send, BarChart3, CheckCircle } from "lucide-react";
 import Logo from "@/components/logo";
 import ShotDialog from "@/components/ShotDialog";
+import { SuccessfulShotDialog } from "@/components/SuccessfulShotDialog";
 
 export default function Navigation() {
   const { user } = useAuth();
@@ -20,6 +22,7 @@ export default function Navigation() {
   const [location] = useLocation();
   
   const { unreadCount, friendRequestCount } = useNotifications();
+  const { unreadCount: successfulShotCount } = useSuccessfulShotNotifications();
 
   // Hunt invitation "Yes" responses count
   const { data: unreadYesCount, refetch: refetchYesCount } = useQuery<{ count: number }>({
@@ -30,6 +33,7 @@ export default function Navigation() {
   });
   const { createShotSession } = useHuntingMode();
   const [shotDialogOpen, setShotDialogOpen] = useState(false);
+  const [successfulShotDialogOpen, setSuccessfulShotDialogOpen] = useState(false);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
   
   // Get user's current location
@@ -70,6 +74,13 @@ export default function Navigation() {
   const handleShotFired = async () => {
     window.location.href = '/hunt-start';
   };
+
+  // Auto-open successful shot dialog when there are unread notifications
+  useEffect(() => {
+    if (successfulShotCount > 0 && !successfulShotDialogOpen) {
+      setSuccessfulShotDialogOpen(true);
+    }
+  }, [successfulShotCount, successfulShotDialogOpen]);
 
   // Function to check if a path is active
   const isActive = (path: string) => {
@@ -121,7 +132,13 @@ export default function Navigation() {
                 </a>
                 <a 
                   href="/add-hunt"
-                  className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
+                  onClick={() => {
+                    // Open successful shot dialog if there are unread notifications
+                    if (successfulShotCount > 0) {
+                      setSuccessfulShotDialogOpen(true);
+                    }
+                  }}
+                  className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg relative flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
                     isActive("/add-hunt") 
                       ? "bg-white/35 border-white/40" 
                       : "hover:bg-white/35 hover:border-white/40"
@@ -131,6 +148,11 @@ export default function Navigation() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                   </svg>
                   <span className="whitespace-nowrap">Nytt vilt</span>
+                  {successfulShotCount > 0 && (
+                    <Badge className="absolute -top-1 -right-1 bg-green-500 text-white text-xs h-5 w-5 flex items-center justify-center p-0 shadow-lg">
+                      <CheckCircle className="w-3 h-3" />
+                    </Badge>
+                  )}
                 </a>
                 <a 
                   href="/properties"
@@ -486,6 +508,11 @@ export default function Navigation() {
         isOpen={shotDialogOpen} 
         onClose={() => setShotDialogOpen(false)}
         sessionId={currentSessionId || undefined}
+      />
+      
+      <SuccessfulShotDialog 
+        open={successfulShotDialogOpen}
+        onOpenChange={setSuccessfulShotDialogOpen}
       />
     </>
   );

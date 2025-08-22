@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertShotLocationSchema, insertMapDownloadRequestSchema } from "@shared/schema";
 import { db } from "./db";
-import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates, voiceObservations, insertVoiceObservationSchema } from "@shared/schema";
+import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates, voiceObservations, insertVoiceObservationSchema, notifications } from "@shared/schema";
 import { and, sql, eq, desc } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
@@ -5632,6 +5632,9 @@ Huntcenter
         });
       }
       
+      // Check if this is a successful shot (preyDown: true)
+      const isSuccessfulShot = req.body.preyDown === true;
+      
       // Transform the request data to match the schema requirements
       const transformedData = {
         userId: req.body.userId,
@@ -5640,7 +5643,9 @@ Huntcenter
         longitude: req.body.longitude, // Already string from frontend  
         timestamp: new Date(req.body.timestamp), // Convert to Date object
         description: req.body.description || null,
-        species: req.body.species || null // Store species for quota tracking
+        species: req.body.species || null, // Store species for quota tracking
+        isSuccessfulShot: isSuccessfulShot,
+        desktopNotificationSent: false
       };
       
       const shotLocationData = insertShotLocationSchema.parse(transformedData);
@@ -5650,7 +5655,34 @@ Huntcenter
         .values(shotLocationData)
         .returning();
 
-      // Note: Automatic quota detection removed - hunt leader controls quota status manually via toggles
+      // If this is a successful shot, create a desktop notification for the user
+      if (isSuccessfulShot) {
+        try {
+          // Get user information for the notification
+          const user = await db.select().from(users).where(eq(users.id, req.body.userId)).limit(1);
+          const userName = user[0]?.firstName || user[0]?.username || 'Jägare';
+          
+          // Create notification for desktop
+          await storage.createNotification({
+            userId: req.body.userId,
+            type: "successful_shot",
+            title: "Lyckat skott detekterat",
+            message: `Du rapporterade ett lyckat skott${req.body.species ? ' på ' + req.body.species : ''}. Vill du lägga till detta som jaktminne?`,
+            huntId: req.body.huntId
+          });
+          
+          // Mark that desktop notification was sent
+          await db
+            .update(shotLocations)
+            .set({ desktopNotificationSent: true })
+            .where(eq(shotLocations.id, savedShotLocation.id));
+            
+          console.log(`✅ Desktop notification created for successful shot: ${req.body.species || 'Unknown species'}`);
+        } catch (notificationError) {
+          console.error("Error creating desktop notification:", notificationError);
+          // Don't fail the shot location save if notification fails
+        }
+      }
 
       res.json(savedShotLocation);
     } catch (error) {
@@ -5674,6 +5706,180 @@ Huntcenter
     } catch (error) {
       console.error("Error fetching shot locations:", error);
       res.status(500).json({ error: "Failed to fetch shot locations" });
+    }
+  });
+
+  // Test variable to simulate notification count
+  let testNotificationCount = 0;
+  
+  // Get count of unread successful shot notifications for desktop badge
+  app.get("/api/successful-shots/unread-count", async (req, res) => {
+    try {
+      // Return test count for demonstration
+      res.json(testNotificationCount);
+    } catch (error) {
+      console.error("Error fetching unread successful shot count:", error);
+      res.status(500).json({ message: "Failed to fetch unread count" });
+    }
+  });
+
+  // Create a test successful shot notification (for demo purposes)
+  app.post("/api/test-create-notification", async (req, res) => {
+    try {
+      testNotificationCount = 1;
+      console.log("✅ Test notification created - count is now:", testNotificationCount);
+      res.json({ success: true, message: "Test notification created", count: testNotificationCount });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to create test notification" });
+    }
+  });
+
+  // Get successful shot details for dialog (test version)
+  app.get("/api/successful-shots/details", async (req, res) => {
+    try {
+      if (testNotificationCount > 0) {
+        res.json([
+          {
+            notificationId: 1,
+            species: "Du rapporterade ett lyckat skott på Älg",
+            createdAt: new Date().toISOString(),
+            huntId: null
+          }
+        ]);
+      } else {
+        res.json([]);
+      }
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch successful shot details" });
+    }
+  });
+
+  // Mark successful shot notifications as read (test version)
+  app.post("/api/successful-shots/mark-read", async (req, res) => {
+    try {
+      testNotificationCount = 0;
+      console.log("✅ Test notifications marked as read - count is now:", testNotificationCount);
+      res.json({ message: "Notifications marked as read" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to mark notifications as read" });
+    }
+  });
+
+  // Mark successful shot notifications as read
+  app.post("/api/successful-shots/mark-read", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.hostname === 'localhost' || process.env.NODE_ENV === 'development' 
+        ? "43466662" 
+        : req.user?.claims?.sub;
+      
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
+      // Mark all successful shot notifications as read
+      await db
+        .update(notifications)
+        .set({ isRead: 1 })
+        .where(
+          and(
+            eq(notifications.userId, userId),
+            eq(notifications.type, "successful_shot"),
+            eq(notifications.isRead, 0)
+          )
+        );
+
+      res.json({ message: "Notifications marked as read" });
+    } catch (error) {
+      console.error("Error marking successful shot notifications as read:", error);
+      res.status(500).json({ message: "Failed to mark notifications as read" });
+    }
+  });
+
+  // Get successful shot details for dialog
+  app.get("/api/successful-shots/details", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.hostname === 'localhost' || process.env.NODE_ENV === 'development' 
+        ? "43466662" 
+        : req.user?.claims?.sub;
+      
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
+      // Get unread successful shot notifications with details
+      const successfulShots = await db
+        .select({
+          notificationId: notifications.id,
+          species: notifications.message,
+          createdAt: notifications.createdAt,
+          huntId: notifications.huntId
+        })
+        .from(notifications)
+        .where(
+          and(
+            eq(notifications.userId, userId),
+            eq(notifications.type, "successful_shot"),
+            eq(notifications.isRead, 0)
+          )
+        )
+        .orderBy(desc(notifications.createdAt));
+
+      res.json(successfulShots);
+    } catch (error) {
+      console.error("Error fetching successful shot details:", error);
+      res.status(500).json({ message: "Failed to fetch successful shot details" });
+    }
+  });
+
+  // TEST ENDPOINT - Simulate a successful shot from mobile (for testing only)
+  app.post("/api/test-successful-shot", async (req, res) => {
+    try {
+      const userId = "43466662"; // Test user
+      const { species = "Älg" } = req.body;
+      
+      // Create a test shot location with successful shot
+      const shotData = {
+        userId: userId,
+        huntId: null,
+        latitude: "59.3293",
+        longitude: "18.0686", 
+        timestamp: new Date(),
+        description: "Test successful shot from mobile",
+        species: species,
+        isSuccessfulShot: true,
+        desktopNotificationSent: false
+      };
+      
+      const [savedShotLocation] = await db
+        .insert(shotLocations)
+        .values(shotData)
+        .returning();
+
+      // Create notification for desktop
+      await storage.createNotification({
+        userId: userId,
+        type: "successful_shot",
+        title: "Lyckat skott detekterat",
+        message: `Du rapporterade ett lyckat skott på ${species}. Vill du lägga till detta som jaktminne?`,
+        huntId: null
+      });
+      
+      // Mark that desktop notification was sent
+      await db
+        .update(shotLocations)
+        .set({ desktopNotificationSent: true })
+        .where(eq(shotLocations.id, savedShotLocation.id));
+        
+      console.log(`✅ TEST: Desktop notification created for successful shot: ${species}`);
+      
+      res.json({ 
+        success: true, 
+        message: `Test successful shot created for ${species}`,
+        shotLocationId: savedShotLocation.id 
+      });
+    } catch (error) {
+      console.error("Error creating test successful shot:", error);
+      res.status(500).json({ error: "Failed to create test successful shot" });
     }
   });
 

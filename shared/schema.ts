@@ -127,6 +127,8 @@ export const shotLocations = pgTable("shot_locations", {
   timestamp: timestamp("timestamp").notNull(),
   description: text("description"),
   species: varchar("species", { length: 100 }), // Wildlife species for quota tracking
+  isSuccessfulShot: boolean("is_successful_shot").default(false), // Track if this was a successful shot
+  desktopNotificationSent: boolean("desktop_notification_sent").default(false), // Track if desktop notification was created
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
