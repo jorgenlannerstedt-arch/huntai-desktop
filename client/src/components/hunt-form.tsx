@@ -42,8 +42,7 @@ export default function HuntForm() {
   const queryClient = useQueryClient();
   const { isAuthenticated } = useAuth();
   const { shotSessions, clearAllSessions } = useHuntingMode();
-  const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number; address?: string } | null>(null);
-  const [shotLocation, setShotLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [shotLocation, setShotLocation] = useState<{ lat: number; lng: number; address?: string } | null>(null);
   const [selectedShotSession, setSelectedShotSession] = useState<string | null>(null);
   const [mapKey, setMapKey] = useState(0);
   const [huntImages, setHuntImages] = useState<File[]>([]);
@@ -183,34 +182,18 @@ export default function HuntForm() {
         lat: selectedPropertyDetails.centerLatitude, 
         lng: selectedPropertyDetails.centerLongitude 
       });
-      setSelectedLocation({
+      setShotLocation({
         lat: selectedPropertyDetails.centerLatitude,
         lng: selectedPropertyDetails.centerLongitude,
       });
-      // CLEAR shot location when property changes to force new calculation
-      setShotLocation(null);
       setMapKey(prev => prev + 1); // Force map re-render to update center
     }
   }, [selectedPropertyDetails]);
 
-  const handleLocationSelect = (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => {
-    if (shotLat !== undefined && shotLng !== undefined) {
-      setSelectedLocation({ lat: huntLat, lng: huntLng, address });
-      form.setValue('latitude', huntLat);
-      form.setValue('longitude', huntLng);
-      
-      setShotLocation({ lat: shotLat, lng: shotLng });
-      
-      const distance = calculateDistance(huntLat, huntLng, shotLat, shotLng);
-      form.setValue('shootingDistance', Math.round(distance));
-    } else {
-      setSelectedLocation({ lat: huntLat, lng: huntLng, address });
-      form.setValue('latitude', huntLat);
-      form.setValue('longitude', huntLng);
-      
-      // If no shot coordinates provided, default shot location to same as hunt location
-      setShotLocation({ lat: huntLat, lng: huntLng });
-    }
+  const handleLocationSelect = (shotLat: number, shotLng: number, address?: string) => {
+    setShotLocation({ lat: shotLat, lng: shotLng, address });
+    form.setValue('latitude', shotLat);
+    form.setValue('longitude', shotLng);
     
     if (address) {
       form.setValue('location', address);
@@ -228,22 +211,22 @@ export default function HuntForm() {
     return R * c;
   };
 
-  // Get hunting stands sorted by distance from hunt location
+  // Get hunting stands sorted by distance from shot location
   const getSortedHuntingStands = () => {
-    if (!huntingStands.length || !selectedLocation) {
+    if (!huntingStands.length || !shotLocation) {
       return huntingStands;
     }
 
     return [...huntingStands].sort((a, b) => {
       const distanceA = calculateDistance(
-        selectedLocation.lat, 
-        selectedLocation.lng, 
+        shotLocation.lat, 
+        shotLocation.lng, 
         a.latitude, 
         a.longitude
       );
       const distanceB = calculateDistance(
-        selectedLocation.lat, 
-        selectedLocation.lng, 
+        shotLocation.lat, 
+        shotLocation.lng, 
         b.latitude, 
         b.longitude
       );
@@ -327,7 +310,6 @@ export default function HuntForm() {
       });
       form.reset();
       setHuntImages([]);
-      setSelectedLocation(null);
       setShotLocation(null);
     },
     onError: (error) => {
@@ -747,8 +729,7 @@ export default function HuntForm() {
                 <SimpleLeafletMap 
                   key={mapKey}
                   onLocationSelect={handleLocationSelect}
-                  initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
-                  initialShotPosition={shotLocation ? { lat: shotLocation.lat, lng: shotLocation.lng } : undefined}
+                  initialPosition={shotLocation ? { lat: shotLocation.lat, lng: shotLocation.lng } : undefined}
                 />
 
               </div>
