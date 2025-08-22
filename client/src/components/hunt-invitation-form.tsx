@@ -2393,31 +2393,29 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
 
               {/* CSV Import */}
               <div className="border-t pt-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-sm font-medium">Importera från CSV-fil</h4>
+                <div className="mb-3">
+                  <h4 className="text-sm font-medium mb-3">Importera från CSV-fil</h4>
                   <div className="flex gap-2">
                     <Button
                       type="button"
                       variant="outline"
                       size="sm"
                       onClick={downloadSampleCSV}
+                      className="flex-1"
                     >
                       <Download className="h-4 w-4 mr-1" />
-                      Ladda ner mall
+                      Ladda ner CSV-mall
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => csvInputRef.current?.click()}
+                      className="flex-1"
+                    >
+                      <Upload className="h-4 w-4 mr-2" />
+                      Ladda upp CSV-fil
                     </Button>
                   </div>
-                </div>
-                
-                <div className="flex gap-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => csvInputRef.current?.click()}
-                    className="flex-1"
-                  >
-                    <Upload className="h-4 w-4 mr-2" />
-                    Välj CSV-fil
-                  </Button>
                 </div>
                 
                 <p className="text-xs text-gray-600 mt-2">
