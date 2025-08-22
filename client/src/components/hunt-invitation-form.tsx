@@ -2508,7 +2508,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex-1">
                             <div className="mb-1">
-                              <Badge variant="secondary" className="text-xs">
+                              <Badge variant="secondary" className={`text-xs ${(initialData?.status === "active" || initialData?.status === "skickad") ? "bg-blue-600 text-white" : "bg-gray-600 text-white"}`}>
                                 {recipient.role || "Skytt"}
                               </Badge>
                             </div>
