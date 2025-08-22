@@ -68,6 +68,27 @@ export default function HuntInvitations() {
     refetchIntervalInBackground: true, // Continue refreshing even when tab is not active
   });
 
+  // Auto-update hunt invitation statuses based on dates
+  const autoUpdateStatusMutation = useMutation({
+    mutationFn: async () => {
+      return await apiRequest("/api/hunt-invitations/auto-update-status", "POST");
+    },
+    onSuccess: (data) => {
+      if (data.updated > 0) {
+        console.log(`Auto-updated ${data.updated} hunt invitations to active status`);
+        queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
+      }
+    },
+    onError: (error) => {
+      console.error("Failed to auto-update hunt invitation statuses:", error);
+    }
+  });
+
+  // Check for automatic status updates when component mounts
+  useEffect(() => {
+    autoUpdateStatusMutation.mutate();
+  }, []);  // Only run once when component mounts
+
 
 
 

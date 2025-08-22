@@ -3075,6 +3075,75 @@ Huntcenter
     }
   });
 
+  // Automatic hunt invitation status updates based on dates (no auth required for system process)
+  app.post("/api/hunt-invitations/auto-update-status", async (req, res) => {
+    try {
+      console.log('🔄 Checking hunt invitations for automatic status updates...');
+      
+      // Get all sent hunt invitations
+      const sentInvitations = await db.select()
+        .from(huntInvitations)
+        .where(sql`${huntInvitations.status} = 'skickad' OR ${huntInvitations.status} = 'sent'`);
+      
+      if (!sentInvitations || sentInvitations.length === 0) {
+        console.log('📋 No sent invitations found for auto-update');
+        return res.json({ updated: 0, message: "Inga skickade inbjudningar att uppdatera" });
+      }
+
+      const now = new Date();
+      const tomorrow = new Date(now);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      tomorrow.setHours(0, 0, 0, 0); // Set to start of tomorrow
+
+      let updatedCount = 0;
+
+      for (const invitation of sentInvitations) {
+        if (!invitation.huntDate) continue;
+
+        const huntDate = new Date(invitation.huntDate);
+        huntDate.setHours(0, 0, 0, 0); // Set to start of hunt day
+
+        // If hunt starts tomorrow or has already started, move to active phase
+        if (huntDate <= tomorrow) {
+          console.log(`📅 Updating invitation ${invitation.id} to active - hunt date: ${huntDate.toISOString()}`);
+          
+          await db.update(huntInvitations)
+            .set({ 
+              status: 'aktiv',
+              updatedAt: new Date()
+            })
+            .where(eq(huntInvitations.id, invitation.id));
+            
+          updatedCount++;
+        }
+      }
+
+      console.log(`✅ Auto-updated ${updatedCount} hunt invitations to active status`);
+      res.json({ 
+        updated: updatedCount, 
+        message: `${updatedCount} inbjudningar uppdaterade till aktiv status` 
+      });
+    } catch (error) {
+      console.error("Error auto-updating hunt invitation statuses:", error);
+      res.status(500).json({ message: "Misslyckades att uppdatera jaktinbjudningar automatiskt" });
+    }
+  });
+
+  // Manual trigger for auto status update (for testing)
+  app.post("/api/hunt-invitations/trigger-auto-update", async (req, res) => {
+    try {
+      const response = await fetch('http://localhost:5000/api/hunt-invitations/auto-update-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      const result = await response.json();
+      res.json(result);
+    } catch (error) {
+      console.error("Error triggering auto-update:", error);
+      res.status(500).json({ message: "Misslyckades att trigga automatisk uppdatering" });
+    }
+  });
+
   // Hunting property management routes
   app.post('/api/properties', isAuthenticated, async (req: any, res) => {
     try {
