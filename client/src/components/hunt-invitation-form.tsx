@@ -2099,59 +2099,61 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              <FormField
-                control={form.control}
-                name="radioType"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-sm font-medium">Typ av radiokommunikation</FormLabel>
-                    <FormControl>
-                      <Select onValueChange={field.onChange} value={field.value}>
-                        <SelectTrigger className="bg-white border-gray-300 hover:border-gray-400 focus:border-blue-500">
-                          <SelectValue placeholder="Välj radiotyp" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="öppen_kanal">Öppen kanal</SelectItem>
-                          <SelectItem value="pilotton">Pilotton</SelectItem>
-                          <SelectItem value="ingen">Ingen radio</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </FormControl>
-                    <FormDescription className="text-xs text-gray-600">
-                      Välj typ av radiokommunikation för jakten.
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              {(radioType === "öppen_kanal" || radioType === "pilotton") && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
-                  name="radioFrequency"
+                  name="radioType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-medium">
-                        {radioType === "pilotton" ? "Pilottonkanal och frekvens" : "Radiokanal"}
-                      </FormLabel>
+                      <FormLabel className="text-sm font-medium">Typ av radiokommunikation</FormLabel>
                       <FormControl>
-                        <Input
-                          className="bg-white border-gray-300 hover:border-gray-400 focus:border-blue-500"
-                          placeholder={radioType === "pilotton" ? "Kanal 2, 155.500 MHz" : "Kanal 1"}
-                          {...field}
-                        />
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <SelectTrigger className="bg-white border-gray-300 hover:border-gray-400 focus:border-blue-500">
+                            <SelectValue placeholder="Välj radiotyp" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="öppen_kanal">Öppen kanal</SelectItem>
+                            <SelectItem value="pilotton">Pilotton</SelectItem>
+                            <SelectItem value="ingen">Ingen radio</SelectItem>
+                          </SelectContent>
+                        </Select>
                       </FormControl>
                       <FormDescription className="text-xs text-gray-600">
-                        {radioType === "pilotton" 
-                          ? "Ange både kanal och frekvens för pilotton"
-                          : "Ange vilken kanal som ska användas för jakten"
-                        }
+                        Välj typ av radiokommunikation för jakten.
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-              )}
+
+                {(radioType === "öppen_kanal" || radioType === "pilotton") && (
+                  <FormField
+                    control={form.control}
+                    name="radioFrequency"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-sm font-medium">
+                          {radioType === "pilotton" ? "Pilottonkanal och frekvens" : "Radiokanal"}
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            className="bg-white border-gray-300 hover:border-gray-400 focus:border-blue-500"
+                            placeholder={radioType === "pilotton" ? "Kanal 2, 155.500 MHz" : "Kanal 1"}
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormDescription className="text-xs text-gray-600">
+                          {radioType === "pilotton" 
+                            ? "Ange både kanal och frekvens för pilotton"
+                            : "Ange vilken kanal som ska användas för jakten"
+                          }
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
+              </div>
 
 
 
