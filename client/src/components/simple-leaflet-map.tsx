@@ -109,9 +109,9 @@ export default function SimpleLeafletMap({
                 position: absolute;
                 width: 12px;
                 height: 12px;
-                top: -24px;
+                top: -20px;
                 left: 10px;
-                transform-origin: 6px 40px;
+                transform-origin: 6px 36px;
                 transition: transform 0.1s ease;
                 cursor: pointer;
                 display: flex;
