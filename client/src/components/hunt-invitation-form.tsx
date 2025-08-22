@@ -2488,6 +2488,16 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-96 overflow-y-auto">
                     {recipients
                       .sort((a, b) => {
+                        // First sort by RSVP status - Yes first, then No, then pending/no response
+                        const statusOrder = { "yes": 1, "no": 2, "pending": 3, "": 3, undefined: 3 };
+                        const statusA = statusOrder[a.status as keyof typeof statusOrder] || 3;
+                        const statusB = statusOrder[b.status as keyof typeof statusOrder] || 3;
+                        
+                        if (statusA !== statusB) {
+                          return statusA - statusB;
+                        }
+                        
+                        // If RSVP status is the same, sort by role
                         const roleOrder = { "Skytt": 1, "Hundförare": 2, "Drev": 3 };
                         const roleA = roleOrder[a.role as keyof typeof roleOrder] || 4;
                         const roleB = roleOrder[b.role as keyof typeof roleOrder] || 4;
