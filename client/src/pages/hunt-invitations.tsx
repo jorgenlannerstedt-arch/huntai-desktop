@@ -247,7 +247,7 @@ export default function HuntInvitations() {
               <Dialog open={showCreateForm} onOpenChange={setShowCreateForm}>
               <DialogTrigger asChild>
                 <Button className="bg-orange-500 hover:bg-orange-600 font-bold">
-                  <Plus className="h-4 w-4 mr-2" />
+                  <Plus className="h-4 w-4 mr-2 font-bold stroke-2" />
                   <span className="mt-1">Skapa ny inbjudan</span>
                 </Button>
               </DialogTrigger>
