@@ -2145,7 +2145,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         <FormDescription className="text-xs text-gray-600">
                           {radioType === "pilotton" 
                             ? "Ange både kanal och frekvens för pilotton"
-                            : "Ange vilken kanal som ska användas för jakten"
+                            : "Exempelvis kanal 1"
                           }
                         </FormDescription>
                         <FormMessage />
