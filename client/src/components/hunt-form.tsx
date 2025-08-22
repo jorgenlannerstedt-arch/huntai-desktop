@@ -147,8 +147,8 @@ export default function HuntForm() {
       
       const data = response; // apiRequest already returns parsed JSON
       console.log('Weight estimation response:', data);
-      if (data.estimatedWeight) {
-        setWeightEstimation(`AI estimering ${data.estimatedWeight} kg`);
+      if (data && (data as any).estimatedWeight) {
+        setWeightEstimation(`AI estimering ${(data as any).estimatedWeight} kg`);
       } else {
         setWeightEstimation("");
       }
@@ -284,7 +284,7 @@ export default function HuntForm() {
           const formData = new FormData();
           formData.append('image', file);
           
-          const imageResponse = await apiRequest(`/api/hunts/${hunt.id}/images`, 'POST', formData);
+          const imageResponse = await apiRequest(`/api/hunts/${(hunt as any).id}/images`, 'POST', formData);
           
           if (!imageResponse) {
             console.warn('Failed to upload image:', file.name);
@@ -299,8 +299,8 @@ export default function HuntForm() {
       queryClient.invalidateQueries({ queryKey: ['/api/hunts'] });
       
       // If the hunt was assigned to a property, invalidate property-specific queries
-      if (hunt.propertyId) {
-        queryClient.invalidateQueries({ queryKey: ['/api/properties', hunt.propertyId, 'hunts'] });
+      if ((hunt as any).propertyId) {
+        queryClient.invalidateQueries({ queryKey: ['/api/properties', (hunt as any).propertyId, 'hunts'] });
         queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
       }
       
@@ -468,10 +468,10 @@ export default function HuntForm() {
                             </FormControl>
                             <SelectContent>
                               {getSortedHuntingStands().map((stand: any, index: number) => {
-                                const distance = selectedLocation 
+                                const distance = shotLocation 
                                   ? Math.round(calculateDistance(
-                                      selectedLocation.lat, 
-                                      selectedLocation.lng, 
+                                      shotLocation.lat, 
+                                      shotLocation.lng, 
                                       stand.latitude, 
                                       stand.longitude
                                     ))
@@ -691,10 +691,10 @@ export default function HuntForm() {
                 />
 
                 {/* Submit Button */}
-                <div className="flex justify-end">
+                <div className="flex justify-end w-full">
                   <Button 
                     type="submit" 
-                    className="bg-forest hover:bg-orange-500 text-white font-medium px-8 py-3"
+                    className="bg-forest hover:bg-orange-500 text-white font-medium px-8 py-3 ml-auto"
                     disabled={createHuntMutation.isPending}
                     onClick={(e) => {
                       console.log('🔴 BUTTON CLICKED: Submit button was clicked');
