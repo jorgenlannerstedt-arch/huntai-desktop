@@ -28,6 +28,14 @@ export function SuccessfulShotDialog({ open, onOpenChange }: SuccessfulShotDialo
     onOpenChange(false);
   };
 
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      // When dialog is closed by any means, mark as read
+      markAsRead();
+    }
+    onOpenChange(open);
+  };
+
   if (!shotDetails || shotDetails.length === 0) {
     return null;
   }
@@ -49,7 +57,7 @@ export function SuccessfulShotDialog({ open, onOpenChange }: SuccessfulShotDialo
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader className="text-center pb-4">
           <div className="flex items-center justify-center mb-2">
