@@ -3,7 +3,16 @@
 ## Overview
 Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting management application. It facilitates hunting property management, guest hunter invitations via QR codes, hunt tracking, social interactions, and real-time communication. The project aims to deliver a production-ready, highly reliable, and user-centric native mobile platform, transitioning from a web prototype. Key capabilities include universal QR code deep-linking for hunt access, advanced shot detection, AI-assisted species classification, sophisticated dog tracking, and efficient communication, setting a new standard for digital hunting tools.
 
-## Recent Changes (August 21, 2025)
+## Recent Changes (August 22, 2025)
+- **AUTOMATIC HUNT PHASE TRANSITIONS - COMPLETED**: Successfully implemented automatic phase transition system
+  - Hunt invitations now automatically move from Phase 2 (Planera) to Phase 3 (Genomför) the day before hunt starts
+  - Created server endpoint `/api/hunt-invitations/auto-update-status` to check hunt dates and update status automatically
+  - Frontend automatically calls the update check when hunt invitations page loads
+  - System successfully transitioned existing hunt invitation (ID 28) from "skickad" to "aktiv" status based on hunt date
+- **UI CLEANUP - Native App Preparation**: Removed "Anslut till jakt" button from navigation and hunt-start interface since this functionality will be handled in the native mobile app
+- **VISUAL IMPROVEMENTS**: Updated role label styling with reduced contrast - changed from dark blue backgrounds to lighter blue (bg-blue-300) with darker blue text (text-blue-900) for better visual harmony with card design
+
+## Previous Changes (August 21, 2025)
 - **ADMIN CONTENT BACKGROUND SYSTEM - COMPLETED**: Successfully implemented admin-controlled content background image system
 - **Content Background Upload Component**: Created ContentBackgroundUpload component in admin interface
 - **Server Endpoints Added**: Added full CRUD endpoints for content background image management (/api/admin/content-background)

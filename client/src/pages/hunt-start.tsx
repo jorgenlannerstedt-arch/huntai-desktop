@@ -36,15 +36,20 @@ const HuntStart: React.FC = () => {
   });
 
   // Check for eligible hunts
-  const { data: eligibility, isLoading: isEligibilityLoading } = useQuery({
+  const { data: eligibility, isLoading: isEligibilityLoading } = useQuery<{
+    canConnect: boolean;
+    nearbyHunt?: ActiveHunt;
+    invitationCount: number;
+  }>({
     queryKey: ['/api/check-hunt-eligibility', userLocation],
     enabled: isAuthenticated && userLocation !== null,
     refetchInterval: 10000,
     queryFn: async () => {
-      return await apiRequest('/api/check-hunt-eligibility', 'POST', {
+      const response = await apiRequest('/api/check-hunt-eligibility', 'POST', {
         latitude: userLocation!.lat,
         longitude: userLocation!.lng,
       });
+      return response as unknown as { canConnect: boolean; nearbyHunt?: ActiveHunt; invitationCount: number; };
     },
   });
 
@@ -137,7 +142,7 @@ const HuntStart: React.FC = () => {
         {eligibility?.canConnect && eligibility?.nearbyHunt ? (
           <HuntConnectionCard 
             hunt={eligibility.nearbyHunt} 
-            onConnect={() => setActiveHuntId(eligibility.nearbyHunt.id)}
+            onConnect={() => setActiveHuntId(eligibility.nearbyHunt!.id)}
           />
         ) : (
           <NoHuntAvailable 
@@ -203,16 +208,7 @@ const HuntConnectionCard: React.FC<HuntConnectionCardProps> = ({ hunt, onConnect
           </div>
         )}
 
-        <div className="pt-4 border-t border-gray-700">
-          <Button 
-            onClick={onConnect}
-            className="w-full bg-green-600 hover:bg-green-700"
-            size="lg"
-          >
-            <CheckCircle className="h-5 w-5 mr-2" />
-            Anslut till jakt
-          </Button>
-        </div>
+
       </CardContent>
     </Card>
   );
