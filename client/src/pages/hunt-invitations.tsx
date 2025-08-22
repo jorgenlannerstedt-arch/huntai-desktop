@@ -248,7 +248,7 @@ export default function HuntInvitations() {
               <DialogTrigger asChild>
                 <Button className="bg-orange-500 hover:bg-orange-600 font-bold">
                   <Plus className="h-4 w-4 mr-2" />
-                  <span className="mt-1">Ny inbjudan</span>
+                  <span className="mt-1">Skapa ny inbjudan</span>
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
