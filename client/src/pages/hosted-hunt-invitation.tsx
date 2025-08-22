@@ -69,7 +69,7 @@ export default function HostedHuntInvitation() {
   const { data: currentRecipient } = useQuery<HuntInvitationRecipient>({
     queryKey: [`/api/hunt-invitations/${huntId}/recipient-status`, recipientEmail],
     enabled: !!huntId && !!recipientEmail,
-    refetchInterval: 3000, // Refresh every 3 seconds to show updated status
+    refetchInterval: 10000, // Refresh every 10 seconds to show updated status
     refetchIntervalInBackground: true,
     queryFn: async () => {
       const response = await fetch(`/api/hunt-invitations/${huntId}/recipient-status?email=${encodeURIComponent(recipientEmail || '')}`);

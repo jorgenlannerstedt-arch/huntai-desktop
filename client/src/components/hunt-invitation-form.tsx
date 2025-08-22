@@ -264,7 +264,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   const { data: freshRecipients, isLoading: recipientsLoading } = useQuery({
     queryKey: [`/api/hunt-invitations/${initialData?.id}/recipients`],
     enabled: !!(initialData?.id && (initialData?.status === "active" || initialData?.status === "skickad")),
-    refetchInterval: 5000, // Reduced to 5 seconds for more responsive updates
+    refetchInterval: 10000, // Refresh every 10 seconds for responsive updates
     refetchIntervalInBackground: true, // Continue refreshing even when tab is not active
     retry: false,
     onSuccess: (data) => {
@@ -2475,9 +2475,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                               <span>Hämtar senaste svar...</span>
                             </div>
                           )}
-                          <div className="text-xs text-gray-500">
-                            Uppdateras automatiskt var 5:e sekund
-                          </div>
+
                         </div>
                       )}
                       {(initialData?.status !== "active" && initialData?.status !== "skickad") && (
