@@ -1849,7 +1849,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         y: startY,
         opacity: 0.4 + Math.random() * 0.4,
         angle: (particleAngle * 180) / Math.PI, // Convert back to degrees
-        size: 0.6 + Math.random() * 0.5,
+        size: 0.4 + Math.random() * 0.3,
         speed: 0.4 + Math.random() * 0.4, // Slower base speed
         age: 0
       });
@@ -3787,8 +3787,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               key={particle.id}
               className="absolute"
               style={{
-                left: `${particle.x - 6}px`,
-                top: `${particle.y - 6}px`,
+                left: `${particle.x - 4}px`,
+                top: `${particle.y - 4}px`,
                 opacity: particle.opacity,
                 transform: `scale(${particle.size})`,
                 transition: 'all 0.06s linear',
@@ -3796,10 +3796,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               }}
             >
               <div
-                className="w-3 h-3 bg-yellow-400 rounded-full"
+                className="w-2 h-2 bg-yellow-400 rounded-full"
                 style={{
-                  boxShadow: '0 0 6px rgba(255, 193, 7, 0.8)',
-                  background: 'radial-gradient(circle, rgba(255, 235, 59, 0.9) 0%, rgba(255, 193, 7, 0.6) 100%)'
+                  boxShadow: '0 0 2px rgba(255, 193, 7, 0.4)',
+                  background: 'radial-gradient(circle, rgba(255, 235, 59, 0.8) 0%, rgba(255, 193, 7, 0.4) 100%)'
                 }}
               />
             </div>
