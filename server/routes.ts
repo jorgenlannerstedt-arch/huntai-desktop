@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { insertShotLocationSchema, insertMapDownloadRequestSchema } from "@shared/schema";
 import { db } from "./db";
 import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates, voiceObservations, insertVoiceObservationSchema, notifications } from "@shared/schema";
-import { and, sql, eq, desc } from "drizzle-orm";
+import { and, or, sql, eq, desc } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
 import { z } from "zod";
@@ -2026,7 +2026,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         return res.status(401).json({ message: "Unauthorized" });
       }
 
-      // Count unread "yes" responses for invitations created by this user
+      // Count unread "yes" and "accepted" responses for invitations created by this user
       const unreadCount = await db
         .select({ count: sql<number>`count(*)` })
         .from(huntInvitationRecipients)
@@ -2034,7 +2034,10 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         .where(
           and(
             eq(huntInvitations.creatorId, userId),
-            eq(huntInvitationRecipients.status, "yes"),
+            or(
+              eq(huntInvitationRecipients.status, "yes"),
+              eq(huntInvitationRecipients.status, "accepted")
+            ),
             eq(huntInvitationRecipients.isReadByCreator, false)
           )
         );
@@ -2057,7 +2060,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         return res.status(401).json({ message: "Unauthorized" });
       }
 
-      // Mark all unread "yes" responses for user's invitations as read
+      // Mark all unread "yes" and "accepted" responses for user's invitations as read
       await db
         .update(huntInvitationRecipients)
         .set({ isReadByCreator: true })
@@ -2066,7 +2069,10 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
             sql`${huntInvitationRecipients.invitationId} IN (
               SELECT id FROM ${huntInvitations} WHERE ${huntInvitations.creatorId} = ${userId}
             )`,
-            eq(huntInvitationRecipients.status, "yes"),
+            or(
+              eq(huntInvitationRecipients.status, "yes"),
+              eq(huntInvitationRecipients.status, "accepted")
+            ),
             eq(huntInvitationRecipients.isReadByCreator, false)
           )
         );

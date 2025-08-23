@@ -163,8 +163,8 @@ export default function HuntInvitations() {
 
   const getRsvpCounts = (recipients: any[]) => {
     const counts = {
-      accepted: recipients.filter(r => r.status === "yes").length,
-      declined: recipients.filter(r => r.status === "no").length,
+      accepted: recipients.filter(r => r.status === "yes" || r.status === "accepted").length,
+      declined: recipients.filter(r => r.status === "no" || r.status === "declined").length,
       pending: recipients.filter(r => !r.status || r.status === "pending").length,
     };
     return counts;
