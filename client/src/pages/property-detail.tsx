@@ -1180,44 +1180,68 @@ export default function PropertyDetailPage() {
                       animal.species === selectedSpecies
                     );
                   }
+                  // For mobile voice observations without parsed animals, check original text
+                  if (observation.source === 'mobile' && observation.originalText) {
+                    const text = observation.originalText.toLowerCase();
+                    return text.includes(selectedSpecies.toLowerCase()) || 
+                           (selectedSpecies === 'vildsvin' && (text.includes('gris') || text.includes('sugga') || text.includes('galt'))) ||
+                           (selectedSpecies === 'rådjur' && (text.includes('råbock') || text.includes('råget')));
+                  }
                   return false;
                 })
-                .map((observation: any) => (
-                  <Marker
-                    key={`observation-${observation.id}`}
-                    position={[observation.latitude, observation.longitude]}
-                    icon={wildlifeObservationIcon}
-                  >
-                    <Popup>
-                      <div className="text-sm">
-                        <div className="font-medium text-blue-600">Viltobservation</div>
-                        {observation.parsedAnimals && Array.isArray(observation.parsedAnimals) && (
-                          <div className="mt-1">
-                            {observation.parsedAnimals.map((animal: any, index: number) => (
-                              <div key={index} className="text-xs">
-                                {animal.count} {animal.species}
-                                {animal.type && ` (${animal.type})`}
-                                {animal.action && (
-                                  <span className={animal.action === 'shot' ? 'text-red-600' : 'text-blue-600'}>
-                                    {' '}- {animal.action === 'shot' ? 'skott' : 'observerat'}
-                                  </span>
-                                )}
-                              </div>
-                            ))}
+                .map((observation: any, index: number) => {
+                  // Add slight offset for overlapping observations at same location
+                  const sameLocationOffset = wildlifeObservations
+                    .filter((obs: any) => 
+                      obs.latitude === observation.latitude && 
+                      obs.longitude === observation.longitude &&
+                      obs.id !== observation.id
+                    ).length;
+                  
+                  const offsetLat = observation.latitude + (sameLocationOffset * 0.0001);
+                  const offsetLng = observation.longitude + (sameLocationOffset * 0.0001);
+                  
+                  return (
+                    <Marker
+                      key={`observation-${observation.id}`}
+                      position={[offsetLat, offsetLng]}
+                      icon={wildlifeObservationIcon}
+                    >
+                      <Popup>
+                        <div className="text-sm">
+                          <div className="font-medium text-blue-600">Viltobservation</div>
+                          {observation.parsedAnimals && Array.isArray(observation.parsedAnimals) ? (
+                            <div className="mt-1">
+                              {observation.parsedAnimals.map((animal: any, index: number) => (
+                                <div key={index} className="text-xs">
+                                  {animal.count} {animal.species}
+                                  {animal.type && ` (${animal.type})`}
+                                  {animal.action && (
+                                    <span className={animal.action === 'shot' ? 'text-red-600' : 'text-blue-600'}>
+                                      {' '}- {animal.action === 'shot' ? 'skott' : 'observerat'}
+                                    </span>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          ) : observation.originalText ? (
+                            <div className="mt-1 text-xs italic">
+                              "{observation.originalText}"
+                            </div>
+                          ) : null}
+                          <div className="text-xs text-gray-500 mt-1">
+                            {observation.huntDate} {observation.standName && `• ${observation.standName}`}
                           </div>
-                        )}
-                        <div className="text-xs text-gray-500 mt-1">
-                          {observation.huntDate} {observation.standName && `• ${observation.standName}`}
+                          {observation.userName && (
+                            <div className="text-xs text-gray-500">
+                              av {observation.userName}
+                            </div>
+                          )}
                         </div>
-                        {observation.userName && (
-                          <div className="text-xs text-gray-500">
-                            av {observation.userName}
-                          </div>
-                        )}
-                      </div>
-                    </Popup>
-                  </Marker>
-                ))}
+                      </Popup>
+                    </Marker>
+                  );
+                })}
             </MapContainer>
           </div>
         </div>
