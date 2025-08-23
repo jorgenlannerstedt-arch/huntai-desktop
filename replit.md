@@ -22,7 +22,7 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 - **Major Enhancement**: Advanced parsing for complex hunting reports with both shots and observations
 - **Smart Detection**: System now distinguishes between hunting verbs ("sköt", "träffade", "fällde") and observation verbs ("såg", "observerat", "upptäckt")
 - **Complex Sentence Support**: Handles reports like "jag sköt ett rådjur och såg ytterligare ett rådjur och ett vildsvin" correctly parsing as 1 shot + 1 observation + 1 observation
-- **Alternative Names**: Supports "gris" as alternative name for "vildsvin"
+- **Alternative Names**: Supports "gris" as alternative name for "vildsvin", plus animal types "sugga"/"galt" (vildsvin) and "råbock"/"råget" (rådjur)
 - **Integrated Workflow**: Wildlife observations automatically detected through existing voice recognition system - no additional UI needed
 - **Enhanced OpenAI Prompt**: Updated to provide clear examples and distinguish between shot and observation actions
 - **Previous Fix**: RSVP counting system compatibility fixed for mixed status formats

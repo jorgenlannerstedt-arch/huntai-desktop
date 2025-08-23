@@ -17,11 +17,12 @@ interface ParsedObservation {
 }
 
 /**
- * Parse Swedish wildlife observation from voice text
+ * Parse Swedish wildlife observation from voice text with enhanced shot/observation detection
  * Examples:
- * - "Jag såg två rådjur och en älgko" -> [{species: "rådjur", count: 2}, {species: "älg", count: 1, type: "ko"}]
- * - "Tre vildsvin och fyra harar" -> [{species: "vildsvin", count: 3}, {species: "hare", count: 4}]
- * - "En björnhona med två ungar" -> [{species: "björn", count: 1, type: "hona"}, {species: "björn", count: 2, type: "unge"}]
+ * - "Jag såg två rådjur och en älgko" -> [{species: "rådjur", count: 2, action: "observed"}, {species: "älg", count: 1, type: "ko", action: "observed"}]
+ * - "Jag sköt ett rådjur och såg ytterligare ett rådjur och ett vildsvin" -> [{species: "rådjur", count: 1, action: "shot"}, {species: "rådjur", count: 1, action: "observed"}, {species: "vildsvin", count: 1, action: "observed"}]
+ * - "En sugga med kultingar" -> [{species: "vildsvin", count: 1, type: "sugga", action: "observed"}, {species: "vildsvin", count: 2, type: "kultingar", action: "observed"}]
+ * - "Träffade en råbock" -> [{species: "rådjur", count: 1, type: "råbock", action: "shot"}]
  */
 export async function parseWildlifeObservation(voiceText: string): Promise<ParsedObservation> {
   try {
@@ -49,8 +50,8 @@ FÅGEL: dalripa, ejder, fasan, fjällripa, grågås, gräsand, kanadagås, knipa
 
 Vanliga typer/kategorier:
 - För älg: ko, tjur, kalv
-- För rådjur: bock, hondjur, kida  
-- För vildsvin: galt, sugga, kultingar
+- För rådjur: bock, hondjur, kida, råbock, råget  
+- För vildsvin: galt, sugga, kultingar (även "gris" som allmän term)
 - För björn: hona, hane, unge
 - För fågel: hane, hona
 

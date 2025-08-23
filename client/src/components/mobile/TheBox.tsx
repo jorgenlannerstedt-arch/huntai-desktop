@@ -389,7 +389,7 @@ export default function TheBox({
       'älg', 'rådjur', 'vildsvin', 'gris', 'björn', 'räv', 'hare', 'bäver',
       'grävling', 'lodjur', 'varg', 'mink', 'mård', 'kanin',
       'dovhjort', 'kronhjort', 'mufflonfår',
-      'ko', 'tjur', 'kalv', 'bock', 'hondjur', 'kida', 'galt', 'sugga', 'kultingar',
+      'ko', 'tjur', 'kalv', 'bock', 'hondjur', 'kida', 'råbock', 'råget', 'galt', 'sugga', 'kultingar',
       'orre', 'tjäder', 'fasan', 'rapphöna', 'gås', 'and'
     ];
     
