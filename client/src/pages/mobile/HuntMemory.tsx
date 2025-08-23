@@ -238,7 +238,7 @@ export default function HuntMemory() {
                   className="w-full flex items-center space-x-2 h-12 bg-orange-600 hover:bg-orange-700 text-white border-orange-600"
                 >
                   <MapPin className="w-4 h-4" />
-                  <span>Spara min position</span>
+                  <span>Kom ihåg min position</span>
                 </Button>
                 {formData.shotLocation.lat && (
                   <div className="mt-2 text-xs text-green-600">
