@@ -754,8 +754,20 @@ export default function HuntLeaderAdmin() {
 
   // Save pass changes with API call
   const handleSavePassChanges = () => {
-    console.log('Saving pass changes:', editingPasses);
-    savePassAssignmentsMutation.mutate(editingPasses);
+    // Create final assignments by merging edited passes with original passes
+    // This ensures we send ALL assignments, not just the changed ones
+    const finalAssignments: {[key: string]: string} = {};
+    
+    allParticipants.forEach(participant => {
+      const editedPass = editingPasses[participant.name];
+      const originalPass = participant.pass;
+      
+      // Use edited pass if available, otherwise use original pass
+      finalAssignments[participant.name] = editedPass !== undefined ? editedPass : originalPass;
+    });
+    
+    console.log('Saving final pass assignments (all participants):', finalAssignments);
+    savePassAssignmentsMutation.mutate(finalAssignments);
   };
 
   return (
