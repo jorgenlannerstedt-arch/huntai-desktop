@@ -4,6 +4,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useQuery } from "@tanstack/react-query";
 import Navigation from "@/components/navigation";
 import TrophyDisplay from "@/components/trophy-display";
+import BlankTrophyCard from "@/components/blank-trophy-card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 
@@ -137,6 +138,7 @@ export default function Home() {
                 lastAnimalWeight={trophy.lastAnimalWeight}
               />
             ))}
+            <BlankTrophyCard />
             {(!trophySummary || trophySummary.length === 0) && (
               <div className="col-span-full text-center py-12">
                 <svg className="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
