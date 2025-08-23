@@ -73,6 +73,20 @@ const huntIcon = new L.DivIcon({
   iconAnchor: [6, 6]
 });
 
+const wildlifeObservationIcon = new L.DivIcon({
+  className: 'wildlife-observation-marker-icon',
+  html: `<div style="
+    background-color: #2563eb; 
+    width: 12px; 
+    height: 12px; 
+    border-radius: 50%; 
+    border: 2px solid white; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  "></div>`,
+  iconSize: [12, 12],
+  iconAnchor: [6, 6]
+});
+
 // Create hunting stand icons based on type
 const getHuntingStandIcon = (standType: string) => {
   switch (standType) {
@@ -229,7 +243,7 @@ function FitBounds({ bounds, sidebarVisible }: { bounds?: number[][], sidebarVis
   return null;
 }
 
-function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpecies: string }) {
+function HeatmapLayer({ hunts, wildlifeObservations, selectedSpecies }: { hunts: Hunt[], wildlifeObservations: any[], selectedSpecies: string }) {
   const map = useMap();
   const heatLayerRef = useRef<any>(null);
   
@@ -240,23 +254,51 @@ function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpeci
       heatLayerRef.current = null;
     }
 
-    if (!hunts || hunts.length === 0) return;
+    // Combine hunts and wildlife observations for heatmap
+    const combinedHeatPoints: [number, number, number][] = [];
 
-    const filteredHunts = hunts.filter((hunt: Hunt) => {
-      const isHarvested = hunt.hitLocation === undefined || hunt.hitLocation === null || hunt.hitLocation > 0;
-      const speciesMatch = !selectedSpecies || selectedSpecies === 'all' || hunt.species === selectedSpecies;
-      return isHarvested && speciesMatch;
-    });
+    // Add hunt points (shots)
+    if (hunts && hunts.length > 0) {
+      const filteredHunts = hunts.filter((hunt: Hunt) => {
+        const isHarvested = hunt.hitLocation === undefined || hunt.hitLocation === null || hunt.hitLocation > 0;
+        const speciesMatch = !selectedSpecies || selectedSpecies === 'all' || hunt.species === selectedSpecies;
+        return isHarvested && speciesMatch;
+      });
 
-    if (filteredHunts.length === 0) return;
+      const huntPoints: [number, number, number][] = filteredHunts.map((hunt: Hunt) => [
+        hunt.latitude,
+        hunt.longitude,
+        2.0 // Higher intensity for shots
+      ]);
+      combinedHeatPoints.push(...huntPoints);
+    }
 
-    const heatPoints: [number, number, number][] = filteredHunts.map((hunt: Hunt) => [
-      hunt.latitude,
-      hunt.longitude,
-      1.5
-    ]);
+    // Add wildlife observation points
+    if (wildlifeObservations && wildlifeObservations.length > 0) {
+      const filteredObservations = wildlifeObservations.filter((observation: any) => {
+        const hasValidLocation = observation.latitude && observation.longitude;
+        if (!hasValidLocation) return false;
 
-    heatLayerRef.current = (L as any).heatLayer(heatPoints, {
+        if (!selectedSpecies || selectedSpecies === 'all') return true;
+
+        // Check if any of the parsed animals match the selected species
+        if (observation.parsedAnimals && Array.isArray(observation.parsedAnimals)) {
+          return observation.parsedAnimals.some((animal: any) => animal.species === selectedSpecies);
+        }
+        return false;
+      });
+
+      const observationPoints: [number, number, number][] = filteredObservations.map((observation: any) => [
+        observation.latitude,
+        observation.longitude,
+        1.0 // Lower intensity for observations
+      ]);
+      combinedHeatPoints.push(...observationPoints);
+    }
+
+    if (combinedHeatPoints.length === 0) return;
+
+    heatLayerRef.current = (L as any).heatLayer(combinedHeatPoints, {
       radius: 25,
       blur: 35,
       maxZoom: 18,
@@ -271,7 +313,7 @@ function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpeci
         1.0: 'rgba(255, 100, 0, 0.8)'
       }
     }).addTo(map);
-  }, [hunts, selectedSpecies, map]);
+  }, [hunts, wildlifeObservations, selectedSpecies, map]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -353,6 +395,7 @@ export default function PropertyDetailPage() {
   const [showWeHuntAreas, setShowWeHuntAreas] = useState(true);
   const [showHuntingStands, setShowHuntingStands] = useState(true);
   const [showHunts, setShowHunts] = useState(true);
+  const [showWildlifeObservations, setShowWildlifeObservations] = useState(true);
   const [selectedSpecies, setSelectedSpecies] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand' | null>(null);
@@ -416,6 +459,11 @@ export default function PropertyDetailPage() {
 
   const { data: hunts = [] } = useQuery<any[]>({
     queryKey: [`/api/properties/${params?.id}/hunts`],
+    enabled: !!params?.id,
+  });
+
+  const { data: wildlifeObservations = [] } = useQuery<any[]>({
+    queryKey: [`/api/properties/${params?.id}/wildlife-observations`],
     enabled: !!params?.id,
   });
 
@@ -1096,8 +1144,8 @@ export default function PropertyDetailPage() {
                   );
                 })}
               
-              {showHeatmap && hunts && Array.isArray(hunts) && hunts.length > 0 && (
-                <HeatmapLayer hunts={hunts} selectedSpecies={selectedSpecies} />
+              {showHeatmap && (hunts.length > 0 || wildlifeObservations.length > 0) && (
+                <HeatmapLayer hunts={hunts} wildlifeObservations={wildlifeObservations} selectedSpecies={selectedSpecies} />
               )}
               
               {!showHeatmap && showHunts && hunts && Array.isArray(hunts) && hunts
@@ -1116,6 +1164,56 @@ export default function PropertyDetailPage() {
                       <div className="text-sm">
                         <div className="font-medium">{hunt.species}</div>
                         <div>{hunt.huntDate}</div>
+                      </div>
+                    </Popup>
+                  </Marker>
+                ))}
+
+              {/* Wildlife Observations - Blue Dots */}
+              {showWildlifeObservations && wildlifeObservations && Array.isArray(wildlifeObservations) && wildlifeObservations
+                .filter((observation: any) => observation.latitude && observation.longitude)
+                .filter((observation: any) => {
+                  if (selectedSpecies === 'all') return true;
+                  // Filter by parsed animals species
+                  if (observation.parsedAnimals && Array.isArray(observation.parsedAnimals)) {
+                    return observation.parsedAnimals.some((animal: any) => 
+                      animal.species === selectedSpecies
+                    );
+                  }
+                  return false;
+                })
+                .map((observation: any) => (
+                  <Marker
+                    key={`observation-${observation.id}`}
+                    position={[observation.latitude, observation.longitude]}
+                    icon={wildlifeObservationIcon}
+                  >
+                    <Popup>
+                      <div className="text-sm">
+                        <div className="font-medium text-blue-600">Viltobservation</div>
+                        {observation.parsedAnimals && Array.isArray(observation.parsedAnimals) && (
+                          <div className="mt-1">
+                            {observation.parsedAnimals.map((animal: any, index: number) => (
+                              <div key={index} className="text-xs">
+                                {animal.count} {animal.species}
+                                {animal.type && ` (${animal.type})`}
+                                {animal.action && (
+                                  <span className={animal.action === 'shot' ? 'text-red-600' : 'text-blue-600'}>
+                                    {' '}- {animal.action === 'shot' ? 'skott' : 'observerat'}
+                                  </span>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                        <div className="text-xs text-gray-500 mt-1">
+                          {observation.huntDate} {observation.standName && `• ${observation.standName}`}
+                        </div>
+                        {observation.userName && (
+                          <div className="text-xs text-gray-500">
+                            av {observation.userName}
+                          </div>
+                        )}
                       </div>
                     </Popup>
                   </Marker>
@@ -1363,13 +1461,24 @@ export default function PropertyDetailPage() {
                   </div>
                 )}
                 <div className="flex items-center justify-between">
-                  <span className="text-sm">Vilt</span>
+                  <span className="text-sm">Vilt (skott)</span>
                   <Button
                     variant={showHunts ? "default" : "outline"}
                     size="sm"
                     onClick={() => setShowHunts(!showHunts)}
                   >
                     {showHunts ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                  </Button>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Vilt observationer</span>
+                  <Button
+                    variant={showWildlifeObservations ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setShowWildlifeObservations(!showWildlifeObservations)}
+                  >
+                    {showWildlifeObservations ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                   </Button>
                 </div>
               </div>
@@ -1700,8 +1809,12 @@ export default function PropertyDetailPage() {
                   <span className="text-sm">{hunts.length} jakter</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <NavigationIcon className="h-4 w-4 text-gray-400" />
-                  <span className="text-sm">{hunts.filter((hunt: Hunt) => !SPECIES_CATEGORIES.FÅGEL?.includes(hunt.species as any)).length} vilt</span>
+                  <div className="w-3 h-3 bg-red-600 rounded-full border border-white shadow"></div>
+                  <span className="text-sm">{hunts.filter((hunt: Hunt) => !SPECIES_CATEGORIES.FÅGEL?.includes(hunt.species as any)).length} vilt (skott)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 bg-blue-600 rounded-full border border-white shadow"></div>
+                  <span className="text-sm">{wildlifeObservations ? wildlifeObservations.length : 0} observationer</span>
                 </div>
               </div>
 
