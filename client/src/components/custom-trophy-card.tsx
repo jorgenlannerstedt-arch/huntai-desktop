@@ -56,7 +56,12 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
           alt={species}
           loading="lazy"
           className="w-full h-full object-contain"
-          style={{ imageRendering: 'crisp-edges' }}
+          style={{ 
+            imageRendering: 'auto',
+            filter: 'blur(0)',
+            transform: 'translateZ(0)',
+            backfaceVisibility: 'hidden'
+          }}
         />
       </div>
       
