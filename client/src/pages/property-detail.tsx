@@ -1461,7 +1461,7 @@ export default function PropertyDetailPage() {
                   </div>
                 )}
                 <div className="flex items-center justify-between">
-                  <span className="text-sm">Vilt (skott)</span>
+                  <span className="text-sm">Fällt vilt</span>
                   <Button
                     variant={showHunts ? "default" : "outline"}
                     size="sm"
@@ -1472,7 +1472,7 @@ export default function PropertyDetailPage() {
                 </div>
                 
                 <div className="flex items-center justify-between">
-                  <span className="text-sm">Vilt observationer</span>
+                  <span className="text-sm">Viltobservationer</span>
                   <Button
                     variant={showWildlifeObservations ? "default" : "outline"}
                     size="sm"
@@ -1810,11 +1810,11 @@ export default function PropertyDetailPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 bg-red-600 rounded-full border border-white shadow"></div>
-                  <span className="text-sm">{hunts.filter((hunt: Hunt) => !SPECIES_CATEGORIES.FÅGEL?.includes(hunt.species as any)).length} vilt (skott)</span>
+                  <span className="text-sm">{hunts.filter((hunt: Hunt) => !SPECIES_CATEGORIES.FÅGEL?.includes(hunt.species as any)).length} fällt vilt</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 bg-blue-600 rounded-full border border-white shadow"></div>
-                  <span className="text-sm">{wildlifeObservations ? wildlifeObservations.length : 0} observationer</span>
+                  <span className="text-sm">{wildlifeObservations ? wildlifeObservations.length : 0} viltobservationer</span>
                 </div>
               </div>
 
