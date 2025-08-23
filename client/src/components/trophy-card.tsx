@@ -65,7 +65,7 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
           loading="lazy"
           className="w-12 h-12 mx-auto mb-4 rounded-full object-cover border-4 border-warm-brown"
         />
-        <h3 className="font-bold text-xl text-charcoal mb-2">
+        <h3 className="font-medium text-xl text-charcoal mb-4">
           {getSpeciesDisplayName(species)}
         </h3>
         <div className="flex items-center justify-center mb-3">
