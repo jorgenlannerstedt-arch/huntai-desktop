@@ -43,12 +43,13 @@ export default function BlankTrophyCard() {
         {/* Text overlaid inside the trophy */}
         <button 
           type="button"
-          className="font-bold text-sm leading-tight text-black text-center bg-transparent border-none cursor-pointer relative z-10"
+          className="font-bold text-xs leading-tight text-center bg-transparent border-none cursor-pointer relative z-10"
           style={{ 
             background: 'none',
             border: 'none',
             padding: 0,
-            margin: 0
+            margin: 0,
+            color: 'rgba(0, 0, 0, 0.7)'
           }}
         >
           + Nytt vilt
