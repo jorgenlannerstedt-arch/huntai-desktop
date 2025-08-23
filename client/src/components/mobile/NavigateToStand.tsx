@@ -1821,72 +1821,76 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   };
 
-  // Generate small arrows flowing from center in wind direction
+  // Generate scent particles flowing from center in wind direction
   const generateWindArrows = () => {
     const centerX = window.innerWidth / 2;
     const centerY = window.innerHeight / 2;
-    const arrows = [];
+    const particles = [];
     
-    for (let i = 0; i < 15; i++) {
-      const startRadius = 30 + (i * 12); // Start from center, spread outward in line
+    for (let i = 0; i < 18; i++) {
+      const startRadius = 20 + (i * 8); // Start from center, spread outward
       const angle = (windDirection * Math.PI) / 180;
-      const startX = centerX + Math.cos(angle) * startRadius * 0.3 + (Math.random() - 0.5) * 20;
-      const startY = centerY + Math.sin(angle) * startRadius * 0.3 + (Math.random() - 0.5) * 20;
+      const spread = 0.4; // Slight spread for natural look
+      const startX = centerX + Math.cos(angle) * startRadius * 0.2 + (Math.random() - 0.5) * 30;
+      const startY = centerY + Math.sin(angle) * startRadius * 0.2 + (Math.random() - 0.5) * 30;
       
-      arrows.push({
+      particles.push({
         id: i,
         x: startX,
         y: startY,
-        opacity: 0.7 + Math.random() * 0.2,
-        angle: windDirection, // All arrows point in same wind direction
-        size: 0.9 + Math.random() * 0.2,
-        speed: 0.8 + Math.random() * 0.4
+        opacity: 0.6 + Math.random() * 0.3,
+        angle: windDirection,
+        size: 0.7 + Math.random() * 0.6,
+        speed: 0.7 + Math.random() * 0.6
       });
     }
-    setWindArrows(arrows);
+    setWindArrows(particles);
   };
 
-  // Animate scent arrows flowing from center
+  // Animate scent particles flowing from center
   useEffect(() => {
     if (!showWindInfo) return;
 
-    const animateArrows = () => {
-      setWindArrows(prevArrows => 
-        prevArrows.map(arrow => {
+    const animateParticles = () => {
+      setWindArrows(prevParticles => 
+        prevParticles.map(particle => {
           const angle = (windDirection * Math.PI) / 180;
-          const speed = windSpeed * arrow.speed * 2;
-          let newX = arrow.x + Math.cos(angle) * speed;
-          let newY = arrow.y + Math.sin(angle) * speed;
+          const speed = windSpeed * particle.speed * 2.5;
+          let newX = particle.x + Math.cos(angle) * speed;
+          let newY = particle.y + Math.sin(angle) * speed;
           
-          // Reset arrows when they go off screen - bring them back to center area
-          if (newX < -30 || newX > window.innerWidth + 30 || 
-              newY < -30 || newY > window.innerHeight + 30) {
+          // Reset particles when they go off screen - bring them back to center area
+          if (newX < -40 || newX > window.innerWidth + 40 || 
+              newY < -40 || newY > window.innerHeight + 40) {
             const centerX = window.innerWidth / 2;
             const centerY = window.innerHeight / 2;
-            const startRadius = 20 + Math.random() * 30;
-            newX = centerX + Math.cos(angle) * startRadius * 0.3 + (Math.random() - 0.5) * 20;
-            newY = centerY + Math.sin(angle) * startRadius * 0.3 + (Math.random() - 0.5) * 20;
+            const startRadius = 15 + Math.random() * 25;
+            newX = centerX + Math.cos(angle) * startRadius * 0.2 + (Math.random() - 0.5) * 30;
+            newY = centerY + Math.sin(angle) * startRadius * 0.2 + (Math.random() - 0.5) * 30;
           }
           
           return {
-            ...arrow,
+            ...particle,
             x: newX,
             y: newY,
-            angle: windDirection, // Keep consistent direction
-            opacity: 0.5 + Math.sin(Date.now() * 0.001 + arrow.id) * 0.2
+            angle: windDirection,
+            opacity: 0.4 + Math.sin(Date.now() * 0.002 + particle.id) * 0.3
           };
         })
       );
     };
 
-    const interval = setInterval(animateArrows, 100);
+    const interval = setInterval(animateParticles, 90);
     return () => clearInterval(interval);
   }, [showWindInfo, windDirection, windSpeed]);
 
   // Handle wind button click
   const handleWindButtonClick = async () => {
     if (!showWindInfo) {
-      await fetchWindConditions();
+      // Only fetch new wind conditions once per session
+      if (windSpeed === 3.2 && windDirection === 180) {
+        await fetchWindConditions();
+      }
       generateWindArrows();
       setShowWindInfo(true);
       
@@ -3752,22 +3756,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             </div>
           </div>
 
-          {/* Animated Scent Arrows */}
-          {windArrows.map((arrow) => (
+          {/* Animated Scent Particles */}
+          {windArrows.map((particle) => (
             <div
-              key={arrow.id}
-              className="absolute text-yellow-500"
+              key={particle.id}
+              className="absolute"
               style={{
-                left: `${arrow.x - 10}px`,
-                top: `${arrow.y - 10}px`,
-                opacity: arrow.opacity,
-                transform: `scale(${arrow.size}) rotate(${arrow.angle}deg)`,
-                transition: 'all 0.1s linear'
+                left: `${particle.x - 6}px`,
+                top: `${particle.y - 6}px`,
+                opacity: particle.opacity,
+                transform: `scale(${particle.size})`,
+                transition: 'all 0.09s linear'
               }}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2">
-                <path d="M7 17l10-10M17 7H7v10"/>
-              </svg>
+              <div
+                className="w-3 h-3 rounded-full bg-gradient-to-br from-yellow-400 via-orange-400 to-red-400 shadow-sm"
+                style={{
+                  boxShadow: '0 0 8px rgba(255, 193, 7, 0.5)',
+                  filter: 'brightness(1.1)'
+                }}
+              />
             </div>
           ))}
           
