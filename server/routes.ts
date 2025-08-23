@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertShotLocationSchema, insertMapDownloadRequestSchema } from "@shared/schema";
 import { db } from "./db";
-import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates, voiceObservations, insertVoiceObservationSchema, notifications, wildlifeObservations, insertWildlifeObservationSchema } from "@shared/schema";
+import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates, voiceObservations, insertVoiceObservationSchema, notifications, wildlifeObservations, insertWildlifeObservationSchema, huntingStands } from "@shared/schema";
 import { and, or, sql, eq, desc } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
@@ -3121,7 +3121,8 @@ Huntcenter
     try {
       const { propertyId } = req.params;
       
-      const observations = await db.select({
+      // Get direct wildlife observations for this property
+      const directObservations = await db.select({
         id: wildlifeObservations.id,
         originalText: wildlifeObservations.originalText,
         parsedAnimals: wildlifeObservations.parsedAnimals,
@@ -3131,14 +3132,46 @@ Huntcenter
         sessionNumber: wildlifeObservations.sessionNumber,
         observationTime: wildlifeObservations.observationTime,
         huntDate: wildlifeObservations.huntDate,
-        userName: users.firstName
+        userName: users.firstName,
+        source: sql<string>`'direct'`
       })
         .from(wildlifeObservations)
         .leftJoin(users, eq(wildlifeObservations.userId, users.id))
         .where(eq(wildlifeObservations.propertyId, parseInt(propertyId)))
         .orderBy(desc(wildlifeObservations.observationTime));
 
-      res.json(observations);
+      // Get voice observations from mobile hunts on this property with stand coordinates
+      const voiceObsWithLocation = await db.select({
+        id: voiceObservations.id,
+        originalText: voiceObservations.transcribedText,
+        parsedAnimals: sql<any>`NULL`,
+        latitude: huntingStands.latitude,
+        longitude: huntingStands.longitude, 
+        standName: voiceObservations.standName,
+        sessionNumber: voiceObservations.sessionNumber,
+        observationTime: voiceObservations.submittedAt,
+        huntDate: voiceObservations.huntDate,
+        userName: users.firstName,
+        source: sql<string>`'mobile'`
+      })
+        .from(voiceObservations)
+        .leftJoin(huntInvitations, eq(voiceObservations.huntInvitationId, huntInvitations.id))
+        .leftJoin(users, eq(voiceObservations.participantUserId, users.id))
+        .leftJoin(huntingStands, and(
+          eq(huntingStands.propertyId, huntInvitations.propertyId),
+          eq(huntingStands.name, voiceObservations.standName)
+        ))
+        .where(eq(huntInvitations.propertyId, parseInt(propertyId)))
+        .orderBy(desc(voiceObservations.submittedAt));
+
+      // Combine both sources
+      const allObservations = [...directObservations, ...voiceObsWithLocation];
+      
+      // Sort by observation time
+      allObservations.sort((a, b) => new Date(b.observationTime).getTime() - new Date(a.observationTime).getTime());
+
+      console.log(`🦌 Found ${directObservations.length} direct + ${voiceObsWithLocation.length} mobile observations for property ${propertyId}`);
+      res.json(allObservations);
     } catch (error) {
       console.error("Error fetching property wildlife observations:", error);
       res.status(500).json({ message: "Failed to fetch property wildlife observations" });
