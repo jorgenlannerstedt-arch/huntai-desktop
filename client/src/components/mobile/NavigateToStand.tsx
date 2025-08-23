@@ -1877,8 +1877,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           const centerY = window.innerHeight / 2;
           const distanceFromCenter = Math.sqrt((newX - centerX) ** 2 + (newY - centerY) ** 2);
           
-          if (distanceFromCenter > 250 || newX < -30 || newX > window.innerWidth + 30 || 
-              newY < -30 || newY > window.innerHeight + 30) {
+          if (distanceFromCenter > 400 || newX < -50 || newX > window.innerWidth + 50 || 
+              newY < -50 || newY > window.innerHeight + 50) {
             // Reset to center and reassign new angle in the arc
             const mainWindAngle = (windDirection * Math.PI) / 180;
             const arcSpread = Math.PI / 3;
@@ -1895,7 +1895,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           }
           
           // Calculate opacity based on distance from center (fade as they move out)
-          const fadeOpacity = Math.max(0.3, 0.9 - (distanceFromCenter / 200));
+          const fadeOpacity = Math.max(0.2, 0.9 - (distanceFromCenter / 350));
           
           return {
             ...particle,
