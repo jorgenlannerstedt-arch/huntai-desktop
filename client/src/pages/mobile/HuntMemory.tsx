@@ -230,7 +230,7 @@ export default function HuntMemory() {
 
               {/* Current Location */}
               <div>
-                <Label className="text-sm text-gray-600 mb-2 block">Spara din aktuella position för att skapa jaktminnet på rätt plats</Label>
+                <Label className="text-sm text-gray-600 mb-2 block">Markera din position om du befinner dig på plats. Resultatet sparas som ett Jaktminne i din profil på www.huntcentral.se</Label>
                 <Button
                   type="button"
                   variant="outline"
