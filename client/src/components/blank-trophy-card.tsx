@@ -20,13 +20,13 @@ export default function BlankTrophyCard() {
       }}
       onClick={handleClick}
     >
-      {/* Blank trophy SVG */}
-      <div className="relative overflow-hidden" style={{ width: "140px", height: "140px" }}>
+      {/* Blank trophy SVG with text overlay */}
+      <div className="relative overflow-hidden flex items-center justify-center" style={{ width: "140px", height: "140px" }}>
         <svg 
           width="140" 
           height="140" 
           viewBox="0 0 173 174"
-          className="w-full h-full object-contain"
+          className="w-full h-full object-contain absolute inset-0"
           style={{ 
             imageRendering: 'auto',
             filter: 'blur(0)',
@@ -39,15 +39,12 @@ export default function BlankTrophyCard() {
             d="M150.33,0H22.67S0,3.22,0,27.16v82.45s.33,64.39,83.84,64.39c.91,0,1.79-.03,2.66-.07.87.04,1.75.07,2.66.07,83.51,0,83.84-64.39,83.84-64.39V27.16c0-23.94-22.67-27.16-22.67-27.16Z"
           />
         </svg>
-      </div>
-      
-      {/* Button content overlaid on the trophy */}
-      <div className="flex flex-col items-center justify-center text-center mt-2" style={{ width: "140px" }}>
+        
+        {/* Text overlaid inside the trophy */}
         <button 
           type="button"
-          className="font-medium text-lg leading-tight text-black mb-1 text-center bg-transparent border-none cursor-pointer"
+          className="font-medium text-sm leading-tight text-black text-center bg-transparent border-none cursor-pointer relative z-10"
           style={{ 
-            transform: "translateY(2px)",
             background: 'none',
             border: 'none',
             padding: 0,
@@ -56,6 +53,11 @@ export default function BlankTrophyCard() {
         >
           + Nytt vilt
         </button>
+      </div>
+      
+      {/* Empty space below to match other trophy cards */}
+      <div className="flex flex-col items-center justify-center text-center mt-2" style={{ width: "140px" }}>
+        {/* Empty space for consistent layout */}
       </div>
     </div>
   );
