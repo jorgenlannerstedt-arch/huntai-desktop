@@ -1,0 +1,308 @@
+[Warning] 1830 console messages are not shown.
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – Object (TheBox.tsx, line 905)
+Object
+[Log] 🔧 DEV BUTTON CLICKED! Starting phase cycle... (NavigateToStand.tsx, line 4176)
+[Log] 🔧 DEV: Simulating hunt leader "Navigera till pass" - showing navigation screen (NavigateToStand.tsx, line 4196)
+[Log] 🔧 DEV BUTTON: Cycling from briefing to waiting-for-leader (NavigateToStand.tsx, line 4230)
+[Log] 🔧 Current activeMode: false, sleepMode: false (NavigateToStand.tsx, line 4231)
+[Log] 🔧 isNavigatingToPass: false (NavigateToStand.tsx, line 4232)
+[Log] 🔧 TheBox should show: true (NavigateToStand.tsx, line 4233)
+[Log] 🔧 Dev mode active: true -> true (NavigateToStand.tsx, line 4234)
+[Log] 🔧 Set hunt state to Day 2/2 with 39b pass assignment from participant data (NavigateToStand.tsx, line 4266)
+[Log] 🔧 Set huntMode to: waiting-for-leader, activeMode to: false (NavigateToStand.tsx, line 4268)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🎯 ALL ASSIGNED PASSES WITH COORDS: – 1 – "passes ready for map" (NavigateToStand.tsx, line 795)
+[Log]   39b: lat 59.275677, lng 18.401175 (NavigateToStand.tsx, line 797)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1443)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1444)
+Object
+[Log] 🔧 Current hunt mode in render: – "waiting-for-leader" (NavigateToStand.tsx, line 1445)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting-for-leader" (NavigateToStand.tsx, line 1499)
+[Log] 🎯 Found user assignment: – "39b" (NavigateToStand.tsx, line 1516)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "39b" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – "39b" (NavigateToStand.tsx, line 1519)
+[Log] 🎯 getCurrentPassLocation called for: – "39b" (NavigateToStand.tsx, line 809)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 810)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 811)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"39b\"" – "→" – Object (NavigateToStand.tsx, line 813)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 814)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 815)
+[Log] 🔍 RENDER STATE: activeMode= – false – "selectedMode=" – null – "huntMode=" – "waiting-for-leader" – "showModeSelection=" – false (NavigateToStand.tsx, line 1745)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2402)
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – Object (TheBox.tsx, line 905)
+Object
+[Log] 🧹 Cleaning up all existing markers: – 249 (MapboxHuntingMap.tsx, line 1116)
+[Log] 🎯 Showing – 250 – "markers (" – 1 – "navigation," – 1 – "assigned," – 250 – "waypoints," – 0 – "regular)" (MapboxHuntingMap.tsx, line 1178)
+[Log] 🎯 All hunting stands processed - total markers added: – 250 (MapboxHuntingMap.tsx, line 1347)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1443)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1444)
+Object
+[Log] 🔧 Current hunt mode in render: – "waiting-for-leader" (NavigateToStand.tsx, line 1445)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting-for-leader" (NavigateToStand.tsx, line 1499)
+[Log] 🎯 Found user assignment: – "39b" (NavigateToStand.tsx, line 1516)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "39b" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – "39b" (NavigateToStand.tsx, line 1519)
+[Log] 🎯 getCurrentPassLocation called for: – "39b" (NavigateToStand.tsx, line 809)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 810)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 811)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"39b\"" – "→" – Object (NavigateToStand.tsx, line 813)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 814)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 815)
+[Log] 🔍 RENDER STATE: activeMode= – false – "selectedMode=" – null – "huntMode=" – "waiting-for-leader" – "showModeSelection=" – false (NavigateToStand.tsx, line 1745)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2402)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – Object (TheBox.tsx, line 905)
+Object
+[Log] 🔧 FORCE UPDATE - Current hunt after timeout: – Object (NavigateToStand.tsx, line 4270)
+Object
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – Object (TheBox.tsx, line 905)
+Object
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass: – true – "passLocation:" (3) (GPSLockedCompass.tsx, line 451)
+Object
+"direction:"
+115.4752729850943
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1443)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1444)
+Object
+[Log] 🔧 Current hunt mode in render: – "waiting-for-leader" (NavigateToStand.tsx, line 1445)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting-for-leader" (NavigateToStand.tsx, line 1499)
+[Log] 🎯 Found user assignment: – "39b" (NavigateToStand.tsx, line 1516)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "39b" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – "39b" (NavigateToStand.tsx, line 1519)
+[Log] 🎯 getCurrentPassLocation called for: – "39b" (NavigateToStand.tsx, line 809)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 810)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 811)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"39b\"" – "→" – Object (NavigateToStand.tsx, line 813)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 814)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 815)
+[Log] 🔍 RENDER STATE: activeMode= – false – "selectedMode=" – null – "huntMode=" – "waiting-for-leader" – "showModeSelection=" – false (NavigateToStand.tsx, line 1745)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2402)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – Object (TheBox.tsx, line 905)
+Object
+[Error] Warning: Encountered two children with the same key, `35c`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+div
+div
+div
+div
+div
+div
+div
+div
+div
+div
+HuntLeaderAdmin@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/mobile/HuntLeaderAdmin.tsx:23:47
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:14
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:380:27
+Router
+div
+TooltipProviderProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5AJU3CG7.js:38:13
+TooltipProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js:62:43
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+	printWarning (chunk-RPCDYKBN.js:521)
+	error (chunk-RPCDYKBN.js:505)
+	warnOnInvalidKey (chunk-RPCDYKBN.js:10219)
+	reconcileChildrenArray (chunk-RPCDYKBN.js:10235)
+	reconcileChildren (chunk-RPCDYKBN.js:14290)
+	updateHostComponent (chunk-RPCDYKBN.js:14807)
+	beginWork$1 (chunk-RPCDYKBN.js:19753)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18874)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Error] Warning: Encountered two children with the same key, `35c`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+div
+div
+div
+div
+div
+div
+div
+div
+div
+div
+HuntLeaderAdmin@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/mobile/HuntLeaderAdmin.tsx:23:47
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:14
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:380:27
+Router
+div
+TooltipProviderProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5AJU3CG7.js:38:13
+TooltipProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js:62:43
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+	printWarning (chunk-RPCDYKBN.js:521)
+	error (chunk-RPCDYKBN.js:505)
+	warnOnInvalidKey (chunk-RPCDYKBN.js:10219)
+	reconcileChildrenArray (chunk-RPCDYKBN.js:10235)
+	reconcileChildren (chunk-RPCDYKBN.js:14292)
+	updateHostComponent (chunk-RPCDYKBN.js:14807)
+	beginWork$1 (chunk-RPCDYKBN.js:19753)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18874)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Log] Pass changes saved: – Object (HuntLeaderAdmin.tsx, line 531)
+Object
+[Error] Warning: Encountered two children with the same key, `35c`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+div
+div
+div
+div
+div
+div
+div
+div
+div
+div
+HuntLeaderAdmin@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/mobile/HuntLeaderAdmin.tsx:23:47
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:14
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:380:27
+Router
+div
+TooltipProviderProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5AJU3CG7.js:38:13
+TooltipProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js:62:43
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+	printWarning (chunk-RPCDYKBN.js:521)
+	error (chunk-RPCDYKBN.js:505)
+	warnOnInvalidKey (chunk-RPCDYKBN.js:10219)
+	reconcileChildrenArray (chunk-RPCDYKBN.js:10235)
+	reconcileChildren (chunk-RPCDYKBN.js:14290)
+	updateHostComponent (chunk-RPCDYKBN.js:14807)
+	beginWork$1 (chunk-RPCDYKBN.js:19753)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18874)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)

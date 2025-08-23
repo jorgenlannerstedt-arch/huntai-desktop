@@ -1,8 +1,10 @@
 import { ChevronLeft, Users, Settings, Bell, MapPin, Shield, ChevronDown, ChevronUp, MessageCircle, MessageSquare, X, Send, Sunset, Zap, AlertTriangle } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
 
 export default function HuntLeaderAdmin() {
+  const queryClient = useQueryClient();
   const [huntStatus, setHuntStatus] = useState<'waiting' | 'genomgang' | 'navigera' | 'active' | 'ended'>('waiting');
   const [currentSession, setCurrentSession] = useState(1); // Track current såt session
   const [totalSessions] = useState(2); // Total number of såt sessions for the day
@@ -683,16 +685,54 @@ export default function HuntLeaderAdmin() {
     setEditingPasses(initialPasses);
   };
 
-  // Save pass changes (in production this would call API)
+  // Mutation for saving pass assignments
+  const savePassAssignmentsMutation = useMutation({
+    mutationFn: async (assignments: any) => {
+      // Convert editingPasses format to the API format expected by the backend
+      const passAssignments = Object.entries(assignments).map(([participantName, passName]) => {
+        // Find the participant to get their email for mapping
+        const participant = allParticipants.find(p => p.name === participantName);
+        return {
+          recipientName: participantName,
+          recipientEmail: participant?.email || '', // Use email from participant data
+          day: currentSession, // Current session as day
+          session: 1, // Default session
+          assignedStands: [passName as string]
+        };
+      });
+
+      return await apiRequest('/api/hunt-invitations/18/pass-assignments', {
+        method: 'POST',
+        body: JSON.stringify({ 
+          assignments: passAssignments 
+        }),
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+    },
+    onSuccess: () => {
+      setShowPassManagement(false);
+      setNotification({
+        message: 'Passfördelningen har sparats',
+        participantName: 'System'
+      });
+      // Invalidate related queries to refresh data
+      queryClient.invalidateQueries({ queryKey: ['/api/mobile-hunt/18/participants'] });
+    },
+    onError: (error) => {
+      console.error('Error saving pass assignments:', error);
+      setNotification({
+        message: 'Fel: Kunde inte spara passfördelningen',
+        participantName: 'System'
+      });
+    }
+  });
+
+  // Save pass changes with API call
   const handleSavePassChanges = () => {
-    // In production, this would update the database via API
-    console.log('Pass changes saved:', editingPasses);
-    setShowPassManagement(false);
-    // Show notification
-    setNotification({
-      message: 'Passfördelningen har uppdaterats',
-      participantName: 'System'
-    });
+    console.log('Saving pass changes:', editingPasses);
+    savePassAssignmentsMutation.mutate(editingPasses);
   };
 
   return (
@@ -1104,9 +1144,10 @@ export default function HuntLeaderAdmin() {
                     </button>
                     <button
                       onClick={handleSavePassChanges}
-                      className="flex-1 py-3 px-4 bg-orange-500 hover:bg-orange-600 text-white rounded-lg font-medium transition-colors"
+                      disabled={savePassAssignmentsMutation.isPending}
+                      className="flex-1 py-3 px-4 bg-orange-500 hover:bg-orange-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-lg font-medium transition-colors"
                     >
-                      Spara ändringar
+                      {savePassAssignmentsMutation.isPending ? 'Sparar...' : 'Spara ändringar'}
                     </button>
                   </div>
                 </div>
