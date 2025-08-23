@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { ChevronLeft, Camera, MapPin, Calendar, Target, Crosshair } from 'lucide-react';
+import { ChevronLeft, Camera, MapPin } from 'lucide-react';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -148,7 +148,7 @@ export default function HuntMemory() {
         >
           <ChevronLeft className="w-7 h-7" />
         </button>
-        <h1 className="text-white text-lg font-medium">Spara ett jaktminne</h1>
+        <h1 className="text-white text-lg font-medium">Spara min plats</h1>
       </div>
 
       {/* Content */}
@@ -228,33 +228,21 @@ export default function HuntMemory() {
                 </div>
               </div>
 
-              {/* Location Coordinates */}
+              {/* Current Location */}
               <div>
-                <Label className="text-sm text-gray-600 mb-2 block">Om du befinner dig på plats, gå till dessa punkter och tryck på knapparna nedan när du är vid respektive position</Label>
-                <div className="grid grid-cols-2 gap-3">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => getCurrentLocation('shot')}
-                    className="flex items-center space-x-2 h-12 bg-green-600 hover:bg-green-700 text-white border-green-600"
-                  >
-                    <Crosshair className="w-4 h-4" />
-                    <span>Skottplats</span>
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => getCurrentLocation('animal')}
-                    className="flex items-center space-x-2 h-12 bg-red-600 hover:bg-red-700 text-white border-red-600"
-                  >
-                    <Target className="w-4 h-4" />
-                    <span>Viltplats</span>
-                  </Button>
-                </div>
-                {(formData.shotLocation.lat || formData.animalLocation.lat) && (
+                <Label className="text-sm text-gray-600 mb-2 block">Spara din aktuella position för att skapa jaktminnet på rätt plats</Label>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => getCurrentLocation('shot')}
+                  className="w-full flex items-center space-x-2 h-12 bg-green-600 hover:bg-green-700 text-white border-green-600"
+                >
+                  <MapPin className="w-4 h-4" />
+                  <span>Spara min position</span>
+                </Button>
+                {formData.shotLocation.lat && (
                   <div className="mt-2 text-xs text-green-600">
-                    {formData.shotLocation.lat && <div>✓ Skottplats sparad</div>}
-                    {formData.animalLocation.lat && <div>✓ Viltplats sparad</div>}
+                    ✓ Position sparad
                   </div>
                 )}
               </div>
@@ -284,11 +272,11 @@ export default function HuntMemory() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3"
+                className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3"
                 style={{ fontFamily: 'Rockwell, serif' }}
                 disabled={!formData.species || createHuntMutation.isPending}
               >
-                {createHuntMutation.isPending ? 'Sparar...' : 'Spara jaktminne'}
+                {createHuntMutation.isPending ? 'Sparar...' : 'Spara min plats'}
               </Button>
               
               {/* Help text */}
