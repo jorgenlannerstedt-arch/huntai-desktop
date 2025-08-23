@@ -7,11 +7,13 @@ interface ParsedAnimal {
   species: string;
   count: number;
   type?: string; // e.g., "ko", "kalv", "bock", "hondjur"
+  action: 'observed' | 'shot'; // Distinguish between observation and shot
 }
 
 interface ParsedObservation {
   animals: ParsedAnimal[];
   confidence: number;
+  hasShots: boolean; // Indicates if any shots were reported
 }
 
 /**
@@ -24,11 +26,23 @@ interface ParsedObservation {
 export async function parseWildlifeObservation(voiceText: string): Promise<ParsedObservation> {
   try {
     const prompt = `
-Du är en expertjägare som analyserar viltobservationer på svenska. 
-Parseera denna observation och extrahera vilken typ av vilt som sågs och i vilken mängd.
+Du är en expertjägare som analyserar viltrapporter på svenska. Parserera denna rapport och extrahera:
+1. Vilt som SKÖTS (hunting action - shot/killed)
+2. Vilt som OBSERVERADES (observation only - saw/spotted)
+
+VIKTIGT: Skillj mellan skott och observationer:
+- Skottverb: "sköt", "träffade", "fällde", "tog", "dödade"
+- Observationsverb: "såg", "observerat", "upptäckt", "hittade", "tittade"
+
+Exempel på komplexa meningar:
+"jag sköt ett rådjur och såg ytterligare ett rådjur och ett vildsvin"
+→ 1 shot rådjur + 1 observed rådjur + 1 observed vildsvin
+
+"jag såg två rådjur och sköt det ena och sedan såg jag ett vildsvin"  
+→ 1 shot rådjur + 1 observed rådjur + 1 observed vildsvin
 
 Vanliga svenska viltarter:
-KLÖVVILT: älg, dovhjort, kronhjort, mufflonfår, rådjur, vildsvin
+KLÖVVILT: älg, dovhjort, kronhjort, mufflonfår, rådjur, vildsvin (kan kallas "gris")
 ROVDJUR: björn, grävling, lodjur, mink, mårdhund, räv, varg  
 SMÅVILT: bäver, hare, kanin, mård
 FÅGEL: dalripa, ejder, fasan, fjällripa, grågås, gräsand, kanadagås, knipa, kricka, kråka, morkulla, nötskrika, orre, rapphöna, ringduva, storskrak, svärta, sädgås, tjäder
@@ -45,13 +59,14 @@ Text att parseera: "${voiceText}"
 Svara i JSON-format med denna struktur:
 {
   "animals": [
-    {"species": "artnamn", "count": antal, "type": "typ (valfritt)"}
+    {"species": "artnamn", "count": antal, "action": "shot" eller "observed", "type": "typ (valfritt)"}
   ],
+  "hasShots": true/false,
   "confidence": 0.9
 }
 
 Exempel på svar:
-{"animals": [{"species": "rådjur", "count": 2}, {"species": "älg", "count": 1, "type": "ko"}], "confidence": 0.95}
+{"animals": [{"species": "rådjur", "count": 1, "action": "shot"}, {"species": "rådjur", "count": 1, "action": "observed"}, {"species": "vildsvin", "count": 1, "action": "observed"}], "hasShots": true, "confidence": 0.95}
 `;
 
     const response = await openai.chat.completions.create({
@@ -81,12 +96,14 @@ Exempel på svar:
     const validatedAnimals = result.animals.map((animal: any) => ({
       species: animal.species?.toLowerCase() || "okänd",
       count: parseInt(animal.count) || 1,
+      action: (animal.action as 'observed' | 'shot') || 'observed',
       ...(animal.type && { type: animal.type.toLowerCase() })
     }));
 
     return {
       animals: validatedAnimals,
-      confidence: Math.min(Math.max(result.confidence || 0.8, 0), 1)
+      confidence: Math.min(Math.max(result.confidence || 0.8, 0), 1),
+      hasShots: result.hasShots || validatedAnimals.some((animal: ParsedAnimal) => animal.action === 'shot')
     };
 
   } catch (error) {
@@ -122,11 +139,11 @@ function parseWildlifeFallback(text: string): ParsedObservation {
   ];
   
   for (const { pattern, species } of speciesPatterns) {
-    const matches = lowercaseText.matchAll(pattern);
+    const matches = Array.from(lowercaseText.matchAll(pattern));
     for (const match of matches) {
       const countStr = match[1];
       const count = numberWords[countStr] || parseInt(countStr) || 1;
-      animals.push({ species, count });
+      animals.push({ species, count, action: 'observed' });
     }
   }
   
@@ -135,15 +152,16 @@ function parseWildlifeFallback(text: string): ParsedObservation {
     const commonSpecies = ['älg', 'rådjur', 'vildsvin', 'björn', 'hare', 'räv', 'bäver'];
     for (const species of commonSpecies) {
       if (lowercaseText.includes(species)) {
-        animals.push({ species, count: 1 });
+        animals.push({ species, count: 1, action: 'observed' });
         break; // Only add the first found species
       }
     }
   }
   
   return {
-    animals: animals.length > 0 ? animals : [{ species: 'okänd', count: 1 }],
-    confidence: 0.6 // Lower confidence for fallback parsing
+    animals: animals.length > 0 ? animals : [{ species: 'okänd', count: 1, action: 'observed' }],
+    confidence: 0.6, // Lower confidence for fallback parsing
+    hasShots: animals.some(animal => animal.action === 'shot')
   };
 }
 

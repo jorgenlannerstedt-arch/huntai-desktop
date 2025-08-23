@@ -379,10 +379,14 @@ export default function TheBox({
     console.log('🔍 Original text:', text);
     console.log('🔍 Lowercase text:', lowercaseText);
     
-    // Common Swedish wildlife terms
+    // Common Swedish wildlife terms (including both observation and hunting verbs)
     const wildlifeKeywords = [
-      'såg', 'sett', 'observerat', 'upptäckt', 'hittade',
-      'älg', 'rådjur', 'vildsvin', 'björn', 'räv', 'hare', 'bäver',
+      // Observation verbs
+      'såg', 'sett', 'observerat', 'upptäckt', 'hittade', 'tittade', 'kollade',
+      // Hunting verbs
+      'sköt', 'sköt på', 'träffade', 'fällde', 'tog', 'dödade',
+      // Animals
+      'älg', 'rådjur', 'vildsvin', 'gris', 'björn', 'räv', 'hare', 'bäver',
       'grävling', 'lodjur', 'varg', 'mink', 'mård', 'kanin',
       'dovhjort', 'kronhjort', 'mufflonfår',
       'ko', 'tjur', 'kalv', 'bock', 'hondjur', 'kida', 'galt', 'sugga', 'kultingar',
@@ -435,14 +439,31 @@ export default function TheBox({
         
         // Show parsed animals if available
         if (response && (response as any).parsed && (response as any).parsed.animals && (response as any).parsed.animals.length > 0) {
-          const animalSummary = (response as any).parsed.animals.map((animal: any) => 
-            `${animal.count} ${animal.species}${animal.type ? ` (${animal.type})` : ''}`
-          ).join(', ');
+          const parsedData = (response as any).parsed;
+          const observations = parsedData.animals.filter((animal: any) => animal.action === 'observed');
+          const shots = parsedData.animals.filter((animal: any) => animal.action === 'shot');
+          
+          let toastMessage = '';
+          
+          if (observations.length > 0) {
+            const observationSummary = observations.map((animal: any) => 
+              `${animal.count} ${animal.species}${animal.type ? ` (${animal.type})` : ''}`
+            ).join(', ');
+            toastMessage += `Observerat: ${observationSummary}`;
+          }
+          
+          if (shots.length > 0) {
+            const shotSummary = shots.map((animal: any) => 
+              `${animal.count} ${animal.species}${animal.type ? ` (${animal.type})` : ''}`
+            ).join(', ');
+            if (toastMessage) toastMessage += '\n';
+            toastMessage += `Skott: ${shotSummary}`;
+          }
           
           setTimeout(() => {
             toast({
-              title: "Viltobservation sparad",
-              description: `Upptäckt: ${animalSummary}`,
+              title: parsedData.hasShots ? "Skott och observation sparade" : "Viltobservation sparad",
+              description: toastMessage || "Din rapport har sparats och analyserats.",
               variant: "default"
             });
           }, 1000);
