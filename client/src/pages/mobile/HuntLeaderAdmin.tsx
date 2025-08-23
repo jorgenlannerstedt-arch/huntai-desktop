@@ -688,23 +688,29 @@ export default function HuntLeaderAdmin() {
   // Mutation for saving pass assignments
   const savePassAssignmentsMutation = useMutation({
     mutationFn: async (assignments: any) => {
+      console.log('🔧 Converting pass assignments:', assignments);
+      
       // Convert editingPasses format to the API format expected by the backend
-      const passAssignments = Object.entries(assignments).map(([participantName, passName]) => {
-        // Find the participant to get their email for mapping
+      // API expects: { recipientId: { dayIndex: [standName] } }
+      const passAssignments: any = {};
+      
+      Object.entries(assignments).forEach(([participantName, passName]) => {
+        // Find the participant to get their recipient ID
         const participant = allParticipants.find(p => p.name === participantName);
-        return {
-          recipientName: participantName,
-          recipientEmail: participant?.email || '', // Use email from participant data
-          day: currentSession, // Current session as day
-          session: 1, // Default session
-          assignedStands: [passName as string]
-        };
+        if (participant && participant.id) {
+          // API expects day-based assignment structure
+          passAssignments[participant.id] = {
+            0: [passName as string] // Day 0 (first day), session array format
+          };
+        }
       });
+
+      console.log('🔧 Formatted pass assignments for API:', passAssignments);
 
       return await apiRequest('/api/hunt-invitations/18/pass-assignments', {
         method: 'POST',
         body: JSON.stringify({ 
-          assignments: passAssignments 
+          passAssignments: passAssignments 
         }),
         headers: {
           'Content-Type': 'application/json'
