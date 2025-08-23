@@ -43,7 +43,7 @@ export default function BlankTrophyCard() {
         {/* Text overlaid inside the trophy */}
         <button 
           type="button"
-          className="font-medium text-sm leading-tight text-black text-center bg-transparent border-none cursor-pointer relative z-10"
+          className="font-bold text-sm leading-tight text-black text-center bg-transparent border-none cursor-pointer relative z-10"
           style={{ 
             background: 'none',
             border: 'none',
