@@ -1847,6 +1847,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         age: 0 // Track particle age for fading
       });
     }
+    console.log('🎯 Generated particles:', particles.length, 'Wind direction:', windDirection);
     setWindArrows(particles);
   };
 
@@ -1879,14 +1880,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           }
           
           // Calculate opacity based on distance from center (fade as they move out)
-          const fadeOpacity = Math.max(0.1, 0.8 - (distanceFromCenter / 200));
+          const fadeOpacity = Math.max(0.3, 0.9 - (distanceFromCenter / 200));
           
           return {
             ...particle,
             x: newX,
             y: newY,
             age: newAge,
-            opacity: fadeOpacity * (0.5 + Math.sin(Date.now() * 0.003 + particle.id) * 0.3)
+            opacity: fadeOpacity * (0.7 + Math.sin(Date.now() * 0.003 + particle.id) * 0.2)
           };
         })
       );
@@ -1899,6 +1900,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Handle wind button click
   const handleWindButtonClick = async () => {
     if (!showWindInfo) {
+      console.log('🌬️ Starting wind visualization:', { windDirection, windSpeed });
       generateWindArrows();
       setShowWindInfo(true);
       
@@ -3770,18 +3772,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               key={particle.id}
               className="absolute"
               style={{
-                left: `${particle.x - 3}px`,
-                top: `${particle.y - 3}px`,
+                left: `${particle.x - 6}px`,
+                top: `${particle.y - 6}px`,
                 opacity: particle.opacity,
                 transform: `scale(${particle.size})`,
-                transition: 'all 0.09s linear'
+                transition: 'all 0.06s linear',
+                zIndex: 51
               }}
             >
               <div
-                className="w-1 h-1 bg-yellow-300 rounded-full"
+                className="w-3 h-3 bg-yellow-400 rounded-full"
                 style={{
-                  boxShadow: '0 0 3px rgba(255, 235, 59, 0.6)',
-                  background: 'radial-gradient(circle, rgba(255, 235, 59, 0.9) 0%, rgba(255, 193, 7, 0.4) 100%)'
+                  boxShadow: '0 0 6px rgba(255, 193, 7, 0.8)',
+                  background: 'radial-gradient(circle, rgba(255, 235, 59, 0.9) 0%, rgba(255, 193, 7, 0.6) 100%)'
                 }}
               />
             </div>
