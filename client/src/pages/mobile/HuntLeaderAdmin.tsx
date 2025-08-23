@@ -695,19 +695,30 @@ export default function HuntLeaderAdmin() {
       const passAssignments: any = {};
       
       Object.entries(assignments).forEach(([participantName, passName]) => {
+        // Skip N/A assignments
+        if (passName === 'N/A' || !passName) {
+          console.log('🔧 Skipping N/A assignment for:', participantName);
+          return;
+        }
+        
         // Find the participant to get their recipient ID
         const participant = allParticipants.find(p => p.name === participantName);
+        console.log('🔧 Found participant for', participantName, ':', participant);
+        
         if (participant && participant.id) {
           // API expects day-based assignment structure
           passAssignments[participant.id] = {
             0: [passName as string] // Day 0 (first day), session array format
           };
+          console.log('🔧 Added assignment for participant', participant.id, ':', passName);
+        } else {
+          console.log('🔧 No participant found for:', participantName);
         }
       });
 
       console.log('🔧 Formatted pass assignments for API:', passAssignments);
 
-      return await apiRequest('/api/hunt-invitations/18/pass-assignments', {
+      const response = await fetch('/api/hunt-invitations/18/pass-assignments', {
         method: 'POST',
         body: JSON.stringify({ 
           passAssignments: passAssignments 
@@ -716,6 +727,12 @@ export default function HuntLeaderAdmin() {
           'Content-Type': 'application/json'
         }
       });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      return await response.json();
     },
     onSuccess: () => {
       setShowPassManagement(false);

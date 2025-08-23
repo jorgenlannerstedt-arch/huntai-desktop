@@ -1,0 +1,129 @@
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1443)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt", currentDay: 1, …} (NavigateToStand.tsx, line 1444)
+{name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1445)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1499)
+[Log] 🎯 Found user assignment: – "39b" (NavigateToStand.tsx, line 1516)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "39b" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – "39b" (NavigateToStand.tsx, line 1519)
+[Log] 🎯 getCurrentPassLocation called for: – "39b" (NavigateToStand.tsx, line 809)
+[Log] 🎯 Available passLocations: – ["1", "2", "4", …] (249) (NavigateToStand.tsx, line 810)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (249)
+[Log] 🎯 Current passLocations object: – {1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, …} (NavigateToStand.tsx, line 811)
+{1: {lat: 59.279972, lng: 18.385609}, 2: {lat: 59.2788, lng: 18.385824}, 4: {lat: 59.28011, lng: 18.386948}, 5: {lat: 59.28143, lng: 18.387901}, 6: {lat: 59.28424, lng: 18.389093}, 7: {lat: 59.28571, lng: 18.388224}, 8: {lat: 59.284092, lng: 18.37435}, 9: {lat: 59.28285, lng: 18.3728}, 10: {lat: 59.28334, lng: 18.37184}, 11: {lat: 59.290306, lng: 18.407166}, …}Object
+[Log] 🎯 getCurrentPassLocation for – "\"39b\"" – "→" – {lat: 59.275677, lng: 18.401175} (NavigateToStand.tsx, line 813)
+[Log] 🎯 Available passes in passLocations: – ["1", "2", "4", …] (249) (NavigateToStand.tsx, line 814)
+["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", …]Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 815)
+[Log] 🔍 RENDER STATE: activeMode= – false – "selectedMode=" – null – "huntMode=" – "waiting" – "showModeSelection=" – false (NavigateToStand.tsx, line 1745)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2402)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Error] Warning: Encountered two children with the same key, `35c`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+div
+div
+div
+div
+div
+div
+div
+div
+div
+div
+HuntLeaderAdmin@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/mobile/HuntLeaderAdmin.tsx:24:37
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:20
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:379:25
+Router
+div
+TooltipProviderProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5AJU3CG7.js:38:52
+TooltipProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js:66:12
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+	printWarning (chunk-RPCDYKBN.js:521)
+	error (chunk-RPCDYKBN.js:505)
+	warnOnInvalidKey (chunk-RPCDYKBN.js:10219)
+	reconcileChildrenArray (chunk-RPCDYKBN.js:10235)
+	reconcileChildren (chunk-RPCDYKBN.js:14290)
+	updateHostComponent (chunk-RPCDYKBN.js:14807)
+	beginWork$1 (chunk-RPCDYKBN.js:19753)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18874)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Error] Warning: Encountered two children with the same key, `35c`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+div
+div
+div
+div
+div
+div
+div
+div
+div
+div
+HuntLeaderAdmin@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/mobile/HuntLeaderAdmin.tsx:24:37
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:20
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:379:25
+Router
+div
+TooltipProviderProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5AJU3CG7.js:38:52
+TooltipProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js:66:12
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+	printWarning (chunk-RPCDYKBN.js:521)
+	error (chunk-RPCDYKBN.js:505)
+	warnOnInvalidKey (chunk-RPCDYKBN.js:10219)
+	reconcileChildrenArray (chunk-RPCDYKBN.js:10235)
+	reconcileChildren (chunk-RPCDYKBN.js:14292)
+	updateHostComponent (chunk-RPCDYKBN.js:14807)
+	beginWork$1 (chunk-RPCDYKBN.js:19753)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18874)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Log] Saving pass changes: – {Magnus Svensson: "N/A", Olof Petersson: "N/A", Gustav Svensson: "N/A", …} (HuntLeaderAdmin.tsx, line 573)
+{Magnus Svensson: "N/A", Olof Petersson: "N/A", Gustav Svensson: "N/A", Astrid Karlsson: "N/A", Jörgen Lannerstedt: "11b"}Object
+[Log] 🔧 Converting pass assignments: – {Magnus Svensson: "N/A", Olof Petersson: "N/A", Gustav Svensson: "N/A", …} (HuntLeaderAdmin.tsx, line 534)
+{Magnus Svensson: "N/A", Olof Petersson: "N/A", Gustav Svensson: "N/A", Astrid Karlsson: "N/A", Jörgen Lannerstedt: "11b"}Object
+[Log] 🔧 Formatted pass assignments for API: – {} (HuntLeaderAdmin.tsx, line 545)
+[Error] Error saving pass assignments: – TypeError: Method is not a valid HTTP token. — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…am88mxwhc.spock.replit.dev/src/lib/queryClient.ts:26
+TypeError: Method is not a valid HTTP token. — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…am88mxwhc.spock.replit.dev/src/lib/queryClient.ts:26
+	onError (HuntLeaderAdmin.tsx:565)
+	(anonym funktion) (@tanstack_react-query.js:1254)
+[Error] Warning: Encountered two children with the same key, `35c`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+div
+div
+div
+div
+div
+div
+div
+div
+div
+div
+HuntLeaderAdmin@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/mobile/HuntLeaderAdmin.tsx:24:37
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:20
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:379:25
+Router
+div
+TooltipProviderProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5AJU3CG7.js:38:52
+TooltipProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js:66:12
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+	printWarning (chunk-RPCDYKBN.js:521)
+	error (chunk-RPCDYKBN.js:505)
+	warnOnInvalidKey (chunk-RPCDYKBN.js:10219)
+	reconcileChildrenArray (chunk-RPCDYKBN.js:10235)
+	reconcileChildren (chunk-RPCDYKBN.js:14292)
+	updateHostComponent (chunk-RPCDYKBN.js:14807)
+	beginWork$1 (chunk-RPCDYKBN.js:19753)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18874)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
