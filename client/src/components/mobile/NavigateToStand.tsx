@@ -110,7 +110,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     const stored = sessionStorage.getItem('huntWindSpeed');
     return stored ? parseFloat(stored) : 2.5 + Math.random() * 3; // Initial random speed
   });
-  const [windArrows, setWindArrows] = useState<Array<{id: number, x: number, y: number, opacity: number, angle: number, size: number, speed: number}>>([]);
+  const [windArrows, setWindArrows] = useState<Array<{id: number, x: number, y: number, opacity: number, angle: number, size: number, speed: number, age: number}>>([]);
   
   // Wildlife alert state for hunt leader notifications
   const [wildlifeAlert, setWildlifeAlert] = useState<{
@@ -1823,33 +1823,34 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     storeWindConditions(windSpeed, windDirection);
   }, []);
 
-  // Generate scent particles flowing from center in wind direction
+  // Generate small scent particles flowing from center in wind direction
   const generateWindArrows = () => {
     const centerX = window.innerWidth / 2;
     const centerY = window.innerHeight / 2;
     const particles = [];
     
-    for (let i = 0; i < 18; i++) {
-      const startRadius = 20 + (i * 8); // Start from center, spread outward
-      const angle = (windDirection * Math.PI) / 180;
-      const spread = 0.4; // Slight spread for natural look
-      const startX = centerX + Math.cos(angle) * startRadius * 0.2 + (Math.random() - 0.5) * 30;
-      const startY = centerY + Math.sin(angle) * startRadius * 0.2 + (Math.random() - 0.5) * 30;
+    for (let i = 0; i < 25; i++) {
+      // Start particles closer to center with small random offset
+      const offsetRadius = Math.random() * 15; // Small random starting position
+      const offsetAngle = Math.random() * Math.PI * 2;
+      const startX = centerX + Math.cos(offsetAngle) * offsetRadius;
+      const startY = centerY + Math.sin(offsetAngle) * offsetRadius;
       
       particles.push({
         id: i,
         x: startX,
         y: startY,
-        opacity: 0.6 + Math.random() * 0.3,
+        opacity: 0.3 + Math.random() * 0.4, // Lower initial opacity
         angle: windDirection,
-        size: 0.7 + Math.random() * 0.6,
-        speed: 0.7 + Math.random() * 0.6
+        size: 0.4 + Math.random() * 0.3, // Smaller particles
+        speed: 0.5 + Math.random() * 0.8,
+        age: 0 // Track particle age for fading
       });
     }
     setWindArrows(particles);
   };
 
-  // Animate scent particles flowing from center
+  // Animate scent particles flowing smoothly from center
   useEffect(() => {
     if (!showWindInfo) return;
 
@@ -1857,32 +1858,41 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       setWindArrows(prevParticles => 
         prevParticles.map(particle => {
           const angle = (windDirection * Math.PI) / 180;
-          const speed = windSpeed * particle.speed * 2.5;
+          const speed = windSpeed * particle.speed * 1.8;
+          const newAge = particle.age + 1;
+          
           let newX = particle.x + Math.cos(angle) * speed;
           let newY = particle.y + Math.sin(angle) * speed;
           
-          // Reset particles when they go off screen - bring them back to center area
-          if (newX < -40 || newX > window.innerWidth + 40 || 
-              newY < -40 || newY > window.innerHeight + 40) {
-            const centerX = window.innerWidth / 2;
-            const centerY = window.innerHeight / 2;
-            const startRadius = 15 + Math.random() * 25;
-            newX = centerX + Math.cos(angle) * startRadius * 0.2 + (Math.random() - 0.5) * 30;
-            newY = centerY + Math.sin(angle) * startRadius * 0.2 + (Math.random() - 0.5) * 30;
+          // Reset particles when they travel too far from center
+          const centerX = window.innerWidth / 2;
+          const centerY = window.innerHeight / 2;
+          const distanceFromCenter = Math.sqrt((newX - centerX) ** 2 + (newY - centerY) ** 2);
+          
+          if (distanceFromCenter > 200 || newX < -20 || newX > window.innerWidth + 20 || 
+              newY < -20 || newY > window.innerHeight + 20) {
+            // Reset to center with small random offset
+            const offsetRadius = Math.random() * 10;
+            const offsetAngle = Math.random() * Math.PI * 2;
+            newX = centerX + Math.cos(offsetAngle) * offsetRadius;
+            newY = centerY + Math.sin(offsetAngle) * offsetRadius;
           }
+          
+          // Calculate opacity based on distance from center (fade as they move out)
+          const fadeOpacity = Math.max(0.1, 0.8 - (distanceFromCenter / 200));
           
           return {
             ...particle,
             x: newX,
             y: newY,
-            angle: windDirection,
-            opacity: 0.4 + Math.sin(Date.now() * 0.002 + particle.id) * 0.3
+            age: newAge,
+            opacity: fadeOpacity * (0.5 + Math.sin(Date.now() * 0.003 + particle.id) * 0.3)
           };
         })
       );
     };
 
-    const interval = setInterval(animateParticles, 90);
+    const interval = setInterval(animateParticles, 60); // Smoother animation
     return () => clearInterval(interval);
   }, [showWindInfo, windDirection, windSpeed]);
 
@@ -3768,9 +3778,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               }}
             >
               <div
-                className="w-2 h-2 bg-yellow-400 opacity-70 rounded-full"
+                className="w-1 h-1 bg-yellow-300 rounded-full"
                 style={{
-                  boxShadow: '0 0 4px rgba(255, 193, 7, 0.4)'
+                  boxShadow: '0 0 3px rgba(255, 235, 59, 0.6)',
+                  background: 'radial-gradient(circle, rgba(255, 235, 59, 0.9) 0%, rgba(255, 193, 7, 0.4) 100%)'
                 }}
               />
             </div>
