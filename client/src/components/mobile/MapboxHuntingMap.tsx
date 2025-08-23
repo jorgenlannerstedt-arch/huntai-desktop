@@ -184,19 +184,23 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
         {/* Compass directions outside 100m ring - only in active mode and when showCompassElements is true */}
         {activeMode && showCompassElements && (
           <>
-            {/* North */}
+            {/* North - Red dot for Pass navigation */}
             <div 
-              className="absolute text-sm text-white font-medium pointer-events-none"
+              className="absolute pointer-events-none"
               style={{
-                left: `-6px`, // Half width of text for centering
+                left: `-4px`, // Half width of dot for centering
                 top: `-${radius100m + 25}px`,
                 zIndex: 31,
-                textShadow: '1px 1px 2px rgba(0,0,0,0.6)',
-                width: '12px',
+                width: '8px',
                 textAlign: 'center'
               }}
             >
-              N
+              <div 
+                className="w-2 h-2 bg-red-500 rounded-full mx-auto"
+                style={{
+                  boxShadow: '0 0 4px rgba(239, 68, 68, 0.6)'
+                }}
+              />
             </div>
             
             {/* East */}
