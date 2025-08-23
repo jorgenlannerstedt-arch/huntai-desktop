@@ -82,6 +82,14 @@ export default function TheBox({
   const [isUserInitiated, setIsUserInitiated] = useState(false); // Track if user actually clicked button
   const recognitionRef = useRef<any>(null);
 
+  // Wildlife observation states (Viltobs)
+  const [isRecordingWildlife, setIsRecordingWildlife] = useState(false);
+  const [wildlifeText, setWildlifeText] = useState('');
+  const [showWildlifePopup, setShowWildlifePopup] = useState(false);
+  const [editableWildlifeText, setEditableWildlifeText] = useState('');
+  const [isSavingWildlifeObs, setIsSavingWildlifeObs] = useState(false);
+  const wildlifeRecognitionRef = useRef<any>(null);
+
   const toggleMinimize = () => {
     setIsMinimized(!isMinimized);
   };
@@ -371,6 +379,210 @@ export default function TheBox({
     }
   };
 
+  // Wildlife observation functions
+  const clearWildlifeStates = () => {
+    setWildlifeText('');
+    setEditableWildlifeText('');
+    setShowWildlifePopup(false);
+  };
+
+  const startWildlifeRecording = () => {
+    console.log('🦌 startWildlifeRecording called, isVoiceSupported:', isVoiceSupported);
+    
+    if (!isVoiceSupported) {
+      console.log('🦌 Voice recognition not supported, returning');
+      return;
+    }
+    
+    // Cleanup any existing recognition
+    if (wildlifeRecognitionRef.current) {
+      try {
+        console.log('🦌 Aborting existing wildlife recognition...');
+        wildlifeRecognitionRef.current.abort();
+      } catch (e) {
+        console.log('🦌 No active wildlife recognition to abort:', e);
+      }
+      wildlifeRecognitionRef.current = null;
+    }
+    
+    setTimeout(() => {
+      try {
+        const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        
+        recognition.continuous = false;
+        recognition.interimResults = true;
+        recognition.lang = 'sv-SE';
+        recognition.maxAlternatives = 1;
+        
+        const timeoutId = setTimeout(() => {
+          if (wildlifeRecognitionRef.current) {
+            console.log('🦌 Wildlife recognition timeout after 15 seconds');
+            recognition.stop();
+          }
+        }, 15000);
+        
+        recognition.onstart = () => {
+          console.log('🦌 Wildlife voice recognition started');
+          setIsRecordingWildlife(true);
+        };
+        
+        recognition.onresult = (event: any) => {
+          console.log('🦌 Wildlife voice recognition got result:', event);
+          
+          let fullTranscript = '';
+          for (let i = 0; i < event.results.length; i++) {
+            if (event.results[i].isFinal) {
+              fullTranscript += event.results[i][0].transcript + ' ';
+            }
+          }
+          
+          if (fullTranscript.trim()) {
+            console.log('🦌 Wildlife voice result:', fullTranscript.trim());
+            setWildlifeText(fullTranscript.trim());
+            setEditableWildlifeText(fullTranscript.trim());
+          }
+        };
+        
+        recognition.onerror = (event: any) => {
+          console.log('🦌 Wildlife voice recognition error:', event.error);
+          clearTimeout(timeoutId);
+          setIsRecordingWildlife(false);
+          wildlifeRecognitionRef.current = null;
+          
+          if (event.error === 'not-allowed') {
+            toast({
+              title: "Mikrofon nekad",
+              description: "Tillåt mikrofon-åtkomst för röstigenkänning.",
+              variant: "destructive"
+            });
+          }
+        };
+        
+        recognition.onend = () => {
+          console.log('🦌 Wildlife voice recognition ended');
+          clearTimeout(timeoutId);
+          setIsRecordingWildlife(false);
+          wildlifeRecognitionRef.current = null;
+          
+          if ((wildlifeText && wildlifeText.trim()) || (editableWildlifeText && editableWildlifeText.trim())) {
+            console.log('🦌 Showing wildlife popup with transcript:', editableWildlifeText);
+            setShowWildlifePopup(true);
+          }
+        };
+        
+        wildlifeRecognitionRef.current = recognition;
+        
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          navigator.mediaDevices.getUserMedia({ audio: true })
+            .then(() => {
+              recognition.start();
+            })
+            .catch(() => {
+              recognition.start();
+            });
+        } else {
+          recognition.start();
+        }
+      } catch (error) {
+        console.error('Failed to create wildlife speech recognition:', error);
+        setIsRecordingWildlife(false);
+      }
+    }, 300);
+  };
+
+  const stopWildlifeRecording = () => {
+    if (wildlifeRecognitionRef.current && isRecordingWildlife) {
+      console.log('🦌 Stopping wildlife recording...');
+      wildlifeRecognitionRef.current.stop();
+    }
+  };
+
+  const toggleWildlifeRecording = () => {
+    console.log('🦌 BUTTON CLICKED - Toggle wildlife recording');
+    
+    if (isRecordingWildlife) {
+      stopWildlifeRecording();
+    } else {
+      if (wildlifeText) {
+        clearWildlifeStates();
+      }
+      startWildlifeRecording();
+    }
+  };
+
+  const saveWildlifeObservation = async () => {
+    setIsSavingWildlifeObs(true);
+    
+    try {
+      // Get current location for the observation
+      if (!navigator.geolocation) {
+        throw new Error('Geolocation is not supported');
+      }
+      
+      const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 60000
+        });
+      });
+
+      const observationData = {
+        voiceText: editableWildlifeText,
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+        standName: passName,
+        sessionNumber: currentSat,
+        huntId: null, // Will be handled by backend if available
+        propertyId: null // Will be handled by backend if available
+      };
+
+      console.log('🦌 Saving wildlife observation:', observationData);
+
+      const response = await apiRequest('/api/wildlife-observations', 'POST', observationData);
+      
+      if (response) {
+        console.log('🦌 Wildlife observation saved successfully:', response);
+        
+        toast({
+          title: "Viltobservation sparad",
+          description: "Din observation har sparats och analyserats.",
+          variant: "default"
+        });
+        
+        // Show parsed animals if available
+        if (response && (response as any).parsed && (response as any).parsed.animals && (response as any).parsed.animals.length > 0) {
+          const animalSummary = (response as any).parsed.animals.map((animal: any) => 
+            `${animal.count} ${animal.species}${animal.type ? ` (${animal.type})` : ''}`
+          ).join(', ');
+          
+          setTimeout(() => {
+            toast({
+              title: "Analys klar",
+              description: `Upptäckt: ${animalSummary}`,
+              variant: "default"
+            });
+          }, 1000);
+        }
+        
+        clearWildlifeStates();
+      } else {
+        throw new Error('Failed to save wildlife observation');
+      }
+    } catch (error) {
+      console.error('🦌 Error saving wildlife observation:', error);
+      toast({
+        title: "Fel vid sparande",
+        description: "Kunde inte spara viltobservationen. Försök igen.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSavingWildlifeObs(false);
+      setShowWildlifePopup(false);
+    }
+  };
+
 
 
   if (isMinimized) {
@@ -608,7 +820,7 @@ export default function TheBox({
               
               {/* Status display after arrival confirmation */}
               {hasConfirmedArrival && (
-                <div className="bg-white/10 backdrop-blur-sm p-4 rounded-lg">
+                <div className="bg-white/10 backdrop-blur-sm p-4 rounded-lg space-y-4">
                   <div 
                     className={`text-xl text-white text-center ${huntMode === 'waiting' ? 'breathe' : 'hunt-started-blink'}`}
                     style={{ 
@@ -618,6 +830,47 @@ export default function TheBox({
                   >
                     Status: {huntMode === 'started' ? 'Jakten har startat' : 'Avvaktar jaktstart'}
                   </div>
+                  
+                  {/* Wildlife observation button - show when hunt is started */}
+                  {huntMode === 'started' && isVoiceSupported && (
+                    <div className="flex flex-col items-center space-y-2">
+                      <button
+                        onClick={toggleWildlifeRecording}
+                        disabled={!isVoiceSupported || isSavingWildlifeObs}
+                        className={`px-6 py-3 rounded-lg font-medium transition-all duration-200 flex items-center gap-2 ${
+                          isRecordingWildlife 
+                            ? 'bg-red-600 hover:bg-red-700 text-white' 
+                            : 'bg-green-600 hover:bg-green-700 text-white'
+                        } ${!isVoiceSupported || isSavingWildlifeObs ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}`}
+                        style={{
+                          animation: isRecordingWildlife ? 'pulse-slow 2s infinite' : 'none'
+                        }}
+                      >
+                        {isRecordingWildlife ? (
+                          <>
+                            <MicOff className="w-5 h-5" />
+                            <span>Stoppa inspelning</span>
+                          </>
+                        ) : (
+                          <>
+                            <Mic className="w-5 h-5" />
+                            <span>Viltobs</span>
+                          </>
+                        )}
+                      </button>
+                      
+                      <div 
+                        className="text-xs text-gray-300 text-center max-w-xs"
+                        style={{ fontFamily: 'Rockwell, serif' }}
+                      >
+                        {isRecordingWildlife ? (
+                          'Säg vad du ser, t.ex. "Jag såg två rådjur"'
+                        ) : (
+                          'Rapportera viltobservationer med rösten'
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -837,6 +1090,60 @@ export default function TheBox({
                 style={{ fontFamily: 'Rockwell, serif' }}
               >
                 OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Wildlife Observation Popup Modal */}
+      {showWildlifePopup && (
+        <div className="fixed inset-0 z-[10000] bg-black bg-opacity-60 flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg p-6 max-w-md w-full shadow-2xl">
+            <div className="text-center mb-4">
+              <h3 className="text-lg font-bold text-gray-800 mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
+                Viltobservation inspelad
+              </h3>
+              <div className="bg-gray-100 p-3 rounded border text-gray-700" style={{ fontFamily: 'Rockwell, serif' }}>
+                "{editableWildlifeText}"
+              </div>
+            </div>
+            
+            {/* Buttons */}
+            <div className="flex space-x-3">
+              <button
+                onClick={() => {
+                  setShowWildlifePopup(false);
+                  // Open keyboard for editing
+                  const newText = prompt("Redigera observationen:", editableWildlifeText);
+                  if (newText !== null) {
+                    setEditableWildlifeText(newText);
+                    setWildlifeText(newText);
+                  }
+                  setShowWildlifePopup(true);
+                }}
+                className="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 px-4 rounded-lg font-medium transition-colors"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                Ändra
+              </button>
+              <button
+                onClick={saveWildlifeObservation}
+                disabled={isSavingWildlifeObs}
+                className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-medium transition-colors disabled:opacity-50"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                {isSavingWildlifeObs ? 'Sparar...' : 'Spara observation'}
+              </button>
+            </div>
+            
+            <div className="mt-3 text-center">
+              <button
+                onClick={() => setShowWildlifePopup(false)}
+                className="text-gray-500 hover:text-gray-700 text-sm underline"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                Avbryt
               </button>
             </div>
           </div>

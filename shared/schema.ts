@@ -165,6 +165,23 @@ export const voiceObservations = pgTable("voice_observations", {
   huntDate: date("hunt_date").notNull(),
 });
 
+// Wildlife observations table - structured data from voice recognition
+export const wildlifeObservations = pgTable("wildlife_observations", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  huntId: integer("hunt_id").references(() => hunts.id, { onDelete: "cascade" }),
+  propertyId: integer("property_id").references(() => huntingProperties.id, { onDelete: "cascade" }),
+  originalText: text("original_text").notNull(), // Raw voice input: "Jag såg två rådjur och en älgko"
+  parsedAnimals: jsonb("parsed_animals").notNull(), // [{"species": "rådjur", "count": 2}, {"species": "älg", "count": 1, "type": "ko"}]
+  latitude: decimal("latitude", { precision: 10, scale: 7 }).notNull(),
+  longitude: decimal("longitude", { precision: 10, scale: 7 }).notNull(),
+  standName: varchar("stand_name"), // Which pass/stand the observation is from
+  sessionNumber: integer("session_number"), // Which såt session
+  observationTime: timestamp("observation_time").defaultNow(),
+  huntDate: date("hunt_date").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Chat messages table for friend communication
 export const chatMessages = pgTable("chat_messages", {
   id: serial("id").primaryKey(),
@@ -593,6 +610,21 @@ export const huntCommentsRelations = relations(huntComments, ({ one }) => ({
   }),
 }));
 
+export const wildlifeObservationsRelations = relations(wildlifeObservations, ({ one }) => ({
+  user: one(users, {
+    fields: [wildlifeObservations.userId],
+    references: [users.id],
+  }),
+  hunt: one(hunts, {
+    fields: [wildlifeObservations.huntId],
+    references: [hunts.id],
+  }),
+  property: one(huntingProperties, {
+    fields: [wildlifeObservations.propertyId],
+    references: [huntingProperties.id],
+  }),
+}));
+
 export const huntingPropertiesRelations = relations(huntingProperties, ({ one, many }) => ({
   owner: one(users, {
     fields: [huntingProperties.ownerId],
@@ -848,6 +880,12 @@ export const insertHuntImageSchema = createInsertSchema(huntImages).omit({
   createdAt: true,
 });
 
+export const insertWildlifeObservationSchema = createInsertSchema(wildlifeObservations).omit({
+  id: true,
+  createdAt: true,
+  observationTime: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -925,6 +963,8 @@ export type InsertHunterLocation = z.infer<typeof insertHunterLocationSchema>;
 export type HunterLocation = typeof hunterLocations.$inferSelect;
 export type InsertHuntImage = z.infer<typeof insertHuntImageSchema>;
 export type HuntImage = typeof huntImages.$inferSelect;
+export type InsertWildlifeObservation = z.infer<typeof insertWildlifeObservationSchema>;
+export type WildlifeObservation = typeof wildlifeObservations.$inferSelect;
 
 // Hunt with user info type for API responses
 export type HuntWithUser = Hunt & {

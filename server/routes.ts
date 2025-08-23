@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertShotLocationSchema, insertMapDownloadRequestSchema } from "@shared/schema";
 import { db } from "./db";
-import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates, voiceObservations, insertVoiceObservationSchema, notifications } from "@shared/schema";
+import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates, voiceObservations, insertVoiceObservationSchema, notifications, wildlifeObservations, insertWildlifeObservationSchema } from "@shared/schema";
 import { and, or, sql, eq, desc } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
@@ -20,6 +20,7 @@ import { generateHuntInvitationHTML, generateHuntInvitationText } from "./hunt-i
 import { generateCleanEmailHTML } from "./paperless-post-email-template";
 import { parseGPXContent, convertGPXToHuntingArea, extractHuntingStands, extractWeHuntData } from "./gpx-parser";
 import { gpsTrackerService } from "./gps-tracker-service";
+import { parseWildlifeObservation } from "./wildlife-observation-service";
 import { WebSocketServer } from 'ws';
 import * as QRCode from 'qrcode';
 
@@ -3018,6 +3019,160 @@ Huntcenter
     } catch (error) {
       console.error("Error deleting hunt comment:", error);
       res.status(500).json({ message: "Misslyckades att ta bort kommentar" });
+    }
+  });
+
+  // Wildlife observation endpoints (Viltobs system)
+  app.post("/api/wildlife-observations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub || "43466662"; // fallback for development
+      const { voiceText, latitude, longitude, huntId, propertyId, standName, sessionNumber } = req.body;
+
+      if (!voiceText || !latitude || !longitude) {
+        return res.status(400).json({ message: "Voice text and location are required" });
+      }
+
+      // Parse the Swedish voice text using OpenAI
+      const parsed = await parseWildlifeObservation(voiceText);
+
+      // Get hunt date if huntId is provided
+      let huntDate = new Date().toISOString().split('T')[0]; // default to today
+      if (huntId) {
+        const hunt = await db.select()
+          .from(hunts)
+          .where(eq(hunts.id, huntId))
+          .limit(1);
+        
+        if (hunt.length > 0) {
+          huntDate = hunt[0].huntDate;
+        }
+      }
+
+      // Create wildlife observation record
+      const observation = await db.insert(wildlifeObservations).values({
+        userId,
+        huntId: huntId || null,
+        propertyId: propertyId || null,
+        originalText: voiceText,
+        parsedAnimals: parsed.animals,
+        latitude: parseFloat(latitude),
+        longitude: parseFloat(longitude),
+        standName: standName || null,
+        sessionNumber: sessionNumber || null,
+        huntDate
+      }).returning();
+
+      console.log('🦌 Wildlife observation saved:', observation[0]);
+      res.json({
+        ...observation[0],
+        parsed: parsed
+      });
+    } catch (error) {
+      console.error("Error saving wildlife observation:", error);
+      res.status(500).json({ message: "Failed to save wildlife observation" });
+    }
+  });
+
+  app.get("/api/wildlife-observations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub || "43466662";
+      const { huntId, propertyId } = req.query;
+
+      let query = db.select({
+        id: wildlifeObservations.id,
+        originalText: wildlifeObservations.originalText,
+        parsedAnimals: wildlifeObservations.parsedAnimals,
+        latitude: wildlifeObservations.latitude,
+        longitude: wildlifeObservations.longitude,
+        standName: wildlifeObservations.standName,
+        sessionNumber: wildlifeObservations.sessionNumber,
+        observationTime: wildlifeObservations.observationTime,
+        huntDate: wildlifeObservations.huntDate,
+        userName: users.firstName
+      })
+        .from(wildlifeObservations)
+        .leftJoin(users, eq(wildlifeObservations.userId, users.id))
+        .where(eq(wildlifeObservations.userId, userId));
+
+      if (huntId) {
+        query = query.where(and(
+          eq(wildlifeObservations.userId, userId),
+          eq(wildlifeObservations.huntId, parseInt(huntId as string))
+        ));
+      }
+
+      if (propertyId) {
+        query = query.where(and(
+          eq(wildlifeObservations.userId, userId),
+          eq(wildlifeObservations.propertyId, parseInt(propertyId as string))
+        ));
+      }
+
+      const observations = await query.orderBy(desc(wildlifeObservations.observationTime));
+
+      res.json(observations);
+    } catch (error) {
+      console.error("Error fetching wildlife observations:", error);
+      res.status(500).json({ message: "Failed to fetch wildlife observations" });
+    }
+  });
+
+  app.get("/api/properties/:propertyId/wildlife-observations", isAuthenticated, async (req: any, res) => {
+    try {
+      const { propertyId } = req.params;
+      
+      const observations = await db.select({
+        id: wildlifeObservations.id,
+        originalText: wildlifeObservations.originalText,
+        parsedAnimals: wildlifeObservations.parsedAnimals,
+        latitude: wildlifeObservations.latitude,
+        longitude: wildlifeObservations.longitude,
+        standName: wildlifeObservations.standName,
+        sessionNumber: wildlifeObservations.sessionNumber,
+        observationTime: wildlifeObservations.observationTime,
+        huntDate: wildlifeObservations.huntDate,
+        userName: users.firstName
+      })
+        .from(wildlifeObservations)
+        .leftJoin(users, eq(wildlifeObservations.userId, users.id))
+        .where(eq(wildlifeObservations.propertyId, parseInt(propertyId)))
+        .orderBy(desc(wildlifeObservations.observationTime));
+
+      res.json(observations);
+    } catch (error) {
+      console.error("Error fetching property wildlife observations:", error);
+      res.status(500).json({ message: "Failed to fetch property wildlife observations" });
+    }
+  });
+
+  app.delete("/api/wildlife-observations/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub || "43466662";
+      const observationId = parseInt(req.params.id);
+
+      // Verify ownership before deletion
+      const observation = await db.select()
+        .from(wildlifeObservations)
+        .where(and(
+          eq(wildlifeObservations.id, observationId),
+          eq(wildlifeObservations.userId, userId)
+        ))
+        .limit(1);
+
+      if (!observation.length) {
+        return res.status(404).json({ message: "Wildlife observation not found" });
+      }
+
+      await db.delete(wildlifeObservations)
+        .where(and(
+          eq(wildlifeObservations.id, observationId),
+          eq(wildlifeObservations.userId, userId)
+        ));
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting wildlife observation:", error);
+      res.status(500).json({ message: "Failed to delete wildlife observation" });
     }
   });
 
