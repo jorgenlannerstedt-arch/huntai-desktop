@@ -376,6 +376,8 @@ export default function TheBox({
   // Function to detect if voice text contains wildlife observations
   const isWildlifeObservation = (text: string): boolean => {
     const lowercaseText = text.toLowerCase();
+    console.log('🔍 Original text:', text);
+    console.log('🔍 Lowercase text:', lowercaseText);
     
     // Common Swedish wildlife terms
     const wildlifeKeywords = [
@@ -387,7 +389,13 @@ export default function TheBox({
       'orre', 'tjäder', 'fasan', 'rapphöna', 'gås', 'and'
     ];
     
-    return wildlifeKeywords.some(keyword => lowercaseText.includes(keyword));
+    const foundKeywords = wildlifeKeywords.filter(keyword => lowercaseText.includes(keyword));
+    console.log('🔍 Found keywords:', foundKeywords);
+    
+    const result = wildlifeKeywords.some(keyword => lowercaseText.includes(keyword));
+    console.log('🔍 Detection result:', result);
+    
+    return result;
   };
 
   // Function to save wildlife observation
@@ -876,7 +884,11 @@ export default function TheBox({
                     setShowVoicePopup(false);
                     
                     // Check if this is a wildlife observation
-                    if (isWildlifeObservation(editableText)) {
+                    console.log('🔍 Checking if text is wildlife observation:', editableText);
+                    const isWildlife = isWildlifeObservation(editableText);
+                    console.log('🔍 Wildlife detection result:', isWildlife);
+                    
+                    if (isWildlife) {
                       console.log('🦌 Detected wildlife observation, processing separately...');
                       await saveWildlifeObservation(editableText);
                     } else {
