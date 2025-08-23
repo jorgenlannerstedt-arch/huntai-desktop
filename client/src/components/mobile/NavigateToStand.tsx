@@ -1823,31 +1823,38 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     storeWindConditions(windSpeed, windDirection);
   }, []);
 
-  // Generate small scent particles flowing from center in wind direction
+  // Generate scent particles shooting out from center in wide arc
   const generateWindArrows = () => {
     const centerX = window.innerWidth / 2;
     const centerY = window.innerHeight / 2;
     const particles = [];
     
-    for (let i = 0; i < 25; i++) {
-      // Start particles closer to center with small random offset
-      const offsetRadius = Math.random() * 15; // Small random starting position
-      const offsetAngle = Math.random() * Math.PI * 2;
-      const startX = centerX + Math.cos(offsetAngle) * offsetRadius;
-      const startY = centerY + Math.sin(offsetAngle) * offsetRadius;
+    for (let i = 0; i < 30; i++) {
+      // Create particles in a cone/arc pattern around the main wind direction
+      const mainWindAngle = (windDirection * Math.PI) / 180;
+      const arcSpread = Math.PI / 3; // 60-degree spread (30 degrees on each side)
+      
+      // Random angle within the arc
+      const angleVariation = (Math.random() - 0.5) * arcSpread;
+      const particleAngle = mainWindAngle + angleVariation;
+      
+      // Start all particles very close to center
+      const startRadius = Math.random() * 8;
+      const startX = centerX + Math.cos(Math.random() * Math.PI * 2) * startRadius;
+      const startY = centerY + Math.sin(Math.random() * Math.PI * 2) * startRadius;
       
       particles.push({
         id: i,
         x: startX,
         y: startY,
-        opacity: 0.3 + Math.random() * 0.4, // Lower initial opacity
-        angle: windDirection,
-        size: 0.4 + Math.random() * 0.3, // Smaller particles
-        speed: 0.5 + Math.random() * 0.8,
-        age: 0 // Track particle age for fading
+        opacity: 0.4 + Math.random() * 0.4,
+        angle: (particleAngle * 180) / Math.PI, // Convert back to degrees
+        size: 0.6 + Math.random() * 0.5,
+        speed: 0.8 + Math.random() * 0.7,
+        age: 0
       });
     }
-    console.log('🎯 Generated particles:', particles.length, 'Wind direction:', windDirection);
+    console.log('🎯 Generated particles in arc:', particles.length, 'Main wind direction:', windDirection);
     setWindArrows(particles);
   };
 
@@ -1858,8 +1865,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     const animateParticles = () => {
       setWindArrows(prevParticles => 
         prevParticles.map(particle => {
-          const angle = (windDirection * Math.PI) / 180;
-          const speed = windSpeed * particle.speed * 1.8;
+          const angle = (particle.angle * Math.PI) / 180; // Use individual particle angle
+          const speed = windSpeed * particle.speed * 2.2;
           const newAge = particle.age + 1;
           
           let newX = particle.x + Math.cos(angle) * speed;
@@ -1870,13 +1877,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           const centerY = window.innerHeight / 2;
           const distanceFromCenter = Math.sqrt((newX - centerX) ** 2 + (newY - centerY) ** 2);
           
-          if (distanceFromCenter > 200 || newX < -20 || newX > window.innerWidth + 20 || 
-              newY < -20 || newY > window.innerHeight + 20) {
-            // Reset to center with small random offset
-            const offsetRadius = Math.random() * 10;
+          if (distanceFromCenter > 250 || newX < -30 || newX > window.innerWidth + 30 || 
+              newY < -30 || newY > window.innerHeight + 30) {
+            // Reset to center and reassign new angle in the arc
+            const mainWindAngle = (windDirection * Math.PI) / 180;
+            const arcSpread = Math.PI / 3;
+            const angleVariation = (Math.random() - 0.5) * arcSpread;
+            const newParticleAngle = mainWindAngle + angleVariation;
+            
+            const offsetRadius = Math.random() * 8;
             const offsetAngle = Math.random() * Math.PI * 2;
             newX = centerX + Math.cos(offsetAngle) * offsetRadius;
             newY = centerY + Math.sin(offsetAngle) * offsetRadius;
+            
+            // Update particle angle for new trajectory
+            particle.angle = (newParticleAngle * 180) / Math.PI;
           }
           
           // Calculate opacity based on distance from center (fade as they move out)
