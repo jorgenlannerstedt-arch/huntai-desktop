@@ -3180,7 +3180,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   }
                 }}
                 className="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 px-4 rounded-lg font-medium transition-colors"
-                style={{ fontFamily: 'Rockwell, serif', transform: 'translateY(3px)' }}
+                style={{ fontFamily: 'Rockwell, serif' }}
               >
                 Ändra
               </button>
@@ -3220,7 +3220,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   setEditableText('');
                 }}
                 className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
-                style={{ fontFamily: 'Rockwell, serif', transform: 'translateY(3px)' }}
+                style={{ fontFamily: 'Rockwell, serif' }}
               >
                 OK
               </button>
