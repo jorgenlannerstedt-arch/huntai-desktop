@@ -16,6 +16,15 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 - **Save the Date page is OFF-LIMITS**: Never modify the Save the Date page design under any circumstances
 - **Layout positioning system is fundamentally broken**: Current absolute positioning causes overlaps and ignores user instructions
 
+## Recent Changes
+
+### August 23, 2025 - RSVP System Compatibility Fix
+- **Issue Resolved**: RSVP counting inconsistency caused by mixed status formats ("yes"/"no" vs "accepted"/"declined")
+- **Changes Made**: Updated RSVP counting logic across frontend and backend to handle both status formats
+- **Endpoints Updated**: `/api/hunt-invitations/unread-yes-count` and mark-all-read functionality
+- **Database Impact**: No schema changes needed - system now handles existing data correctly
+- **Verification**: Fred Filur RSVP test confirmed working correctly with proper counting display
+
 ## System Architecture
 
 ### UI/UX Decisions
