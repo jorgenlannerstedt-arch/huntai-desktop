@@ -148,7 +148,7 @@ export default function HuntMemory() {
         >
           <ChevronLeft className="w-7 h-7" />
         </button>
-        <h1 className="text-white text-lg font-medium">Spara min plats</h1>
+        <h1 className="text-white text-lg font-medium">Skapa jaktminne</h1>
       </div>
 
       {/* Content */}
@@ -272,11 +272,11 @@ export default function HuntMemory() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3"
+                className="w-full bg-black hover:bg-gray-900 text-white font-bold py-3"
                 style={{ fontFamily: 'Rockwell, serif' }}
                 disabled={!formData.species || createHuntMutation.isPending}
               >
-                {createHuntMutation.isPending ? 'Sparar...' : 'Spara min plats'}
+                {createHuntMutation.isPending ? 'Sparar...' : 'Spara'}
               </Button>
               
               {/* Help text */}
