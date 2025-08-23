@@ -18,7 +18,15 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
-### August 23, 2025 - Enhanced Wildlife Observation System & Pass Assignment Fix
+### August 23, 2025 - Mobile Admin Pass Assignment System Complete
+- **SYSTEM COMPLETED**: Mobile admin pass assignment (passfördelning) fully functional with proper database persistence
+- **API Integration**: Fixed API call format to use correct participant IDs from database rather than generated session data
+- **React Optimization**: Resolved duplicate key warnings by implementing unique composite keys for all mapped components
+- **Data Integrity**: Pass assignments now properly save and restore from database without clearing unmodified assignments
+- **Error Handling**: Enhanced logging and error states for debugging complex assignment scenarios
+- **UI Polish**: Fixed all React warnings and improved component stability
+
+### Previous Enhancements - Enhanced Wildlife Observation System
 - **Major Enhancement**: Advanced parsing for complex hunting reports with both shots and observations
 - **Smart Detection**: System now distinguishes between hunting verbs ("sköt", "träffade", "fällde") and observation verbs ("såg", "observerat", "upptäckt")
 - **Complex Sentence Support**: Handles reports like "jag sköt ett rådjur och såg ytterligare ett rådjur och ett vildsvin" correctly parsing as 1 shot + 1 observation + 1 observation
@@ -30,8 +38,7 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 - **Smart Filtering**: Art filter works with mobile voice observations through text analysis of Swedish animal names
 - **Dot Positioning**: Circular offset pattern prevents overlapping observation dots at same location
 - **Heatmap Integration**: Heatmap respects visibility toggles and combines both shot and observation data; individual dots hidden when heatmap active
-- **CRITICAL FIX**: Mobile admin pass assignment (passfördelning) now saves to database via API call to `/api/hunt-invitations/18/pass-assignments` with proper error handling and loading states
-- **Previous Fix**: RSVP counting system compatibility fixed for mixed status formats
+- **RSVP System**: RSVP counting system compatibility fixed for mixed status formats
 
 ## System Architecture
 
