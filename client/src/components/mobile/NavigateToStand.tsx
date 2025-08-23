@@ -104,7 +104,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [showWindInfo, setShowWindInfo] = useState(false);
   const [windDirection, setWindDirection] = useState(180); // degrees (0 = North, 90 = East, 180 = South, 270 = West)
   const [windSpeed, setWindSpeed] = useState(3.2); // m/s
-  const [windArrows, setWindArrows] = useState<Array<{id: number, x: number, y: number, opacity: number, angle: number}>>([]);
+  const [windArrows, setWindArrows] = useState<Array<{id: number, x: number, y: number, opacity: number, angle: number, size: number, speed: number}>>([]);
   
   // Wildlife alert state for hunt leader notifications
   const [wildlifeAlert, setWildlifeAlert] = useState<{
@@ -1821,37 +1821,64 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   };
 
-  // Generate animated wind arrows
+  // Generate animated scent particles flowing from center
   const generateWindArrows = () => {
-    const arrows = [];
-    for (let i = 0; i < 8; i++) {
-      arrows.push({
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    const particles = [];
+    
+    for (let i = 0; i < 12; i++) {
+      const angle = (windDirection * Math.PI) / 180;
+      const startRadius = 50 + (i * 15); // Start from center, spread outward
+      const startX = centerX + Math.cos(angle) * startRadius * Math.random() * 0.5;
+      const startY = centerY + Math.sin(angle) * startRadius * Math.random() * 0.5;
+      
+      particles.push({
         id: i,
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        opacity: 0.3 + Math.random() * 0.4,
-        angle: windDirection
+        x: startX,
+        y: startY,
+        opacity: 0.6 + Math.random() * 0.3,
+        angle: windDirection,
+        size: 0.8 + Math.random() * 0.4, // Varying sizes
+        speed: 1 + Math.random() * 0.5
       });
     }
-    setWindArrows(arrows);
+    setWindArrows(particles);
   };
 
-  // Animate wind arrows
+  // Animate scent particles flowing from center
   useEffect(() => {
     if (!showWindInfo) return;
 
-    const animateArrows = () => {
-      setWindArrows(prevArrows => 
-        prevArrows.map(arrow => ({
-          ...arrow,
-          x: (arrow.x + Math.cos((windDirection * Math.PI) / 180) * windSpeed * 2) % window.innerWidth,
-          y: (arrow.y + Math.sin((windDirection * Math.PI) / 180) * windSpeed * 2) % window.innerHeight,
-          opacity: 0.2 + Math.sin(Date.now() * 0.003 + arrow.id) * 0.3
-        }))
+    const animateParticles = () => {
+      setWindArrows(prevParticles => 
+        prevParticles.map(particle => {
+          const angle = (windDirection * Math.PI) / 180;
+          const speed = windSpeed * particle.speed * 3;
+          let newX = particle.x + Math.cos(angle) * speed;
+          let newY = particle.y + Math.sin(angle) * speed;
+          
+          // Reset particles when they go off screen - bring them back to center area
+          if (newX < -50 || newX > window.innerWidth + 50 || 
+              newY < -50 || newY > window.innerHeight + 50) {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const startRadius = 30 + Math.random() * 40;
+            newX = centerX + (Math.random() - 0.5) * startRadius;
+            newY = centerY + (Math.random() - 0.5) * startRadius;
+          }
+          
+          return {
+            ...particle,
+            x: newX,
+            y: newY,
+            opacity: 0.4 + Math.sin(Date.now() * 0.002 + particle.id) * 0.3
+          };
+        })
       );
     };
 
-    const interval = setInterval(animateArrows, 100);
+    const interval = setInterval(animateParticles, 80);
     return () => clearInterval(interval);
   }, [showWindInfo, windDirection, windSpeed]);
 
@@ -3724,24 +3751,37 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             </div>
           </div>
 
-          {/* Animated Wind Arrows */}
-          {windArrows.map((arrow) => (
+          {/* Animated Scent Particles */}
+          {windArrows.map((particle) => (
             <div
-              key={arrow.id}
-              className="absolute text-yellow-400 drop-shadow-lg"
+              key={particle.id}
+              className="absolute"
               style={{
-                left: `${arrow.x}px`,
-                top: `${arrow.y}px`,
-                opacity: Math.max(0.7, arrow.opacity),
-                transform: `rotate(${arrow.angle + 90}deg)`,
-                transition: 'all 0.1s linear'
+                left: `${particle.x - 8}px`,
+                top: `${particle.y - 8}px`,
+                opacity: particle.opacity,
+                transform: `scale(${particle.size})`,
+                transition: 'all 0.08s linear'
               }}
             >
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1">
-                <path d="M12 2l8 10h-5v8h-6v-8H4l8-10z"/>
-              </svg>
+              <div
+                className="w-4 h-4 rounded-full bg-gradient-to-r from-yellow-300 to-orange-400 blur-sm"
+                style={{
+                  boxShadow: '0 0 10px rgba(255, 193, 7, 0.6)'
+                }}
+              />
             </div>
           ))}
+          
+          {/* Hunter Position Indicator */}
+          <div 
+            className="absolute w-6 h-6 rounded-full bg-red-500 border-2 border-white shadow-lg animate-pulse"
+            style={{
+              left: `${window.innerWidth / 2 - 12}px`,
+              top: `${window.innerHeight / 2 - 12}px`,
+              zIndex: 52
+            }}
+          />
         </div>
       )}
     </div>
