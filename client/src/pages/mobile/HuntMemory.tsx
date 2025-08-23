@@ -235,7 +235,7 @@ export default function HuntMemory() {
                   type="button"
                   variant="outline"
                   onClick={() => getCurrentLocation('shot')}
-                  className="w-full flex items-center space-x-2 h-12 bg-green-600 hover:bg-green-700 text-white border-green-600"
+                  className="w-full flex items-center space-x-2 h-12 bg-orange-600 hover:bg-orange-700 text-white border-orange-600"
                 >
                   <MapPin className="w-4 h-4" />
                   <span>Spara min position</span>
@@ -272,7 +272,7 @@ export default function HuntMemory() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3"
+                className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3"
                 style={{ fontFamily: 'Rockwell, serif' }}
                 disabled={!formData.species || createHuntMutation.isPending}
               >
