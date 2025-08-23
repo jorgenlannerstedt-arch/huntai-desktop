@@ -701,8 +701,8 @@ export default function HuntLeaderAdmin() {
           return;
         }
         
-        // Find the participant to get their recipient ID
-        const participant = allParticipants.find(p => p.name === participantName);
+        // Find the participant to get their recipient ID from actualParticipants (database data)
+        const participant = actualParticipants.find(p => p.name === participantName);
         console.log('🔧 Found participant for', participantName, ':', participant);
         
         if (participant && participant.id) {
@@ -1017,7 +1017,7 @@ export default function HuntLeaderAdmin() {
               <div className="mt-4 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
                 <div className="space-y-2">
                   {hunterData.map((hunter, index) => (
-                    <div key={index} className="flex items-center justify-between p-2 bg-white rounded border">
+                    <div key={`hunter-${hunter.name}-${index}`} className="flex items-center justify-between p-2 bg-white rounded border">
                       <div className="flex items-center space-x-3">
                         <div className={`w-3 h-3 rounded-full ${
                           hunter.isReady ? 'bg-green-500' : 'bg-red-500'
@@ -1078,7 +1078,7 @@ export default function HuntLeaderAdmin() {
                 
                 <div className="p-4 space-y-2">
                   {allParticipants.map((participant, index) => (
-                    <div key={index} className="bg-white rounded-lg border">
+                    <div key={`participant-${participant.id || participant.name}-${index}`} className="bg-white rounded-lg border">
                       {/* Participant Header - Clickable to expand/collapse */}
                       <button
                         onClick={() => setExpandedParticipant(
