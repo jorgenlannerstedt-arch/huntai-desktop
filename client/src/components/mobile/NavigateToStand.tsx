@@ -100,10 +100,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [editableText, setEditableText] = useState('');
   const recognitionRef = useRef<any>(null);
   
-  // Wind condition states
+  // Wind condition states - using session storage for persistence
   const [showWindInfo, setShowWindInfo] = useState(false);
-  const [windDirection, setWindDirection] = useState(180); // degrees (0 = North, 90 = East, 180 = South, 270 = West)
-  const [windSpeed, setWindSpeed] = useState(3.2); // m/s
+  const [windDirection, setWindDirection] = useState(() => {
+    const stored = sessionStorage.getItem('huntWindDirection');
+    return stored ? parseInt(stored) : 180 + Math.floor(Math.random() * 180); // Initial random direction
+  });
+  const [windSpeed, setWindSpeed] = useState(() => {
+    const stored = sessionStorage.getItem('huntWindSpeed');
+    return stored ? parseFloat(stored) : 2.5 + Math.random() * 3; // Initial random speed
+  });
   const [windArrows, setWindArrows] = useState<Array<{id: number, x: number, y: number, opacity: number, angle: number, size: number, speed: number}>>([]);
   
   // Wildlife alert state for hunt leader notifications
@@ -1805,21 +1811,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   };
 
-  // Fetch current wind conditions
-  const fetchWindConditions = async () => {
-    try {
-      if (!userLocation) return;
-      
-      // Using OpenWeather API for real wind data (API key would be needed for production)
-      // For now, using simulated realistic data
-      setWindSpeed(2.5 + Math.random() * 3); // 2.5-5.5 m/s
-      setWindDirection(Math.floor(Math.random() * 360));
-    } catch (error) {
-      console.log('Using simulated wind data');
-      setWindSpeed(2.5 + Math.random() * 3);
-      setWindDirection(Math.floor(Math.random() * 360));
-    }
+  // Store wind conditions in session storage for persistence
+  const storeWindConditions = (speed: number, direction: number) => {
+    sessionStorage.setItem('huntWindSpeed', speed.toString());
+    sessionStorage.setItem('huntWindDirection', direction.toString());
   };
+
+  // Initialize wind conditions only once
+  useEffect(() => {
+    // Store the initial wind conditions
+    storeWindConditions(windSpeed, windDirection);
+  }, []);
 
   // Generate scent particles flowing from center in wind direction
   const generateWindArrows = () => {
@@ -1887,10 +1889,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Handle wind button click
   const handleWindButtonClick = async () => {
     if (!showWindInfo) {
-      // Only fetch new wind conditions once per session
-      if (windSpeed === 3.2 && windDirection === 180) {
-        await fetchWindConditions();
-      }
       generateWindArrows();
       setShowWindInfo(true);
       
@@ -3770,10 +3768,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               }}
             >
               <div
-                className="w-2 h-2 bg-gray-400 opacity-60"
+                className="w-2 h-2 bg-yellow-400 opacity-70 rounded-full"
                 style={{
-                  clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
-                  filter: 'blur(0.5px)'
+                  boxShadow: '0 0 4px rgba(255, 193, 7, 0.4)'
                 }}
               />
             </div>
