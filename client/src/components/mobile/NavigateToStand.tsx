@@ -3756,24 +3756,24 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             </div>
           </div>
 
-          {/* Animated Scent Particles */}
+          {/* Animated Scent Trail */}
           {windArrows.map((particle) => (
             <div
               key={particle.id}
               className="absolute"
               style={{
-                left: `${particle.x - 6}px`,
-                top: `${particle.y - 6}px`,
+                left: `${particle.x - 3}px`,
+                top: `${particle.y - 3}px`,
                 opacity: particle.opacity,
                 transform: `scale(${particle.size})`,
                 transition: 'all 0.09s linear'
               }}
             >
               <div
-                className="w-3 h-3 rounded-full bg-gradient-to-br from-yellow-400 via-orange-400 to-red-400 shadow-sm"
+                className="w-2 h-2 bg-gray-400 opacity-60"
                 style={{
-                  boxShadow: '0 0 8px rgba(255, 193, 7, 0.5)',
-                  filter: 'brightness(1.1)'
+                  clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
+                  filter: 'blur(0.5px)'
                 }}
               />
             </div>
