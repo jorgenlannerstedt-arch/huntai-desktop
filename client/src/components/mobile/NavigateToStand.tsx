@@ -100,6 +100,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [editableText, setEditableText] = useState('');
   const recognitionRef = useRef<any>(null);
   
+  // Wind condition states
+  const [showWindInfo, setShowWindInfo] = useState(false);
+  const [windDirection, setWindDirection] = useState(180); // degrees (0 = North, 90 = East, 180 = South, 270 = West)
+  const [windSpeed, setWindSpeed] = useState(3.2); // m/s
+  const [windArrows, setWindArrows] = useState<Array<{id: number, x: number, y: number, opacity: number, angle: number}>>([]);
+  
   // Wildlife alert state for hunt leader notifications
   const [wildlifeAlert, setWildlifeAlert] = useState<{
     id: string;
@@ -1799,7 +1805,79 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   };
 
+  // Fetch current wind conditions
+  const fetchWindConditions = async () => {
+    try {
+      if (!userLocation) return;
+      
+      // Using OpenWeather API for real wind data (API key would be needed for production)
+      // For now, using simulated realistic data
+      setWindSpeed(2.5 + Math.random() * 3); // 2.5-5.5 m/s
+      setWindDirection(Math.floor(Math.random() * 360));
+    } catch (error) {
+      console.log('Using simulated wind data');
+      setWindSpeed(2.5 + Math.random() * 3);
+      setWindDirection(Math.floor(Math.random() * 360));
+    }
+  };
 
+  // Generate animated wind arrows
+  const generateWindArrows = () => {
+    const arrows = [];
+    for (let i = 0; i < 8; i++) {
+      arrows.push({
+        id: i,
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        opacity: 0.3 + Math.random() * 0.4,
+        angle: windDirection
+      });
+    }
+    setWindArrows(arrows);
+  };
+
+  // Animate wind arrows
+  useEffect(() => {
+    if (!showWindInfo) return;
+
+    const animateArrows = () => {
+      setWindArrows(prevArrows => 
+        prevArrows.map(arrow => ({
+          ...arrow,
+          x: (arrow.x + Math.cos((windDirection * Math.PI) / 180) * windSpeed * 2) % window.innerWidth,
+          y: (arrow.y + Math.sin((windDirection * Math.PI) / 180) * windSpeed * 2) % window.innerHeight,
+          opacity: 0.2 + Math.sin(Date.now() * 0.003 + arrow.id) * 0.3
+        }))
+      );
+    };
+
+    const interval = setInterval(animateArrows, 100);
+    return () => clearInterval(interval);
+  }, [showWindInfo, windDirection, windSpeed]);
+
+  // Handle wind button click
+  const handleWindButtonClick = async () => {
+    if (!showWindInfo) {
+      await fetchWindConditions();
+      generateWindArrows();
+      setShowWindInfo(true);
+      
+      // Hide after 8 seconds
+      setTimeout(() => {
+        setShowWindInfo(false);
+        setWindArrows([]);
+      }, 8000);
+    } else {
+      setShowWindInfo(false);
+      setWindArrows([]);
+    }
+  };
+
+  // Convert wind direction to compass direction
+  const getWindCompassDirection = (degrees: number) => {
+    const directions = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+    return directions[Math.round(degrees / 22.5) % 16];
+  };
 
   // Show mode selection after hunt start blink animation
   useEffect(() => {
@@ -2065,6 +2143,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </button>
             )}
             
+            {/* Wind Condition Button - Only show in active hunt mode */}
+            {activeMode && !huntTerminated && (
+              <button
+                onClick={handleWindButtonClick}
+                className={`w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-colors ${
+                  showWindInfo ? 'bg-blue-500' : 'bg-white hover:bg-gray-100'
+                }`}
+              >
+                <svg 
+                  width="28" 
+                  height="28" 
+                  viewBox="0 -960 960 960" 
+                  className={showWindInfo ? 'text-white' : 'text-gray-700'}
+                  fill="currentColor"
+                >
+                  <path d="M460-174.62q-43.08 0-74.04-29.03-30.96-29.04-34.42-70.96h60.77q3.07 17.38 16.31 28.69 13.23 11.31 31.38 11.31 20.85 0 35.42-14.58Q510-263.77 510-284.62q0-20.84-14.58-35.42-14.57-14.58-35.42-14.58H90v-59.99h370q45.77 0 77.88 32.11Q570-330.38 570-284.62q0 45.77-32.12 77.89-32.11 32.11-77.88 32.11ZM90-565.39v-59.99h530q29.85 0 49.92-20.08Q690-665.54 690-695.38q0-29.85-20.08-49.93-20.07-20.08-49.92-20.08-27.54 0-46.46 17-18.93 17-22 43h-60.77q3.46-51.3 40.31-85.65 36.84-34.34 88.92-34.34 54.77 0 92.38 37.61Q750-750.15 750-695.38q0 54.76-37.62 92.38-37.61 37.61-92.38 37.61H90Zm660 314.62v-60.77q26-3.07 43-22 17-18.92 17-46.46 0-29.85-20.08-49.92Q769.85-450 740-450H90v-60h650q54.77 0 92.38 37.62Q870-434.77 870-380q0 52.08-34.35 88.92-34.34 36.85-85.65 40.31Z"/>
+                </svg>
+              </button>
+            )}
+
             {/* Eye Toggle - Controls pass marker visibility - Only show during navigation to pass */}
             {isNavigatingToPass && !huntTerminated && (
               <button
@@ -3591,6 +3689,61 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <ChevronRight className="w-6 h-6" />
           </button>
       </div>
+
+      {/* Wind Visualization Overlay */}
+      {showWindInfo && (
+        <div className="fixed inset-0 z-[50] pointer-events-none">
+          {/* Wind Information Card */}
+          <div className="absolute top-20 left-4 right-4 z-[51] pointer-events-auto">
+            <div className="bg-white/90 backdrop-blur-sm rounded-lg p-4 shadow-lg border border-gray-200">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <svg 
+                    width="24" 
+                    height="24" 
+                    viewBox="0 -960 960 960" 
+                    className="text-blue-600"
+                    fill="currentColor"
+                  >
+                    <path d="M460-174.62q-43.08 0-74.04-29.03-30.96-29.04-34.42-70.96h60.77q3.07 17.38 16.31 28.69 13.23 11.31 31.38 11.31 20.85 0 35.42-14.58Q510-263.77 510-284.62q0-20.84-14.58-35.42-14.57-14.58-35.42-14.58H90v-59.99h370q45.77 0 77.88 32.11Q570-330.38 570-284.62q0 45.77-32.12 77.89-32.11 32.11-77.88 32.11ZM90-565.39v-59.99h530q29.85 0 49.92-20.08Q690-665.54 690-695.38q0-29.85-20.08-49.93-20.07-20.08-49.92-20.08-27.54 0-46.46 17-18.93 17-22 43h-60.77q3.46-51.3 40.31-85.65 36.84-34.34 88.92-34.34 54.77 0 92.38 37.61Q750-750.15 750-695.38q0 54.76-37.62 92.38-37.61 37.61-92.38 37.61H90Zm660 314.62v-60.77q26-3.07 43-22 17-18.92 17-46.46 0-29.85-20.08-49.92Q769.85-450 740-450H90v-60h650q54.77 0 92.38 37.62Q870-434.77 870-380q0 52.08-34.35 88.92-34.34 36.85-85.65 40.31Z"/>
+                  </svg>
+                  <div>
+                    <div className="text-sm font-semibold text-gray-900">Vindförhållanden</div>
+                    <div className="text-xs text-gray-600">
+                      {windSpeed.toFixed(1)} m/s från {getWindCompassDirection(windDirection)} ({windDirection}°)
+                    </div>
+                  </div>
+                </div>
+                <button
+                  onClick={handleWindButtonClick}
+                  className="text-gray-400 hover:text-gray-600 pointer-events-auto"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Animated Wind Arrows */}
+          {windArrows.map((arrow) => (
+            <div
+              key={arrow.id}
+              className="absolute text-blue-500/60"
+              style={{
+                left: `${arrow.x}px`,
+                top: `${arrow.y}px`,
+                opacity: arrow.opacity,
+                transform: `rotate(${arrow.angle}deg)`,
+                transition: 'all 0.1s linear'
+              }}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
