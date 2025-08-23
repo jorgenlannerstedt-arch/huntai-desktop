@@ -243,7 +243,7 @@ function FitBounds({ bounds, sidebarVisible }: { bounds?: number[][], sidebarVis
   return null;
 }
 
-function HeatmapLayer({ hunts, wildlifeObservations, selectedSpecies }: { hunts: Hunt[], wildlifeObservations: any[], selectedSpecies: string }) {
+function HeatmapLayer({ hunts, wildlifeObservations, selectedSpecies, showHunts, showWildlifeObservations }: { hunts: Hunt[], wildlifeObservations: any[], selectedSpecies: string, showHunts: boolean, showWildlifeObservations: boolean }) {
   const map = useMap();
   const heatLayerRef = useRef<any>(null);
   
@@ -257,8 +257,8 @@ function HeatmapLayer({ hunts, wildlifeObservations, selectedSpecies }: { hunts:
     // Combine hunts and wildlife observations for heatmap
     const combinedHeatPoints: [number, number, number][] = [];
 
-    // Add hunt points (shots)
-    if (hunts && hunts.length > 0) {
+    // Add hunt points (shots) - only if hunts are visible
+    if (showHunts && hunts && hunts.length > 0) {
       const filteredHunts = hunts.filter((hunt: Hunt) => {
         const isHarvested = hunt.hitLocation === undefined || hunt.hitLocation === null || hunt.hitLocation > 0;
         const speciesMatch = !selectedSpecies || selectedSpecies === 'all' || hunt.species === selectedSpecies;
@@ -273,8 +273,8 @@ function HeatmapLayer({ hunts, wildlifeObservations, selectedSpecies }: { hunts:
       combinedHeatPoints.push(...huntPoints);
     }
 
-    // Add wildlife observation points
-    if (wildlifeObservations && wildlifeObservations.length > 0) {
+    // Add wildlife observation points - only if observations are visible
+    if (showWildlifeObservations && wildlifeObservations && wildlifeObservations.length > 0) {
       const filteredObservations = wildlifeObservations.filter((observation: any) => {
         const hasValidLocation = observation.latitude && observation.longitude;
         if (!hasValidLocation) return false;
@@ -284,6 +284,14 @@ function HeatmapLayer({ hunts, wildlifeObservations, selectedSpecies }: { hunts:
         // Check if any of the parsed animals match the selected species
         if (observation.parsedAnimals && Array.isArray(observation.parsedAnimals)) {
           return observation.parsedAnimals.some((animal: any) => animal.species === selectedSpecies);
+        }
+        
+        // For mobile voice observations without parsed animals, check original text
+        if (observation.source === 'mobile' && observation.originalText) {
+          const text = observation.originalText.toLowerCase();
+          return text.includes(selectedSpecies.toLowerCase()) || 
+                 (selectedSpecies === 'vildsvin' && (text.includes('gris') || text.includes('sugga') || text.includes('galt'))) ||
+                 (selectedSpecies === 'rådjur' && (text.includes('råbock') || text.includes('råget')));
         }
         return false;
       });
@@ -313,7 +321,7 @@ function HeatmapLayer({ hunts, wildlifeObservations, selectedSpecies }: { hunts:
         1.0: 'rgba(255, 100, 0, 0.8)'
       }
     }).addTo(map);
-  }, [hunts, wildlifeObservations, selectedSpecies, map]);
+  }, [hunts, wildlifeObservations, selectedSpecies, showHunts, showWildlifeObservations, map]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -1145,7 +1153,13 @@ export default function PropertyDetailPage() {
                 })}
               
               {showHeatmap && (hunts.length > 0 || wildlifeObservations.length > 0) && (
-                <HeatmapLayer hunts={hunts} wildlifeObservations={wildlifeObservations} selectedSpecies={selectedSpecies} />
+                <HeatmapLayer 
+                  hunts={hunts} 
+                  wildlifeObservations={wildlifeObservations} 
+                  selectedSpecies={selectedSpecies} 
+                  showHunts={showHunts}
+                  showWildlifeObservations={showWildlifeObservations}
+                />
               )}
               
               {!showHeatmap && showHunts && hunts && Array.isArray(hunts) && hunts
@@ -1191,15 +1205,20 @@ export default function PropertyDetailPage() {
                 })
                 .map((observation: any, index: number) => {
                   // Add slight offset for overlapping observations at same location
-                  const sameLocationOffset = wildlifeObservations
-                    .filter((obs: any) => 
-                      obs.latitude === observation.latitude && 
-                      obs.longitude === observation.longitude &&
-                      obs.id !== observation.id
-                    ).length;
+                  const sameLocationObs = wildlifeObservations.filter((obs: any) => 
+                    obs.latitude === observation.latitude && 
+                    obs.longitude === observation.longitude
+                  );
                   
-                  const offsetLat = observation.latitude + (sameLocationOffset * 0.0001);
-                  const offsetLng = observation.longitude + (sameLocationOffset * 0.0001);
+                  // Find this observation's index among observations at the same location
+                  const offsetIndex = sameLocationObs.findIndex(obs => obs.id === observation.id);
+                  
+                  // Apply circular offset pattern for better separation
+                  const angle = (offsetIndex * 2 * Math.PI) / sameLocationObs.length;
+                  const offsetDistance = offsetIndex > 0 ? 0.0002 : 0; // Only offset if multiple observations
+                  
+                  const offsetLat = observation.latitude + (Math.sin(angle) * offsetDistance);
+                  const offsetLng = observation.longitude + (Math.cos(angle) * offsetDistance);
                   
                   return (
                     <Marker
