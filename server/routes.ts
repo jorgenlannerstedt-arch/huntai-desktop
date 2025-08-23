@@ -2026,7 +2026,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         return res.status(401).json({ message: "Unauthorized" });
       }
 
-      // Count unread "accepted" responses for invitations created by this user
+      // Count unread "yes" responses for invitations created by this user
       const unreadCount = await db
         .select({ count: sql<number>`count(*)` })
         .from(huntInvitationRecipients)
@@ -2034,7 +2034,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         .where(
           and(
             eq(huntInvitations.creatorId, userId),
-            eq(huntInvitationRecipients.status, "accepted"),
+            eq(huntInvitationRecipients.status, "yes"),
             eq(huntInvitationRecipients.isReadByCreator, false)
           )
         );
@@ -2057,7 +2057,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         return res.status(401).json({ message: "Unauthorized" });
       }
 
-      // Mark all unread "accepted" responses for user's invitations as read
+      // Mark all unread "yes" responses for user's invitations as read
       await db
         .update(huntInvitationRecipients)
         .set({ isReadByCreator: true })
@@ -2066,7 +2066,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
             sql`${huntInvitationRecipients.invitationId} IN (
               SELECT id FROM ${huntInvitations} WHERE ${huntInvitations.creatorId} = ${userId}
             )`,
-            eq(huntInvitationRecipients.status, "accepted"),
+            eq(huntInvitationRecipients.status, "yes"),
             eq(huntInvitationRecipients.isReadByCreator, false)
           )
         );
