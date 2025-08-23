@@ -281,7 +281,7 @@ export default function HuntMemory() {
               
               {/* Help text */}
               <p className="text-center text-sm text-gray-500 mt-3">
-                Detaljerna kan anpassas på din personliga sida på www.huntcenter.se
+                Du kan anpassa detaljerna på din personliga sida på www.huntcenter.se
               </p>
             </form>
           </CardContent>
