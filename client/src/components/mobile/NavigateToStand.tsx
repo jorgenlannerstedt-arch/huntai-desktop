@@ -1850,7 +1850,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         opacity: 0.4 + Math.random() * 0.4,
         angle: (particleAngle * 180) / Math.PI, // Convert back to degrees
         size: 0.6 + Math.random() * 0.5,
-        speed: 0.8 + Math.random() * 0.7,
+        speed: 0.4 + Math.random() * 0.4, // Slower base speed
         age: 0
       });
     }
@@ -1866,7 +1866,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       setWindArrows(prevParticles => 
         prevParticles.map(particle => {
           const angle = (particle.angle * Math.PI) / 180; // Use individual particle angle
-          const speed = windSpeed * particle.speed * 2.2;
+          const speed = windSpeed * particle.speed * 1.2; // Slower movement
           const newAge = particle.age + 1;
           
           let newX = particle.x + Math.cos(angle) * speed;
@@ -1908,7 +1908,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       );
     };
 
-    const interval = setInterval(animateParticles, 60); // Smoother animation
+    const interval = setInterval(animateParticles, 120); // Slower animation interval
     return () => clearInterval(interval);
   }, [showWindInfo, windDirection, windSpeed]);
 
