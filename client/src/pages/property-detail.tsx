@@ -1183,8 +1183,8 @@ export default function PropertyDetailPage() {
                   </Marker>
                 ))}
 
-              {/* Wildlife Observations - Blue Dots */}
-              {showWildlifeObservations && wildlifeObservations && Array.isArray(wildlifeObservations) && wildlifeObservations
+              {/* Wildlife Observations - Blue Dots (only when heatmap is disabled) */}
+              {!showHeatmap && showWildlifeObservations && wildlifeObservations && Array.isArray(wildlifeObservations) && wildlifeObservations
                 .filter((observation: any) => observation.latitude && observation.longitude)
                 .filter((observation: any) => {
                   if (selectedSpecies === 'all') return true;

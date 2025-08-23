@@ -25,6 +25,11 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 - **Alternative Names**: Supports "gris" as alternative name for "vildsvin", plus animal types "sugga"/"galt" (vildsvin) and "råbock"/"råget" (rådjur)
 - **Integrated Workflow**: Wildlife observations automatically detected through existing voice recognition system - no additional UI needed
 - **Enhanced OpenAI Prompt**: Updated to provide clear examples and distinguish between shot and observation actions
+- **Map Integration**: Mobile hunt voice observations now appear as blue dots on property maps with proper coordinates from hunting stands
+- **UI Labels Updated**: Changed to "Fällt vilt" (instead of "Vilt (skott)") and "Viltobservationer" (one word)
+- **Smart Filtering**: Art filter works with mobile voice observations through text analysis of Swedish animal names
+- **Dot Positioning**: Circular offset pattern prevents overlapping observation dots at same location
+- **Heatmap Integration**: Heatmap respects visibility toggles and combines both shot and observation data; individual dots hidden when heatmap active
 - **Previous Fix**: RSVP counting system compatibility fixed for mixed status formats
 
 ## System Architecture
