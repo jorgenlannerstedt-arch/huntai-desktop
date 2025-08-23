@@ -18,6 +18,14 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
+### August 23, 2025 - Professional Wind Visualization System Complete
+- **FEATURE COMPLETED**: Advanced scent flow visualization with sophisticated particle animation system
+- **Wide Arc Pattern**: 30 particles shooting from hunter position in 60-degree cone showing realistic scent dispersion
+- **Refined Animation**: Smooth, slow-moving particles (120ms intervals) with extended 400px range for comprehensive wind assessment
+- **Professional Aesthetics**: Small, elegant particles (8px) with subtle glow effects that complement hunting interface
+- **Technical Excellence**: Session storage for wind persistence, individual particle trajectories, gradual opacity fading
+- **User Experience**: 8-second automatic display, consistent wind direction throughout hunt session
+
 ### August 23, 2025 - Mobile Admin Pass Assignment System Complete
 - **SYSTEM COMPLETED**: Mobile admin pass assignment (passfördelning) fully functional with proper database persistence
 - **API Integration**: Fixed API call format to use correct participant IDs from database rather than generated session data
