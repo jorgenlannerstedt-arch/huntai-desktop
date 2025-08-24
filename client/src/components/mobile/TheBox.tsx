@@ -781,24 +781,39 @@ export default function TheBox({
                     
                     {/* Voice recording button */}
                     <div className="flex flex-col items-center space-y-4">
-                      <button
-                        onClick={toggleVoiceRecording}
-                        disabled={!isVoiceSupported}
-                        className={`w-24 h-24 rounded-full flex items-center justify-center transition-all duration-200 ${
-                          isRecording 
-                            ? 'bg-red-600 hover:bg-red-700' 
-                            : 'bg-orange-600 hover:bg-orange-700'
-                        } ${!isVoiceSupported ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}`}
-                        style={{
-                          animation: isRecording ? 'pulse-slow 2s infinite' : 'none'
-                        }}
-                      >
-                        {isRecording ? (
-                          <MicOff className="w-12 h-12 text-white" />
-                        ) : (
-                          <Mic className="w-12 h-12 text-white" />
+                      <div className="relative">
+                        {/* Animated white circle during recording */}
+                        {isRecording && (
+                          <div 
+                            className="absolute inset-0 rounded-full border-4 border-white opacity-50"
+                            style={{
+                              animation: 'ping 1s cubic-bezier(0, 0, 0.2, 1) infinite',
+                              width: '120px',
+                              height: '120px',
+                              left: '-12px',
+                              top: '-12px'
+                            }}
+                          />
                         )}
-                      </button>
+                        <button
+                          onClick={toggleVoiceRecording}
+                          disabled={!isVoiceSupported}
+                          className={`w-24 h-24 rounded-full flex items-center justify-center transition-all duration-200 ${
+                            isRecording 
+                              ? 'bg-red-600 hover:bg-red-700' 
+                              : 'bg-orange-600 hover:bg-orange-700'
+                          } ${!isVoiceSupported ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}`}
+                          style={{
+                            animation: isRecording ? 'pulse-slow 2s infinite' : 'none'
+                          }}
+                        >
+                          {isRecording ? (
+                            <MicOff className="w-12 h-12 text-white" />
+                          ) : (
+                            <Mic className="w-12 h-12 text-white" />
+                          )}
+                        </button>
+                      </div>
                       
                       <div 
                         className="text-sm text-gray-300 text-center max-w-xs"

@@ -469,10 +469,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           console.log('🎤 Results length:', event.results.length);
           const transcript = event.results[0][0].transcript;
           console.log('🎤 Voice recognition result transcript:', transcript);
+          console.log('🎤 DEBUG: Transcript length:', transcript.length, 'Trimmed length:', transcript.trim().length);
           // Update transcript in real-time but don't show popup yet
           setVoiceText(transcript);
           setEditableText(transcript);
           console.log('🎤 States updated - voiceText should be:', transcript);
+          console.log('🎤 DEBUG: Button should now be enabled with transcript:', transcript.trim());
           // Continue recording until manual stop - wait for second button click
         };
         
@@ -2909,24 +2911,39 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 
                 {/* Voice recording button - bigger with slower pulse */}
                 <div className="flex flex-col items-center space-y-4">
-                  <button
-                    onClick={toggleVoiceRecording}
-                    disabled={!isVoiceSupported}
-                    className={`w-24 h-24 rounded-full flex items-center justify-center transition-all duration-200 ${
-                      isRecording 
-                        ? 'bg-red-600 hover:bg-red-700' 
-                        : 'bg-orange-600 hover:bg-orange-700'
-                    } ${!isVoiceSupported ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}`}
-                    style={{
-                      animation: isRecording ? 'pulse-slow 2s infinite' : 'none'
-                    }}
-                  >
-                    {isRecording ? (
-                      <MicOff className="w-12 h-12 text-white" />
-                    ) : (
-                      <Mic className="w-12 h-12 text-white" />
+                  <div className="relative">
+                    {/* Animated white circle during recording */}
+                    {isRecording && (
+                      <div 
+                        className="absolute inset-0 rounded-full border-4 border-white opacity-50"
+                        style={{
+                          animation: 'ping 1s cubic-bezier(0, 0, 0.2, 1) infinite',
+                          width: '120px',
+                          height: '120px',
+                          left: '-12px',
+                          top: '-12px'
+                        }}
+                      />
                     )}
-                  </button>
+                    <button
+                      onClick={toggleVoiceRecording}
+                      disabled={!isVoiceSupported}
+                      className={`w-24 h-24 rounded-full flex items-center justify-center transition-all duration-200 ${
+                        isRecording 
+                          ? 'bg-red-600 hover:bg-red-700' 
+                          : 'bg-orange-600 hover:bg-orange-700'
+                      } ${!isVoiceSupported ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}`}
+                      style={{
+                        animation: isRecording ? 'pulse-slow 2s infinite' : 'none'
+                      }}
+                    >
+                      {isRecording ? (
+                        <MicOff className="w-12 h-12 text-white" />
+                      ) : (
+                        <Mic className="w-12 h-12 text-white" />
+                      )}
+                    </button>
+                  </div>
                   
                   <div 
                     className="text-sm text-gray-300 text-center max-w-xs"
@@ -3121,14 +3138,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 }
               }}
               className={`px-6 rounded-lg text-lg font-bold shadow-lg transition-colors ${
-                voiceText ? 'bg-orange-600 hover:bg-orange-700 text-white' : 'bg-gray-400 text-gray-600 cursor-not-allowed'
+                voiceText && voiceText.trim() ? 'bg-orange-600 hover:bg-orange-700 text-white' : 'bg-gray-400 text-gray-600 cursor-not-allowed'
               }`}
               style={{ 
                 fontFamily: 'Rockwell, serif',
                 paddingTop: '12px',
                 paddingBottom: '8px'
               }}
-              disabled={!voiceText}
+              disabled={!voiceText || !voiceText.trim()}
             >
               <div className="text-center">
                 <div>Jag bekräftar,</div>
