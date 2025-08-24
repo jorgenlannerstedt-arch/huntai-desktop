@@ -2936,7 +2936,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       isRecording ? (
                         'Lyssnar... Tryck igen för att avsluta.'
                       ) : (
-                        'Tryck för att aktivera röstigenkänning. Tryck igen för att avsluta.'
+                        <>
+                          <div>1) Tryck för att spela in</div>
+                          <div>2) Tryck igen för att spara</div>
+                        </>
                       )
                     ) : (
                       'Röstigenkänning stöds ej i denna webbläsare.'
@@ -3117,12 +3120,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   }
                 }
               }}
-              className="bg-orange-600 hover:bg-orange-700 text-white px-6 rounded-lg text-lg font-bold shadow-lg transition-colors"
+              className={`px-6 rounded-lg text-lg font-bold shadow-lg transition-colors ${
+                voiceText ? 'bg-orange-600 hover:bg-orange-700 text-white' : 'bg-gray-400 text-gray-600 cursor-not-allowed'
+              }`}
               style={{ 
                 fontFamily: 'Rockwell, serif',
                 paddingTop: '12px',
                 paddingBottom: '8px'
               }}
+              disabled={!voiceText}
             >
               <div className="text-center">
                 <div>Jag bekräftar,</div>

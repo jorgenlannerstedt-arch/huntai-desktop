@@ -808,7 +808,10 @@ export default function TheBox({
                           isRecording ? (
                             'Lyssnar... Tryck igen för att avsluta.'
                           ) : (
-                            'Tryck för att aktivera röstigenkänning.'
+                            <>
+                              <div>1) Tryck för att spela in</div>
+                              <div>2) Tryck igen för att spara</div>
+                            </>
                           )
                         ) : (
                           'Röstigenkänning stöds ej i denna webbläsare.'
