@@ -147,7 +147,7 @@ export default function WildlifeImageUpload() {
   };
 
   return (
-    <Card>
+    <Card className="shadow-none border-0">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <ImageIcon className="w-5 h-5" />
