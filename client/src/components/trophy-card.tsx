@@ -46,7 +46,8 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
     console.log('Trophy card clicked for species:', species);
     const urlWithParams = `/jaktminnen?species=${encodeURIComponent(species)}`;
     console.log('Navigating to:', urlWithParams);
-    setLocation(urlWithParams);
+    // Use window.location.href to force reload with URL parameters
+    window.location.href = urlWithParams;
   };
 
   const formatDate = (dateString: string | null): string => {
