@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from 'wouter';
 import { Card } from "@/components/ui/card";
 
 interface CustomTrophyCardProps {
@@ -16,6 +17,9 @@ interface TrophyCard {
 }
 
 export default function CustomTrophyCard({ species, count, className = "" }: CustomTrophyCardProps) {
+  // All hooks must be called at the top level, before any conditional logic
+  const [, navigate] = useLocation();
+  
   // Fetch all custom trophy cards
   const { data: trophyCards = [] } = useQuery<TrophyCard[]>({
     queryKey: ["/api/trophy-cards"],
@@ -34,9 +38,9 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
   const handleClick = () => {
     console.log('Custom trophy card clicked for species:', species);
     console.log('Trophy card data:', trophyCard);
-    const urlWithParams = `/jaktminnen?species=${encodeURIComponent(species)}`;
+    const urlWithParams = `/jaktminnen?art=${encodeURIComponent(species)}`;
     console.log('Navigating to:', urlWithParams);
-    window.location.href = urlWithParams;
+    navigate(urlWithParams);
   };
 
   console.log('Rendering custom trophy card for species:', species);

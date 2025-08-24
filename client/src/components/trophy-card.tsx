@@ -40,15 +40,14 @@ const getSpeciesDisplayName = (species: string): string => {
 };
 
 export default function TrophyCard({ species, count, lastHuntDate, bestDistance, lastAmmunitionType, lastAnimalAge, lastAnimalWeight }: TrophyCardProps) {
-  const [, setLocation] = useLocation();
-  
+  const [, navigate] = useLocation();
+
   const handleClick = () => {
     console.log('Default trophy card clicked for species:', species);
     console.log('Trophy data:', { species, count, lastHuntDate, bestDistance });
-    const urlWithParams = `/jaktminnen?species=${encodeURIComponent(species)}`;
+    const urlWithParams = `/jaktminnen?art=${encodeURIComponent(species)}`;
     console.log('Navigating to:', urlWithParams);
-    // Use window.location.href to force reload with URL parameters
-    window.location.href = urlWithParams;
+    navigate(urlWithParams);
   };
 
   const formatDate = (dateString: string | null): string => {

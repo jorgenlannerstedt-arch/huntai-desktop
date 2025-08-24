@@ -19,7 +19,7 @@ export default function HuntList() {
   
   // Get species from URL query parameters
   const urlParams = new URLSearchParams(location.split('?')[1] || '');
-  const species = urlParams.get('species');
+  const species = urlParams.get('art');
   
   // Debug logging
   console.log('Current location:', location);
