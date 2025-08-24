@@ -3749,7 +3749,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Wind Visualization Overlay */}
       {showWindInfo && (
         <div className="fixed inset-0 z-[50] pointer-events-none">
-          {/* Wind Information Card */}
+          {/* Local Weather Forecast Card */}
           <div className="absolute top-20 left-4 right-4 z-[51] pointer-events-auto">
             <div className="bg-white/90 backdrop-blur-sm rounded-lg p-4 shadow-lg border border-gray-200">
               <div className="flex items-center justify-between">
@@ -3757,16 +3757,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <svg 
                     width="24" 
                     height="24" 
-                    viewBox="0 -960 960 960" 
+                    viewBox="0 0 24 24" 
                     className="text-blue-600"
                     fill="currentColor"
                   >
-                    <path d="M460-174.62q-43.08 0-74.04-29.03-30.96-29.04-34.42-70.96h60.77q3.07 17.38 16.31 28.69 13.23 11.31 31.38 11.31 20.85 0 35.42-14.58Q510-263.77 510-284.62q0-20.84-14.58-35.42-14.57-14.58-35.42-14.58H90v-59.99h370q45.77 0 77.88 32.11Q570-330.38 570-284.62q0 45.77-32.12 77.89-32.11 32.11-77.88 32.11ZM90-565.39v-59.99h530q29.85 0 49.92-20.08Q690-665.54 690-695.38q0-29.85-20.08-49.93-20.07-20.08-49.92-20.08-27.54 0-46.46 17-18.93 17-22 43h-60.77q3.46-51.3 40.31-85.65 36.84-34.34 88.92-34.34 54.77 0 92.38 37.61Q750-750.15 750-695.38q0 54.76-37.62 92.38-37.61 37.61-92.38 37.61H90Zm660 314.62v-60.77q26-3.07 43-22 17-18.92 17-46.46 0-29.85-20.08-49.92Q769.85-450 740-450H90v-60h650q54.77 0 92.38 37.62Q870-434.77 870-380q0 52.08-34.35 88.92-34.34 36.85-85.65 40.31Z"/>
+                    <path d="M6.5 20q-2.28 0-3.89-1.57Q1 16.86 1 14.58q0-1.95 1.17-3.48 1.18-1.52 3.08-1.95.5-2.3 2.28-3.72Q9.32 4 12 4t4.47 1.43q1.78 1.42 2.28 3.72 1.9.43 3.08 1.95Q23 12.63 23 14.58q0 2.28-1.61 3.85Q19.78 20 17.5 20Zm0-2h11q1.38 0 2.44-1.06Q21 15.88 21 14.5q0-1.38-1.06-2.44Q18.88 11 17.5 11H16v-.5q0-2.3-1.6-3.9Q12.8 5 10.5 5q-2.3 0-3.9 1.6Q5 8.2 5 10.5v.5H3.5Q2.12 11 1.56 12.06 1 13.12 1 14.5q0 1.38 1.06 2.44Q3.12 18 4.5 18Z"/>
                   </svg>
                   <div>
-                    <div className="text-sm font-semibold text-gray-900">Vindförhållanden</div>
+                    <div className="text-sm font-semibold text-gray-900">Dagens väder</div>
                     <div className="text-xs text-gray-600">
-                      {windSpeed.toFixed(1)} m/s från {getWindCompassDirection(windDirection)} ({windDirection}°)
+                      15°C • Delvis molnigt • 12% nederbörd
+                    </div>
+                    <div className="text-xs text-gray-500 mt-1">
+                      Vind: {windSpeed.toFixed(1)} m/s {getWindCompassDirection(windDirection)}
                     </div>
                   </div>
                 </div>
@@ -3804,15 +3807,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             </div>
           ))}
           
-          {/* Hunter Position Indicator */}
-          <div 
-            className="absolute w-6 h-6 rounded-full bg-red-500 border-2 border-white shadow-lg animate-pulse"
-            style={{
-              left: `${window.innerWidth / 2 - 12}px`,
-              top: `${window.innerHeight / 2 - 12}px`,
-              zIndex: 52
-            }}
-          />
+
         </div>
       )}
     </div>
