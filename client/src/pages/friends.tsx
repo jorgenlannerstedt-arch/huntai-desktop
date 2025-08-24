@@ -228,13 +228,13 @@ export default function Friends() {
           {/* Photo Wall - Left Side */}
           <div className="lg:col-span-2">
             <div className="masonry-grid columns-2 md:columns-3 gap-4">
-              {/* Sample photos with mixed orientations */}
+              {/* Nordic wildlife photos with mixed orientations */}
               {[
                 {
                   id: 1,
                   imageUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=600&fit=crop&crop=center",
                   userName: "Erik Andersson",
-                  message: "Fantastisk jakt idag! Fällde en stor vildsvingalt vid Skåne. Perfekt skott på 80 meter.",
+                  message: "Stor vildsvingalt vid Skåne. Perfekt skott på 80m.",
                   species: "Vildsvin",
                   location: "Skåne",
                   likes: 12,
@@ -244,9 +244,9 @@ export default function Friends() {
                 },
                 {
                   id: 2,
-                  imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop&crop=center",
+                  imageUrl: "https://images.unsplash.com/photo-1603123853732-b9d0de7e4fe6?w=600&h=400&fit=crop&crop=center",
                   userName: "Anna Lindberg",
-                  message: "Morgonens jakt gav resultat. Ett vackert rådjur från årets första jakt.",
+                  message: "Vackert rådjur från årets första jakt i morgonljuset.",
                   species: "Rådjur",
                   location: "Värmland",
                   likes: 8,
@@ -258,7 +258,7 @@ export default function Friends() {
                   id: 3,
                   imageUrl: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&h=500&fit=crop&crop=center",
                   userName: "Lars Johansson",
-                  message: "Äntligen! Efter tre dagars väntan fick jag chansen. Magnifik älgtjur från Norrlands skogar.",
+                  message: "Magnifik älgtjur från Norrlands skogar efter tre dagars väntan.",
                   species: "Älg",
                   location: "Norrland",
                   likes: 15,
@@ -268,9 +268,9 @@ export default function Friends() {
                 },
                 {
                   id: 4,
-                  imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=300&fit=crop&crop=center",
+                  imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=350&fit=crop&crop=center",
                   userName: "Maria Svensson",
-                  message: "Härlig kväll i skogen resulterade i en vacker kronhjort. Tacksam för naturen.",
+                  message: "Vacker kronhjort i kvällsljuset. Tacksam för naturen.",
                   species: "Kronhjort",
                   location: "Småland",
                   likes: 9,
@@ -282,7 +282,7 @@ export default function Friends() {
                   id: 5,
                   imageUrl: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=400&h=450&fit=crop&crop=center",
                   userName: "Johan Petersson",
-                  message: "Första dovhjorten för säsongen. Gotland levererar alltid fantastiska upplevelser!",
+                  message: "Första dovhjorten för säsongen. Gotland levererar!",
                   species: "Dovhjort",
                   location: "Gotland",
                   likes: 11,
@@ -292,14 +292,86 @@ export default function Friends() {
                 },
                 {
                   id: 6,
-                  imageUrl: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=350&fit=crop&crop=center",
+                  imageUrl: "https://images.unsplash.com/photo-1603305031832-36c130296d6e?w=600&h=400&fit=crop&crop=center",
                   userName: "Peter Lindström",
-                  message: "Morgondimma och perfekta förhållanden. En minnesvärd jakt i Dalarna.",
-                  species: "Rådjur",
-                  location: "Dalarna",
-                  likes: 7,
-                  comments: 2,
+                  message: "Morgondimma och perfekt renbock i Lappland.",
+                  species: "Ren",
+                  location: "Lappland",
+                  likes: 14,
+                  comments: 7,
                   timestamp: "2024-08-15",
+                  orientation: "landscape"
+                },
+                {
+                  id: 7,
+                  imageUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=550&fit=crop&crop=center",
+                  userName: "Mats Björklund",
+                  message: "Vildsvinsugga med ungar. Spännande jakt i Blekinge.",
+                  species: "Vildsvin",
+                  location: "Blekinge",
+                  likes: 18,
+                  comments: 9,
+                  timestamp: "2024-08-14",
+                  orientation: "portrait"
+                },
+                {
+                  id: 8,
+                  imageUrl: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&h=350&fit=crop&crop=center",
+                  userName: "Sofia Eriksson",
+                  message: "Älgko med kalv. Fantastisk upplevelse i Värmland.",
+                  species: "Älg",
+                  location: "Värmland",
+                  likes: 22,
+                  comments: 11,
+                  timestamp: "2024-08-13",
+                  orientation: "landscape"
+                },
+                {
+                  id: 9,
+                  imageUrl: "https://images.unsplash.com/photo-1603123853732-b9d0de7e4fe6?w=400&h=500&fit=crop&crop=center",
+                  userName: "Andreas Nilsson",
+                  message: "Råbock i gryningen. Perfekt skott i Halland.",
+                  species: "Rådjur",
+                  location: "Halland",
+                  likes: 13,
+                  comments: 4,
+                  timestamp: "2024-08-12",
+                  orientation: "portrait"
+                },
+                {
+                  id: 10,
+                  imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=300&fit=crop&crop=center",
+                  userName: "Emma Johansson",
+                  message: "Kronhjortshind i Skånes bokskog. Minnesvärd jakt.",
+                  species: "Kronhjort",
+                  location: "Skåne",
+                  likes: 16,
+                  comments: 6,
+                  timestamp: "2024-08-11",
+                  orientation: "landscape"
+                },
+                {
+                  id: 11,
+                  imageUrl: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=400&h=480&fit=crop&crop=center",
+                  userName: "Carl Andersson",
+                  message: "Dovhjortsbock vid solnedgång på Gotland.",
+                  species: "Dovhjort",
+                  location: "Gotland",
+                  likes: 19,
+                  comments: 8,
+                  timestamp: "2024-08-10",
+                  orientation: "portrait"
+                },
+                {
+                  id: 12,
+                  imageUrl: "https://images.unsplash.com/photo-1603305031832-36c130296d6e?w=600&h=380&fit=crop&crop=center",
+                  userName: "Lisa Svensson",
+                  message: "Renkalv i fjällen. Otrolig naturupplevelse.",
+                  species: "Ren",
+                  location: "Jämtland",
+                  likes: 25,
+                  comments: 12,
+                  timestamp: "2024-08-09",
                   orientation: "landscape"
                 }
               ].map((photo) => (
@@ -313,35 +385,37 @@ export default function Friends() {
                     className="w-full h-auto object-cover"
                   />
                   
-                  {/* Hover overlay */}
-                  <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300 flex items-end p-4">
-                    <div className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
+                  {/* Hover overlay with better responsive design */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-3">
+                    <div className="text-white">
+                      {/* User info - always visible on hover */}
                       <div className="flex items-center gap-2 mb-2">
-                        <div className="w-8 h-8 rounded-full bg-hunter flex items-center justify-center text-white font-medium text-sm">
+                        <div className="w-6 h-6 rounded-full bg-hunter flex items-center justify-center text-white font-medium text-xs">
                           {photo.userName?.split(' ').map(name => name[0]).join('').slice(0, 2) || '??'}
                         </div>
-                        <div>
-                          <p className="font-medium text-sm">{photo.userName}</p>
+                        <div className="min-w-0 flex-1">
+                          <p className="font-medium text-xs truncate">{photo.userName}</p>
                           <p className="text-xs text-gray-300">{photo.timestamp}</p>
                         </div>
                       </div>
                       
-                      <p className="text-sm mb-3 line-clamp-2">{photo.message}</p>
+                      {/* Message - truncated for smaller images */}
+                      <p className="text-xs mb-2 line-clamp-2 leading-tight">{photo.message}</p>
                       
-                      <div className="flex items-center gap-2 mb-3">
-                        <Badge variant="secondary" className="bg-forest/80 text-white text-xs">
+                      {/* Tags */}
+                      <div className="flex items-center gap-1 mb-2 flex-wrap">
+                        <span className="bg-forest/80 text-white text-xs px-2 py-1 rounded-full font-medium">
                           {photo.species}
-                        </Badge>
-                        <Badge variant="outline" className="border-white/50 text-white text-xs">
+                        </span>
+                        <span className="bg-white/20 text-white text-xs px-2 py-1 rounded-full">
                           {photo.location}
-                        </Badge>
+                        </span>
                       </div>
                       
-                      <div className="flex items-center gap-4">
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          className="flex items-center gap-1 text-white hover:text-red-400 p-1"
+                      {/* Action buttons - compact design */}
+                      <div className="flex items-center gap-3">
+                        <button 
+                          className="flex items-center gap-1 text-white hover:text-red-400 transition-colors"
                           onClick={(e) => {
                             e.stopPropagation();
                             toast({
@@ -350,13 +424,11 @@ export default function Friends() {
                             });
                           }}
                         >
-                          <Heart className="w-4 h-4" />
+                          <Heart className="w-3 h-3" />
                           <span className="text-xs">{photo.likes}</span>
-                        </Button>
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          className="flex items-center gap-1 text-white hover:text-blue-400 p-1"
+                        </button>
+                        <button 
+                          className="flex items-center gap-1 text-white hover:text-blue-400 transition-colors"
                           onClick={(e) => {
                             e.stopPropagation();
                             toast({
@@ -365,13 +437,11 @@ export default function Friends() {
                             });
                           }}
                         >
-                          <MessageSquare className="w-4 h-4" />
+                          <MessageSquare className="w-3 h-3" />
                           <span className="text-xs">{photo.comments}</span>
-                        </Button>
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          className="flex items-center gap-1 text-white hover:text-green-400 p-1"
+                        </button>
+                        <button 
+                          className="flex items-center gap-1 text-white hover:text-green-400 transition-colors"
                           onClick={(e) => {
                             e.stopPropagation();
                             navigator.clipboard.writeText(`${photo.userName} - ${photo.species} i ${photo.location}: "${photo.message}"`);
@@ -381,8 +451,8 @@ export default function Friends() {
                             });
                           }}
                         >
-                          <Share2 className="w-4 h-4" />
-                        </Button>
+                          <Share2 className="w-3 h-3" />
+                        </button>
                       </div>
                     </div>
                   </div>
