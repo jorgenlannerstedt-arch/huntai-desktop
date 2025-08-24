@@ -102,33 +102,8 @@ export default function LeafletHuntDetailMap({
 
   return (
     <Card className={className}>
-      <CardHeader>
-        <div className="flex justify-between items-center">
-          <CardTitle className="text-lg font-semibold text-charcoal">
-            {isEditing ? "Redigera skottplats och viltplats" : "Karta med skottplats och viltplats"}
-          </CardTitle>
-          <div className="flex gap-2">
-            <Button
-              variant={mapType === 'terrain' ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => setMapType('terrain')}
-              className="text-xs"
-            >
-              Terräng
-            </Button>
-            <Button
-              variant={mapType === 'satellite' ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => setMapType('satellite')}
-              className="text-xs"
-            >
-              Satellit
-            </Button>
-          </div>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className="w-full h-80 rounded-lg overflow-hidden border mb-4">
+      <CardContent className="p-0">
+        <div className="w-full h-96 rounded-lg overflow-hidden border mb-4 relative">
           <MapContainer
             center={[centerLat, centerLng]}
             zoom={16}
@@ -238,6 +213,26 @@ export default function LeafletHuntDetailMap({
               null
             )}
           </MapContainer>
+          
+          {/* Terrain/Satellite controls overlay - positioned inside map */}
+          <div className="absolute top-3 right-3 z-[1000] flex gap-1">
+            <Button
+              variant={mapType === 'terrain' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setMapType('terrain')}
+              className="text-xs h-7 px-2 bg-white/90 backdrop-blur-sm border-gray-300 shadow-sm hover:bg-white/95"
+            >
+              Terräng
+            </Button>
+            <Button
+              variant={mapType === 'satellite' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setMapType('satellite')}
+              className="text-xs h-7 px-2 bg-white/90 backdrop-blur-sm border-gray-300 shadow-sm hover:bg-white/95"
+            >
+              Satellit
+            </Button>
+          </div>
         </div>
         
         <div className="space-y-2">
