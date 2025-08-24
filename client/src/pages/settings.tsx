@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Check, X } from "lucide-react";
 import { COUNTRIES } from "@shared/schema";
 import BackButton from "@/components/back-button";
+import Logo from "@/components/logo";
 
 
 export default function Settings() {
@@ -301,11 +302,14 @@ export default function Settings() {
         <div className="mt-8">
           <h2 className="text-xl font-semibold text-charcoal mb-4">Information</h2>
           <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
-            <div>
-              <h3 className="font-medium text-charcoal">Huntbase</h3>
-              <p className="text-sm text-gray-600">
-                Din digitala jaktdagbok med trofévägg, detaljerad jaktspårning och social delning
-              </p>
+            <div className="flex items-center space-x-4">
+              <Logo type="horizontal" size="large" />
+              <div>
+                <h3 className="font-medium text-charcoal">HuntAi</h3>
+                <p className="text-sm text-gray-600">
+                  Din digitala jaktdagbok med trofévägg, detaljerad jaktspårning och social delning
+                </p>
+              </div>
             </div>
             
             <div>
