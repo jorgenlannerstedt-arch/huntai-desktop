@@ -17,12 +17,13 @@ export default function HuntList() {
   const { isAuthenticated, isLoading } = useAuth();
   const [location] = useLocation();
   
-  // Get species from URL query parameters
-  const urlParams = new URLSearchParams(location.split('?')[1] || '');
+  // Get species from URL query parameters - use window.location.search for query params
+  const urlParams = new URLSearchParams(window.location.search);
   const species = urlParams.get('art');
   
   // Debug logging
   console.log('Current location:', location);
+  console.log('Window search:', window.location.search);
   console.log('URL params:', urlParams.toString());
   console.log('Species parameter:', species);
 
