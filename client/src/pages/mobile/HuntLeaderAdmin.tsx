@@ -183,7 +183,7 @@ export default function HuntLeaderAdmin() {
               name: p.name,
               pass: getParticipantPass(p),
               distance: distance,
-              isReady: distance <= 50 // Only ready if within 50 meters
+              isReady: distance <= 10 // Only ready if within 10 meters
             };
           }),
           allParticipants: actualParticipants.map((p: any) => {
@@ -193,7 +193,7 @@ export default function HuntLeaderAdmin() {
               role: p.role || 'Skytt',
               pass: getParticipantPass(p),
               distance: distance,
-              isReady: distance <= 50 // Only ready if within 50 meters
+              isReady: distance <= 10 // Only ready if within 10 meters
             };
           }),
           huntersReady: 0, // Will be calculated based on actual distance data
@@ -214,7 +214,7 @@ export default function HuntLeaderAdmin() {
             name: p.name,
             pass: getParticipantPass(p, index),
             distance: distance,
-            isReady: distance <= 50 // Only ready if within 50 meters
+            isReady: distance <= 10 // Only ready if within 10 meters
           };
         }),
         allParticipants: actualParticipants.map((p: any) => {
@@ -224,7 +224,7 @@ export default function HuntLeaderAdmin() {
             role: p.role || 'Skytt',
             pass: getParticipantPass(p, index),
             distance: distance,
-            isReady: distance <= 50 // Only ready if within 50 meters
+            isReady: distance <= 10 // Only ready if within 10 meters
           };
         }),
         huntersReady: 0, // Will be calculated based on actual distance data
@@ -244,7 +244,7 @@ export default function HuntLeaderAdmin() {
   hunterData = actualSessionData.hunterData || [];
   allParticipants = actualSessionData.allParticipants || [];
   
-  // Calculate huntersReady based on actual distance data (50m threshold)
+  // Calculate huntersReady based on actual distance data (10m threshold)
   huntersReady = hunterData.filter((hunter: any) => hunter.isReady).length;
   totalHunters = actualSessionData.totalHunters || 0;
   allHuntersReady = huntersReady === totalHunters;
