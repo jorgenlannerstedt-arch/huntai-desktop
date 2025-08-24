@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Menu, X, ChevronDown, Settings, Shield, LogOut, Target, Users, Send, BarChart3, CheckCircle } from "lucide-react";
 import Logo from "@/components/logo";
+import HuntbaseLogo from '@assets/Figma/ Web Save date/images/Huntbase_liggande.svg';
 import ShotDialog from "@/components/ShotDialog";
 import { SuccessfulShotDialog } from "@/components/SuccessfulShotDialog";
 
@@ -111,7 +112,11 @@ export default function Navigation() {
             <div className="flex items-center flex-shrink-0">
               <a href="/" className="flex items-center hover:opacity-80 transition-opacity py-2 px-1">
                 <div className="hidden md:block">
-                  <Logo size="medium" type="horizontal" />
+                  <img 
+                    src={HuntbaseLogo} 
+                    alt="HuntAi" 
+                    className="h-12 w-auto object-contain"
+                  />
                 </div>
               </a>
             </div>
