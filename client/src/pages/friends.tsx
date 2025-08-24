@@ -467,6 +467,32 @@ export default function Friends() {
                             >
                               <MessageCircle className="w-4 h-4" />
                             </Button>
+                            <Button 
+                              variant="ghost" 
+                              size="sm" 
+                              className="text-red-500 hover:text-red-700 hover:bg-red-50 p-1 h-8 w-8"
+                              onClick={async () => {
+                                if (confirm(`Är du säker på att du vill ta bort ${friend.firstName && friend.lastName ? `${friend.firstName} ${friend.lastName}` : friend.email} som vän?`)) {
+                                  try {
+                                    await apiRequest(`/api/friends/${friend.id}`, 'DELETE', {});
+                                    toast({
+                                      title: "Vän borttagen",
+                                      description: `${friend.firstName && friend.lastName ? `${friend.firstName} ${friend.lastName}` : friend.email} har tagits bort från dina vänner`,
+                                    });
+                                    // Reload friends data
+                                    window.location.reload();
+                                  } catch (error) {
+                                    toast({
+                                      title: "Fel",
+                                      description: "Kunde inte ta bort vän. Försök igen.",
+                                      variant: "destructive",
+                                    });
+                                  }
+                                }
+                              }}
+                            >
+                              <UserMinus className="w-4 h-4" />
+                            </Button>
                           </div>
                         </div>
                       );
