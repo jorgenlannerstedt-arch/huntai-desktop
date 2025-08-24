@@ -2771,8 +2771,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       >
         <div className="flex items-center">
           <img 
-            src={HuntbaseLogo}
-            alt="Huntbase"
+            src={HuntAiLogo}
+            alt="HuntAi"
             className="h-10 w-auto"
           />
         </div>
