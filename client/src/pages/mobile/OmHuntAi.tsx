@@ -76,9 +76,9 @@ Datum: ${new Date().toLocaleDateString('sv-SE')}
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-forest to-emerald-800">
+    <div className="min-h-screen" style={{ backgroundColor: '#6B7280' }}>
       {/* Header */}
-      <div className="sticky top-0 z-50 bg-gradient-to-r from-forest to-emerald-800 shadow-lg">
+      <div className="sticky top-0 z-50" style={{ backgroundColor: '#6B7280' }}>
         <div className="flex items-center justify-between px-4 py-4">
           <button
             onClick={() => setLocation('/navigate-to-stand')}
