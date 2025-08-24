@@ -31,7 +31,10 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
   }
 
   const handleClick = () => {
-    window.location.href = `/jaktminnen?species=${species}`;
+    console.log('Custom trophy card clicked for species:', species);
+    const urlWithParams = `/jaktminnen?species=${encodeURIComponent(species)}`;
+    console.log('Navigating to:', urlWithParams);
+    window.location.href = urlWithParams;
   };
 
   return (
