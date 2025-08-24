@@ -3264,15 +3264,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Navbar Top with Logo */}
+            {/* Navbar Top */}
             <div className="flex items-center justify-between px-4 py-3 rounded-t-2xl">
               <div className="flex items-center">
-                <img 
-                  src={MenuLogo} 
-                  alt="Huntbase" 
-                  className="h-8 w-auto"
-                  style={{ marginLeft: '9px' }} // Moved right 5px from original 4px position
-                />
+                {/* Logo removed per user request */}
               </div>
               <button
                 onClick={() => setMenuOpen(false)}
