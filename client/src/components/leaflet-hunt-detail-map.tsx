@@ -1,6 +1,5 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { MapContainer, TileLayer, Marker, Polyline } from 'react-leaflet';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -62,9 +61,6 @@ export default function LeafletHuntDetailMap({
   onDistanceChange
 }: LeafletHuntDetailMapProps) {
   const [mapType, setMapType] = useState<'terrain' | 'satellite'>('terrain');
-  const [isDragging, setIsDragging] = useState(false);
-  
-
   
   // Calculate distance between two points
   const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
@@ -79,14 +75,11 @@ export default function LeafletHuntDetailMap({
   };
 
   // Use exact coordinates without any modifications
-  // Wildlife location shows where the animal was located
-  // Shot location shows where the hunter shot from
   let estimatedShotLat = shotLatitude;
   let estimatedShotLng = shotLongitude;
   
   // Only add tiny visual offset if both positions are exactly identical
   if (shotLatitude === huntLatitude && shotLongitude === huntLongitude) {
-    // Minimal offset just for visual clarity on the map
     const offset = 0.0001; // Very small offset in degrees (about 10 meters)
     estimatedShotLat = shotLatitude + offset;
     estimatedShotLng = shotLongitude + offset;
@@ -101,238 +94,91 @@ export default function LeafletHuntDetailMap({
     : shootingDistance;
 
   return (
-    <Card className={className}>
-      <CardContent className="p-0">
-        <div className="w-full h-[500px] rounded-lg overflow-hidden border mb-4 relative">
-          <MapContainer
-            center={[centerLat, centerLng]}
-            zoom={16}
-            style={{ height: '100%', width: '100%' }}
-            zoomControl={true}
-            dragging={true}
-            touchZoom={true}
-            doubleClickZoom={true}
-            scrollWheelZoom={true}
-            boxZoom={true}
-            keyboard={true}
-          >
-            <TileLayer
-              url={mapType === 'satellite' 
-                ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-                : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
-              }
-              attribution={mapType === 'satellite'
-                ? "© Esri, Maxar, Earthstar Geographics"
-                : "© Esri"
-              }
-              maxZoom={18}
-            />
-            
-            {/* Wildlife location marker (deer icon) - Where the animal was */}
-            <Marker 
-              key={`hunt-${huntLatitude}-${huntLongitude}`}
-              position={[huntLatitude, huntLongitude]} 
-              icon={huntIcon}
-              zIndexOffset={1000}
-              draggable={isEditing}
-              eventHandlers={{
-                dragstart: (e) => {
-                  setIsDragging(true);
-                },
-                dragend: (e) => {
-                  if (!isEditing) return;
-                  const marker = e.target;
-                  const position = marker.getLatLng();
-
-                  setIsDragging(false);
-                  
-                  // Use setTimeout to ensure state update happens after drag completes
-                  setTimeout(() => {
-                    onLocationChange?.('hunt', position.lat, position.lng);
-                    
-                    // Calculate and update distance if shot position exists
-                    if (estimatedShotLat && estimatedShotLng) {
-                      const newDistance = Math.round(calculateDistance(
-                        position.lat, position.lng, 
-                        estimatedShotLat, estimatedShotLng
-                      ));
-                      onDistanceChange?.(newDistance);
-                    }
-                  }, 0);
-                }
-              }}
-            />
-            
-            {/* Shooting position marker (target icon) - Where the hunter shot from */}
-            {estimatedShotLat && estimatedShotLng ? (
-              <>
-                <Marker 
-                  key={`shot-${estimatedShotLat}-${estimatedShotLng}`}
-                  position={[estimatedShotLat, estimatedShotLng]} 
-                  icon={shotIcon}
-                  zIndexOffset={900}
-                  draggable={isEditing}
-                  eventHandlers={{
-                    dragstart: (e) => {
-                      setIsDragging(true);
-                    },
-                    dragend: (e) => {
-                      if (!isEditing) return;
-                      const marker = e.target;
-                      const position = marker.getLatLng();
-
-                      setIsDragging(false);
-                      
-                      // Use setTimeout to ensure state update happens after drag completes
-                      setTimeout(() => {
-                        onLocationChange?.('shot', position.lat, position.lng);
-                        
-                        // Calculate and update distance
-                        const newDistance = Math.round(calculateDistance(
-                          huntLatitude, huntLongitude, 
-                          position.lat, position.lng
-                        ));
-                        onDistanceChange?.(newDistance);
-                      }, 0);
-                    }
-                  }}
-                />
-                <Polyline
-                  positions={[
-                    [huntLatitude, huntLongitude],
-                    [estimatedShotLat, estimatedShotLng]
-                  ]}
-                  color="#fbbf24"
-                  weight={3}
-                  opacity={shotLatitude && shotLongitude ? 0.8 : 0.5}
-                  dashArray={shotLatitude && shotLongitude ? '8, 4' : '12, 8'}
-                />
-              </>
-            ) : (
-              /* If no shot location, show only hunt marker */
-              null
-            )}
-          </MapContainer>
+    <div className={`w-full h-full ${className || ''}`}>
+      <div className="w-full h-full rounded-lg overflow-hidden border relative">
+        <MapContainer
+          center={[centerLat, centerLng]}
+          zoom={16}
+          style={{ height: '100%', width: '100%' }}
+          zoomControl={true}
+          dragging={true}
+          touchZoom={true}
+          doubleClickZoom={true}
+          scrollWheelZoom={true}
+          boxZoom={true}
+          keyboard={true}
+        >
+          <TileLayer
+            url={mapType === 'satellite' 
+              ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+              : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
+            }
+            attribution={mapType === 'satellite'
+              ? "© Esri, Maxar, Earthstar Geographics"
+              : "© Esri"
+            }
+            maxZoom={18}
+          />
           
-          {/* Terrain/Satellite controls overlay - positioned inside map */}
-          <div className="absolute top-3 right-3 z-[1000] flex gap-1">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setMapType('terrain')}
-              className={`text-xs h-7 px-2 border-gray-300 shadow-sm ${
-                mapType === 'terrain' 
-                  ? 'bg-blue-600 text-white hover:bg-blue-700 border-blue-600' 
-                  : 'bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-white/95'
-              }`}
-            >
-              Terräng
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setMapType('satellite')}
-              className={`text-xs h-7 px-2 border-gray-300 shadow-sm ${
-                mapType === 'satellite' 
-                  ? 'bg-blue-600 text-white hover:bg-blue-700 border-blue-600' 
-                  : 'bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-white/95'
-              }`}
-            >
-              Satellit
-            </Button>
-          </div>
-        </div>
-        
-        <div className="space-y-2">
-          <p className="text-sm text-gray-500">
-            {shotLocation && shotLatitude && shotLongitude ? shotLocation : location}
-          </p>
+          {/* Wildlife location marker (deer icon) - Where the animal was */}
+          <Marker 
+            key={`hunt-${huntLatitude}-${huntLongitude}`}
+            position={[huntLatitude, huntLongitude]} 
+            icon={huntIcon}
+            zIndexOffset={1000}
+          />
           
-          {/* Interactive Location Editing - Inside map card */}
-          {isEditing && (
-            <div className="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <h4 className="text-sm font-medium text-blue-800 mb-2">Redigera platser interaktivt</h4>
-              <p className="text-sm text-blue-700 mb-3">
-                Dra markerarna på kartan för att justera Skottplats (röd) och Viltplats (grön). 
-                Du kan också ange exakta koordinater nedan.
-              </p>
-              
-              {/* Coordinate inputs as backup */}
-              <details className="text-sm">
-                <summary className="cursor-pointer text-blue-600 hover:text-blue-800 font-medium">
-                  Ange exakta koordinater
-                </summary>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
-                  <div>
-                    <label className="text-xs text-gray-500 block mb-1">Viltplats (latitude)</label>
-                    <input
-                      type="number"
-                      step="0.000001"
-                      value={huntLatitude}
-                      onChange={(e) => {
-                        const newLat = parseFloat(e.target.value);
-                        if (!isNaN(newLat)) {
-                          onLocationChange?.('hunt', newLat, huntLongitude);
-                        }
-                      }}
-                      className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
-                      placeholder="59.273567"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-xs text-gray-500 block mb-1">Viltplats (longitude)</label>
-                    <input
-                      type="number"
-                      step="0.000001"
-                      value={huntLongitude}
-                      onChange={(e) => {
-                        const newLng = parseFloat(e.target.value);
-                        if (!isNaN(newLng)) {
-                          onLocationChange?.('hunt', huntLatitude, newLng);
-                        }
-                      }}
-                      className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
-                      placeholder="18.395437"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-xs text-gray-500 block mb-1">Skottplats (latitude)</label>
-                    <input
-                      type="number"
-                      step="0.000001"
-                      value={shotLatitude || ''}
-                      onChange={(e) => {
-                        const newLat = parseFloat(e.target.value);
-                        if (!isNaN(newLat) && shotLongitude) {
-                          onLocationChange?.('shot', newLat, shotLongitude);
-                        }
-                      }}
-                      className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
-                      placeholder="59.273000"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-xs text-gray-500 block mb-1">Skottplats (longitude)</label>
-                    <input
-                      type="number"
-                      step="0.000001"
-                      value={shotLongitude || ''}
-                      onChange={(e) => {
-                        const newLng = parseFloat(e.target.value);
-                        if (!isNaN(newLng) && shotLatitude) {
-                          onLocationChange?.('shot', shotLatitude, newLng);
-                        }
-                      }}
-                      className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
-                      placeholder="18.395000"
-                    />
-                  </div>
-                </div>
-              </details>
-            </div>
+          {/* Shooting position marker and line */}
+          {estimatedShotLat && estimatedShotLng && (
+            <>
+              <Marker 
+                key={`shot-${estimatedShotLat}-${estimatedShotLng}`}
+                position={[estimatedShotLat, estimatedShotLng]} 
+                icon={shotIcon}
+                zIndexOffset={900}
+              />
+              <Polyline
+                positions={[
+                  [huntLatitude, huntLongitude],
+                  [estimatedShotLat, estimatedShotLng]
+                ]}
+                color="#fbbf24"
+                weight={3}
+                opacity={shotLatitude && shotLongitude ? 0.8 : 0.5}
+                dashArray={shotLatitude && shotLongitude ? '8, 4' : '12, 8'}
+              />
+            </>
           )}
+        </MapContainer>
+        
+        {/* Terrain/Satellite controls overlay */}
+        <div className="absolute top-3 right-3 z-[1000] flex gap-1">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setMapType('terrain')}
+            className={`text-xs h-7 px-2 border-gray-300 shadow-sm ${
+              mapType === 'terrain' 
+                ? 'bg-blue-600 text-white hover:bg-blue-700 border-blue-600' 
+                : 'bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-white/95'
+            }`}
+          >
+            Terräng
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setMapType('satellite')}
+            className={`text-xs h-7 px-2 border-gray-300 shadow-sm ${
+              mapType === 'satellite' 
+                ? 'bg-blue-600 text-white hover:bg-blue-700 border-blue-600' 
+                : 'bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-white/95'
+            }`}
+          >
+            Satellit
+          </Button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
