@@ -3020,10 +3020,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                               const response = await apiRequest(`/api/mobile-hunt/${huntId}/voice-observations`, 'POST', voiceObservation);
                               console.log('📥 Response received:', response);
                               
-                              // Clear voice states after successful submission
-                              clearVoiceStates();
-                              
-                              console.log('✅ Voice observation submitted successfully');
+                              // Don't clear voice states in hunt termination screen - keep button enabled
+                              // Only clear the popup, but preserve voiceText for the confirmation button
+                              console.log('✅ Voice observation submitted successfully - keeping voice text for hunt termination');
                               
                             } catch (error) {
                               console.error('❌ Error submitting voice observation:', error);

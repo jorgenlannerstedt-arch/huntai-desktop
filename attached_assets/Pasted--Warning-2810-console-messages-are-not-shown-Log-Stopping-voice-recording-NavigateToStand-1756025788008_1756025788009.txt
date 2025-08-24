@@ -1,0 +1,146 @@
+[Warning] 2810 console messages are not shown.
+[Log] 🎤 Stopping voice recording... (NavigateToStand.tsx, line 415)
+[Log] 🎤 Recording state set to false (NavigateToStand.tsx, line 417)
+[Log] 🎤 Calling recognition.abort() for force stop... (NavigateToStand.tsx, line 420)
+[Log] 🎤 Recognition aborted successfully (NavigateToStand.tsx, line 422)
+[Log] 🎤 Recognition reference cleared (NavigateToStand.tsx, line 427)
+[Log] 🎤 Showing voice popup with transcript: – "Två grisar och äter rådjur" (NavigateToStand.tsx, line 432)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1546)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1547)
+Object
+[Log] 🔧 Current hunt mode in render: – "started" (NavigateToStand.tsx, line 1548)
+[Log] 🎯 getCurrentPassLocation called for: – "11b" (NavigateToStand.tsx, line 821)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 822)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 823)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"11b\"" – "→" – Object (NavigateToStand.tsx, line 825)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 826)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 827)
+[Log] 🔧 HUNT STARTED - PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1606)
+Object
+"for pass:"
+"11b"
+[Log] 🎯 Found user assignment: – "11b" (NavigateToStand.tsx, line 1619)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "11b" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – "11b" (NavigateToStand.tsx, line 1622)
+[Log] 🎯 getCurrentPassLocation called for: – "11b" (NavigateToStand.tsx, line 821)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 822)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 823)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"11b\"" – "→" – Object (NavigateToStand.tsx, line 825)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 826)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 827)
+[Log] 🔍 RENDER STATE: activeMode= – true – "selectedMode=" – "active" – "huntMode=" – "started" – "showModeSelection=" – true (NavigateToStand.tsx, line 1890)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2547)
+[Log] 🎤 Audio capture ended (NavigateToStand.tsx, line 386)
+[Log] 🎤 Speech input ended - no more speech detected (NavigateToStand.tsx, line 374)
+[Log] 🎤 Voice recognition ended (NavigateToStand.tsx, line 364)
+[Log] 🎤 Final state - voiceText captured: – "" (NavigateToStand.tsx, line 365)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1546)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1547)
+Object
+[Log] 🔧 Current hunt mode in render: – "started" (NavigateToStand.tsx, line 1548)
+[Log] 🎯 getCurrentPassLocation called for: – "11b" (NavigateToStand.tsx, line 821)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 822)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 823)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"11b\"" – "→" – Object (NavigateToStand.tsx, line 825)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 826)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 827)
+[Log] 🔧 HUNT STARTED - PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1606)
+Object
+"for pass:"
+"11b"
+[Log] 🎯 Found user assignment: – "11b" (NavigateToStand.tsx, line 1619)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "11b" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – "11b" (NavigateToStand.tsx, line 1622)
+[Log] 🎯 getCurrentPassLocation called for: – "11b" (NavigateToStand.tsx, line 821)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 822)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 823)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"11b\"" – "→" – Object (NavigateToStand.tsx, line 825)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 826)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 827)
+[Log] 🔍 RENDER STATE: activeMode= – true – "selectedMode=" – "active" – "huntMode=" – "started" – "showModeSelection=" – true (NavigateToStand.tsx, line 1890)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2547)
+[Log] 🎙️ Sending voice observation to hunt leader: – "Två grisar och äter rådjur" (NavigateToStand.tsx, line 3438)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1546)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1547)
+Object
+[Log] 🔧 Current hunt mode in render: – "started" (NavigateToStand.tsx, line 1548)
+[Log] 🎯 getCurrentPassLocation called for: – "11b" (NavigateToStand.tsx, line 821)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 822)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 823)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"11b\"" – "→" – Object (NavigateToStand.tsx, line 825)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 826)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 827)
+[Log] 🔧 HUNT STARTED - PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1606)
+Object
+"for pass:"
+"11b"
+[Log] 🎯 Found user assignment: – "11b" (NavigateToStand.tsx, line 1619)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "11b" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – "11b" (NavigateToStand.tsx, line 1622)
+[Log] 🎯 getCurrentPassLocation called for: – "11b" (NavigateToStand.tsx, line 821)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 822)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 823)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"11b\"" – "→" – Object (NavigateToStand.tsx, line 825)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 826)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 827)
+[Log] 🔍 RENDER STATE: activeMode= – true – "selectedMode=" – "active" – "huntMode=" – "started" – "showModeSelection=" – true (NavigateToStand.tsx, line 1890)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2547)
+[Log] ✅ Voice observation saved successfully: – Object (NavigateToStand.tsx, line 3458)
+Object
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1546)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1547)
+Object
+[Log] 🔧 Current hunt mode in render: – "started" (NavigateToStand.tsx, line 1548)
+[Log] 🎯 getCurrentPassLocation called for: – "11b" (NavigateToStand.tsx, line 821)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 822)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 823)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"11b\"" – "→" – Object (NavigateToStand.tsx, line 825)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 826)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 827)
+[Log] 🔧 HUNT STARTED - PASSING passLocation to MapboxHuntingMap: (3) (NavigateToStand.tsx, line 1606)
+Object
+"for pass:"
+"11b"
+[Log] 🎯 Found user assignment: – "11b" (NavigateToStand.tsx, line 1619)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "11b" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – "11b" (NavigateToStand.tsx, line 1622)
+[Log] 🎯 getCurrentPassLocation called for: – "11b" (NavigateToStand.tsx, line 821)
+[Log] 🎯 Available passLocations: – Array (249) (NavigateToStand.tsx, line 822)
+Array (249)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 823)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"11b\"" – "→" – Object (NavigateToStand.tsx, line 825)
+Object
+[Log] 🎯 Available passes in passLocations: – Array (249) (NavigateToStand.tsx, line 826)
+Array (249)
+[Log] 🎯 passLocations object has – 249 – "entries" (NavigateToStand.tsx, line 827)
+[Log] 🔍 RENDER STATE: activeMode= – true – "selectedMode=" – "active" – "huntMode=" – "started" – "showModeSelection=" – true (NavigateToStand.tsx, line 1890)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2547)
