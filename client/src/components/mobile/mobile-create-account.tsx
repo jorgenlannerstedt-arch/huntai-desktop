@@ -340,7 +340,7 @@ export default function MobileCreateAccount({
             fontWeight: 'normal',
             color: 'black'
           }}>
-            © 2025 Huntcenter
+            © 2025 HuntAi
           </div>
         </div>
       </div>

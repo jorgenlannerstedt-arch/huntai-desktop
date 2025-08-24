@@ -1,4 +1,4 @@
-# Huntbase Mobile App - Figma Design System
+# HuntAi Mobile App - Figma Design System
 
 ## Brand Colors (HSL Format)
 ```

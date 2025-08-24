@@ -1,4 +1,4 @@
-# E-postleverantörer för Huntbase
+# E-postleverantörer för HuntAi
 
 ## Tillgängliga alternativ till SendGrid
 

@@ -34,7 +34,7 @@ export default function MobileLoginForm({
       <div className="absolute inset-0">
         <img 
           src={MobSplashBg} 
-          alt="Huntcenter Mobile Background" 
+          alt="HuntAi Mobile Background" 
           className="w-full h-full object-cover min-h-screen"
         />
       </div>
@@ -56,7 +56,7 @@ export default function MobileLoginForm({
         <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
           <img 
             src={HuntcenterLogoVertical} 
-            alt="Huntcenter Logo"
+            alt="HuntAi Logo"
             className="w-32 h-auto"
           />
         </div>
@@ -196,7 +196,7 @@ export default function MobileLoginForm({
                fontSize: '12px',
                fontWeight: 'normal'
              }}>
-            © 2025 Huntcenter
+            © 2025 HuntAi
           </p>
         </div>
       </div>

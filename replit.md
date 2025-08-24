@@ -1,7 +1,7 @@
-# Huntcenter - Hunting Management System
+# HuntAi - Hunting Management System
 
 ## Overview
-Huntcenter is a comprehensive, cross-platform (iOS and Android) hunting management application. It facilitates hunting property management, guest hunter invitations via QR codes, hunt tracking, social interactions, and real-time communication. The project aims to deliver a production-ready, highly reliable, and user-centric native mobile platform, transitioning from a web prototype. Key capabilities include universal QR code deep-linking for hunt access, advanced shot detection, AI-assisted species classification, sophisticated dog tracking, and efficient communication, setting a new standard for digital hunting tools. The business vision is to become the leading digital tool for hunters, offering unparalleled features for property management and hunt organization, with market potential in the global hunting community.
+HuntAi is a comprehensive, cross-platform (iOS and Android) hunting management application. It facilitates hunting property management, guest hunter invitations via QR codes, hunt tracking, social interactions, and real-time communication. The project aims to deliver a production-ready, highly reliable, and user-centric native mobile platform, transitioning from a web prototype. Key capabilities include universal QR code deep-linking for hunt access, advanced shot detection, AI-assisted species classification, sophisticated dog tracking, and efficient communication, setting a new standard for digital hunting tools. The business vision is to become the leading digital tool for hunters, offering unparalleled features for property management and hunt organization, with market potential in the global hunting community.
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
@@ -17,6 +17,15 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 - **Layout positioning system is fundamentally broken**: Current absolute positioning causes overlaps and ignores user instructions
 
 ## Recent Changes
+
+### August 24, 2025 - App Rebranding to HuntAi Complete
+- **APP NAME CHANGE**: Complete rebranding from "Huntcenter" to "HuntAi" throughout the entire application
+- **Email Templates**: Updated all email templates, calendar invitations, and footer signatures to use HuntAi branding
+- **Mobile Components**: Updated login forms, account creation, and mobile interface copyright notices to HuntAi
+- **Documentation**: Updated all markdown files, system status pages, and design system documentation
+- **Logo References**: Updated alt text and component references to reflect new HuntAi branding
+- **Domain References**: Updated calendar UIDs and website links to use huntai.se domain
+- **Comprehensive Coverage**: Updated fallback SVG logos, error messages, and footer text across the platform
 
 ### August 23, 2025 - Professional Wind Visualization System Complete
 - **FEATURE COMPLETED**: Advanced scent flow visualization with sophisticated particle animation system

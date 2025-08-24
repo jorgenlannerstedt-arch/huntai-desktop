@@ -707,9 +707,9 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
     
     <!-- Footer -->
     <div class="footer">
-      ${data.logoUrl ? `<img src="${data.logoUrl}" alt="Huntcenter" class="footer-logo">` : ''}
-      <p style="margin: 0;">Huntcenter - Ditt digitala jaktverktyg</p>
-      <p style="margin: 5px 0 0 0; opacity: 0.7; font-size: 12px;">Detta meddelande skickades från Huntcenter</p>
+      ${data.logoUrl ? `<img src="${data.logoUrl}" alt="HuntAi" class="footer-logo">` : ''}
+      <p style="margin: 0;">HuntAi - Ditt digitala jaktverktyg</p>
+      <p style="margin: 5px 0 0 0; opacity: 0.7; font-size: 12px;">Detta meddelande skickades från HuntAi</p>
     </div>
   </div>
 </body>
@@ -800,6 +800,6 @@ Med vänliga hälsningar,
 ${data.huntLeaderName}
 ${data.huntLeaderEmail}
 
-Huntcenter - Ditt digitala jaktverktyg
-<https://www.huntcenter.se>`;
+HuntAi - Ditt digitala jaktverktyg
+<https://www.huntai.se>`;
 }

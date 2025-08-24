@@ -57,11 +57,11 @@ function generateICSContent(data: FullInvitationEmailData): string {
   
   return `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Huntcenter//Hunt Invitation//EN
+PRODID:-//HuntAi//Hunt Invitation//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:hunt-${now.getTime()}@huntcenter.se
+UID:hunt-${now.getTime()}@huntai.se
 DTSTAMP:${dtStamp}
 DTSTART;VALUE=DATE:${dtStart}
 DTEND;VALUE=DATE:${dtEnd}
@@ -95,7 +95,7 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
   } catch (error) {
     console.error('Error loading Huntcenter logo:', error);
     // Fallback SVG if logo not found
-    huntcenterLogo = '<svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><text x="60" y="25" text-anchor="middle" fill="rgba(249, 115, 21, 1)" font-family="Georgia" font-size="16" font-weight="bold">HUNTCENTER</text></svg>';
+    huntcenterLogo = '<svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><text x="60" y="25" text-anchor="middle" fill="rgba(249, 115, 21, 1)" font-family="Georgia" font-size="16" font-weight="bold">HUNTAI</text></svg>';
   }
 
   // Format the hunt date with support for date ranges: "29-30 augusti 2025"
@@ -419,7 +419,7 @@ export function generateFullInvitationEmailHTML(data: FullInvitationEmailData): 
     <div class="footer-section">
       <div class="footer-text">Inbjudan skickat av: ${huntHostSignatures}</div>
       <div class="footer-signature">
-        Inbjudan skapad i <a href="${data.fullInvitationUrl}" style="color: #666; text-decoration: underline;">Huntcenter</a>
+        Inbjudan skapad i <a href="${data.fullInvitationUrl}" style="color: #666; text-decoration: underline;">HuntAi</a>
       </div>
     </div>
   </div>

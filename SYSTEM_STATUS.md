@@ -1,4 +1,4 @@
-# Huntbase System Status - QR & E-post
+# HuntAi System Status - QR & E-post
 
 ## Funktionalitet ✅ Färdig
 
