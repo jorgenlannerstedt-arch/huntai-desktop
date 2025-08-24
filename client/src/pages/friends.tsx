@@ -399,7 +399,7 @@ export default function Friends() {
               ]).map((photo) => (
                 <div 
                   key={photo.id}
-                  className="relative group cursor-pointer break-inside-avoid mb-4 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                  className="relative group cursor-pointer break-inside-avoid mb-4 rounded-lg overflow-hidden hover:shadow-md transition-all duration-300 transform hover:scale-105"
                 >
                   <img 
                     src={photo.imageUrl}
