@@ -9,6 +9,7 @@ import LandingBackgroundUpload from "@/components/landing-background-upload";
 import HuntListBackgroundUpload from "@/components/hunt-list-background-upload";
 import PropertyBackgroundUpload from "@/components/property-background-upload";
 import SimpleTrophyUpload from "@/components/simple-trophy-upload";
+import WildlifeImageUpload from "@/components/wildlife-image-upload";
 
 import TrophyCardsDisplay from "@/components/trophy-cards-display";
 import BackButton from "@/components/back-button";
@@ -161,6 +162,17 @@ export default function Admin() {
                   </p>
                 </div>
               </div>
+            </div>
+          </section>
+
+          {/* Wildlife Images Section */}
+          <section className="bg-white rounded-lg shadow-sm border border-gray-200">
+            <div className="px-6 py-4 border-b border-gray-200">
+              <h2 className="text-lg font-semibold text-gray-900">Viltbilder för Demo</h2>
+              <p className="text-sm text-gray-600">Ladda upp verkliga bilder av nordisk vilt för presentation och demonstration</p>
+            </div>
+            <div className="p-6">
+              <WildlifeImageUpload />
             </div>
           </section>
 
