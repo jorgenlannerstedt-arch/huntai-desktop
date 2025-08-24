@@ -7,20 +7,53 @@ import Navigation from "@/components/navigation";
 import ChatWindow from "@/components/chat-window";
 import UserSearch from "@/components/user-search";
 import BackButton from "@/components/back-button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { MessageCircle, Users, UserMinus } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { MessageCircle, Users, UserMinus, Camera, Plus, Heart, MessageSquare, Share2, ImageIcon } from "lucide-react";
 import type { User, Notification } from "@shared/schema";
 import { COUNTRIES } from "@shared/schema";
 
+
+interface FriendPost {
+  id: string;
+  userId: string;
+  userName: string;
+  userImage?: string;
+  content: string;
+  imageUrl?: string;
+  timestamp: string;
+  likes: number;
+  comments: number;
+  species?: string;
+  location?: string;
+}
+
+interface JaktminneImage {
+  id: string;
+  userId: string;
+  userName: string;
+  userImage?: string;
+  imageUrl: string;
+  species: string;
+  location?: string;
+  timestamp: string;
+}
 
 export default function Friends() {
   const { toast } = useToast();
   const { user, isAuthenticated, isLoading } = useAuth();
   const [openChat, setOpenChat] = useState<{ friendId: string; friendName: string; friendImage?: string } | null>(null);
+  const [viewMode, setViewMode] = useState<'friends' | 'community'>('friends');
+  const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
+  const [newPost, setNewPost] = useState({ content: '', image: null as File | null });
 
   const acceptFriendMutation = useMutation({
     mutationFn: async (requesterId: string) => {
@@ -82,6 +115,17 @@ export default function Friends() {
     refetchOnMount: true,
   });
 
+  // Get friend posts and Jaktminnen images
+  const { data: friendPosts, isLoading: isPostsLoading } = useQuery<FriendPost[]>({
+    queryKey: ['/api/friend-posts', viewMode],
+    enabled: isAuthenticated,
+  });
+
+  const { data: jaktminneImages, isLoading: isImagesLoading } = useQuery<JaktminneImage[]>({
+    queryKey: ['/api/jaktminne-images', viewMode],
+    enabled: isAuthenticated,
+  });
+
   // Remove friend mutation
   const removeFriendMutation = useMutation({
     mutationFn: async (friendId: string) => {
@@ -128,40 +172,269 @@ export default function Friends() {
         <Navigation />
         
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="mb-8">
-            <BackButton text="Tillbaka till Jaktminnen" forceHome={true} />
-            <h1 className="text-3xl font-bold text-charcoal mb-2">Jaktvänner</h1>
-            <p className="text-gray-600">Dela prestationer och håll kontakt med andra jägare</p>
+          <div className="mb-8 flex items-center justify-between">
+            <div>
+              <BackButton text="Tillbaka till Jaktminnen" forceHome={true} />
+              <div className="flex items-center gap-4 mt-4">
+                <h1 className="text-3xl font-bold text-charcoal">Vänner</h1>
+                
+                {/* Community Toggle */}
+                <Tabs value={viewMode} onValueChange={(value) => setViewMode(value as 'friends' | 'community')} className="ml-4">
+                  <TabsList className="grid w-fit grid-cols-2">
+                    <TabsTrigger value="friends" className="px-4">Vänner</TabsTrigger>
+                    <TabsTrigger value="community" className="px-4">HuntAi Community</TabsTrigger>
+                  </TabsList>
+                </Tabs>
+              </div>
+              <p className="text-gray-600 mt-2">
+                {viewMode === 'friends' ? 'Dela prestationer med dina jaktvänner' : 'Upptäck jägare från hela HuntAi-communityn'}
+              </p>
+            </div>
+            
+            {/* Create Post Button */}
+            <Dialog open={isCreatePostOpen} onOpenChange={setIsCreatePostOpen}>
+              <DialogTrigger asChild>
+                <Button className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 flex items-center gap-2">
+                  <Camera className="w-5 h-5" />
+                  Skapa post
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-md">
+                <DialogHeader>
+                  <DialogTitle>Skapa ny post</DialogTitle>
+                </DialogHeader>
+                <div className="space-y-4">
+                  <div>
+                    <Label htmlFor="post-content">Vad händer?</Label>
+                    <Textarea
+                      id="post-content"
+                      placeholder="Dela dina jaktupplevelser..."
+                      value={newPost.content}
+                      onChange={(e) => setNewPost({ ...newPost, content: e.target.value })}
+                      rows={3}
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="post-image">Bild (valfritt)</Label>
+                    <Input
+                      id="post-image"
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => setNewPost({ ...newPost, image: e.target.files?.[0] || null })}
+                    />
+                  </div>
+                  <div className="flex gap-2 justify-end">
+                    <Button variant="outline" onClick={() => setIsCreatePostOpen(false)}>
+                      Avbryt
+                    </Button>
+                    <Button className="bg-orange-500 hover:bg-orange-600 text-white">
+                      Publicera
+                    </Button>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
           </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Friends List */}
+          {/* Photo Wall - Left Side */}
           <div className="lg:col-span-2">
             <Card>
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-xl text-charcoal">Dina Vänner</h3>
-                </div>
-                
-                {isFriendsLoading ? (
-                  <div className="space-y-4">
-                    {[...Array(3)].map((_, i) => (
-                      <div key={i} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                        <div className="flex items-center">
-                          <Skeleton className="w-12 h-12 rounded-full" />
-                          <div className="ml-4 space-y-2">
-                            <Skeleton className="h-4 w-24" />
-                            <Skeleton className="h-3 w-32" />
+              <CardHeader className="pb-4">
+                <CardTitle className="text-xl text-charcoal flex items-center gap-2">
+                  <ImageIcon className="w-5 h-5" />
+                  {viewMode === 'friends' ? 'Bilder från vänner' : 'Community-bilder'}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 pt-0">
+                {isImagesLoading ? (
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {[...Array(8)].map((_, i) => (
+                      <Skeleton key={i} className="aspect-square rounded-lg" />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {jaktminneImages?.map((image) => (
+                      <div key={image.id} className="group relative aspect-square rounded-lg overflow-hidden bg-gray-100">
+                        <img 
+                          src={image.imageUrl} 
+                          alt={`${image.species} av ${image.userName}`}
+                          className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors">
+                          <div className="absolute bottom-2 left-2 right-2 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                            <p className="text-sm font-medium truncate">{image.species}</p>
+                            <p className="text-xs truncate">{image.userName}</p>
+                            {image.location && <p className="text-xs truncate">{image.location}</p>}
                           </div>
+                          <div className="absolute top-2 left-2">
+                            {image.userImage ? (
+                              <img 
+                                src={image.userImage} 
+                                alt={image.userName}
+                                className="w-8 h-8 rounded-full border-2 border-white opacity-0 group-hover:opacity-100 transition-opacity"
+                              />
+                            ) : (
+                              <div className="w-8 h-8 rounded-full bg-hunter flex items-center justify-center text-white text-sm font-medium border-2 border-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                {image.userName?.[0] || '?'}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                    {(!jaktminneImages || jaktminneImages.length === 0) && (
+                      <div className="col-span-full text-center py-12">
+                        <Camera className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                        <h3 className="text-lg font-medium text-gray-900 mb-2">
+                          {viewMode === 'friends' ? 'Inga bilder från vänner än' : 'Inga community-bilder än'}
+                        </h3>
+                        <p className="text-gray-500">
+                          {viewMode === 'friends' 
+                            ? 'Bilder från dina vänners jaktminnen kommer att visas här' 
+                            : 'Bilder från HuntAi-communityn kommer att visas här'
+                          }
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+                
+                {/* Posts Feed */}
+                <div className="mt-8 space-y-6">
+                  <h3 className="text-lg font-semibold text-charcoal">Senaste inlägg</h3>
+                  {isPostsLoading ? (
+                    <div className="space-y-4">
+                      {[...Array(3)].map((_, i) => (
+                        <Card key={i} className="p-4">
+                          <div className="flex items-center gap-3 mb-3">
+                            <Skeleton className="w-10 h-10 rounded-full" />
+                            <div className="space-y-1">
+                              <Skeleton className="h-4 w-24" />
+                              <Skeleton className="h-3 w-16" />
+                            </div>
+                          </div>
+                          <Skeleton className="h-16 w-full mb-3" />
+                          <div className="flex gap-4">
+                            <Skeleton className="h-8 w-16" />
+                            <Skeleton className="h-8 w-20" />
+                          </div>
+                        </Card>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {friendPosts?.map((post) => (
+                        <Card key={post.id} className="p-4">
+                          <div className="flex items-center gap-3 mb-3">
+                            {post.userImage ? (
+                              <img 
+                                src={post.userImage} 
+                                alt={post.userName}
+                                className="w-10 h-10 rounded-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-10 h-10 rounded-full bg-hunter flex items-center justify-center text-white font-medium">
+                                {post.userName?.[0] || '?'}
+                              </div>
+                            )}
+                            <div>
+                              <p className="font-medium text-charcoal">{post.userName}</p>
+                              <p className="text-sm text-gray-500">
+                                {new Date(post.timestamp).toLocaleDateString()}
+                              </p>
+                            </div>
+                          </div>
+                          
+                          <div className="mb-3">
+                            <p className="text-charcoal">{post.content}</p>
+                            {post.species && (
+                              <div className="mt-2 flex items-center gap-2">
+                                <Badge variant="secondary" className="bg-forest/10 text-forest">
+                                  {post.species}
+                                </Badge>
+                                {post.location && (
+                                  <Badge variant="outline" className="text-gray-600">
+                                    {post.location}
+                                  </Badge>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                          
+                          {post.imageUrl && (
+                            <div className="mb-3 rounded-lg overflow-hidden">
+                              <img 
+                                src={post.imageUrl} 
+                                alt="Post image"
+                                className="w-full max-h-96 object-cover"
+                              />
+                            </div>
+                          )}
+                          
+                          <div className="flex items-center gap-4 pt-2 border-t">
+                            <Button variant="ghost" size="sm" className="flex items-center gap-2 text-gray-600 hover:text-red-500">
+                              <Heart className="w-4 h-4" />
+                              {post.likes}
+                            </Button>
+                            <Button variant="ghost" size="sm" className="flex items-center gap-2 text-gray-600 hover:text-blue-500">
+                              <MessageSquare className="w-4 h-4" />
+                              {post.comments}
+                            </Button>
+                            <Button variant="ghost" size="sm" className="flex items-center gap-2 text-gray-600 hover:text-green-500">
+                              <Share2 className="w-4 h-4" />
+                              Dela
+                            </Button>
+                          </div>
+                        </Card>
+                      ))}
+                      {(!friendPosts || friendPosts.length === 0) && (
+                        <div className="text-center py-8">
+                          <MessageSquare className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                          <h3 className="text-lg font-medium text-gray-900 mb-2">Inga inlägg än</h3>
+                          <p className="text-gray-500">
+                            {viewMode === 'friends' 
+                              ? 'Inlägg från dina vänner kommer att visas här' 
+                              : 'Inlägg från HuntAi-communityn kommer att visas här'
+                            }
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+          
+          {/* Right Sidebar - Friends List and Search */}
+          <div className="space-y-6">
+            {/* Friends List - Moved to Right Side */}
+            <Card>
+              <CardHeader className="pb-4">
+                <CardTitle className="text-xl text-charcoal flex items-center gap-2">
+                  <Users className="w-5 h-5" />
+                  Dina vänner
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 pt-0">
+                {isFriendsLoading ? (
+                  <div className="space-y-3">
+                    {[...Array(4)].map((_, i) => (
+                      <div key={i} className="flex items-center gap-3">
+                        <Skeleton className="w-10 h-10 rounded-full" />
+                        <div className="space-y-1 flex-1">
+                          <Skeleton className="h-4 w-24" />
+                          <Skeleton className="h-3 w-16" />
                         </div>
                         <Skeleton className="w-8 h-8" />
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="space-y-4">
-                    {friends?.map((friend) => {
-                      // Count unread hunt notifications from this friend
+                  <div className="space-y-3 max-h-80 overflow-y-auto">
+                    {friends?.slice(0, 6).map((friend) => {
                       const friendHuntNotifications = notifications?.filter(n => 
                         n.type === "hunt_shared" && 
                         n.fromUserId === friend.id && 
@@ -169,109 +442,78 @@ export default function Friends() {
                       ) || [];
                       
                       return (
-                        <div key={friend.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                          <div className="flex items-center">
-                            <div className="relative">
-                              {friend.profileImageUrl ? (
-                                <img 
-                                  src={friend.profileImageUrl} 
-                                  alt={`${friend.firstName} ${friend.lastName}`}
-                                  className="w-12 h-12 rounded-full object-cover"
-                                />
-                              ) : (
-                                <div className="w-12 h-12 rounded-full bg-hunter flex items-center justify-center text-white font-medium">
-                                  {friend.firstName?.[0] || friend.email?.[0] || '?'}
-                                </div>
-                              )}
-                              {friendHuntNotifications.length > 0 && (
-                                <Badge className="absolute -top-1 -right-1 bg-burnt-orange text-white text-xs h-5 w-5 flex items-center justify-center p-0">
-                                  {friendHuntNotifications.length}
-                                </Badge>
-                              )}
-                            </div>
-                            <div className="ml-4">
-                              <p className="font-medium text-charcoal flex items-center">
-                                {friend.firstName && friend.lastName 
-                                  ? `${friend.firstName} ${friend.lastName}` 
-                                  : friend.email
-                                }
-                                {getCountryFlag(friend.country) && (
-                                  <span className="ml-2 text-lg">
-                                    {getCountryFlag(friend.country)}
-                                  </span>
-                                )}
-                                {friendHuntNotifications.length > 0 && (
-                                  <span className="ml-2 text-xs bg-forest text-white px-2 py-1 rounded-full">
-                                    Ny jakt!
-                                  </span>
-                                )}
-                              </p>
-                              <p className="text-sm text-gray-500">
-                                {friendHuntNotifications.length > 0 
-                                  ? `${friendHuntNotifications.length} nya jaktupdateringar` 
-                                  : "Aktiv jägare"
-                                }
-                              </p>
-                            </div>
+                        <div key={friend.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50">
+                          <div className="relative">
+                            {friend.profileImageUrl ? (
+                              <img 
+                                src={friend.profileImageUrl} 
+                                alt={`${friend.firstName} ${friend.lastName}`}
+                                className="w-10 h-10 rounded-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-10 h-10 rounded-full bg-hunter flex items-center justify-center text-white font-medium text-sm">
+                                {friend.firstName?.[0] || friend.email?.[0] || '?'}
+                              </div>
+                            )}
+                            {friendHuntNotifications.length > 0 && (
+                              <div className="absolute -top-1 -right-1 w-4 h-4 bg-burnt-orange rounded-full flex items-center justify-center">
+                                <span className="text-white text-xs">{friendHuntNotifications.length}</span>
+                              </div>
+                            )}
                           </div>
-                          <div className="flex gap-2">
-                          <Button 
-                            variant="ghost" 
-                            size="sm" 
-                            className="text-hunter hover:text-forest"
-                            onClick={() => setOpenChat({
-                              friendId: friend.id,
-                              friendName: (friend as any).username || (friend.firstName && friend.lastName ? `${friend.firstName} ${friend.lastName}` : friend.email?.split('@')[0]) || "Okänd användare",
-                              friendImage: friend.profileImageUrl || undefined
-                            })}
-                          >
-                            <MessageCircle className="w-4 h-4" />
-                          </Button>
-                          <Button 
-                            variant="ghost" 
-                            size="sm" 
-                            className="text-hunter hover:text-forest"
-                            onClick={() => window.location.href = `/friend/${friend.id}/trophies`}
-                          >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                            </svg>
-                          </Button>
-                          <Button 
-                            variant="ghost" 
-                            size="sm" 
-                            className="text-red-600 hover:text-red-800 hover:bg-red-50"
-                            onClick={() => {
-                              if (window.confirm(`Är du säker på att du vill ta bort ${friend.firstName && friend.lastName ? `${friend.firstName} ${friend.lastName}` : friend.email} från dina vänner?`)) {
-                                removeFriendMutation.mutate(friend.id);
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium text-charcoal text-sm truncate flex items-center">
+                              {friend.firstName && friend.lastName 
+                                ? `${friend.firstName} ${friend.lastName}` 
+                                : friend.email
                               }
-                            }}
-                            disabled={removeFriendMutation.isPending}
-                          >
-                            <UserMinus className="w-4 h-4" />
-                          </Button>
+                              {getCountryFlag(friend.country) && (
+                                <span className="ml-1 text-sm">
+                                  {getCountryFlag(friend.country)}
+                                </span>
+                              )}
+                            </p>
+                            <p className="text-xs text-gray-500 truncate">
+                              {friendHuntNotifications.length > 0 
+                                ? `${friendHuntNotifications.length} nya jaktuppdateringar` 
+                                : "Aktiv jägare"
+                              }
+                            </p>
+                          </div>
+                          <div className="flex gap-1">
+                            <Button 
+                              variant="ghost" 
+                              size="sm" 
+                              className="text-hunter hover:text-forest p-1 h-8 w-8"
+                              onClick={() => setOpenChat({
+                                friendId: friend.id,
+                                friendName: (friend as any).username || (friend.firstName && friend.lastName ? `${friend.firstName} ${friend.lastName}` : friend.email?.split('@')[0]) || "Okänd användare",
+                                friendImage: friend.profileImageUrl || undefined
+                              })}
+                            >
+                              <MessageCircle className="w-4 h-4" />
+                            </Button>
                           </div>
                         </div>
                       );
                     })}
                     {(!friends || friends.length === 0) && (
-                      <div className="text-center py-8">
-                        <svg className="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
-                        <h3 className="text-lg font-medium text-gray-900 mb-2">Inga vänner än</h3>
-                        <p className="text-gray-500">Anslut med andra jägare för att dela dina prestationer</p>
+                      <div className="text-center py-6">
+                        <Users className="w-8 h-8 text-gray-400 mx-auto mb-2" />
+                        <p className="text-sm text-gray-500">Inga vänner än</p>
+                      </div>
+                    )}
+                    {friends && friends.length > 6 && (
+                      <div className="text-center pt-2">
+                        <Button variant="outline" size="sm" className="text-xs">
+                          Visa alla ({friends.length})
+                        </Button>
                       </div>
                     )}
                   </div>
                 )}
               </CardContent>
             </Card>
-          </div>
-          
-          {/* Search and Activity */}
-          <div className="space-y-6">
             {/* Friend Requests */}
             {friendRequests.length > 0 && (
               <Card>
@@ -316,7 +558,7 @@ export default function Friends() {
                           <Button 
                             size="sm" 
                             className="bg-forest hover:bg-green-700 text-white text-xs px-3 py-1"
-                            onClick={() => acceptFriendMutation.mutate(request.fromUserId)}
+                            onClick={() => acceptFriendMutation.mutate(request.fromUserId!)}
                             disabled={acceptFriendMutation.isPending}
                           >
                             Acceptera

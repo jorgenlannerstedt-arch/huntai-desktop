@@ -1170,6 +1170,122 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  // Get Jaktminne images for photo wall
+  app.get("/api/jaktminne-images/:viewMode", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { viewMode } = req.params; // 'friends' or 'community'
+      
+      let jaktminneImages;
+      
+      if (viewMode === 'friends') {
+        // Get images from friends' hunts
+        jaktminneImages = await db
+          .select({
+            id: hunts.id,
+            userId: hunts.userId,
+            userName: sql<string>`COALESCE(${users.firstName} || ' ' || ${users.lastName}, ${users.email})`.as('userName'),
+            userImage: users.profileImageUrl,
+            imageUrl: huntImages.imageUrl,
+            species: hunts.species,
+            location: hunts.location,
+            timestamp: hunts.huntDate,
+          })
+          .from(hunts)
+          .innerJoin(users, eq(hunts.userId, users.id))
+          .innerJoin(huntImages, eq(hunts.id, huntImages.huntId))
+          .innerJoin(sql`friendships f1 ON (f1.user_id = ${userId} AND f1.friend_id = ${hunts.userId})`)
+          .where(sql`${huntImages.imageUrl} IS NOT NULL`)
+          .orderBy(desc(hunts.huntDate))
+          .limit(50);
+      } else {
+        // Get images from entire community
+        jaktminneImages = await db
+          .select({
+            id: hunts.id,
+            userId: hunts.userId,
+            userName: sql<string>`COALESCE(${users.firstName} || ' ' || ${users.lastName}, ${users.email})`.as('userName'),
+            userImage: users.profileImageUrl,
+            imageUrl: huntImages.imageUrl,
+            species: hunts.species,
+            location: hunts.location,
+            timestamp: hunts.huntDate,
+          })
+          .from(hunts)
+          .innerJoin(users, eq(hunts.userId, users.id))
+          .innerJoin(huntImages, eq(hunts.id, huntImages.huntId))
+          .where(sql`${huntImages.imageUrl} IS NOT NULL`)
+          .orderBy(desc(hunts.huntDate))
+          .limit(100);
+      }
+      
+      res.json(jaktminneImages);
+    } catch (error) {
+      console.error("Error fetching Jaktminne images:", error);
+      res.status(500).json({ message: "Failed to fetch Jaktminne images" });
+    }
+  });
+
+  // Get friend posts for feed
+  app.get("/api/friend-posts/:viewMode", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { viewMode } = req.params; // 'friends' or 'community'
+      
+      let friendPosts;
+      
+      if (viewMode === 'friends') {
+        // Get posts from friends - for now using hunt data as posts
+        friendPosts = await db
+          .select({
+            id: hunts.id,
+            userId: hunts.userId,
+            userName: sql<string>`COALESCE(${users.firstName} || ' ' || ${users.lastName}, ${users.email})`.as('userName'),
+            userImage: users.profileImageUrl,
+            content: sql<string>`'F채llde en ' || ${hunts.species} || CASE WHEN ${hunts.location} IS NOT NULL THEN ' vid ' || ${hunts.location} ELSE '' END`.as('content'),
+            imageUrl: huntImages.imageUrl,
+            timestamp: hunts.huntDate,
+            likes: sql<number>`CAST(RANDOM() * 10 + 5 AS INTEGER)`.as('likes'), // Mock data for now
+            comments: sql<number>`CAST(RANDOM() * 5 + 1 AS INTEGER)`.as('comments'), // Mock data for now
+            species: hunts.species,
+            location: hunts.location,
+          })
+          .from(hunts)
+          .innerJoin(users, eq(hunts.userId, users.id))
+          .leftJoin(huntImages, eq(hunts.id, huntImages.huntId))
+          .innerJoin(sql`friendships f1 ON (f1.user_id = ${userId} AND f1.friend_id = ${hunts.userId})`)
+          .orderBy(desc(hunts.huntDate))
+          .limit(20);
+      } else {
+        // Get posts from entire community
+        friendPosts = await db
+          .select({
+            id: hunts.id,
+            userId: hunts.userId,
+            userName: sql<string>`COALESCE(${users.firstName} || ' ' || ${users.lastName}, ${users.email})`.as('userName'),
+            userImage: users.profileImageUrl,
+            content: sql<string>`'F채llde en ' || ${hunts.species} || CASE WHEN ${hunts.location} IS NOT NULL THEN ' vid ' || ${hunts.location} ELSE '' END`.as('content'),
+            imageUrl: huntImages.imageUrl,
+            timestamp: hunts.huntDate,
+            likes: sql<number>`CAST(RANDOM() * 15 + 3 AS INTEGER)`.as('likes'), // Mock data for now
+            comments: sql<number>`CAST(RANDOM() * 8 + 1 AS INTEGER)`.as('comments'), // Mock data for now
+            species: hunts.species,
+            location: hunts.location,
+          })
+          .from(hunts)
+          .innerJoin(users, eq(hunts.userId, users.id))
+          .leftJoin(huntImages, eq(hunts.id, huntImages.huntId))
+          .orderBy(desc(hunts.huntDate))
+          .limit(30);
+      }
+      
+      res.json(friendPosts);
+    } catch (error) {
+      console.error("Error fetching friend posts:", error);
+      res.status(500).json({ message: "Failed to fetch friend posts" });
+    }
+  });
+
   app.get("/api/friends", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
