@@ -1318,7 +1318,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       
       const { viewMode } = req.params; // 'friends' or 'community'
       
-      // Demo data for posts feed
+      // Demo data for posts feed - removed imageUrl to avoid broken images
       const demoPosts = [
         {
           id: '1',
@@ -1326,7 +1326,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           userName: 'Erik Andersson',
           userImage: null,
           content: 'Fantastisk jakt idag! Fällde en stor vildsvinsgalt vid Skåne. Perfekt skott på 80 meter.',
-          imageUrl: 'https://images.unsplash.com/photo-1574263867128-f22bd8b3d6b1?w=600&h=400&fit=crop',
+          imageUrl: null,
           timestamp: '2024-08-20T08:30:00Z',
           likes: 12,
           comments: 4,
@@ -1339,7 +1339,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           userName: 'Anna Lindberg',
           userImage: null,
           content: 'Morgonens jakt gav resultat. Ett vackert rådjur från årets första jakt.',
-          imageUrl: 'https://images.unsplash.com/photo-1612198535064-6c3b9d12d6c0?w=600&h=400&fit=crop',
+          imageUrl: null,
           timestamp: '2024-08-19T16:15:00Z',
           likes: 8,
           comments: 2,
@@ -1352,7 +1352,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           userName: 'Lars Johansson',
           userImage: null,
           content: 'Äntligen! Efter tre dagars väntan fick jag chansen. Magnifik älgtjur från Norrlands skogar.',
-          imageUrl: 'https://images.unsplash.com/photo-1556909982-f6b56c8b6f6c?w=600&h=400&fit=crop',
+          imageUrl: null,
           timestamp: '2024-08-18T06:45:00Z',
           likes: 15,
           comments: 6,
@@ -1365,7 +1365,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           userName: 'Maria Svensson',
           userImage: null,
           content: 'Första kronhjorten för säsongen! Tack alla som hjälpte till med spåningen.',
-          imageUrl: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=600&h=400&fit=crop',
+          imageUrl: null,
           timestamp: '2024-08-17T14:20:00Z',
           likes: 10,
           comments: 3,
@@ -1384,7 +1384,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
             userName: 'Johan Petersson',
             userImage: null,
             content: 'Gotlands dovhjortar är verkligen speciella. Denna hane har följt flocken hela veckan.',
-            imageUrl: 'https://images.unsplash.com/photo-1558618666-fc6e5d03d5ba?w=600&h=400&fit=crop',
+            imageUrl: null,
             timestamp: '2024-08-16T11:30:00Z',
             likes: 7,
             comments: 1,
@@ -1397,7 +1397,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
             userName: 'Petra Nilsson',
             userImage: null,
             content: 'Tidig morgon i Halland. Rådjuret kom precis när solen gick upp.',
-            imageUrl: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&h=400&fit=crop',
+            imageUrl: null,
             timestamp: '2024-08-15T07:10:00Z',
             likes: 9,
             comments: 2,
