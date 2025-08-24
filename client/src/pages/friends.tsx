@@ -225,158 +225,170 @@ export default function Friends() {
           </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Posts Feed - Left Side */}
+          {/* Photo Wall - Left Side */}
           <div className="lg:col-span-2">
-            <Card>
-              <CardHeader className="pb-4">
-                <CardTitle className="text-xl text-charcoal flex items-center gap-2">
-                  <MessageSquare className="w-5 h-5" />
-                  Senaste inlägg
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 pt-0">
-                <div className="space-y-6">
-                {isPostsLoading ? (
-                  <div className="space-y-4">
-                    {[...Array(3)].map((_, i) => (
-                      <Card key={i} className="p-4">
-                        <div className="flex items-center gap-3 mb-3">
-                          <Skeleton className="w-10 h-10 rounded-full" />
-                          <div className="space-y-1">
-                            <Skeleton className="h-4 w-24" />
-                            <Skeleton className="h-3 w-16" />
-                          </div>
+            <div className="masonry-grid columns-2 md:columns-3 gap-4">
+              {/* Sample photos with mixed orientations */}
+              {[
+                {
+                  id: 1,
+                  imageUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=600&fit=crop&crop=center",
+                  userName: "Erik Andersson",
+                  message: "Fantastisk jakt idag! Fällde en stor vildsvingalt vid Skåne. Perfekt skott på 80 meter.",
+                  species: "Vildsvin",
+                  location: "Skåne",
+                  likes: 12,
+                  comments: 4,
+                  timestamp: "2024-08-20",
+                  orientation: "portrait"
+                },
+                {
+                  id: 2,
+                  imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop&crop=center",
+                  userName: "Anna Lindberg",
+                  message: "Morgonens jakt gav resultat. Ett vackert rådjur från årets första jakt.",
+                  species: "Rådjur",
+                  location: "Värmland",
+                  likes: 8,
+                  comments: 2,
+                  timestamp: "2024-08-19",
+                  orientation: "landscape"
+                },
+                {
+                  id: 3,
+                  imageUrl: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&h=500&fit=crop&crop=center",
+                  userName: "Lars Johansson",
+                  message: "Äntligen! Efter tre dagars väntan fick jag chansen. Magnifik älgtjur från Norrlands skogar.",
+                  species: "Älg",
+                  location: "Norrland",
+                  likes: 15,
+                  comments: 6,
+                  timestamp: "2024-08-18",
+                  orientation: "portrait"
+                },
+                {
+                  id: 4,
+                  imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=300&fit=crop&crop=center",
+                  userName: "Maria Svensson",
+                  message: "Härlig kväll i skogen resulterade i en vacker kronhjort. Tacksam för naturen.",
+                  species: "Kronhjort",
+                  location: "Småland",
+                  likes: 9,
+                  comments: 3,
+                  timestamp: "2024-08-17",
+                  orientation: "landscape"
+                },
+                {
+                  id: 5,
+                  imageUrl: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=400&h=450&fit=crop&crop=center",
+                  userName: "Johan Petersson",
+                  message: "Första dovhjorten för säsongen. Gotland levererar alltid fantastiska upplevelser!",
+                  species: "Dovhjort",
+                  location: "Gotland",
+                  likes: 11,
+                  comments: 5,
+                  timestamp: "2024-08-16",
+                  orientation: "portrait"
+                },
+                {
+                  id: 6,
+                  imageUrl: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=350&fit=crop&crop=center",
+                  userName: "Peter Lindström",
+                  message: "Morgondimma och perfekta förhållanden. En minnesvärd jakt i Dalarna.",
+                  species: "Rådjur",
+                  location: "Dalarna",
+                  likes: 7,
+                  comments: 2,
+                  timestamp: "2024-08-15",
+                  orientation: "landscape"
+                }
+              ].map((photo) => (
+                <div 
+                  key={photo.id}
+                  className="relative group cursor-pointer break-inside-avoid mb-4 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                >
+                  <img 
+                    src={photo.imageUrl}
+                    alt={`${photo.userName} - ${photo.species}`}
+                    className="w-full h-auto object-cover"
+                  />
+                  
+                  {/* Hover overlay */}
+                  <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-70 transition-all duration-300 flex items-end p-4">
+                    <div className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="w-8 h-8 rounded-full bg-hunter flex items-center justify-center text-white font-medium text-sm">
+                          {photo.userName?.split(' ').map(name => name[0]).join('').slice(0, 2) || '??'}
                         </div>
-                        <Skeleton className="h-16 w-full mb-3" />
-                        <div className="flex gap-4">
-                          <Skeleton className="h-8 w-16" />
-                          <Skeleton className="h-8 w-20" />
+                        <div>
+                          <p className="font-medium text-sm">{photo.userName}</p>
+                          <p className="text-xs text-gray-300">{photo.timestamp}</p>
                         </div>
-                      </Card>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {friendPosts?.map((post) => (
-                      <Card key={post.id} className="p-4">
-                        <div className="flex items-center gap-3 mb-3">
-                          {post.userImage ? (
-                            <img 
-                              src={post.userImage} 
-                              alt={post.userName}
-                              className="w-10 h-10 rounded-full object-cover"
-                            />
-                          ) : (
-                            <div className="w-10 h-10 rounded-full bg-hunter flex items-center justify-center text-white text-sm font-medium">
-                              {post.userName?.split(' ').map(name => name[0]).join('').slice(0, 2) || '??'}
-                            </div>
-                          )}
-                          <div>
-                            <p className="font-medium text-charcoal">{post.userName}</p>
-                            <p className="text-sm text-gray-500">
-                              {new Date(post.timestamp).toLocaleDateString()}
-                            </p>
-                          </div>
-                        </div>
-                        
-                        <div className="flex gap-4 mb-3">
-                          {post.imageUrl && (
-                            <div className="flex-shrink-0">
-                              <img 
-                                src={post.imageUrl} 
-                                alt="Post image"
-                                className="w-20 h-20 rounded-lg object-cover"
-                              />
-                            </div>
-                          )}
-                          <div className="flex-1">
-                            <p className="text-charcoal">{post.content}</p>
-                            {post.species && (
-                              <div className="mt-2 flex items-center gap-2">
-                                <Badge variant="secondary" className="bg-forest/10 text-forest">
-                                  {post.species}
-                                </Badge>
-                                {post.location && (
-                                  <Badge variant="outline" className="text-gray-600">
-                                    {post.location}
-                                  </Badge>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                        
-                        <div className="flex items-center gap-4 pt-2 border-t">
-                          <Button 
-                            variant="ghost" 
-                            size="sm" 
-                            className="flex items-center gap-2 text-gray-600 hover:text-red-500"
-                            onClick={() => {
-                              toast({
-                                title: "Gillad!",
-                                description: `Du gillade ${post.userName}s inlägg om ${post.species}`,
-                              });
-                            }}
-                          >
-                            <Heart className="w-4 h-4" />
-                            {post.likes}
-                          </Button>
-                          <Button 
-                            variant="ghost" 
-                            size="sm" 
-                            className="flex items-center gap-2 text-gray-600 hover:text-blue-500"
-                            onClick={() => {
-                              toast({
-                                title: "Kommentarer",
-                                description: "Kommentarsfunktion kommer snart!",
-                              });
-                            }}
-                          >
-                            <MessageSquare className="w-4 h-4" />
-                            {post.comments}
-                          </Button>
-                          <Button 
-                            variant="ghost" 
-                            size="sm" 
-                            className="flex items-center gap-2 text-gray-600 hover:text-green-500"
-                            onClick={() => {
-                              navigator.clipboard.writeText(`${post.userName} har skjutit en ${post.species} i ${post.location}: "${post.content}"`).then(() => {
-                                toast({
-                                  title: "Delat!",
-                                  description: "Inlägget har kopierats till urklipp",
-                                });
-                              }).catch(() => {
-                                toast({
-                                  title: "Delning",
-                                  description: "Delningsfunktion kommer snart!",
-                                  variant: "destructive",
-                                });
-                              });
-                            }}
-                          >
-                            <Share2 className="w-4 h-4" />
-                            Dela
-                          </Button>
-                        </div>
-                      </Card>
-                    ))}
-                    {(!friendPosts || friendPosts.length === 0) && (
-                      <div className="text-center py-8">
-                        <MessageSquare className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                        <h3 className="text-lg font-medium text-gray-900 mb-2">Inga inlägg än</h3>
-                        <p className="text-gray-500">
-                          {viewMode === 'friends' 
-                            ? 'Inlägg från dina vänner kommer att visas här' 
-                            : 'Inlägg från HuntAi-communityn kommer att visas här'
-                          }
-                        </p>
                       </div>
-                    )}
+                      
+                      <p className="text-sm mb-3 line-clamp-2">{photo.message}</p>
+                      
+                      <div className="flex items-center gap-2 mb-3">
+                        <Badge variant="secondary" className="bg-forest/80 text-white text-xs">
+                          {photo.species}
+                        </Badge>
+                        <Badge variant="outline" className="border-white/50 text-white text-xs">
+                          {photo.location}
+                        </Badge>
+                      </div>
+                      
+                      <div className="flex items-center gap-4">
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          className="flex items-center gap-1 text-white hover:text-red-400 p-1"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toast({
+                              title: "Gillad!",
+                              description: `Du gillade ${photo.userName}s inlägg`,
+                            });
+                          }}
+                        >
+                          <Heart className="w-4 h-4" />
+                          <span className="text-xs">{photo.likes}</span>
+                        </Button>
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          className="flex items-center gap-1 text-white hover:text-blue-400 p-1"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toast({
+                              title: "Kommentarer",
+                              description: "Kommentarsfunktion kommer snart!",
+                            });
+                          }}
+                        >
+                          <MessageSquare className="w-4 h-4" />
+                          <span className="text-xs">{photo.comments}</span>
+                        </Button>
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          className="flex items-center gap-1 text-white hover:text-green-400 p-1"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigator.clipboard.writeText(`${photo.userName} - ${photo.species} i ${photo.location}: "${photo.message}"`);
+                            toast({
+                              title: "Delat!",
+                              description: "Inlägget har kopierats",
+                            });
+                          }}
+                        >
+                          <Share2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
                   </div>
-                )}
-              </div>
-              </CardContent>
-            </Card>
+                </div>
+              ))}
+            </div>
           </div>
           
           {/* Right Sidebar - Friends List and Search */}
