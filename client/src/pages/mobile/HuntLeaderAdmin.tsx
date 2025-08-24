@@ -177,20 +177,26 @@ export default function HuntLeaderAdmin() {
       // If no hunt days defined, treat as single session with all participants
       return {
         1: {
-          hunterData: actualParticipants.map((p: any) => ({
-            name: p.name,
-            pass: getParticipantPass(p),
-            distance: Math.floor(Math.random() * 500),
-            isReady: Math.random() > 0.4
-          })),
-          allParticipants: actualParticipants.map((p: any) => ({
-            name: p.name,
-            role: p.role || 'Skytt',
-            pass: getParticipantPass(p),
-            distance: Math.floor(Math.random() * 500),
-            isReady: Math.random() > 0.4
-          })),
-          huntersReady: Math.floor(actualParticipants.length * 0.6),
+          hunterData: actualParticipants.map((p: any) => {
+            const distance = Math.floor(Math.random() * 500);
+            return {
+              name: p.name,
+              pass: getParticipantPass(p),
+              distance: distance,
+              isReady: distance <= 50 // Only ready if within 50 meters
+            };
+          }),
+          allParticipants: actualParticipants.map((p: any) => {
+            const distance = Math.floor(Math.random() * 500);
+            return {
+              name: p.name,
+              role: p.role || 'Skytt',
+              pass: getParticipantPass(p),
+              distance: distance,
+              isReady: distance <= 50 // Only ready if within 50 meters
+            };
+          }),
+          huntersReady: 0, // Will be calculated based on actual distance data
           totalHunters: actualParticipants.length
         }
       };
@@ -202,20 +208,26 @@ export default function HuntLeaderAdmin() {
       const sessionNumber = index + 1;
       sessions[sessionNumber] = {
         huntDay: day,
-        hunterData: actualParticipants.map((p: any) => ({
-          name: p.name,
-          pass: getParticipantPass(p, index),
-          distance: Math.floor(Math.random() * 500),
-          isReady: Math.random() > 0.4
-        })),
-        allParticipants: actualParticipants.map((p: any) => ({
-          name: p.name,
-          role: p.role || 'Skytt',
-          pass: getParticipantPass(p, index),
-          distance: Math.floor(Math.random() * 500),
-          isReady: Math.random() > 0.4
-        })),
-        huntersReady: Math.floor(actualParticipants.length * 0.6),
+        hunterData: actualParticipants.map((p: any) => {
+          const distance = Math.floor(Math.random() * 500);
+          return {
+            name: p.name,
+            pass: getParticipantPass(p, index),
+            distance: distance,
+            isReady: distance <= 50 // Only ready if within 50 meters
+          };
+        }),
+        allParticipants: actualParticipants.map((p: any) => {
+          const distance = Math.floor(Math.random() * 500);
+          return {
+            name: p.name,
+            role: p.role || 'Skytt',
+            pass: getParticipantPass(p, index),
+            distance: distance,
+            isReady: distance <= 50 // Only ready if within 50 meters
+          };
+        }),
+        huntersReady: 0, // Will be calculated based on actual distance data
         totalHunters: actualParticipants.length
       };
     });
@@ -231,7 +243,9 @@ export default function HuntLeaderAdmin() {
   const actualSessionData = dynamicSessionData[currentSession] || currentSessionData;
   hunterData = actualSessionData.hunterData || [];
   allParticipants = actualSessionData.allParticipants || [];
-  huntersReady = actualSessionData.huntersReady || 0;
+  
+  // Calculate huntersReady based on actual distance data (50m threshold)
+  huntersReady = hunterData.filter((hunter: any) => hunter.isReady).length;
   totalHunters = actualSessionData.totalHunters || 0;
   allHuntersReady = huntersReady === totalHunters;
 
