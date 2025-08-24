@@ -410,7 +410,7 @@ export default function HuntDetail() {
             </Card>
           </div>
         ) : hunt ? (
-          <div className="space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Hunt Information */}
             <Card>
               <CardContent className="p-6">
@@ -957,147 +957,148 @@ export default function HuntDetail() {
               </CardContent>
             </Card>
             
-            {/* Map Location */}
-            {hunt.latitude && hunt.longitude ? (
-              <Card>
-                <CardContent className="p-6">
-                  <LeafletHuntDetailMap
-                    huntLatitude={isEditing ? (editData.latitude ?? hunt.latitude) : hunt.latitude}
-                    huntLongitude={isEditing ? (editData.longitude ?? hunt.longitude) : hunt.longitude}
-                    shotLatitude={isEditing ? (editData.shotLatitude ?? hunt.shotLatitude) || undefined : hunt.shotLatitude || undefined}
-                    shotLongitude={isEditing ? (editData.shotLongitude ?? hunt.shotLongitude) || undefined : hunt.shotLongitude || undefined}
-                    shootingDistance={hunt.shootingDistance || undefined}
-                    location={hunt.location}
-                    className="w-full"
-                    isEditing={isEditing}
-                    onLocationChange={(type, lat, lng) => {
-                      if (type === 'hunt') {
-                        setEditData(prev => ({...prev, latitude: lat, longitude: lng}));
-                      } else if (type === 'shot') {
-                        setEditData(prev => ({...prev, shotLatitude: lat, shotLongitude: lng}));
-                      }
-                    }}
-                    onDistanceChange={(distance) => {
-                      setEditData(prev => ({...prev, shootingDistance: distance}));
-                    }}
-                  />
-                  
-                  {/* Dog Information */}
-                  {(hunt.dogName || hunt.dogOwner || hunt.dogBreed || hunt.dogAge || hunt.dogRole) && (
-                    <div className="mt-6 p-4 bg-amber-50 rounded-lg border border-gray-200 shadow-sm">
-                      <h4 className="font-semibold text-charcoal mb-3 flex items-center">
-                        <svg className="w-5 h-5 mr-2 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                        </svg>
-                        Hundinformation
-                      </h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-                        {hunt.dogName && (
-                          <div>
-                            <p className="text-gray-600">Namn</p>
-                            <p className="font-medium text-charcoal">{hunt.dogName}</p>
-                          </div>
-                        )}
-                        {hunt.dogOwner && (
-                          <div>
-                            <p className="text-gray-600">Ägare</p>
-                            <p className="font-medium text-charcoal">{hunt.dogOwner}</p>
-                          </div>
-                        )}
-                        {hunt.dogBreed && (
-                          <div>
-                            <p className="text-gray-600">Ras</p>
-                            <p className="font-medium text-charcoal">{hunt.dogBreed}</p>
-                          </div>
-                        )}
-                        {hunt.dogAge !== null && (
-                          <div>
-                            <p className="text-gray-600">Ålder</p>
-                            <p className="font-medium text-charcoal">{hunt.dogAge} år</p>
-                          </div>
-                        )}
-                        {hunt.dogRole && (
-                          <div>
-                            <p className="text-gray-600">Roll</p>
-                            <p className="font-medium text-charcoal capitalize">{hunt.dogRole}</p>
-                          </div>
-                        )}
-                      </div>
+            {/* Right Column - Map, Weather, and Dog Info */}
+            <div className="space-y-6">
+              {/* Map */}
+              {hunt.latitude && hunt.longitude ? (
+                <LeafletHuntDetailMap
+                  huntLatitude={isEditing ? (editData.latitude ?? hunt.latitude) : hunt.latitude}
+                  huntLongitude={isEditing ? (editData.longitude ?? hunt.longitude) : hunt.longitude}
+                  shotLatitude={isEditing ? (editData.shotLatitude ?? hunt.shotLatitude) || undefined : hunt.shotLatitude || undefined}
+                  shotLongitude={isEditing ? (editData.shotLongitude ?? hunt.shotLongitude) || undefined : hunt.shotLongitude || undefined}
+                  shootingDistance={hunt.shootingDistance || undefined}
+                  location={hunt.location}
+                  className="w-full"
+                  isEditing={isEditing}
+                  onLocationChange={(type, lat, lng) => {
+                    if (type === 'hunt') {
+                      setEditData(prev => ({...prev, latitude: lat, longitude: lng}));
+                    } else if (type === 'shot') {
+                      setEditData(prev => ({...prev, shotLatitude: lat, shotLongitude: lng}));
+                    }
+                  }}
+                  onDistanceChange={(distance) => {
+                    setEditData(prev => ({...prev, shootingDistance: distance}));
+                  }}
+                />
+              ) : (
+                <Card>
+                  <CardContent className="p-6">
+                    <div className="w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center">
+                      <p className="text-gray-500">Ingen platsdata tillgänglig</p>
                     </div>
-                  )}
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Weather Information */}
+              {(hunt.weatherTemp !== null || hunt.weatherDescription || hunt.weatherWindSpeed !== null || hunt.weatherHumidity !== null || hunt.weatherPressure !== null) && (
+                <Card>
+                  <CardContent className="p-6">
+                    <h4 className="font-semibold text-charcoal mb-4 flex items-center">
+                      <svg className="w-5 h-5 mr-2 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                      </svg>
+                      Väderförhållanden
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                      {hunt.weatherTemp !== null && (
+                        <div>
+                          <p className="text-gray-600">Temperatur</p>
+                          <p className="font-medium text-charcoal">{hunt.weatherTemp}°C</p>
+                        </div>
+                      )}
+                      {hunt.weatherDescription && (
+                        <div>
+                          <p className="text-gray-600">Väder</p>
+                          <p className="font-medium text-charcoal capitalize">{hunt.weatherDescription}</p>
+                        </div>
+                      )}
+                      {hunt.weatherWindSpeed !== null && (
+                        <div>
+                          <p className="text-gray-600">Vind</p>
+                          <p className="font-medium text-charcoal">
+                            {hunt.weatherWindSpeed} m/s
+                            {hunt.weatherWindDirection !== null && (
+                              <span className="text-gray-500 ml-1">
+                                ({(() => {
+                                  const directions = [
+                                    'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
+                                    'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'
+                                  ];
+                                  const index = Math.round(hunt.weatherWindDirection / 22.5) % 16;
+                                  return directions[index];
+                                })()})
+                              </span>
+                            )}
+                          </p>
+                        </div>
+                      )}
+                      {hunt.weatherHumidity !== null && (
+                        <div>
+                          <p className="text-gray-600">Luftfuktighet</p>
+                          <p className="font-medium text-charcoal">{hunt.weatherHumidity}%</p>
+                        </div>
+                      )}
+                      {hunt.weatherPressure !== null && (
+                        <div>
+                          <p className="text-gray-600">Lufttryck</p>
+                          <p className="font-medium text-charcoal">{hunt.weatherPressure} hPa</p>
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Dog Information */}
+              {(hunt.dogName || hunt.dogOwner || hunt.dogBreed || hunt.dogAge || hunt.dogRole) && (
+                <Card>
+                  <CardContent className="p-6">
+                    <h4 className="font-semibold text-charcoal mb-4 flex items-center">
+                      <svg className="w-5 h-5 mr-2 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                      </svg>
+                      Hundinformation
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                      {hunt.dogName && (
+                        <div>
+                          <p className="text-gray-600">Namn</p>
+                          <p className="font-medium text-charcoal">{hunt.dogName}</p>
+                        </div>
+                      )}
+                      {hunt.dogOwner && (
+                        <div>
+                          <p className="text-gray-600">Ägare</p>
+                          <p className="font-medium text-charcoal">{hunt.dogOwner}</p>
+                        </div>
+                      )}
+                      {hunt.dogBreed && (
+                        <div>
+                          <p className="text-gray-600">Ras</p>
+                          <p className="font-medium text-charcoal">{hunt.dogBreed}</p>
+                        </div>
+                      )}
+                      {hunt.dogAge !== null && (
+                        <div>
+                          <p className="text-gray-600">Ålder</p>
+                          <p className="font-medium text-charcoal">{hunt.dogAge} år</p>
+                        </div>
+                      )}
+                      {hunt.dogRole && (
+                        <div>
+                          <p className="text-gray-600">Roll</p>
+                          <p className="font-medium text-charcoal capitalize">{hunt.dogRole}</p>
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
 
 
-                </CardContent>
-              </Card>
-            ) : (
-              <Card>
-                <CardContent className="p-6">
-                  <div className="w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center">
-                    <p className="text-gray-500">Ingen platsdata tillgänglig</p>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-            {/* Weather Information - Added at bottom */}
-            {(hunt.weatherTemp !== null || hunt.weatherDescription || hunt.weatherWindSpeed !== null || hunt.weatherHumidity !== null || hunt.weatherPressure !== null) && (
-              <Card>
-                <CardContent className="p-6">
-                  <h4 className="font-semibold text-charcoal mb-4 flex items-center">
-                    <svg className="w-5 h-5 mr-2 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
-                    </svg>
-                    Väderförhållanden
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-sm">
-                    {hunt.weatherTemp !== null && (
-                      <div>
-                        <p className="text-gray-600">Temperatur</p>
-                        <p className="font-medium text-charcoal">{hunt.weatherTemp}°C</p>
-                      </div>
-                    )}
-                    {hunt.weatherDescription && (
-                      <div>
-                        <p className="text-gray-600">Väder</p>
-                        <p className="font-medium text-charcoal capitalize">{hunt.weatherDescription}</p>
-                      </div>
-                    )}
-                    {hunt.weatherWindSpeed !== null && (
-                      <div>
-                        <p className="text-gray-600">Vind</p>
-                        <p className="font-medium text-charcoal">
-                          {hunt.weatherWindSpeed} m/s
-                          {hunt.weatherWindDirection !== null && (
-                            <span className="text-gray-500 ml-1">
-                              ({(() => {
-                                const directions = [
-                                  'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
-                                  'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'
-                                ];
-                                const index = Math.round(hunt.weatherWindDirection / 22.5) % 16;
-                                return directions[index];
-                              })()})
-                            </span>
-                          )}
-                        </p>
-                      </div>
-                    )}
-                    {hunt.weatherHumidity !== null && (
-                      <div>
-                        <p className="text-gray-600">Luftfuktighet</p>
-                        <p className="font-medium text-charcoal">{hunt.weatherHumidity}%</p>
-                      </div>
-                    )}
-                    {hunt.weatherPressure !== null && (
-                      <div>
-                        <p className="text-gray-600">Lufttryck</p>
-                        <p className="font-medium text-charcoal">{hunt.weatherPressure} hPa</p>
-                      </div>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            )}
 
           </div>
         ) : (
