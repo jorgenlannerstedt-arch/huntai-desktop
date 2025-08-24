@@ -307,15 +307,53 @@ export default function Friends() {
                         </div>
                         
                         <div className="flex items-center gap-4 pt-2 border-t">
-                          <Button variant="ghost" size="sm" className="flex items-center gap-2 text-gray-600 hover:text-red-500">
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            className="flex items-center gap-2 text-gray-600 hover:text-red-500"
+                            onClick={() => {
+                              toast({
+                                title: "Gillad!",
+                                description: `Du gillade ${post.userName}s inlägg om ${post.species}`,
+                              });
+                            }}
+                          >
                             <Heart className="w-4 h-4" />
                             {post.likes}
                           </Button>
-                          <Button variant="ghost" size="sm" className="flex items-center gap-2 text-gray-600 hover:text-blue-500">
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            className="flex items-center gap-2 text-gray-600 hover:text-blue-500"
+                            onClick={() => {
+                              toast({
+                                title: "Kommentarer",
+                                description: "Kommentarsfunktion kommer snart!",
+                              });
+                            }}
+                          >
                             <MessageSquare className="w-4 h-4" />
                             {post.comments}
                           </Button>
-                          <Button variant="ghost" size="sm" className="flex items-center gap-2 text-gray-600 hover:text-green-500">
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            className="flex items-center gap-2 text-gray-600 hover:text-green-500"
+                            onClick={() => {
+                              navigator.clipboard.writeText(`${post.userName} har skjutit en ${post.species} i ${post.location}: "${post.content}"`).then(() => {
+                                toast({
+                                  title: "Delat!",
+                                  description: "Inlägget har kopierats till urklipp",
+                                });
+                              }).catch(() => {
+                                toast({
+                                  title: "Delning",
+                                  description: "Delningsfunktion kommer snart!",
+                                  variant: "destructive",
+                                });
+                              });
+                            }}
+                          >
                             <Share2 className="w-4 h-4" />
                             Dela
                           </Button>
