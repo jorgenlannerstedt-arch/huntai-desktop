@@ -1318,13 +1318,13 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       
       const { viewMode } = req.params; // 'friends' or 'community'
       
-      // Demo data for posts feed with 1x1 square images
+      // Demo data for posts feed with user face images
       const demoPosts = [
         {
           id: '1',
           userId: '12345',
           userName: 'Erik Andersson',
-          userImage: null,
+          userImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face',
           content: 'Fantastisk jakt idag! Fällde en stor vildsvinsgalt vid Skåne. Perfekt skott på 80 meter.',
           imageUrl: 'https://images.unsplash.com/photo-1574263867128-f22bd8b3d6b1?w=300&h=300&fit=crop&crop=center',
           timestamp: '2024-08-20T08:30:00Z',
@@ -1337,7 +1337,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           id: '2',
           userId: '23456',
           userName: 'Anna Lindberg',
-          userImage: null,
+          userImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face',
           content: 'Morgonens jakt gav resultat. Ett vackert rådjur från årets första jakt.',
           imageUrl: 'https://images.unsplash.com/photo-1612198535064-6c3b9d12d6c0?w=300&h=300&fit=crop&crop=center',
           timestamp: '2024-08-19T16:15:00Z',
@@ -1350,7 +1350,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           id: '3',
           userId: '34567',
           userName: 'Lars Johansson',
-          userImage: null,
+          userImage: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face',
           content: 'Äntligen! Efter tre dagars väntan fick jag chansen. Magnifik älgtjur från Norrlands skogar.',
           imageUrl: 'https://images.unsplash.com/photo-1556909982-f6b56c8b6f6c?w=300&h=300&fit=crop&crop=center',
           timestamp: '2024-08-18T06:45:00Z',
@@ -1363,7 +1363,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           id: '4',
           userId: '45678',
           userName: 'Maria Svensson',
-          userImage: null,
+          userImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face',
           content: 'Första kronhjorten för säsongen! Tack alla som hjälpte till med spåningen.',
           imageUrl: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=300&h=300&fit=crop&crop=center',
           timestamp: '2024-08-17T14:20:00Z',
@@ -1382,7 +1382,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
             id: '5',
             userId: '56789',
             userName: 'Johan Petersson',
-            userImage: null,
+            userImage: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face',
             content: 'Gotlands dovhjortar är verkligen speciella. Denna hane har följt flocken hela veckan.',
             imageUrl: 'https://images.unsplash.com/photo-1558618666-fc6e5d03d5ba?w=300&h=300&fit=crop&crop=center',
             timestamp: '2024-08-16T11:30:00Z',
@@ -1395,7 +1395,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
             id: '6',
             userId: '67890',
             userName: 'Petra Nilsson',
-            userImage: null,
+            userImage: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face',
             content: 'Tidig morgon i Halland. Rådjuret kom precis när solen gick upp.',
             imageUrl: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=300&h=300&fit=crop&crop=center',
             timestamp: '2024-08-15T07:10:00Z',

@@ -267,8 +267,8 @@ export default function Friends() {
                               className="w-10 h-10 rounded-full object-cover"
                             />
                           ) : (
-                            <div className="w-10 h-10 rounded-full bg-hunter flex items-center justify-center text-white font-medium">
-                              {post.userName?.[0] || '?'}
+                            <div className="w-10 h-10 rounded-full bg-hunter flex items-center justify-center text-white text-sm font-medium">
+                              {post.userName?.split(' ').map(name => name[0]).join('').slice(0, 2) || '??'}
                             </div>
                           )}
                           <div>
@@ -385,7 +385,10 @@ export default function Friends() {
                               />
                             ) : (
                               <div className="w-10 h-10 rounded-full bg-hunter flex items-center justify-center text-white font-medium text-sm">
-                                {friend.firstName?.[0] || friend.email?.[0] || '?'}
+                                {(friend.firstName && friend.lastName) ? 
+                                  `${friend.firstName[0]}${friend.lastName[0]}` : 
+                                  friend.firstName?.[0] || friend.email?.[0] || '??'
+                                }
                               </div>
                             )}
                             {friendHuntNotifications.length > 0 && (
@@ -470,8 +473,11 @@ export default function Friends() {
                                 className="w-10 h-10 rounded-full object-cover"
                               />
                             ) : (
-                              <div className="w-10 h-10 rounded-full bg-hunter flex items-center justify-center text-white font-medium">
-                                {request.fromUser?.firstName?.[0] || request.fromUser?.email?.[0] || '?'}
+                              <div className="w-10 h-10 rounded-full bg-hunter flex items-center justify-center text-white font-medium text-sm">
+                                {(request.fromUser?.firstName && request.fromUser?.lastName) ? 
+                                  `${request.fromUser.firstName[0]}${request.fromUser.lastName[0]}` : 
+                                  request.fromUser?.firstName?.[0] || request.fromUser?.email?.[0] || '??'
+                                }
                               </div>
                             )}
                           </div>
