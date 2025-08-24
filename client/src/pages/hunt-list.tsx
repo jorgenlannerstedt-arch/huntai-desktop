@@ -25,6 +25,8 @@ export default function HuntList() {
   console.log('Current location:', location);
   console.log('URL params:', urlParams.toString());
   console.log('Species parameter:', species);
+  console.log('All hunts:', allHunts?.map(h => ({ id: h.id, species: h.species, animalType: h.animalType })));
+  console.log('Filtered hunts count:', hunts?.length);
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -50,7 +52,17 @@ export default function HuntList() {
   // Filter hunts by species if specified
   const hunts = useMemo(() => {
     if (!allHunts || !species) return allHunts || [];
-    return allHunts.filter(hunt => hunt.species?.toLowerCase() === species.toLowerCase());
+    const searchSpecies = species.toLowerCase().trim();
+    return allHunts.filter(hunt => {
+      const huntSpecies = hunt.species?.toLowerCase().trim() || '';
+      const huntAnimalType = hunt.animalType?.toLowerCase().trim() || '';
+      
+      // Check if species matches either the species field or animalType field
+      return huntSpecies === searchSpecies || 
+             huntAnimalType === searchSpecies ||
+             huntSpecies.includes(searchSpecies) ||
+             huntAnimalType.includes(searchSpecies);
+    });
   }, [allHunts, species]);
 
   // Get custom background for hunt list
