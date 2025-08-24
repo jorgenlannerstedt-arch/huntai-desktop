@@ -1,3 +1,5 @@
+import { useLocation } from "wouter";
+
 interface TrophyCardProps {
   species: string;
   count: number;
@@ -38,8 +40,13 @@ const getSpeciesDisplayName = (species: string): string => {
 };
 
 export default function TrophyCard({ species, count, lastHuntDate, bestDistance, lastAmmunitionType, lastAnimalAge, lastAnimalWeight }: TrophyCardProps) {
+  const [, setLocation] = useLocation();
+  
   const handleClick = () => {
-    window.location.href = `/jaktminnen?species=${species}`;
+    console.log('Trophy card clicked for species:', species);
+    const urlWithParams = `/jaktminnen?species=${encodeURIComponent(species)}`;
+    console.log('Navigating to:', urlWithParams);
+    setLocation(urlWithParams);
   };
 
   const formatDate = (dateString: string | null): string => {
