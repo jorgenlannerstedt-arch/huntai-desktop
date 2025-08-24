@@ -168,7 +168,7 @@ Datum: ${new Date().toLocaleDateString('sv-SE')}
           <p className="text-gray-600 leading-relaxed">
             HuntAi är det optimala jaktverktyget för jägare, jaktledare och markägare. 
             Appen hjälper dig att organisera jakter, bjuda in jaktkamrater, dokumentera 
-            upplevelser och få överblick över din jaktmark.
+            upplevelser och få överblick över din jaktmark. Se mer på www.huntai.se
           </p>
         </div>
       </div>
