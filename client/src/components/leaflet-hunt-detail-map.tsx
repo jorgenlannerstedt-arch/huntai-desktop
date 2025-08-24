@@ -103,7 +103,7 @@ export default function LeafletHuntDetailMap({
   return (
     <Card className={className}>
       <CardContent className="p-0">
-        <div className="w-full h-96 rounded-lg overflow-hidden border mb-4 relative">
+        <div className="w-full h-[500px] rounded-lg overflow-hidden border mb-4 relative">
           <MapContainer
             center={[centerLat, centerLng]}
             zoom={16}

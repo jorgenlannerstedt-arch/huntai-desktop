@@ -1038,7 +1038,66 @@ export default function HuntDetail() {
                 </CardContent>
               </Card>
             )}
-            
+
+            {/* Weather Information - Added at bottom */}
+            {(hunt.weatherTemp !== null || hunt.weatherDescription || hunt.weatherWindSpeed !== null || hunt.weatherHumidity !== null || hunt.weatherPressure !== null) && (
+              <Card>
+                <CardContent className="p-6">
+                  <h4 className="font-semibold text-charcoal mb-4 flex items-center">
+                    <svg className="w-5 h-5 mr-2 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                    </svg>
+                    Väderförhållanden
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-sm">
+                    {hunt.weatherTemp !== null && (
+                      <div>
+                        <p className="text-gray-600">Temperatur</p>
+                        <p className="font-medium text-charcoal">{hunt.weatherTemp}°C</p>
+                      </div>
+                    )}
+                    {hunt.weatherDescription && (
+                      <div>
+                        <p className="text-gray-600">Väder</p>
+                        <p className="font-medium text-charcoal capitalize">{hunt.weatherDescription}</p>
+                      </div>
+                    )}
+                    {hunt.weatherWindSpeed !== null && (
+                      <div>
+                        <p className="text-gray-600">Vind</p>
+                        <p className="font-medium text-charcoal">
+                          {hunt.weatherWindSpeed} m/s
+                          {hunt.weatherWindDirection !== null && (
+                            <span className="text-gray-500 ml-1">
+                              ({(() => {
+                                const directions = [
+                                  'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
+                                  'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'
+                                ];
+                                const index = Math.round(hunt.weatherWindDirection / 22.5) % 16;
+                                return directions[index];
+                              })()})
+                            </span>
+                          )}
+                        </p>
+                      </div>
+                    )}
+                    {hunt.weatherHumidity !== null && (
+                      <div>
+                        <p className="text-gray-600">Luftfuktighet</p>
+                        <p className="font-medium text-charcoal">{hunt.weatherHumidity}%</p>
+                      </div>
+                    )}
+                    {hunt.weatherPressure !== null && (
+                      <div>
+                        <p className="text-gray-600">Lufttryck</p>
+                        <p className="font-medium text-charcoal">{hunt.weatherPressure} hPa</p>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
 
           </div>
         ) : (
