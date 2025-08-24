@@ -279,20 +279,31 @@ export default function Friends() {
                           </div>
                         </div>
                         
-                        <div className="mb-3">
-                          <p className="text-charcoal">{post.content}</p>
-                          {post.species && (
-                            <div className="mt-2 flex items-center gap-2">
-                              <Badge variant="secondary" className="bg-forest/10 text-forest">
-                                {post.species}
-                              </Badge>
-                              {post.location && (
-                                <Badge variant="outline" className="text-gray-600">
-                                  {post.location}
-                                </Badge>
-                              )}
+                        <div className="flex gap-4 mb-3">
+                          {post.imageUrl && (
+                            <div className="flex-shrink-0">
+                              <img 
+                                src={post.imageUrl} 
+                                alt="Post image"
+                                className="w-20 h-20 rounded-lg object-cover"
+                              />
                             </div>
                           )}
+                          <div className="flex-1">
+                            <p className="text-charcoal">{post.content}</p>
+                            {post.species && (
+                              <div className="mt-2 flex items-center gap-2">
+                                <Badge variant="secondary" className="bg-forest/10 text-forest">
+                                  {post.species}
+                                </Badge>
+                                {post.location && (
+                                  <Badge variant="outline" className="text-gray-600">
+                                    {post.location}
+                                  </Badge>
+                                )}
+                              </div>
+                            )}
+                          </div>
                         </div>
                         
                         <div className="flex items-center gap-4 pt-2 border-t">
