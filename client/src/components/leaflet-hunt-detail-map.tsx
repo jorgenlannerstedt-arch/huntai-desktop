@@ -246,10 +246,6 @@ export default function LeafletHuntDetailMap({
               <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm mr-2"></div>
               Skottplats {isEditing && <span className="text-xs text-blue-600 ml-1">(dra för att flytta)</span>}
             </p>
-            <p className="text-sm text-gray-600 flex items-center">
-              <div className="w-3 h-3 rounded-full bg-green-600 border border-white shadow-sm mr-2"></div>
-              Viltplats {isEditing && <span className="text-xs text-blue-600 ml-1">(dra för att flytta)</span>}
-            </p>
           </div>
           
           <p className="text-sm text-gray-500 flex items-center">
