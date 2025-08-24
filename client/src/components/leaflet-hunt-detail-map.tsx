@@ -236,28 +236,12 @@ export default function LeafletHuntDetailMap({
         </div>
         
         <div className="space-y-2">
-          <div className="flex items-center gap-6">
-            <p className="text-sm text-gray-600 flex items-center">
-              <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm mr-2"></div>
-              Skottplats {isEditing && <span className="text-xs text-blue-600 ml-1">(dra för att flytta)</span>}
-            </p>
-          </div>
-          
           <p className="text-sm text-gray-500 flex items-center">
             <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
             </svg>
             {shotLocation && shotLatitude && shotLongitude ? shotLocation : location}
           </p>
-          
-          {displayDistance && (
-            <p className="text-sm text-gray-500 flex items-center">
-              <svg className="inline w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-              </svg>
-              Skjutavstånd: {Math.round(displayDistance)}m
-            </p>
-          )}
           
           {/* Interactive Location Editing - Inside map card */}
           {isEditing && (
