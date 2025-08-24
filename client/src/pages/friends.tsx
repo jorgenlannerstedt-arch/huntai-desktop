@@ -225,139 +225,20 @@ export default function Friends() {
           </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Photo Wall - Left Side */}
+          {/* Posts Feed - Left Side */}
           <div className="lg:col-span-2">
-            {/* Photo Grid with mixed landscape and portrait orientations */}
-            <div className="grid grid-cols-12 gap-3 auto-rows-[140px]">
-              {/* Large landscape image */}
-              <div className="col-span-8 row-span-2 relative group overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer">
-                <img 
-                  src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&h=300&fit=crop&crop=center"
-                  alt="Hunting landscape"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors duration-300">
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="text-white text-center p-4">
-                      <h4 className="font-semibold text-lg mb-1">Skånes Jaktmark</h4>
-                      <p className="text-sm">2024-08-20 - Erik Andersson har skjutit en vildsvin</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Portrait image */}
-              <div className="col-span-4 row-span-2 relative group overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer">
-                <img 
-                  src="https://images.unsplash.com/photo-1574263867128-2da7b7fd8b94?w=300&h=240&fit=crop&crop=center"
-                  alt="Hunter portrait"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors duration-300">
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="text-white text-center p-3">
-                      <h4 className="font-semibold text-sm mb-1">Värmlands Skog</h4>
-                      <p className="text-xs">Anna Lindberg - Rådjur</p>
-                    </div>
-                  </div>
-                </div>
-              
-              {/* Continue with more photo grid items */}
-              <div className="col-span-4 relative group overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer">
-                <img 
-                  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=140&fit=crop&crop=center"
-                  alt="Forest hunting"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors duration-300">
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="text-white text-center p-2">
-                      <h4 className="font-semibold text-xs mb-1">Norrlands Revir</h4>
-                      <p className="text-xs">Lars - Älg</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="col-span-4 relative group overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer">
-                <img 
-                  src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=300&h=140&fit=crop&crop=center"
-                  alt="Deer in forest"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors duration-300">
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="text-white text-center p-2">
-                      <h4 className="font-semibold text-xs mb-1">Smålands Marker</h4>
-                      <p className="text-xs">Maria - Kronhjort</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="col-span-4 relative group overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer">
-                <img 
-                  src="https://images.unsplash.com/photo-1574263867128-2da7b7fd8b94?w=300&h=140&fit=crop&crop=top"
-                  alt="Wildlife tracking"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors duration-300">
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="text-white text-center p-2">
-                      <h4 className="font-semibold text-xs mb-1">Gotlands Jaktområde</h4>
-                      <p className="text-xs">Johan - Dovhjort</p>
-                    </div>
-                  </div>
-                </div>
-              
-              {/* Add more photo grid items to complete the layout */}
-              <div className="col-span-6 row-span-2 relative group overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer">
-                <img 
-                  src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=280&fit=crop&crop=center"
-                  alt="Mountain hunting"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors duration-300">
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="text-white text-center p-4">
-                      <h4 className="font-semibold text-base mb-1">Dalarnas Vildmark</h4>
-                      <p className="text-sm">2024-08-15 - Astrid Nilsson har skjutit en hjort</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="col-span-3 relative group overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer">
-                <img 
-                  src="https://images.unsplash.com/photo-1520637836862-4d197d17c93a?w=200&h=140&fit=crop&crop=center"
-                  alt="Hunter gear"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors duration-300">
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="text-white text-center p-2">
-                      <h4 className="font-semibold text-xs">Utrustning</h4>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="col-span-3 relative group overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer">
-                <img 
-                  src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=200&h=140&fit=crop&crop=bottom"
-                  alt="Hunting landscape"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors duration-300">
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="text-white text-center p-2">
-                      <h4 className="font-semibold text-xs">Jaktspår</h4>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+            <Card>
+              <CardHeader className="pb-4">
+                <CardTitle className="text-xl text-charcoal flex items-center gap-2">
+                  <MessageSquare className="w-5 h-5" />
+                  Senaste inlägg
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 pt-0">
+                <div className="space-y-6">
+                {isPostsLoading ? (
+                  <div className="space-y-4">
+                    {[...Array(3)].map((_, i) => (
                       <Card key={i} className="p-4">
                         <div className="flex items-center gap-3 mb-3">
                           <Skeleton className="w-10 h-10 rounded-full" />
