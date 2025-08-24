@@ -18,6 +18,13 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
+### August 24, 2025 - Adaptive Wind Particle Colors Complete
+- **FEATURE ENHANCEMENT**: Wind particles now adapt to map background for optimal visibility
+- **Color Logic**: Blue particles (bg-blue-400) display on light map style for better contrast
+- **Fallback Colors**: Yellow particles (bg-yellow-400) continue on outdoors/satellite styles
+- **Visual Polish**: Updated particle glow effects and gradients to match color schemes
+- **Technical Implementation**: Uses mapStyleType state to conditionally render appropriate particle colors
+
 ### August 24, 2025 - App Rebranding to HuntAi Complete
 - **APP NAME CHANGE**: Complete rebranding from "Huntcenter" to "HuntAi" throughout the entire application
 - **Email Templates**: Updated all email templates, calendar invitations, and footer signatures to use HuntAi branding
