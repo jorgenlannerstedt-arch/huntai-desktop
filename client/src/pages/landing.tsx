@@ -34,7 +34,7 @@ export default function Landing() {
           </div>
           
           <p className="text-gray-600 mb-8">
-            Huntbase är det optimala jaktverktyget för jägare, jaktledare och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
+            HuntAi är det optimala jaktverktyget för jägare, jaktledare och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
           </p>
           
           <div className="space-y-4">
@@ -65,7 +65,7 @@ export default function Landing() {
           
           <div className="mt-6 pt-4 border-t border-gray-200">
             <p className="text-xs text-gray-400 text-center">
-              Copyright Huntbase 2025 – Alla rättigheter förbehålles
+              Copyright HuntAi 2025 – Alla rättigheter förbehålles
             </p>
           </div>
         </CardContent>

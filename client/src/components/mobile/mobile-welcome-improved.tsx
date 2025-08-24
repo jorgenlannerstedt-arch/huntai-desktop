@@ -21,7 +21,7 @@ export default function MobileWelcomeImproved({
       <div className="absolute inset-0">
         <img 
           src={MobSplashBg} 
-          alt="Huntcenter Mobile Background" 
+          alt="HuntAi Mobile Background" 
           className="w-full h-full object-cover min-h-screen"
         />
       </div>
@@ -32,7 +32,7 @@ export default function MobileWelcomeImproved({
         <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
           <img 
             src={HuntbaseLogoVertical} 
-            alt="Huntbase Logo" 
+            alt="HuntAi Logo" 
             className="w-40 h-auto"
           />
         </div>
@@ -49,7 +49,7 @@ export default function MobileWelcomeImproved({
                  wordBreak: 'keep-all',
                  overflowWrap: 'break-word'
                }}>
-              Huntbase är det optimala jaktverktyget för jägare, jaktledare och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark.
+              HuntAi är det optimala jaktverktyget för jägare, jaktledare och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark.
             </p>
           </div>
           
@@ -65,7 +65,7 @@ export default function MobileWelcomeImproved({
               paddingTop: '4px'
             }}
           >
-            Logga in på Huntbase
+            Logga in på HuntAi
           </button>
           
           {/* Divider */}

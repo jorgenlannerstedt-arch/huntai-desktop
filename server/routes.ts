@@ -397,12 +397,12 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         await sendEmail(process.env.SENDGRID_API_KEY!, {
           to: email,
           from: 'noreply@huntcenter.se',
-          subject: 'Återställ ditt lösenord - Huntcenter',
+          subject: 'Återställ ditt lösenord - HuntAi',
           html: `
             <div style="font-family: 'Rockwell', serif; max-width: 600px; margin: 0 auto; padding: 20px;">
               <h2 style="color: #000; font-size: 24px; margin-bottom: 20px;">Återställ ditt lösenord</h2>
               <p style="color: #000; font-size: 16px; line-height: 1.5; margin-bottom: 20px;">
-                Vi har fått en begäran om att återställa lösenordet för ditt Huntcenter-konto.
+                Vi har fått en begäran om att återställa lösenordet för ditt HuntAi-konto.
               </p>
               <p style="color: #000; font-size: 16px; line-height: 1.5; margin-bottom: 30px;">
                 Klicka på länken nedan för att skapa ett nytt lösenord:
@@ -416,7 +416,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
                 Länken är giltig i 24 timmar.
               </p>
               <p style="color: #666; font-size: 12px; margin-top: 20px;">
-                © 2025 Huntcenter
+                © 2025 HuntAi
               </p>
             </div>
           `
@@ -524,15 +524,15 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const success = await sendEmail({
         to: testEmail,
         from: 'huntcenter@resend.dev',
-        subject: 'Test från Huntcenter - Kontrollera e-postleverans',
+        subject: 'Test från HuntAi - Kontrollera e-postleverans',
         html: `
           <h2>Test av e-postfunktion</h2>
           <p>Hej ${testName}!</p>
           <p>Om du får detta meddelande fungerar e-postleveransen korrekt.</p>
           <p><strong>Tid:</strong> ${new Date().toLocaleString('sv-SE')}</p>
-          <p>Vänliga hälsningar,<br>Huntcenter System</p>
+          <p>Vänliga hälsningar,<br>HuntAi System</p>
         `,
-        text: `Test av e-postfunktion\n\nHej ${testName}!\n\nOm du får detta meddelande fungerar e-postleveransen korrekt.\n\nTid: ${new Date().toLocaleString('sv-SE')}\n\nVänliga hälsningar,\nHuntcenter System`
+        text: `Test av e-postfunktion\n\nHej ${testName}!\n\nOm du får detta meddelande fungerar e-postleveransen korrekt.\n\nTid: ${new Date().toLocaleString('sv-SE')}\n\nVänliga hälsningar,\nHuntAi System`
       });
 
       res.json({ 

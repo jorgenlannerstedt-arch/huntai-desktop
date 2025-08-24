@@ -120,7 +120,7 @@ export default function GuestAccess() {
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '2rem', paddingTop: '2rem' }}>
           <h1 style={{ fontSize: '2rem', fontWeight: 'bold', color: '#111827', marginBottom: '0.5rem' }}>
-            🦌 Huntbase
+            🦌 HuntAi
           </h1>
           <p style={{ color: '#6b7280' }}>Gästjägare tillgång</p>
         </div>
@@ -286,7 +286,7 @@ export default function GuestAccess() {
 
         {/* Footer */}
         <div style={{ textAlign: 'center', color: '#9ca3af', fontSize: '0.875rem' }}>
-          <p style={{ margin: 0 }}>Powered by Huntbase - Digital jaktverktyg</p>
+          <p style={{ margin: 0 }}>Powered by HuntAi - Digital jaktverktyg</p>
           <p style={{ margin: '0.25rem 0 0 0' }}>
             Genererad: {new Date().toLocaleString('sv-SE')}
           </p>
