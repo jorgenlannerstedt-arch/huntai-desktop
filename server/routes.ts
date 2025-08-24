@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertShotLocationSchema, insertMapDownloadRequestSchema } from "@shared/schema";
 import { db } from "./db";
-import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates, voiceObservations, insertVoiceObservationSchema, notifications, wildlifeObservations, insertWildlifeObservationSchema, huntingStands } from "@shared/schema";
+import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates, voiceObservations, insertVoiceObservationSchema, notifications, wildlifeObservations, insertWildlifeObservationSchema, huntingStands, wildlifeImages, insertWildlifeImageSchema } from "@shared/schema";
 import { and, or, sql, eq, desc } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
@@ -1851,6 +1851,69 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     } catch (error) {
       console.error("Error uploading file:", error);
       res.status(500).json({ message: "Misslyckades att ladda upp fil" });
+    }
+  });
+
+  // Wildlife images API endpoints
+  app.post("/api/admin/wildlife-images", isAuthenticated, upload.single('image'), async (req: any, res) => {
+    try {
+      const { species } = req.body;
+      
+      if (!req.file) {
+        return res.status(400).json({ message: "Ingen bildfil uppladdad" });
+      }
+
+      if (!species) {
+        return res.status(400).json({ message: "Djurart kr채vs" });
+      }
+
+      // Convert image to base64
+      const base64Image = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+      
+      // Save to database
+      const [newImage] = await db.insert(wildlifeImages).values({
+        species,
+        imageUrl: base64Image,
+        fileName: req.file.originalname,
+      }).returning();
+
+      res.json(newImage);
+    } catch (error) {
+      console.error("Error uploading wildlife image:", error);
+      res.status(500).json({ message: "Misslyckades att ladda upp viltbild" });
+    }
+  });
+
+  app.get("/api/admin/wildlife-images", isAuthenticated, async (req: any, res) => {
+    try {
+      const images = await db.select().from(wildlifeImages).orderBy(desc(wildlifeImages.uploadedAt));
+      res.json(images);
+    } catch (error) {
+      console.error("Error fetching wildlife images:", error);
+      res.status(500).json({ message: "Misslyckades att h채mta viltbilder" });
+    }
+  });
+
+  app.get("/api/wildlife-images", async (req: any, res) => {
+    try {
+      const images = await db.select().from(wildlifeImages).orderBy(desc(wildlifeImages.uploadedAt));
+      res.json(images);
+    } catch (error) {
+      console.error("Error fetching wildlife images:", error);
+      res.status(500).json({ message: "Misslyckades att h채mta viltbilder" });
+    }
+  });
+
+  app.delete("/api/admin/wildlife-images/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const { id } = req.params;
+      
+      await db.delete(wildlifeImages).where(eq(wildlifeImages.id, parseInt(id)));
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting wildlife image:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort viltbild" });
     }
   });
 

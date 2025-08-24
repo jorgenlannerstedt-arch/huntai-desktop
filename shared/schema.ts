@@ -266,6 +266,15 @@ export const huntingStands = pgTable("hunting_stands", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
+// Wildlife images table for admin-uploaded Nordic species images
+export const wildlifeImages = pgTable("wildlife_images", {
+  id: serial("id").primaryKey(),
+  species: varchar("species", { length: 100 }).notNull(), // "Vildsvin", "Rådjur", "Älg", "Kronhjort", "Dovhjort", "Ren"
+  imageUrl: text("image_url").notNull(), // Base64 encoded image or file path
+  fileName: varchar("file_name", { length: 255 }).notNull(),
+  uploadedAt: timestamp("uploaded_at").defaultNow().notNull(),
+});
+
 // Enhanced GPS Dog Trackers table - Swedish market support
 export const dogTrackers = pgTable("dog_trackers", {
   id: serial("id").primaryKey(),
@@ -886,6 +895,11 @@ export const insertWildlifeObservationSchema = createInsertSchema(wildlifeObserv
   observationTime: true,
 });
 
+export const insertWildlifeImageSchema = createInsertSchema(wildlifeImages).omit({
+  id: true,
+  uploadedAt: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -965,6 +979,9 @@ export type InsertHuntImage = z.infer<typeof insertHuntImageSchema>;
 export type HuntImage = typeof huntImages.$inferSelect;
 export type InsertWildlifeObservation = z.infer<typeof insertWildlifeObservationSchema>;
 export type WildlifeObservation = typeof wildlifeObservations.$inferSelect;
+
+export type InsertWildlifeImage = z.infer<typeof insertWildlifeImageSchema>;
+export type WildlifeImage = typeof wildlifeImages.$inferSelect;
 
 // Hunt with user info type for API responses
 export type HuntWithUser = Hunt & {

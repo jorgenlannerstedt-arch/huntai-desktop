@@ -5,14 +5,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Trash2, Upload, Image as ImageIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useQuery, useMutation, QueryClient } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import type { WildlifeImage } from "@shared/schema";
 
-interface WildlifeImage {
-  id: string;
-  species: string;
-  imageUrl: string;
-  fileName: string;
-  uploadedAt: Date;
-}
+// WildlifeImage type is now imported from shared schema
 
 const NORDIC_SPECIES = [
   "Vildsvin",
@@ -25,10 +22,85 @@ const NORDIC_SPECIES = [
 
 export default function WildlifeImageUpload() {
   const { toast } = useToast();
-  const [uploadedImages, setUploadedImages] = useState<WildlifeImage[]>([]);
   const [selectedSpecies, setSelectedSpecies] = useState<string>("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [isUploading, setIsUploading] = useState(false);
+
+  // Fetch wildlife images
+  const { data: uploadedImages = [], refetch } = useQuery<WildlifeImage[]>({
+    queryKey: ["/api/admin/wildlife-images"],
+  });
+
+  // Upload mutation
+  const uploadMutation = useMutation({
+    mutationFn: async (data: { file: File; species: string }) => {
+      const formData = new FormData();
+      formData.append('image', data.file);
+      formData.append('species', data.species);
+      
+      const response = await fetch('/api/admin/wildlife-images', {
+        method: 'POST',
+        body: formData,
+      });
+      
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Upload failed');
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Uppladdning lyckades",
+        description: `Bild för ${selectedSpecies} har laddats upp`,
+      });
+      refetch();
+      setSelectedFile(null);
+      setSelectedSpecies("");
+      
+      // Reset file input
+      const fileInput = document.getElementById('wildlife-image-input') as HTMLInputElement;
+      if (fileInput) {
+        fileInput.value = '';
+      }
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Uppladdning misslyckades",
+        description: error.message || "Kunde inte ladda upp bilden. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Delete mutation
+  const deleteMutation = useMutation({
+    mutationFn: async (imageId: number) => {
+      const response = await fetch(`/api/admin/wildlife-images/${imageId}`, {
+        method: 'DELETE',
+      });
+      
+      if (!response.ok) {
+        throw new Error('Delete failed');
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Bild borttagen",
+        description: "Bilden har tagits bort från galleriet",
+      });
+      refetch();
+    },
+    onError: () => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte ta bort bilden",
+        variant: "destructive",
+      });
+    },
+  });
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -67,60 +139,11 @@ export default function WildlifeImageUpload() {
       return;
     }
 
-    setIsUploading(true);
-    
-    try {
-      // Create FormData for file upload
-      const formData = new FormData();
-      formData.append('image', selectedFile);
-      formData.append('species', selectedSpecies);
-
-      // Simulate upload process (replace with actual API call)
-      await new Promise(resolve => setTimeout(resolve, 1500));
-
-      // Create demo uploaded image
-      const newImage: WildlifeImage = {
-        id: Date.now().toString(),
-        species: selectedSpecies,
-        imageUrl: URL.createObjectURL(selectedFile),
-        fileName: selectedFile.name,
-        uploadedAt: new Date()
-      };
-
-      setUploadedImages(prev => [...prev, newImage]);
-      
-      toast({
-        title: "Uppladdning lyckades",
-        description: `Bild för ${selectedSpecies} har laddats upp`,
-      });
-
-      // Reset form
-      setSelectedFile(null);
-      setSelectedSpecies("");
-      
-      // Reset file input
-      const fileInput = document.getElementById('wildlife-image-input') as HTMLInputElement;
-      if (fileInput) {
-        fileInput.value = '';
-      }
-
-    } catch (error) {
-      toast({
-        title: "Uppladdning misslyckades",
-        description: "Kunde inte ladda upp bilden. Försök igen.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsUploading(false);
-    }
+    uploadMutation.mutate({ file: selectedFile, species: selectedSpecies });
   };
 
-  const handleDelete = (imageId: string) => {
-    setUploadedImages(prev => prev.filter(img => img.id !== imageId));
-    toast({
-      title: "Bild borttagen",
-      description: "Bilden har tagits bort från galleriet",
-    });
+  const handleDelete = (imageId: number) => {
+    deleteMutation.mutate(imageId);
   };
 
   return (
@@ -174,11 +197,11 @@ export default function WildlifeImageUpload() {
 
           <Button 
             onClick={handleUpload} 
-            disabled={!selectedFile || !selectedSpecies || isUploading}
+            disabled={!selectedFile || !selectedSpecies || uploadMutation.isPending}
             className="w-full bg-forest hover:bg-forest/90"
           >
             <Upload className="w-4 h-4 mr-2" />
-            {isUploading ? "Laddar upp..." : "Ladda upp bild"}
+            {uploadMutation.isPending ? "Laddar upp..." : "Ladda upp bild"}
           </Button>
         </div>
 
@@ -203,6 +226,7 @@ export default function WildlifeImageUpload() {
                         variant="ghost"
                         size="sm"
                         onClick={() => handleDelete(image.id)}
+                        disabled={deleteMutation.isPending}
                         className="opacity-0 group-hover:opacity-100 transition-opacity text-red-600 hover:text-red-700 hover:bg-red-50"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -212,7 +236,7 @@ export default function WildlifeImageUpload() {
                       {image.fileName}
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
-                      {image.uploadedAt.toLocaleDateString('sv-SE')}
+                      {new Date(image.uploadedAt).toLocaleDateString('sv-SE')}
                     </p>
                   </div>
                 </div>

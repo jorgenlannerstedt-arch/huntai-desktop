@@ -18,7 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { MessageCircle, Users, UserMinus, Camera, Plus, Heart, MessageSquare, Share2 } from "lucide-react";
-import type { User, Notification } from "@shared/schema";
+import type { User, Notification, WildlifeImage } from "@shared/schema";
 import { COUNTRIES } from "@shared/schema";
 
 
@@ -110,6 +110,12 @@ export default function Friends() {
   const { data: friendPosts, isLoading: isPostsLoading } = useQuery<FriendPost[]>({
     queryKey: ['/api/friend-posts', viewMode],
     queryFn: () => fetch(`/api/friend-posts/${viewMode}`).then(res => res.json()),
+    enabled: isAuthenticated,
+  });
+
+  // Get wildlife images for photo wall
+  const { data: wildlifeImages } = useQuery<WildlifeImage[]>({
+    queryKey: ["/api/wildlife-images"],
     enabled: isAuthenticated,
   });
 
@@ -228,8 +234,24 @@ export default function Friends() {
           {/* Photo Wall - Left Side */}
           <div className="lg:col-span-2">
             <div className="masonry-grid columns-2 md:columns-3 gap-4">
-              {/* Nordic wildlife photos with mixed orientations */}
-              {[
+              {/* Real wildlife photos from database or fallback SVGs */}
+              {(wildlifeImages && wildlifeImages.length > 0 ? 
+                // Use real wildlife images if available
+                wildlifeImages.slice(0, 9).map((image, index) => ({
+                  id: image.id,
+                  imageUrl: image.imageUrl,
+                  userName: ["Erik Andersson", "Anna Lindberg", "Lars Johansson", "Maria Svensson", "Johan Petersson", "Peter Lindström", "Mats Björklund", "Sofia Eriksson", "Andreas Nilsson"][index % 9],
+                  message: `${image.species} från en lyckad jakt. Stor glädje över denna fångst!`,
+                  species: image.species,
+                  location: ["Skåne", "Värmland", "Norrland", "Småland", "Gotland", "Lappland", "Blekinge", "Värmland", "Halland"][index % 9],
+                  likes: Math.floor(Math.random() * 20) + 8,
+                  comments: Math.floor(Math.random() * 10) + 2,
+                  timestamp: new Date(image.uploadedAt).toISOString().split('T')[0],
+                  orientation: index % 3 === 0 ? "portrait" : "landscape"
+                }))
+                : 
+                // Fallback to SVG placeholders if no images uploaded yet
+                [
                 {
                   id: 1,
                   imageUrl: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImEiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzM0NDkyMztzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxOTI2MjE7c3RvcC1vcGFjaXR5OjEiIC8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNhKSIvPjxwYXRoIGQ9Im0xNzUgMjMwYy0yMCAyNS0yNSA0NS0yMCA3MCA1IDMwIDEwIDQ1IDI1IDU1IDIwIDEwIDM1IDUgNDUgMCAxNS0xMCAyNS0yMCAzMC00MCA1LTI1LTUtNDUtMTUtNjUtMTUtMjAtMzUtMzAtNDUtMzAtMTAgMC0xNSA1LTIwIDEweiIgZmlsbD0iIzIyMSIgLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMTgwIiByeD0iOCIgcnk9IjE1IiBmaWxsPSIjMjIxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMjAwIDE4MCkiLz48cGF0aCBkPSJtMTg1IDIwNWMwIDEwIDUgMjAgMTAgMjUgNSA1IDE1IDUgMjAgMCA1LTUgNS0xNSA1LTI1IDAtMTAtNS0yMC0xMC0yNS01LTUtMTUtNS0yMCAwLTUgNS01IDE1LTUgMjV6IiBmaWxsPSIjMjIxIiAvPjx0ZXh0IHg9IjUwJSIgeT0iODUlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+VmlsZHN2aW48L3RleHQ+PC9zdmc+",
@@ -374,7 +396,7 @@ export default function Friends() {
                   timestamp: "2024-08-09",
                   orientation: "landscape"
                 }
-              ].map((photo) => (
+              ]).map((photo) => (
                 <div 
                   key={photo.id}
                   className="relative group cursor-pointer break-inside-avoid mb-4 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
