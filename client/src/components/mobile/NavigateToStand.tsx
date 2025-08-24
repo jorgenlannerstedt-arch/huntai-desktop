@@ -12,6 +12,7 @@ import TheBox from './TheBox';
 import { GPSLockedCompass } from './GPSLockedCompass';
 import HuntAiLogo from '@assets/Figma/ Web Save date/images/Huntbase_liggande.svg';
 import MenuLogo from '@assets/Figma/hbResurs 3.svg';
+import HuntAiWhiteLogo from '@assets/Figma/ Web Save date/images/huntai_white.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 import RestBackground from '@assets/Figma/rest.jpg';
 import EndBackground from '@assets/Figma/end.jpg';
@@ -3264,10 +3265,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Navbar Top */}
+            {/* Navbar Top with HuntAi Logo */}
             <div className="flex items-center justify-between px-4 py-3 rounded-t-2xl">
               <div className="flex items-center">
-                {/* Logo removed per user request */}
+                <img 
+                  src={HuntAiWhiteLogo} 
+                  alt="HuntAi" 
+                  className="h-8 w-auto"
+                  style={{ marginLeft: '9px' }}
+                />
               </div>
               <button
                 onClick={() => setMenuOpen(false)}
