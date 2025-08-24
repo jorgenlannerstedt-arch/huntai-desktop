@@ -3815,10 +3815,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               }}
             >
               <div
-                className="w-2 h-2 bg-yellow-400 rounded-full"
+                className={`w-2 h-2 rounded-full ${mapStyleType === 'light' ? 'bg-blue-400' : 'bg-yellow-400'}`}
                 style={{
-                  boxShadow: '0 0 2px rgba(255, 193, 7, 0.4)',
-                  background: 'radial-gradient(circle, rgba(255, 235, 59, 0.8) 0%, rgba(255, 193, 7, 0.4) 100%)'
+                  boxShadow: mapStyleType === 'light' 
+                    ? '0 0 2px rgba(59, 130, 246, 0.4)' 
+                    : '0 0 2px rgba(255, 193, 7, 0.4)',
+                  background: mapStyleType === 'light'
+                    ? 'radial-gradient(circle, rgba(147, 197, 253, 0.8) 0%, rgba(59, 130, 246, 0.4) 100%)'
+                    : 'radial-gradient(circle, rgba(255, 235, 59, 0.8) 0%, rgba(255, 193, 7, 0.4) 100%)'
                 }}
               />
             </div>
