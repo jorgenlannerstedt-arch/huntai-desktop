@@ -64,8 +64,6 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
     <div 
       key={`trophy-${species}-v2`}
       onClick={(e) => {
-        console.log('Click event triggered on default trophy card for species:', species);
-        alert(`Clicked on default trophy card: ${species}`);
         e.preventDefault();
         e.stopPropagation();
         handleClick();
@@ -84,7 +82,7 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
           className="w-12 h-12 mx-auto mb-4 rounded-full object-cover border-4 border-warm-brown"
         />
         <h3 className="font-medium text-xl text-charcoal mb-4">
-          {getSpeciesDisplayName(species)} [DEFAULT]
+          {getSpeciesDisplayName(species)}
         </h3>
         <div className="flex items-center justify-center mb-3">
           <span className="text-3xl font-bold text-forest">{count}</span>

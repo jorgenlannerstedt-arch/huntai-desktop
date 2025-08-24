@@ -18,6 +18,14 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
+### August 24, 2025 - Trophy Card Species Filtering System Complete
+- **CRITICAL BUG FIX**: Fixed trophy card click handlers that were completely broken due to React Hook order violations
+- **Navigation Fix**: Replaced window.location.href with React Router navigation using wouter's useLocation hook
+- **URL Parameter Fix**: Corrected hunt list page to use window.location.search for reading query parameters instead of wouter location
+- **Species Filtering**: Trophy cards now properly navigate to filtered hunt lists showing "Jaktminnen – [Species]" headers
+- **Parameter Consistency**: Standardized on 'art' URL parameter throughout the system for species filtering
+- **User Experience**: Trophy card clicks now instantly filter hunt memories by species, showing only relevant hunts
+
 ### August 24, 2025 - Adaptive Wind Particle Colors Complete
 - **FEATURE ENHANCEMENT**: Wind particles now adapt to map background for optimal visibility
 - **Color Logic**: Blue particles (bg-blue-400) display on light map style for better contrast
