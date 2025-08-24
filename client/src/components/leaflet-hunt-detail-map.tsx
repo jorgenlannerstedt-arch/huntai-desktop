@@ -217,18 +217,26 @@ export default function LeafletHuntDetailMap({
           {/* Terrain/Satellite controls overlay - positioned inside map */}
           <div className="absolute top-3 right-3 z-[1000] flex gap-1">
             <Button
-              variant={mapType === 'terrain' ? 'default' : 'outline'}
+              variant="outline"
               size="sm"
               onClick={() => setMapType('terrain')}
-              className="text-xs h-7 px-2 bg-white/90 backdrop-blur-sm border-gray-300 shadow-sm hover:bg-white/95"
+              className={`text-xs h-7 px-2 border-gray-300 shadow-sm ${
+                mapType === 'terrain' 
+                  ? 'bg-blue-600 text-white hover:bg-blue-700 border-blue-600' 
+                  : 'bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-white/95'
+              }`}
             >
               Terräng
             </Button>
             <Button
-              variant={mapType === 'satellite' ? 'default' : 'outline'}
+              variant="outline"
               size="sm"
               onClick={() => setMapType('satellite')}
-              className="text-xs h-7 px-2 bg-white/90 backdrop-blur-sm border-gray-300 shadow-sm hover:bg-white/95"
+              className={`text-xs h-7 px-2 border-gray-300 shadow-sm ${
+                mapType === 'satellite' 
+                  ? 'bg-blue-600 text-white hover:bg-blue-700 border-blue-600' 
+                  : 'bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-white/95'
+              }`}
             >
               Satellit
             </Button>
@@ -236,10 +244,7 @@ export default function LeafletHuntDetailMap({
         </div>
         
         <div className="space-y-2">
-          <p className="text-sm text-gray-500 flex items-center">
-            <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-            </svg>
+          <p className="text-sm text-gray-500">
             {shotLocation && shotLatitude && shotLongitude ? shotLocation : location}
           </p>
           
