@@ -1239,17 +1239,17 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Toggle Section - only show if not in force full mode */}
       {!shouldForceFullMode && (
-        <div className="flex justify-start">
-          <div className="flex items-center space-x-3 bg-white rounded-lg border p-3">
-            <span className={`text-sm font-medium ${invitationType === 'save-the-date' ? 'text-orange-600' : 'text-gray-600'}`}>
+        <div className="flex justify-end">
+          <div className="flex items-center space-x-4 bg-white rounded-lg border-2 border-orange-200 p-4 shadow-md">
+            <span className={`text-base font-semibold ${invitationType === 'save-the-date' ? 'text-orange-600' : 'text-gray-500'}`}>
               Save the date
             </span>
             <Switch
               checked={invitationType === 'full'}
               onCheckedChange={(checked) => handleModeSwitch(checked ? 'full' : 'save-the-date')}
-              className="data-[state=checked]:bg-orange-500"
+              className="data-[state=checked]:bg-orange-500 scale-110"
             />
-            <span className={`text-sm font-medium ${invitationType === 'full' ? 'text-orange-600' : 'text-gray-600'}`}>
+            <span className={`text-base font-semibold ${invitationType === 'full' ? 'text-orange-600' : 'text-gray-500'}`}>
               Fullständig jaktinbjudan
             </span>
           </div>
