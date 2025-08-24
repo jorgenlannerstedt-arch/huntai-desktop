@@ -118,11 +118,13 @@ export default function Friends() {
   // Get friend posts and Jaktminnen images
   const { data: friendPosts, isLoading: isPostsLoading } = useQuery<FriendPost[]>({
     queryKey: ['/api/friend-posts', viewMode],
+    queryFn: () => fetch(`/api/friend-posts/${viewMode}`).then(res => res.json()),
     enabled: isAuthenticated,
   });
 
   const { data: jaktminneImages, isLoading: isImagesLoading } = useQuery<JaktminneImage[]>({
     queryKey: ['/api/jaktminne-images', viewMode],
+    queryFn: () => fetch(`/api/jaktminne-images/${viewMode}`).then(res => res.json()),
     enabled: isAuthenticated,
   });
 
