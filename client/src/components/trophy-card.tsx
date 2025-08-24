@@ -72,6 +72,10 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
         handleClick();
       }}
       className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1 hover:scale-[1.02]"
+      style={{
+        pointerEvents: 'auto',
+        zIndex: 10
+      }}
     >
       <div className="p-6 text-center">
         <img 
@@ -81,7 +85,7 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
           className="w-12 h-12 mx-auto mb-4 rounded-full object-cover border-4 border-warm-brown"
         />
         <h3 className="font-medium text-xl text-charcoal mb-4">
-          {getSpeciesDisplayName(species)}
+          {getSpeciesDisplayName(species)} [DEFAULT]
         </h3>
         <div className="flex items-center justify-center mb-3">
           <span className="text-3xl font-bold text-forest">{count}</span>

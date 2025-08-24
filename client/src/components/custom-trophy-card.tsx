@@ -46,7 +46,9 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
       className={`cursor-pointer hover:scale-[1.06] flex flex-col ${className}`} 
       style={{ 
         transition: 'transform 0.5s ease-in',
-        willChange: 'transform'
+        willChange: 'transform',
+        pointerEvents: 'auto',
+        zIndex: 10
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.transition = 'transform 0.2s ease-out';
@@ -81,7 +83,7 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
       {/* Text content below the illustration */}
       <div className="flex flex-col items-center justify-center text-center mt-2" style={{ width: "140px" }}>
         <h3 className="font-medium text-lg capitalize leading-tight text-black mb-1 text-center" style={{ transform: "translateY(2px)" }}>
-          {species}
+          {species} [CUSTOM]
         </h3>
         <div className="bg-gray-800/80 w-5 h-5 rounded-md flex items-center justify-center" style={{ transform: "translateY(2px)" }}>
           <span className="text-xs font-bold text-white" style={{ 
