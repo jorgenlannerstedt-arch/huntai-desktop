@@ -605,7 +605,7 @@ export default function Friends() {
             {/* Recent Activity */}
             <Card>
               <CardContent className="p-6">
-                <h3 className="font-bold text-xl text-charcoal mb-4">Senaste Aktivitet</h3>
+                <h3 className="font-bold text-xl text-charcoal mb-4">Senaste aktivitet</h3>
                 
                 <div className="space-y-4">
                   {/* Demo recent activity data */}
