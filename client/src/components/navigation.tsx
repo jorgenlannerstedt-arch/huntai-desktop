@@ -110,7 +110,7 @@ export default function Navigation() {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center flex-shrink-0">
               <a href="/" className="flex items-center hover:opacity-80 transition-opacity py-2 px-1">
-                <Logo size="medium" type="horizontal" />
+                {/* Logo removed per user request */}
               </a>
             </div>
             
