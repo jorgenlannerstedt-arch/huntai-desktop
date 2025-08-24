@@ -51,6 +51,7 @@ export default function TrophyDisplay({
 
   // If custom card exists, show it; otherwise show default trophy card
   if (customCard) {
+    console.log('Using custom trophy card for:', species);
     return (
       <CustomTrophyCard
         species={species}
@@ -59,6 +60,7 @@ export default function TrophyDisplay({
     );
   }
 
+  console.log('Using default trophy card for:', species);
   return (
     <TrophyCard
       species={species}

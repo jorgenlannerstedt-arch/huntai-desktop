@@ -55,7 +55,8 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
         e.currentTarget.style.transition = 'transform 0.5s ease-in';
       }}
       onClick={(e) => {
-        console.log('Click event triggered on custom trophy card');
+        console.log('Click event triggered on custom trophy card for species:', species);
+        alert(`Clicked on custom trophy card: ${species}`);
         e.preventDefault();
         e.stopPropagation();
         handleClick();
