@@ -543,34 +543,53 @@ export default function Friends() {
               <CardContent className="p-6">
                 <h3 className="font-bold text-xl text-charcoal mb-4">Senaste Aktivitet</h3>
                 
-                {isNotificationsLoading ? (
-                  <div className="space-y-4">
-                    {[...Array(3)].map((_, i) => (
-                      <div key={i} className="border-l-4 border-forest pl-4">
-                        <Skeleton className="h-4 w-32 mb-1" />
-                        <Skeleton className="h-3 w-16" />
-                      </div>
-                    ))}
+                <div className="space-y-4">
+                  {/* Demo recent activity data */}
+                  <div className="border-l-4 border-forest pl-4">
+                    <p className="text-sm font-medium text-charcoal">
+                      Skånes Jaktmark
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      2024-08-20 - Erik Andersson har skjutit en vildsvin
+                    </p>
                   </div>
-                ) : (
-                  <div className="space-y-4">
-                    {recentActivity.map((activity) => (
-                      <div key={activity.id} className="border-l-4 border-forest pl-4">
-                        <p className="text-sm font-medium text-charcoal">
-                          {activity.fromUser?.firstName || 'En vän'} {activity.message}
-                        </p>
-                        <p className="text-xs text-gray-500">
-                          {new Date(activity.createdAt!).toLocaleDateString()}
-                        </p>
-                      </div>
-                    ))}
-                    {recentActivity.length === 0 && (
-                      <div className="text-center py-4">
-                        <p className="text-gray-500 text-sm">Ingen senaste aktivitet</p>
-                      </div>
-                    )}
+                  
+                  <div className="border-l-4 border-forest pl-4">
+                    <p className="text-sm font-medium text-charcoal">
+                      Värmlands Skog
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      2024-08-19 - Anna Lindberg har skjutit en rådjur
+                    </p>
                   </div>
-                )}
+                  
+                  <div className="border-l-4 border-forest pl-4">
+                    <p className="text-sm font-medium text-charcoal">
+                      Norrlands Revir
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      2024-08-18 - Lars Johansson har skjutit en älg
+                    </p>
+                  </div>
+                  
+                  <div className="border-l-4 border-forest pl-4">
+                    <p className="text-sm font-medium text-charcoal">
+                      Smålands Marker
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      2024-08-17 - Maria Svensson har skjutit en kronhjort
+                    </p>
+                  </div>
+                  
+                  <div className="border-l-4 border-forest pl-4">
+                    <p className="text-sm font-medium text-charcoal">
+                      Gotlands Jaktområde
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      2024-08-16 - Johan Petersson har skjutit en dovhjort
+                    </p>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </div>
