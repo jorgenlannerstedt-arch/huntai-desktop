@@ -3442,7 +3442,29 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 <ChevronRight className="w-5 h-5 text-gray-300" />
               </button>
 
-              {/* 8. Avbryt navigering till pass - Only show when actively navigating */}
+              {/* 8. Om HuntAi */}
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  setLocation('/mobile/om-huntai');
+                }}
+                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
+              >
+                <div className="flex items-center space-x-3">
+                  <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                    <Settings className="w-5 h-5 text-gray-700" />
+                  </div>
+                  <span 
+                    className="text-base text-white"
+                    style={{ fontFamily: 'Rockwell, serif' }}
+                  >
+                    Om HuntAi
+                  </span>
+                </div>
+                <ChevronRight className="w-5 h-5 text-gray-300" />
+              </button>
+
+              {/* 9. Avbryt navigering till pass - Only show when actively navigating */}
               {isNavigatingToPass && (
                 <button
                   onClick={() => {
