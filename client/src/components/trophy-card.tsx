@@ -43,7 +43,8 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
   const [, setLocation] = useLocation();
   
   const handleClick = () => {
-    console.log('Trophy card clicked for species:', species);
+    console.log('Default trophy card clicked for species:', species);
+    console.log('Trophy data:', { species, count, lastHuntDate, bestDistance });
     const urlWithParams = `/jaktminnen?species=${encodeURIComponent(species)}`;
     console.log('Navigating to:', urlWithParams);
     // Use window.location.href to force reload with URL parameters
@@ -63,7 +64,11 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
   return (
     <div 
       key={`trophy-${species}-v2`}
-      onClick={handleClick}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        handleClick();
+      }}
       className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1 hover:scale-[1.02]"
     >
       <div className="p-6 text-center">

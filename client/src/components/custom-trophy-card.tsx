@@ -27,15 +27,19 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
 
   // If no custom card exists, return null so we fall back to default trophy display
   if (!trophyCard) {
+    console.log('No custom card found for species:', species, 'Available cards:', trophyCards.map(c => c.species));
     return null;
   }
 
   const handleClick = () => {
     console.log('Custom trophy card clicked for species:', species);
+    console.log('Trophy card data:', trophyCard);
     const urlWithParams = `/jaktminnen?species=${encodeURIComponent(species)}`;
     console.log('Navigating to:', urlWithParams);
     window.location.href = urlWithParams;
   };
+
+  console.log('Rendering custom trophy card for species:', species);
 
   return (
     <div 
@@ -50,7 +54,12 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
       onMouseLeave={(e) => {
         e.currentTarget.style.transition = 'transform 0.5s ease-in';
       }}
-      onClick={handleClick}
+      onClick={(e) => {
+        console.log('Click event triggered on custom trophy card');
+        e.preventDefault();
+        e.stopPropagation();
+        handleClick();
+      }}
     >
       {/* PNG image with transparent background */}
       <div className="relative overflow-hidden" style={{ width: "140px", height: "140px" }}>
