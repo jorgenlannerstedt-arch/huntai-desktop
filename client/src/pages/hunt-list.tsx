@@ -25,8 +25,6 @@ export default function HuntList() {
   console.log('Current location:', location);
   console.log('URL params:', urlParams.toString());
   console.log('Species parameter:', species);
-  console.log('All hunts:', allHunts?.map(h => ({ id: h.id, species: h.species, animalType: h.animalType })));
-  console.log('Filtered hunts count:', hunts?.length);
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -51,18 +49,31 @@ export default function HuntList() {
 
   // Filter hunts by species if specified
   const hunts = useMemo(() => {
-    if (!allHunts || !species) return allHunts || [];
+    console.log('Filtering logic:', { allHunts: allHunts?.length, species });
+    if (!allHunts || !species) {
+      console.log('No filtering applied - returning all hunts:', allHunts?.length);
+      return allHunts || [];
+    }
+    
     const searchSpecies = species.toLowerCase().trim();
-    return allHunts.filter(hunt => {
+    console.log('Search species (normalized):', searchSpecies);
+    
+    const filtered = allHunts.filter(hunt => {
       const huntSpecies = hunt.species?.toLowerCase().trim() || '';
       const huntAnimalType = hunt.animalType?.toLowerCase().trim() || '';
       
-      // Check if species matches either the species field or animalType field
-      return huntSpecies === searchSpecies || 
-             huntAnimalType === searchSpecies ||
-             huntSpecies.includes(searchSpecies) ||
-             huntAnimalType.includes(searchSpecies);
+      const matches = huntSpecies === searchSpecies || 
+                     huntAnimalType === searchSpecies ||
+                     huntSpecies.includes(searchSpecies) ||
+                     huntAnimalType.includes(searchSpecies);
+      
+      console.log(`Hunt ${hunt.id}: species="${hunt.species}" animalType="${hunt.animalType}" matches=${matches}`);
+      
+      return matches;
     });
+    
+    console.log('Filtered results:', filtered.length);
+    return filtered;
   }, [allHunts, species]);
 
   // Get custom background for hunt list
