@@ -172,33 +172,29 @@ export default function Friends() {
         <Navigation />
         
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="mb-8 flex items-center justify-between">
-            <div>
-              <BackButton text="Tillbaka till Jaktminnen" forceHome={true} />
-              <div className="flex items-center gap-4 mt-4">
-                <h1 className="text-3xl font-bold text-charcoal">Vänner</h1>
-                
+          <div className="mb-8">
+            <BackButton text="Tillbaka till Jaktminnen" forceHome={true} />
+            <div className="flex items-center justify-between mt-4">
+              <h1 className="text-3xl font-bold text-charcoal">Vänner</h1>
+              
+              {/* Right aligned buttons */}
+              <div className="flex items-center gap-4">
                 {/* Community Toggle */}
-                <Tabs value={viewMode} onValueChange={(value) => setViewMode(value as 'friends' | 'community')} className="ml-4">
+                <Tabs value={viewMode} onValueChange={(value) => setViewMode(value as 'friends' | 'community')}>
                   <TabsList className="grid w-fit grid-cols-2">
                     <TabsTrigger value="friends" className="px-4">Vänner</TabsTrigger>
-                    <TabsTrigger value="community" className="px-4">HuntAi Community</TabsTrigger>
+                    <TabsTrigger value="community" className="px-4">HuntAi</TabsTrigger>
                   </TabsList>
                 </Tabs>
-              </div>
-              <p className="text-gray-600 mt-2">
-                {viewMode === 'friends' ? 'Dela prestationer med dina jaktvänner' : 'Upptäck jägare från hela HuntAi-communityn'}
-              </p>
-            </div>
-            
-            {/* Create Post Button */}
-            <Dialog open={isCreatePostOpen} onOpenChange={setIsCreatePostOpen}>
-              <DialogTrigger asChild>
-                <Button className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 flex items-center gap-2">
-                  <Camera className="w-5 h-5" />
-                  Skapa post
-                </Button>
-              </DialogTrigger>
+                
+                {/* Create Post Button */}
+                <Dialog open={isCreatePostOpen} onOpenChange={setIsCreatePostOpen}>
+                  <DialogTrigger asChild>
+                    <Button className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 flex items-center gap-2">
+                      <Camera className="w-5 h-5" />
+                      Skapa post
+                    </Button>
+                  </DialogTrigger>
               <DialogContent className="max-w-md">
                 <DialogHeader>
                   <DialogTitle>Skapa ny post</DialogTitle>
@@ -233,7 +229,12 @@ export default function Friends() {
                   </div>
                 </div>
               </DialogContent>
-            </Dialog>
+                </Dialog>
+              </div>
+            </div>
+            <p className="text-gray-600 mt-2">
+              {viewMode === 'friends' ? 'Dela prestationer med dina jaktvänner' : 'Upptäck jägare från hela HuntAi-communityn'}
+            </p>
           </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

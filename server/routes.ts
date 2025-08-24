@@ -1176,50 +1176,120 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const userId = req.user.claims.sub;
       const { viewMode } = req.params; // 'friends' or 'community'
       
-      let jaktminneImages;
-      
-      if (viewMode === 'friends') {
-        // Get images from friends' hunts
-        jaktminneImages = await db
-          .select({
-            id: hunts.id,
-            userId: hunts.userId,
-            userName: sql<string>`COALESCE(${users.firstName} || ' ' || ${users.lastName}, ${users.email})`.as('userName'),
-            userImage: users.profileImageUrl,
-            imageUrl: huntImages.imageUrl,
-            species: hunts.species,
-            location: hunts.location,
-            timestamp: hunts.huntDate,
-          })
-          .from(hunts)
-          .innerJoin(users, eq(hunts.userId, users.id))
-          .innerJoin(huntImages, eq(hunts.id, huntImages.huntId))
-          .innerJoin(sql`friendships f1 ON (f1.user_id = ${userId} AND f1.friend_id = ${hunts.userId})`)
-          .where(sql`${huntImages.imageUrl} IS NOT NULL`)
-          .orderBy(desc(hunts.huntDate))
-          .limit(50);
+      // Demo data for photo wall
+      const demoImages = [
+        {
+          id: '1',
+          userId: '12345',
+          userName: 'Erik Andersson',
+          userImage: null,
+          imageUrl: 'https://images.unsplash.com/photo-1574263867128-f22bd8b3d6b1?w=400&h=400&fit=crop',
+          species: 'Vildsvin',
+          location: 'Skåne',
+          timestamp: '2024-08-20T08:30:00Z'
+        },
+        {
+          id: '2',
+          userId: '23456',
+          userName: 'Anna Lindberg',
+          userImage: null,
+          imageUrl: 'https://images.unsplash.com/photo-1612198535064-6c3b9d12d6c0?w=400&h=400&fit=crop',
+          species: 'Rådjur',
+          location: 'Värmland',
+          timestamp: '2024-08-19T16:15:00Z'
+        },
+        {
+          id: '3',
+          userId: '34567',
+          userName: 'Lars Johansson',
+          userImage: null,
+          imageUrl: 'https://images.unsplash.com/photo-1556909982-f6b56c8b6f6c?w=400&h=400&fit=crop',
+          species: 'Älg',
+          location: 'Norrland',
+          timestamp: '2024-08-18T06:45:00Z'
+        },
+        {
+          id: '4',
+          userId: '45678',
+          userName: 'Maria Svensson',
+          userImage: null,
+          imageUrl: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=400&h=400&fit=crop',
+          species: 'Kronhjort',
+          location: 'Småland',
+          timestamp: '2024-08-17T14:20:00Z'
+        },
+        {
+          id: '5',
+          userId: '56789',
+          userName: 'Johan Petersson',
+          userImage: null,
+          imageUrl: 'https://images.unsplash.com/photo-1558618666-fc6e5d03d5ba?w=400&h=400&fit=crop',
+          species: 'Dovhjort',
+          location: 'Gotland',
+          timestamp: '2024-08-16T11:30:00Z'
+        },
+        {
+          id: '6',
+          userId: '67890',
+          userName: 'Petra Nilsson',
+          userImage: null,
+          imageUrl: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=400&fit=crop',
+          species: 'Rådjur',
+          location: 'Halland',
+          timestamp: '2024-08-15T07:10:00Z'
+        },
+        {
+          id: '7',
+          userId: '78901',
+          userName: 'Mikael Karlsson',
+          userImage: null,
+          imageUrl: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop',
+          species: 'Vildsvin',
+          location: 'Blekinge',
+          timestamp: '2024-08-14T17:45:00Z'
+        },
+        {
+          id: '8',
+          userId: '89012',
+          userName: 'Helena Gustafsson',
+          userImage: null,
+          imageUrl: 'https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?w=400&h=400&fit=crop',
+          species: 'Älg',
+          location: 'Dalarna',
+          timestamp: '2024-08-13T09:25:00Z'
+        }
+      ];
+
+      if (viewMode === 'community') {
+        // Add more images for community view
+        const communityImages = [
+          ...demoImages,
+          {
+            id: '9',
+            userId: '90123',
+            userName: 'Stefan Berg',
+            userImage: null,
+            imageUrl: 'https://images.unsplash.com/photo-1586890218012-2db1b339e7d1?w=400&h=400&fit=crop',
+            species: 'Kronhjort',
+            location: 'Öland',
+            timestamp: '2024-08-12T15:30:00Z'
+          },
+          {
+            id: '10',
+            userId: '01234',
+            userName: 'Camilla Holm',
+            userImage: null,
+            imageUrl: 'https://images.unsplash.com/photo-1516728778615-2d590ea18428?w=400&h=400&fit=crop',
+            species: 'Dovhjort',
+            location: 'Skåne',
+            timestamp: '2024-08-11T12:15:00Z'
+          }
+        ];
+        res.json(communityImages);
       } else {
-        // Get images from entire community
-        jaktminneImages = await db
-          .select({
-            id: hunts.id,
-            userId: hunts.userId,
-            userName: sql<string>`COALESCE(${users.firstName} || ' ' || ${users.lastName}, ${users.email})`.as('userName'),
-            userImage: users.profileImageUrl,
-            imageUrl: huntImages.imageUrl,
-            species: hunts.species,
-            location: hunts.location,
-            timestamp: hunts.huntDate,
-          })
-          .from(hunts)
-          .innerJoin(users, eq(hunts.userId, users.id))
-          .innerJoin(huntImages, eq(hunts.id, huntImages.huntId))
-          .where(sql`${huntImages.imageUrl} IS NOT NULL`)
-          .orderBy(desc(hunts.huntDate))
-          .limit(100);
+        res.json(demoImages.slice(0, 6)); // Show fewer images for friends view
       }
       
-      res.json(jaktminneImages);
     } catch (error) {
       console.error("Error fetching Jaktminne images:", error);
       res.status(500).json({ message: "Failed to fetch Jaktminne images" });
@@ -1232,54 +1302,98 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const userId = req.user.claims.sub;
       const { viewMode } = req.params; // 'friends' or 'community'
       
-      let friendPosts;
-      
-      if (viewMode === 'friends') {
-        // Get posts from friends - for now using hunt data as posts
-        friendPosts = await db
-          .select({
-            id: hunts.id,
-            userId: hunts.userId,
-            userName: sql<string>`COALESCE(${users.firstName} || ' ' || ${users.lastName}, ${users.email})`.as('userName'),
-            userImage: users.profileImageUrl,
-            content: sql<string>`'Fällde en ' || ${hunts.species} || CASE WHEN ${hunts.location} IS NOT NULL THEN ' vid ' || ${hunts.location} ELSE '' END`.as('content'),
-            imageUrl: huntImages.imageUrl,
-            timestamp: hunts.huntDate,
-            likes: sql<number>`CAST(RANDOM() * 10 + 5 AS INTEGER)`.as('likes'), // Mock data for now
-            comments: sql<number>`CAST(RANDOM() * 5 + 1 AS INTEGER)`.as('comments'), // Mock data for now
-            species: hunts.species,
-            location: hunts.location,
-          })
-          .from(hunts)
-          .innerJoin(users, eq(hunts.userId, users.id))
-          .leftJoin(huntImages, eq(hunts.id, huntImages.huntId))
-          .innerJoin(sql`friendships f1 ON (f1.user_id = ${userId} AND f1.friend_id = ${hunts.userId})`)
-          .orderBy(desc(hunts.huntDate))
-          .limit(20);
+      // Demo data for posts feed
+      const demoPosts = [
+        {
+          id: '1',
+          userId: '12345',
+          userName: 'Erik Andersson',
+          userImage: null,
+          content: 'Fantastisk jakt idag! Fällde en stor vildsvinsgalt vid Skåne. Perfekt skott på 80 meter.',
+          imageUrl: 'https://images.unsplash.com/photo-1574263867128-f22bd8b3d6b1?w=600&h=400&fit=crop',
+          timestamp: '2024-08-20T08:30:00Z',
+          likes: 12,
+          comments: 4,
+          species: 'Vildsvin',
+          location: 'Skåne'
+        },
+        {
+          id: '2',
+          userId: '23456',
+          userName: 'Anna Lindberg',
+          userImage: null,
+          content: 'Morgonens jakt gav resultat. Ett vackert rådjur från årets första jakt.',
+          imageUrl: 'https://images.unsplash.com/photo-1612198535064-6c3b9d12d6c0?w=600&h=400&fit=crop',
+          timestamp: '2024-08-19T16:15:00Z',
+          likes: 8,
+          comments: 2,
+          species: 'Rådjur',
+          location: 'Värmland'
+        },
+        {
+          id: '3',
+          userId: '34567',
+          userName: 'Lars Johansson',
+          userImage: null,
+          content: 'Äntligen! Efter tre dagars väntan fick jag chansen. Magnifik älgtjur från Norrlands skogar.',
+          imageUrl: 'https://images.unsplash.com/photo-1556909982-f6b56c8b6f6c?w=600&h=400&fit=crop',
+          timestamp: '2024-08-18T06:45:00Z',
+          likes: 15,
+          comments: 6,
+          species: 'Älg',
+          location: 'Norrland'
+        },
+        {
+          id: '4',
+          userId: '45678',
+          userName: 'Maria Svensson',
+          userImage: null,
+          content: 'Första kronhjorten för säsongen! Tack alla som hjälpte till med spåningen.',
+          imageUrl: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=600&h=400&fit=crop',
+          timestamp: '2024-08-17T14:20:00Z',
+          likes: 10,
+          comments: 3,
+          species: 'Kronhjort',
+          location: 'Småland'
+        }
+      ];
+
+      if (viewMode === 'community') {
+        // Add more posts for community view
+        const communityPosts = [
+          ...demoPosts,
+          {
+            id: '5',
+            userId: '56789',
+            userName: 'Johan Petersson',
+            userImage: null,
+            content: 'Gotlands dovhjortar är verkligen speciella. Denna hane har följt flocken hela veckan.',
+            imageUrl: 'https://images.unsplash.com/photo-1558618666-fc6e5d03d5ba?w=600&h=400&fit=crop',
+            timestamp: '2024-08-16T11:30:00Z',
+            likes: 7,
+            comments: 1,
+            species: 'Dovhjort',
+            location: 'Gotland'
+          },
+          {
+            id: '6',
+            userId: '67890',
+            userName: 'Petra Nilsson',
+            userImage: null,
+            content: 'Tidig morgon i Halland. Rådjuret kom precis när solen gick upp.',
+            imageUrl: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&h=400&fit=crop',
+            timestamp: '2024-08-15T07:10:00Z',
+            likes: 9,
+            comments: 2,
+            species: 'Rådjur',
+            location: 'Halland'
+          }
+        ];
+        res.json(communityPosts);
       } else {
-        // Get posts from entire community
-        friendPosts = await db
-          .select({
-            id: hunts.id,
-            userId: hunts.userId,
-            userName: sql<string>`COALESCE(${users.firstName} || ' ' || ${users.lastName}, ${users.email})`.as('userName'),
-            userImage: users.profileImageUrl,
-            content: sql<string>`'Fällde en ' || ${hunts.species} || CASE WHEN ${hunts.location} IS NOT NULL THEN ' vid ' || ${hunts.location} ELSE '' END`.as('content'),
-            imageUrl: huntImages.imageUrl,
-            timestamp: hunts.huntDate,
-            likes: sql<number>`CAST(RANDOM() * 15 + 3 AS INTEGER)`.as('likes'), // Mock data for now
-            comments: sql<number>`CAST(RANDOM() * 8 + 1 AS INTEGER)`.as('comments'), // Mock data for now
-            species: hunts.species,
-            location: hunts.location,
-          })
-          .from(hunts)
-          .innerJoin(users, eq(hunts.userId, users.id))
-          .leftJoin(huntImages, eq(hunts.id, huntImages.huntId))
-          .orderBy(desc(hunts.huntDate))
-          .limit(30);
+        res.json(demoPosts.slice(0, 3)); // Show fewer posts for friends view
       }
       
-      res.json(friendPosts);
     } catch (error) {
       console.error("Error fetching friend posts:", error);
       res.status(500).json({ message: "Failed to fetch friend posts" });
