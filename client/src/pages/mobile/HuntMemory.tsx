@@ -22,6 +22,7 @@ export default function HuntMemory() {
     date: new Date().toISOString().split('T')[0],
     time: new Date().toTimeString().split(':').slice(0, 2).join(':'),
     location: '',
+    dog: '',
     shotLocation: { lat: null as number | null, lng: null as number | null },
     animalLocation: { lat: null as number | null, lng: null as number | null },
     notes: '',
@@ -119,6 +120,7 @@ export default function HuntMemory() {
       huntDate: formData.date,
       huntTime: formData.time,
       location: formData.location || 'Mobile hunt memory',
+      dog: formData.dog,
       notes: formData.notes,
       // Use shot location as primary coordinates, fallback to animal location
       latitude: formData.shotLocation.lat || formData.animalLocation.lat,
@@ -255,6 +257,17 @@ export default function HuntMemory() {
                   value={formData.location}
                   onChange={(e) => setFormData({...formData, location: e.target.value})}
                   placeholder="Pass, område eller beskrivning"
+                />
+              </div>
+
+              {/* Dog */}
+              <div>
+                <Label htmlFor="dog">Hund</Label>
+                <Input
+                  id="dog"
+                  value={formData.dog}
+                  onChange={(e) => setFormData({...formData, dog: e.target.value})}
+                  placeholder="Exempelvis Ursa"
                 />
               </div>
 
