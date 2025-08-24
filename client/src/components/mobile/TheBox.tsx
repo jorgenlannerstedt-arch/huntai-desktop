@@ -892,7 +892,7 @@ export default function TheBox({
                   setShowVoicePopup(true);
                 }}
                 className="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 px-4 rounded-lg font-medium transition-colors"
-                style={{ fontFamily: 'Rockwell, serif' }}
+                style={{ fontFamily: 'Rockwell, serif', paddingTop: '16px' }}
               >
                 Ändra
               </button>
@@ -962,8 +962,8 @@ export default function TheBox({
                     });
                   }
                 }}
-                className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
-                style={{ fontFamily: 'Rockwell, serif' }}
+                className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-bold transition-colors"
+                style={{ fontFamily: 'Rockwell, serif', paddingTop: '16px' }}
               >
                 OK
               </button>
