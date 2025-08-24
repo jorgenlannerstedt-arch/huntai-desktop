@@ -3075,8 +3075,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 </div>
               )}
 
-              {/* Confirmation button */}
-              <div className="text-center mt-8">
+              {/* Confirmation button - smaller and moved down */}
+              <div className="text-center mt-12">
                 <button
               onClick={() => {
                 setHuntTerminated(false);
@@ -3136,15 +3136,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   }
                 }
               }}
-              className={`px-6 rounded-lg text-lg font-bold shadow-lg transition-colors ${
-                voiceText && voiceText.trim() ? 'bg-orange-600 hover:bg-orange-700 text-white' : 'bg-gray-400 text-gray-600 cursor-not-allowed'
-              }`}
+              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg text-base font-bold shadow-lg transition-colors"
               style={{ 
-                fontFamily: 'Rockwell, serif',
-                paddingTop: '12px',
-                paddingBottom: '8px'
+                fontFamily: 'Rockwell, serif'
               }}
-              disabled={!voiceText || !voiceText.trim()}
             >
               <div className="text-center">
                 <div>Jag bekräftar,</div>
