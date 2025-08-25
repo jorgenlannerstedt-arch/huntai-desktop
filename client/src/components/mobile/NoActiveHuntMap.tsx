@@ -1,5 +1,6 @@
 import React from 'react';
 import MobSplashBg from '@assets/Figma/mobsplash.jpg';
+import HuntAiLogo from '@assets/HuntAi_vert.svg';
 import { Settings, Search, Calendar } from 'lucide-react';
 
 interface NoActiveHuntMapProps {
@@ -23,9 +24,11 @@ const NoActiveHuntMap: React.FC<NoActiveHuntMapProps> = ({ onLocationUpdate, onE
       <div className="relative z-10 flex flex-col h-full">
         {/* Logo at the top */}
         <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
-          <div className="w-32 h-40 bg-forest rounded flex items-center justify-center" style={{ aspectRatio: '2/3' }}>
-            <span className="text-2xl font-bold text-white">HA</span>
-          </div>
+          <img 
+            src={HuntAiLogo} 
+            alt="HuntAi Logo" 
+            className="w-40 h-auto"
+          />
         </div>
         
         {/* Main content */}
