@@ -676,7 +676,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   // Load hunt assignment data from actual hunt invitation system
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
     queryKey: ['/api/mobile-hunt/18/my-assignments'], // Hunt ID 18 = "Morgonjakten vid Bergvik"
-    enabled: hasActiveHunt, // Only load when there's an active hunt (regardless of properties)
+    enabled: hasActiveHunt && hasProperties, // Only load when user has properties and active hunt
     retry: false // Don't retry if user has no access
   });
 
@@ -2127,7 +2127,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   // Show loading state while hunt data is being fetched - but only if we have an active hunt
   // Only wait for queries that are actually enabled based on user properties
   const shouldWaitForHuntData = hasActiveHunt && hasProperties && huntDataLoading;
-  const shouldWaitForAssignments = hasActiveHunt && assignmentsLoading;
+  const shouldWaitForAssignments = hasActiveHunt && hasProperties && assignmentsLoading;
   const shouldWaitForStands = hasActiveHunt && hasProperties && standsLoading;
   
   if (shouldWaitForHuntData || shouldWaitForAssignments || shouldWaitForStands) {
