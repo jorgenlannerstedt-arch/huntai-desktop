@@ -678,8 +678,13 @@ export default function Friends() {
                       ))}
                     </div>
                   ) : Array.isArray(feedPosts) && feedPosts.length > 0 ? (
-                    <div className="space-y-3 max-h-60 overflow-y-auto">
-                      {feedPosts.slice(0, 5).map((post: any) => (
+                    <div className="space-y-3 max-h-[240px] overflow-y-auto">
+                      {feedPosts.filter((post: any) => {
+                        const postDate = new Date(post.createdAt);
+                        const oneWeekAgo = new Date();
+                        oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+                        return postDate >= oneWeekAgo;
+                      }).slice(0, 6).map((post: any) => (
                         <div key={post.id} className="text-sm">
                           <div className="flex items-start gap-2">
                             <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-xs">
@@ -701,8 +706,8 @@ export default function Friends() {
                       ))}
                     </div>
                   ) : (
-                    <div className="space-y-3 max-h-60 overflow-y-auto">
-                      {/* Demo activity data */}
+                    <div className="space-y-3 max-h-[240px] overflow-y-auto">
+                      {/* Demo activity data - recent activities only */}
                       <div className="text-sm">
                         <div className="flex items-start gap-2">
                           <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-xs">
@@ -793,6 +798,25 @@ export default function Friends() {
                             </div>
                             <div className="text-xs text-gray-400 mt-1">
                               3 dagar sedan
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="text-sm">
+                        <div className="flex items-start gap-2">
+                          <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-xs">
+                            MH
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="font-medium text-gray-900 text-xs">
+                              Maria Hedberg
+                            </div>
+                            <div className="text-gray-600 text-xs line-clamp-2">
+                              Genomförde eftermiddagspass vid Tallskogen - såg flera harar
+                            </div>
+                            <div className="text-xs text-gray-400 mt-1">
+                              5 dagar sedan
                             </div>
                           </div>
                         </div>
