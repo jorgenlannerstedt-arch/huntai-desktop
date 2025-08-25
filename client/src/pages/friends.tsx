@@ -326,12 +326,25 @@ export default function Friends() {
                 {Array.isArray(wildlifeImages) && wildlifeImages.length > 0 ? (
                   <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
                     {wildlifeImages.map((image: any, index: number) => {
+                      // Create community authors for demo posts
+                      const communityAuthors = [
+                        { name: 'Erik Svensson', email: 'erik.svensson@email.com' },
+                        { name: 'Anna Karlsson', email: 'anna.karlsson@email.com' },
+                        { name: 'Magnus Lindberg', email: 'magnus.lindberg@email.com' },
+                        { name: 'Lisa Andersson', email: 'lisa.andersson@email.com' },
+                        { name: 'Johan Petersson', email: 'johan.petersson@email.com' },
+                        { name: 'Sara Nilsson', email: 'sara.nilsson@email.com' }
+                      ];
+                      
+                      const author = communityAuthors[index % communityAuthors.length];
+                      
                       // Create a mock post structure for each image
                       const mockPost = {
                         id: image.id,
                         imageUrl: image.imageUrl,
                         content: `Fantastisk observation av ${image.species.toLowerCase()} under dagens jakt! Vilken upplevelse att få se detta vackra djur i sin naturliga miljö.`,
-                        authorName: `${user?.firstName || 'Jägare'} ${user?.lastName || ''}`,
+                        authorName: author.name,
+                        authorEmail: author.email,
                         timestamp: new Date().toLocaleDateString('sv-SE'),
                         likes: Math.floor(Math.random() * 20) + 1,
                         comments: Math.floor(Math.random() * 10),
@@ -834,17 +847,9 @@ export default function Friends() {
             <div className="space-y-4">
               {/* Post Header */}
               <div className="flex items-center gap-3 pb-2 border-b">
-                {(user as any)?.profileImageUrl ? (
-                  <img 
-                    src={(user as any).profileImageUrl} 
-                    alt="Profile" 
-                    className="w-10 h-10 rounded-full object-cover"
-                  />
-                ) : (
-                  <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium">
-                    {user?.firstName?.[0] || ''}{user?.lastName?.[0] || ''}
-                  </div>
-                )}
+                <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium">
+                  {selectedPost.authorName?.split(' ').map(name => name[0]).join('') || '?'}
+                </div>
                 <div className="flex-1">
                   <div className="font-semibold text-gray-900">{selectedPost.authorName}</div>
                   <div className="text-sm text-gray-500">{selectedPost.timestamp}</div>
@@ -888,6 +893,37 @@ export default function Friends() {
                     <Heart className="w-4 h-4" />
                     Gilla
                   </Button>
+                  
+                  {/* Friend Request Button - only show for community posts */}
+                  {selectedPost.authorEmail && selectedPost.authorEmail !== user?.email && (
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="flex items-center gap-2 text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+                      onClick={() => {
+                        setSearchEmail(selectedPost.authorEmail);
+                        sendFriendRequestMutation.mutate(selectedPost.authorEmail, {
+                          onSuccess: () => {
+                            toast({
+                              title: "Vänförfrågan skickad!",
+                              description: `Vänförfrågan skickad till ${selectedPost.authorName}`,
+                            });
+                          },
+                          onError: (error: any) => {
+                            toast({
+                              title: "Fel",
+                              description: error.message || "Kunde inte skicka vänförfrågan",
+                              variant: "destructive",
+                            });
+                          }
+                        });
+                      }}
+                      disabled={sendFriendRequestMutation.isPending}
+                    >
+                      <UserPlus className="w-4 h-4" />
+                      {sendFriendRequestMutation.isPending ? "Skickar..." : "Lägg till vän"}
+                    </Button>
+                  )}
                 </div>
 
               </div>
