@@ -303,8 +303,10 @@ export default function HuntForm() {
       };
       
       const hunt = await apiRequest("/api/hunts", "POST", huntData);
+      console.log('🔧 DEBUG: Hunt creation response:', hunt);
       
-      if (huntImages.length > 0) {
+      if (huntImages.length > 0 && hunt && (hunt as any).id) {
+        console.log('🔧 DEBUG: Hunt ID for image upload:', (hunt as any).id);
         for (const file of huntImages) {
           const formData = new FormData();
           formData.append('image', file);
