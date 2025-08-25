@@ -848,7 +848,7 @@ export default function Friends() {
               {/* Post Header */}
               <div className="flex items-center gap-3 pb-2 border-b">
                 <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium">
-                  {selectedPost.authorName?.split(' ').map(name => name[0]).join('') || '?'}
+                  {selectedPost.authorName?.split(' ').map((name: string) => name[0]).join('') || '?'}
                 </div>
                 <div className="flex-1">
                   <div className="font-semibold text-gray-900">{selectedPost.authorName}</div>
