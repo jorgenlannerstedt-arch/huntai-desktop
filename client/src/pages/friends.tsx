@@ -645,7 +645,7 @@ export default function Friends() {
                               Per Johansson
                             </div>
                             <div className="text-gray-600 text-xs line-clamp-2">
-                              Gick med i jaktsällskapet Norrstigen - ser fram emot säsongen!
+                              Lyckad jakt - fällde en kronhjort vid gryningen efter lång väntan
                             </div>
                             <div className="text-xs text-gray-400 mt-1">
                               2 dagar sedan
