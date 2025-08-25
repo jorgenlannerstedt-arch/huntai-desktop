@@ -504,7 +504,7 @@ export default function Friends() {
                     onClick={() => setIsFriendsExpanded(!isFriendsExpanded)}
                   >
                     <Users className="w-4 h-4" />
-                    Dina vänner
+                    <span className="mt-1">Dina vänner</span>
                     {isFriendsExpanded ? (
                       <ChevronUp className="w-4 h-4 ml-auto" />
                     ) : (
