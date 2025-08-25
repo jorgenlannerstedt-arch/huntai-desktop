@@ -339,19 +339,26 @@ export default function Friends() {
                       };
 
                       return (
-                        <div key={image.id} className="break-inside-avoid mb-4 relative group">
+                        <div 
+                          key={image.id} 
+                          className="break-inside-avoid mb-4 relative group cursor-pointer"
+                          onClick={() => {
+                            console.log('Image clicked:', mockPost);
+                            setSelectedPost(mockPost);
+                            setIsPostDetailOpen(true);
+                          }}
+                        >
                           <img 
                             src={image.imageUrl} 
                             alt={image.species}
-                            className="w-full rounded-lg shadow-md hover:shadow-xl transition-shadow cursor-pointer"
-                            onClick={() => {
-                              setSelectedPost(mockPost);
-                              setIsPostDetailOpen(true);
-                            }}
+                            className="w-full rounded-lg shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer"
                           />
-                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors rounded-lg"></div>
-                          <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded">
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors rounded-lg pointer-events-none"></div>
+                          <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded pointer-events-none">
                             {user?.firstName || 'Jägare'} {user?.lastName || ''}
+                          </div>
+                          <div className="absolute top-2 right-2 bg-white/80 text-gray-800 text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                            Klicka för detaljer
                           </div>
                         </div>
                       );
@@ -700,8 +707,14 @@ export default function Friends() {
       </Dialog>
 
       {/* Post Detail Dialog */}
-      <Dialog open={isPostDetailOpen} onOpenChange={setIsPostDetailOpen}>
-        <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto">
+      <Dialog open={isPostDetailOpen} onOpenChange={(open) => {
+        console.log('Dialog state changing to:', open);
+        setIsPostDetailOpen(open);
+        if (!open) {
+          setSelectedPost(null);
+        }
+      }}>
+        <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto z-50">
           {selectedPost && (
             <div className="space-y-4">
               {/* Post Header */}
