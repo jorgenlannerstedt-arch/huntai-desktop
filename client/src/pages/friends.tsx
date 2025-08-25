@@ -162,7 +162,7 @@ export default function Friends() {
   });
 
   // Filter and sort wildlife images - only show images from last 2 weeks, newest first
-  const wildlifeImages = wildlifeImagesRaw
+  const wildlifeImages = (Array.isArray(wildlifeImagesRaw) ? wildlifeImagesRaw : [])
     .filter((image: any) => {
       if (!image.createdAt) return true; // Keep images without creation date
       const imageDate = new Date(image.createdAt);
