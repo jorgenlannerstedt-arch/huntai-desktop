@@ -27,7 +27,7 @@ const NoActiveHuntMap: React.FC<NoActiveHuntMapProps> = ({ onLocationUpdate, onE
           <img 
             src={HuntAiLogo} 
             alt="HuntAi Logo" 
-            className="w-40 h-auto"
+            className="w-48 h-auto"
           />
         </div>
         
