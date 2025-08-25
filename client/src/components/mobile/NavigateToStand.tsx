@@ -43,7 +43,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
 
   const { data: huntInvitationData } = useQuery({
     queryKey: [`/api/mobile-hunt/18`],
-    enabled: !!user,
+    enabled: !!user && hasActiveHunt, // Only load when there's an active hunt
   });
   
   // State management
@@ -206,6 +206,11 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
 
   // Quota alert listener - check for manual quota alerts from hunt leader
   useEffect(() => {
+    // Only check for quota alerts if there's an active hunt
+    if (!hasActiveHunt) {
+      return;
+    }
+
     const checkForQuotaAlert = async () => {
       try {
         // Poll the API for quota alerts for this hunt
@@ -237,7 +242,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     const interval = setInterval(checkForQuotaAlert, 3000); // Check every 3 seconds
     
     return () => clearInterval(interval);
-  }, [quotaAlert]);
+  }, [quotaAlert, hasActiveHunt]);
 
   // Hunt phase listener - checks localStorage for hunt leader phase updates
   useEffect(() => {
@@ -662,7 +667,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   // Load hunt assignment data from actual hunt invitation system
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
     queryKey: ['/api/mobile-hunt/18/my-assignments'], // Hunt ID 18 = "Morgonjakten vid Bergvik"
-    enabled: true
+    enabled: hasActiveHunt // Only load when there's an active hunt
   });
 
   // DEBUG: Log hunt assignments when they change
@@ -675,18 +680,19 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   const { data: huntData, isLoading: huntDataLoading, error: huntDataError } = useQuery({
     queryKey: ['/api/mobile-hunt/18'],
     staleTime: 30000,
+    enabled: hasActiveHunt // Only load when there's an active hunt
   });
 
   // Query for hunting day status
   const { data: huntingDayStatus } = useQuery({
     queryKey: ['/api/mobile-hunt/18/hunting-day-status'],
-    enabled: true,
+    enabled: hasActiveHunt, // Only load when there's an active hunt
   });
 
   // Fetch participant assignment data
   const { data: participantData } = useQuery({
     queryKey: ['/api/mobile-hunt/18/participants'],
-    enabled: true,
+    enabled: hasActiveHunt, // Only load when there's an active hunt
   });
 
   // TEMPORARY WORKAROUND: Use known S2 coordinates while debugging network issue
@@ -747,7 +753,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   // Load allowed wildlife data for this hunt
   const { data: allowedWildlife } = useQuery({
     queryKey: ['/api/mobile-hunt/18/allowed-wildlife'],
-    enabled: true
+    enabled: hasActiveHunt // Only load when there's an active hunt
   });
 
   // Debug for hunting stands availability
@@ -2059,8 +2065,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   console.log('🔧 Current hunt state in render:', currentHunt);
   console.log('🔧 Current hunt mode in render:', huntMode);
   
-  // Show loading state while hunt data is being fetched
-  if (huntDataLoading || assignmentsLoading || standsLoading) {
+  // Show loading state while hunt data is being fetched - but only if we have an active hunt
+  if (hasActiveHunt && (huntDataLoading || assignmentsLoading || standsLoading)) {
     console.log('🔧 Showing loading state - huntDataLoading:', huntDataLoading, 'assignmentsLoading:', assignmentsLoading, 'standsLoading:', standsLoading);
     return (
       <div className="relative w-full h-screen bg-gray-900 flex items-center justify-center">
@@ -2069,8 +2075,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     );
   }
 
-  // Show error state if hunt data failed to load
-  if (huntDataError) {
+  // Show error state if hunt data failed to load - but only if we expect hunt data
+  if (hasActiveHunt && huntDataError) {
     console.log('🔧 Hunt data error:', huntDataError);
     return (
       <div className="relative w-full h-screen bg-gray-900 flex items-center justify-center">
@@ -2079,8 +2085,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     );
   }
 
-  // Show loading state if hunt data is empty/incomplete
-  if (!huntData || !(huntData as any)?.currentDayMeetingPoint) {
+  // Show loading state if hunt data is empty/incomplete - but only if we expect hunt data
+  if (hasActiveHunt && (!huntData || !(huntData as any)?.currentDayMeetingPoint)) {
     console.log('🔧 Hunt data incomplete, showing loading state. huntData:', huntData);
     return (
       <div className="relative w-full h-screen bg-gray-900 flex items-center justify-center">
