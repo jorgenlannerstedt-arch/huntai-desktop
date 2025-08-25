@@ -109,26 +109,6 @@ export default function SimpleLeafletMap({
                 <path fill="#fff" d="M461,146.6c-12.1-28.6-29.4-54.3-51.4-76.3-21.9-22-47.6-39.3-76.2-51.4C303.8,6.4,272.4,0,240,0s-63.8,6.3-93.4,18.9c-28.6,12.1-54.3,29.4-76.3,51.4-22,22-39.3,47.7-51.4,76.3C6.4,176.2,0,207.6,0,240s6.3,63.8,18.9,93.4c12.1,28.6,29.4,54.3,51.4,76.3,22,22,47.7,39.3,76.3,51.4,29.6,12.5,61,18.9,93.4,18.9s63.8-6.3,93.4-18.9c28.6-12.1,54.3-29.4,76.3-51.4s39.3-47.7,51.4-76.3c12.5-29.6,18.9-61,18.9-93.4-.1-32.4-6.5-63.9-19-93.4h0ZM472.3,240c0,128.2-104.2,232.4-232.4,232.4S7.5,368.1,7.5,240,111.8,7.6,239.9,7.6s232.4,104.2,232.4,232.4Z"/>
                 <path fill="#fff" d="M239.9,282.1c-11.33,0-21.04-4.04-29.11-12.11-8.07-8.07-12.11-17.77-12.11-29.11s4.04-21.04,12.11-29.11,17.77-12.11,29.11-12.11,21.04,4.04,29.11,12.11,12.11,17.77,12.11,29.11-4.04,21.04-12.11,29.11c-8.07,8.07-17.77,12.11-29.11,12.11h0ZM219.29,158.46V55.42h41.21v103.03h-41.21ZM219.29,426.34v-103.03h41.21v103.03h-41.21ZM322.33,261.49v-41.21h103.03v41.21h-103.03ZM54.44,261.49v-41.21h103.03v41.21H54.44Z"/>
               </svg>
-              <div class="direction-triangle" style="
-                position: absolute;
-                width: 12px;
-                height: 12px;
-                top: -16px;
-                left: calc(50% - 6px);
-                transform-origin: 6px 32px;
-                transition: transform 0.1s ease;
-                cursor: pointer;
-                z-index: 1000;
-              ">
-                <div style="
-                  width: 0;
-                  height: 0;
-                  border-left: 6px solid transparent;
-                  border-right: 6px solid transparent;
-                  border-bottom: 12px solid #dc2626;
-                  transform: rotate(-90deg);
-                "></div>
-              </div>
             </div>`,
             iconSize: [32, 32],
             iconAnchor: [16, 16]
@@ -138,93 +118,7 @@ export default function SimpleLeafletMap({
 
         shotMarkerRef.current = shotMarker;
 
-        let isDraggingTriangle = false;
-        let savedAngle = 0;
-
-        // Add mouse tracking for direction triangle
-        const updateDirectionTriangle = (e: any) => {
-          const markerElement = shotMarker.getElement();
-          if (!markerElement) return;
-          
-          const triangle = markerElement.querySelector('.direction-triangle') as HTMLElement;
-          if (!triangle) return;
-          
-          // Don't update if triangle is being dragged
-          if (isDraggingTriangle) return;
-          
-          const rect = markerElement.getBoundingClientRect();
-          const centerX = rect.left + rect.width / 2;
-          const centerY = rect.top + rect.height / 2;
-          
-          const mouseX = e.clientX;
-          const mouseY = e.clientY;
-          
-          const deltaX = mouseX - centerX;
-          const deltaY = mouseY - centerY;
-          
-          const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI) + 90;
-          triangle.style.transform = `rotate(${angle}deg)`;
-        };
         
-        // Add triangle interaction after marker is added
-        setTimeout(() => {
-          const markerElement = shotMarker.getElement();
-          if (!markerElement) return;
-          
-          const triangle = markerElement.querySelector('.direction-triangle') as HTMLElement;
-          if (!triangle) return;
-          
-          // Triangle drag functionality
-          triangle.addEventListener('mousedown', (e: MouseEvent) => {
-            e.stopPropagation();
-            isDraggingTriangle = true;
-            triangle.style.cursor = 'grabbing';
-            console.log('🔺 Triangle drag started');
-            
-            const handleMouseMove = (moveEvent: MouseEvent) => {
-              const rect = markerElement.getBoundingClientRect();
-              const centerX = rect.left + rect.width / 2;
-              const centerY = rect.top + rect.height / 2;
-              
-              const deltaX = moveEvent.clientX - centerX;
-              const deltaY = moveEvent.clientY - centerY;
-              
-              const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI) + 90;
-              savedAngle = angle;
-              triangle.style.transform = `rotate(${angle}deg)`;
-            };
-            
-            const handleMouseUp = () => {
-              isDraggingTriangle = false;
-              triangle.style.cursor = 'pointer';
-              console.log('🔺 Triangle drag ended, saved angle:', savedAngle);
-              
-              document.removeEventListener('mousemove', handleMouseMove);
-              document.removeEventListener('mouseup', handleMouseUp);
-            };
-            
-            document.addEventListener('mousemove', handleMouseMove);
-            document.addEventListener('mouseup', handleMouseUp);
-          });
-          
-          // Triangle hover effects
-          triangle.addEventListener('mouseenter', () => {
-            const innerTriangle = triangle.querySelector('div') as HTMLElement;
-            if (innerTriangle) {
-              innerTriangle.style.borderBottomColor = '#b91c1c'; // Darker red on hover
-            }
-          });
-          
-          triangle.addEventListener('mouseleave', () => {
-            const innerTriangle = triangle.querySelector('div') as HTMLElement;
-            if (innerTriangle) {
-              innerTriangle.style.borderBottomColor = '#dc2626'; // Original red
-            }
-          });
-        }, 100);
-        
-        // Add mouse move event to map for direction tracking
-        map.on('mousemove', updateDirectionTriangle);
 
         // Add drag events for shot marker  
         shotMarker.on('dragstart', () => {
