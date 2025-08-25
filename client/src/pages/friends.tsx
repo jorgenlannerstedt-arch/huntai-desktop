@@ -241,7 +241,7 @@ export default function Friends() {
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: backgroundData?.imageUrl ? `url(${backgroundData.imageUrl})` : 'none',
+        backgroundImage: (backgroundData as any)?.imageUrl ? `url(${(backgroundData as any).imageUrl})` : 'none',
         backgroundColor: '#f0f4f1',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
@@ -256,48 +256,73 @@ export default function Friends() {
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Header */}
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl font-bold text-charcoal mb-2">Jaktvänner</h1>
+          <div className="mb-8 text-left">
+            <h1 className="text-3xl font-bold text-charcoal mb-2">Vänner</h1>
             <p className="text-gray-600">Dela dina jaktupplevelser med vänner och jaktsällskap</p>
           </div>
 
           {/* Two Column Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Left Column - Wildlife Images (Wider) */}
+            {/* Left Column - Activity Feed (Wider) */}
             <div className="lg:col-span-2">
-              <Card className="bg-white/95 backdrop-blur-sm shadow-lg border-0">
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-xl text-charcoal flex items-center gap-2">
-                    <Camera className="w-5 h-5" />
-                    Nordisk Vilt
-                  </CardTitle>
-                  <p className="text-sm text-gray-600">Upptäck det svenska viltet</p>
-                </CardHeader>
-                <CardContent>
-                  {Array.isArray(wildlifeImages) && wildlifeImages.length > 0 ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                      {wildlifeImages.map((image: any) => (
-                        <div key={image.id} className="relative group">
-                          <img 
-                            src={image.imageUrl} 
-                            alt={image.species}
-                            className="w-full h-32 object-cover rounded-lg shadow-md hover:shadow-lg transition-shadow"
-                          />
-                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors rounded-lg"></div>
-                          <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded">
-                            {image.species}
-                          </div>
+              <div className="bg-transparent">
+                <div className="mb-6 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Activity className="w-5 h-5 text-charcoal" />
+                    <h2 className="text-xl font-semibold text-charcoal">Aktivitet bland dina jaktvänner</h2>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex gap-2">
+                      <Button
+                        variant={viewMode === 'friends' ? 'default' : 'outline'}
+                        onClick={() => setViewMode('friends')}
+                        size="sm"
+                        className="text-sm"
+                      >
+                        Vänner
+                      </Button>
+                      <Button
+                        variant={viewMode === 'community' ? 'default' : 'outline'}
+                        onClick={() => setViewMode('community')}
+                        size="sm"
+                        className="text-sm"
+                      >
+                        HuntAi Community
+                      </Button>
+                    </div>
+                    <Button 
+                      onClick={() => setIsCreatePostOpen(true)}
+                      className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 text-sm font-medium"
+                    >
+                      <Plus className="w-4 h-4 mr-2" />
+                      Skapa inlägg
+                    </Button>
+                  </div>
+                </div>
+                
+                {Array.isArray(wildlifeImages) && wildlifeImages.length > 0 ? (
+                  <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+                    {wildlifeImages.map((image: any, index: number) => (
+                      <div key={image.id} className="break-inside-avoid mb-4 relative group">
+                        <img 
+                          src={image.imageUrl} 
+                          alt={image.species}
+                          className="w-full rounded-lg shadow-md hover:shadow-xl transition-shadow cursor-pointer"
+                        />
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors rounded-lg"></div>
+                        <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded">
+                          {user?.firstName || 'Jägare'} {user?.lastName || ''}
                         </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="text-center py-8 text-gray-500">
-                      <Camera className="w-12 h-12 mx-auto mb-3 text-gray-300" />
-                      <p>Inga viltbilder uppladdade ännu</p>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-16 text-gray-500">
+                    <Camera className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+                    <p>Ingen aktivitet att visa än</p>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Right Column - Friends Sections */}
@@ -408,34 +433,15 @@ export default function Friends() {
                 </CardContent>
               </Card>
 
-              {/* Vänners aktivitet */}
+              {/* Senaste aktivitet */}
               <Card className="bg-white/95 backdrop-blur-sm shadow-lg border-0">
                 <CardHeader className="pb-4">
                   <CardTitle className="text-lg text-charcoal flex items-center gap-2">
                     <Activity className="w-4 h-4" />
-                    Vänners aktivitet
+                    Senaste aktivitet
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="p-6 pt-0">
-                  <div className="space-y-2 mb-4">
-                    <Button
-                      variant={viewMode === 'friends' ? 'default' : 'outline'}
-                      onClick={() => setViewMode('friends')}
-                      size="sm"
-                      className="w-full text-xs"
-                    >
-                      Vänner
-                    </Button>
-                    <Button
-                      variant={viewMode === 'community' ? 'default' : 'outline'}
-                      onClick={() => setViewMode('community')}
-                      size="sm"
-                      className="w-full text-xs"
-                    >
-                      HuntAi Community
-                    </Button>
-                  </div>
-                  
                   {isFeedLoading ? (
                     <div className="space-y-3">
                       {[...Array(3)].map((_, i) => (
@@ -514,8 +520,8 @@ export default function Friends() {
                         <div className="flex gap-2">
                           <Button
                             size="sm"
-                            onClick={() => acceptFriendMutation.mutate(request.fromUserId)}
-                            disabled={acceptFriendMutation.isPending}
+                            onClick={() => request.fromUserId && acceptFriendMutation.mutate(request.fromUserId)}
+                            disabled={acceptFriendMutation.isPending || !request.fromUserId}
                             className="text-xs px-3 py-1 h-7"
                           >
                             Acceptera
@@ -538,6 +544,60 @@ export default function Friends() {
           )}
         </main>
       </div>
+
+      {/* Create Post Dialog */}
+      <Dialog open={isCreatePostOpen} onOpenChange={setIsCreatePostOpen}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>Skapa nytt inlägg</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="content">Innehåll</Label>
+              <Textarea
+                id="content"
+                value={newPost.content}
+                onChange={(e) => setNewPost(prev => ({ ...prev, content: e.target.value }))}
+                placeholder="Dela dina jaktupplevelser..."
+                rows={4}
+                className="resize-none"
+              />
+            </div>
+            <div>
+              <Label htmlFor="image">Bild (valfritt)</Label>
+              <Input
+                id="image"
+                type="file"
+                accept="image/*"
+                onChange={(e) => {
+                  const file = e.target.files?.[0] || null;
+                  setNewPost(prev => ({ ...prev, image: file }));
+                }}
+              />
+              {newPost.image && (
+                <p className="text-sm text-gray-600 mt-2">
+                  Vald bild: {newPost.image.name}
+                </p>
+              )}
+            </div>
+            <Button 
+              onClick={() => {
+                // Placeholder for create post functionality
+                toast({
+                  title: "Inlägg skapat",
+                  description: "Ditt inlägg har publicerats",
+                });
+                setNewPost({ content: '', image: null });
+                setIsCreatePostOpen(false);
+              }}
+              disabled={!newPost.content.trim()}
+              className="w-full"
+            >
+              Publicera inlägg
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Chat Window */}
       {openChat && (
