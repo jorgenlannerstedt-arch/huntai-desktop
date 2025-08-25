@@ -1507,7 +1507,7 @@ export default function PropertyDetailPage() {
                 ) : (
                   <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
                     <div className="text-gray-400 text-sm mb-2">Inget märke uppladdat</div>
-                    <div className="text-gray-500 text-xs mb-3">Rekommenderad storlek: 256×256 pixlar (kvadratisk)</div>
+                    <div className="text-gray-500 text-xs mb-3">Rekommenderad storlek: 256×256 pixlar (png)</div>
                     <input
                       type="file"
                       accept="image/*"
