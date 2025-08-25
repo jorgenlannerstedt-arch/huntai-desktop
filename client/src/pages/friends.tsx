@@ -17,7 +17,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { MessageCircle, Users, UserMinus, Camera, Plus, Heart, MessageSquare, Share2, MapPin, Activity, UserPlus, Search, Send } from "lucide-react";
+import { MessageCircle, Users, UserMinus, Camera, Plus, Heart, MessageSquare, Share2, MapPin, Activity, UserPlus, Search, Send, Trash2 } from "lucide-react";
 import type { User, Notification, WildlifeImage } from "@shared/schema";
 
 // Extended notification type with user info
@@ -51,6 +51,8 @@ export default function Friends() {
   const [searchResult, setSearchResult] = useState<User | null>(null);
   const [selectedPost, setSelectedPost] = useState<any>(null);
   const [isPostDetailOpen, setIsPostDetailOpen] = useState(false);
+  const [friendToDelete, setFriendToDelete] = useState<any>(null);
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
 
   const acceptFriendMutation = useMutation({
     mutationFn: async (requesterId: string) => {
@@ -89,6 +91,8 @@ export default function Friends() {
         title: "Vän borttagen",
         description: "Vänskap har avslutats",
       });
+      setIsDeleteConfirmOpen(false);
+      setFriendToDelete(null);
       queryClient.invalidateQueries({ queryKey: ["/api/friends"] });
     },
     onError: () => {
@@ -378,7 +382,7 @@ export default function Friends() {
                       {friends.slice(0, 6).map((friend: any) => (
                         <div key={friend.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50">
                           <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-sm">
-                            {friend.firstName?.[0] || friend.email?.[0] || '?'}
+                            {(friend.firstName?.[0] || '') + (friend.lastName?.[0] || '') || friend.email?.[0] || '?'}
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="font-medium text-sm text-gray-900 truncate">
@@ -388,20 +392,33 @@ export default function Friends() {
                               }
                             </div>
                           </div>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setOpenChat({
-                              friendId: friend.id,
-                              friendName: friend.firstName && friend.lastName ? 
-                                `${friend.firstName} ${friend.lastName}` : 
-                                friend.email?.split('@')[0] || 'Okänd användare',
-                              friendImage: friend.profileImageUrl || undefined
-                            })}
-                            className="p-1 h-6 w-6"
-                          >
-                            <MessageCircle className="w-3 h-3" />
-                          </Button>
+                          <div className="flex gap-1">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => setOpenChat({
+                                friendId: friend.id,
+                                friendName: friend.firstName && friend.lastName ? 
+                                  `${friend.firstName} ${friend.lastName}` : 
+                                  friend.email?.split('@')[0] || 'Okänd användare',
+                                friendImage: friend.profileImageUrl || undefined
+                              })}
+                              className="p-1 h-6 w-6"
+                            >
+                              <MessageCircle className="w-3 h-3" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => {
+                                setFriendToDelete(friend);
+                                setIsDeleteConfirmOpen(true);
+                              }}
+                              className="p-1 h-6 w-6 text-red-600 hover:text-red-700 hover:bg-red-50"
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </Button>
+                          </div>
                         </div>
                       ))}
                       
@@ -453,7 +470,7 @@ export default function Friends() {
                     <div className="mt-4 p-3 bg-gray-50 rounded-lg">
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-sm">
-                          {searchResult.firstName?.[0] || searchResult.email?.[0] || '?'}
+                          {(searchResult.firstName?.[0] || '') + (searchResult.lastName?.[0] || '') || searchResult.email?.[0] || '?'}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="font-medium text-sm text-gray-900">
@@ -636,6 +653,52 @@ export default function Friends() {
         </DialogContent>
       </Dialog>
 
+      {/* Delete Friend Confirmation Dialog */}
+      <Dialog open={isDeleteConfirmOpen} onOpenChange={setIsDeleteConfirmOpen}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>Ta bort vän</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <p className="text-gray-700">
+              Är du säker på att du vill ta bort{' '}
+              <span className="font-semibold">
+                {friendToDelete?.firstName && friendToDelete?.lastName ? 
+                  `${friendToDelete.firstName} ${friendToDelete.lastName}` : 
+                  friendToDelete?.email?.split('@')[0] || 'denna vän'
+                }
+              </span>{' '}
+              från din vänlista?
+            </p>
+            <p className="text-sm text-gray-500">
+              Denna åtgärd kan inte ångras. Du kommer behöva skicka en ny vänförfrågan för att bli vänner igen.
+            </p>
+            <div className="flex gap-2 justify-end">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setIsDeleteConfirmOpen(false);
+                  setFriendToDelete(null);
+                }}
+              >
+                Avbryt
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={() => {
+                  if (friendToDelete) {
+                    removeFriendMutation.mutate(friendToDelete.id);
+                  }
+                }}
+                disabled={removeFriendMutation.isPending}
+              >
+                {removeFriendMutation.isPending ? 'Tar bort...' : 'Ta bort vän'}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Post Detail Dialog */}
       <Dialog open={isPostDetailOpen} onOpenChange={setIsPostDetailOpen}>
         <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto">
@@ -644,7 +707,7 @@ export default function Friends() {
               {/* Post Header */}
               <div className="flex items-center gap-3 pb-2 border-b">
                 <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium">
-                  {selectedPost.authorName[0]}
+                  {user?.firstName?.[0] || ''}{user?.lastName?.[0] || ''}
                 </div>
                 <div className="flex-1">
                   <div className="font-semibold text-gray-900">{selectedPost.authorName}</div>
