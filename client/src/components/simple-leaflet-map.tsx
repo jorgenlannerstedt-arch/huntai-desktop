@@ -372,7 +372,7 @@ export default function SimpleLeafletMap({
       <CardHeader>
         <CardTitle className="text-lg font-semibold text-charcoal">Välj skottplats</CardTitle>
         <p className="text-sm text-gray-600">
-          Dra röda markören till rätt skottposition på kartan
+          Dra markören till rätt position på kartan, justera skottriktning med den röda triangeln
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -448,20 +448,6 @@ export default function SimpleLeafletMap({
           </div>
         </div>
 
-        <div className="text-xs text-gray-500 space-y-1">
-          <div className="flex items-center gap-2">
-            <svg width="16" height="16" viewBox="0 0 32 32">
-              <circle cx="16" cy="16" r="14" fill="#e01b1b" stroke="white" stroke-width="2"/>
-              <circle cx="16" cy="16" r="2.5" fill="white"/>
-              <line x1="16" y1="2" x2="16" y2="9" stroke="white" stroke-width="2"/>
-              <line x1="16" y1="23" x2="16" y2="30" stroke="white" stroke-width="2"/>
-              <line x1="2" y1="16" x2="9" y2="16" stroke="white" stroke-width="2"/>
-              <line x1="23" y1="16" x2="30" y2="16" stroke="white" stroke-width="2"/>
-            </svg>
-            <span>Röd markör = Skottplats (där du sköt)</span>
-          </div>
-          <p>💡 Dra markören för att justera positionen</p>
-        </div>
       </CardContent>
     </Card>
   );

@@ -21,6 +21,7 @@ import { useAuth } from '@/hooks/useAuth';
 const formSchema = z.object({
   species: z.string().min(1, 'Art är obligatoriskt'),
   huntDate: z.string().optional(),
+  huntTime: z.string().optional(),
   location: z.string().optional(),
   pass: z.string().optional(),
   latitude: z.number().optional(),
@@ -61,6 +62,7 @@ export default function HuntForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       huntDate: new Date().toISOString().split('T')[0],
+      huntTime: new Date().toTimeString().slice(0, 5),
       species: "",
       location: "",
       pass: "",
@@ -334,38 +336,109 @@ export default function HuntForm() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Left Column - Form Fields */}
               <div className="space-y-4">
-                {/* Species Selection */}
-                <FormField
-                  control={form.control}
-                  name="species"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-charcoal font-medium">Art <span className="text-red-500">*</span></FormLabel>
-                      <Select onValueChange={field.onChange} value={field.value}>
+                {/* Date and Time */}
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="huntDate"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Datum</FormLabel>
                         <FormControl>
-                          <SelectTrigger className="focus:ring-forest">
-                            <SelectValue placeholder="Välj art" />
-                          </SelectTrigger>
+                          <Input 
+                            type="date"
+                            className="focus:ring-forest"
+                            {...field}
+                            value={field.value || ""}
+                          />
                         </FormControl>
-                        <SelectContent className="z-[9999]">
-                          {Object.entries(SPECIES_CATEGORIES).map(([categoryName, speciesList]) => (
-                            <div key={categoryName}>
-                              <div className="px-2 py-1.5 text-sm font-bold text-gray-900 bg-gray-50">
-                                {categoryName.charAt(0).toUpperCase() + categoryName.slice(1).toLowerCase()}
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="huntTime"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Tid</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="time"
+                            className="focus:ring-forest"
+                            {...field}
+                            value={field.value || ""}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Art and Jaktmark */}
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="species"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Art <span className="text-red-500">*</span></FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="focus:ring-forest">
+                              <SelectValue placeholder="Välj art" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="z-[9999]">
+                            {Object.entries(SPECIES_CATEGORIES).map(([categoryName, speciesList]) => (
+                              <div key={categoryName}>
+                                <div className="px-2 py-1.5 text-sm font-bold text-gray-900 bg-gray-50">
+                                  {categoryName.charAt(0).toUpperCase() + categoryName.slice(1).toLowerCase()}
+                                </div>
+                                {speciesList.map((species) => (
+                                  <SelectItem key={species} value={species}>
+                                    {species.charAt(0).toUpperCase() + species.slice(1)}
+                                  </SelectItem>
+                                ))}
                               </div>
-                              {speciesList.map((species) => (
-                                <SelectItem key={species} value={species}>
-                                  {species.charAt(0).toUpperCase() + species.slice(1)}
-                                </SelectItem>
-                              ))}
-                            </div>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="propertyId"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Jaktmark</FormLabel>
+                        <Select onValueChange={(value) => {
+                          console.log('🏞️ HUNT-FORM: Property selected:', value);
+                          field.onChange(value ? Number(value) : undefined);
+                        }} value={field.value?.toString() || ""}>
+                          <FormControl>
+                            <SelectTrigger className="focus:ring-forest">
+                              <SelectValue placeholder="Välj jaktmark (valfritt)" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {properties.map((property) => (
+                              <SelectItem key={property.id} value={property.id.toString()}>
+                                {property.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
 
                 {/* Animal Type - Only show for relevant species */}
                 {getAnimalTypesForSpecies(form.watch('species') || '').length > 0 && (
@@ -394,35 +467,6 @@ export default function HuntForm() {
                     )}
                   />
                 )}
-
-                {/* Property Selection */}
-                <FormField
-                  control={form.control}
-                  name="propertyId"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-charcoal font-medium">Jaktmark</FormLabel>
-                      <Select onValueChange={(value) => {
-                        console.log('🏞️ HUNT-FORM: Property selected:', value);
-                        field.onChange(value ? Number(value) : undefined);
-                      }} value={field.value?.toString() || ""}>
-                        <FormControl>
-                          <SelectTrigger className="focus:ring-forest">
-                            <SelectValue placeholder="Välj jaktmark (valfritt)" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {properties.map((property) => (
-                            <SelectItem key={property.id} value={property.id.toString()}>
-                              {property.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
 
                 {/* Shooting Distance and Pass Input */}
                 <div className="grid grid-cols-2 gap-4">
