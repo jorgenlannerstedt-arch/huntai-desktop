@@ -152,10 +152,27 @@ export default function Friends() {
   });
 
   // Get wildlife demo images
-  const { data: wildlifeImages = [] } = useQuery({
+  const { data: wildlifeImagesRaw = [] } = useQuery({
     queryKey: ["/api/admin/wildlife-images"],
     enabled: isAuthenticated,
   });
+
+  // Filter and sort wildlife images - only show images from last 2 weeks, newest first
+  const wildlifeImages = wildlifeImagesRaw
+    .filter((image: any) => {
+      if (!image.createdAt) return true; // Keep images without creation date
+      const imageDate = new Date(image.createdAt);
+      const twoWeeksAgo = new Date();
+      twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
+      return imageDate >= twoWeeksAgo;
+    })
+    .sort((a: any, b: any) => {
+      // Sort by creation date, newest first
+      if (!a.createdAt && !b.createdAt) return 0;
+      if (!a.createdAt) return 1; // Images without date go to the end
+      if (!b.createdAt) return -1;
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
 
   const markNotificationReadMutation = useMutation({
     mutationFn: async (notificationId: number) => {
