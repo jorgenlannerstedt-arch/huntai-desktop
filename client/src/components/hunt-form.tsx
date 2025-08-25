@@ -50,13 +50,6 @@ export default function HuntForm() {
   const [mapKey, setMapKey] = useState(0);
   const [huntImages, setHuntImages] = useState<File[]>([]);
   
-  // Debug logging for image state
-  useEffect(() => {
-    console.log('🖼️ IMAGES DEBUG: huntImages state:', huntImages.length, 'files');
-    huntImages.forEach((file, index) => {
-      console.log(`🖼️ IMAGES DEBUG: File ${index}:`, file.name, file.size, 'bytes');
-    });
-  }, [huntImages]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [weightEstimation, setWeightEstimation] = useState<string>("");
   const [showDetails, setShowDetails] = useState(false);
@@ -313,40 +306,28 @@ export default function HuntForm() {
       const huntResponse = await apiRequest("/api/hunts", "POST", huntData);
       const hunt = await huntResponse.json();
       
-      console.log('🖼️ UPLOAD CHECK: huntImages.length:', huntImages.length);
-      console.log('🖼️ UPLOAD CHECK: hunt:', hunt);
-      console.log('🖼️ UPLOAD CHECK: hunt.id:', hunt ? hunt.id : 'NO HUNT');
-      
       if (huntImages.length > 0 && hunt && hunt.id) {
-        console.log('🖼️ UPLOAD START: Starting image upload for hunt ID:', hunt.id);
         let failedUploads = 0;
         for (const file of huntImages) {
           try {
-            console.log('🖼️ UPLOAD: Uploading file:', file.name, file.size, 'bytes');
             const formData = new FormData();
             formData.append('image', file);
             
-            console.log('🖼️ UPLOAD: Making API call to /api/hunts/' + hunt.id + '/images');
             const imageResponse = await apiRequest(`/api/hunts/${hunt.id}/images`, 'POST', formData);
-            console.log('🖼️ UPLOAD: Response received:', imageResponse);
             
             if (!imageResponse) {
               failedUploads++;
-              console.warn('🖼️ UPLOAD FAILED: No response for image:', file.name);
-            } else {
-              console.log('🖼️ UPLOAD SUCCESS: Image uploaded:', file.name);
+              console.warn('Failed to upload image:', file.name);
             }
           } catch (error) {
             failedUploads++;
-            console.error('🖼️ UPLOAD ERROR: Failed to upload image:', file.name, error);
+            console.error('Error uploading image:', file.name, error);
           }
         }
         
         if (failedUploads > 0) {
           throw new Error(`${failedUploads} av ${huntImages.length} bilder misslyckades att laddas upp`);
         }
-      } else {
-        console.log('🖼️ UPLOAD SKIP: Skipping image upload. Images:', huntImages.length, 'Hunt:', !!hunt, 'Hunt ID:', hunt ? hunt.id : 'none');
       }
       
       return hunt;
@@ -960,14 +941,6 @@ export default function HuntForm() {
                     type="submit" 
                     className="bg-forest hover:bg-orange-500 text-white font-medium px-8 py-3"
                     disabled={createHuntMutation.isPending}
-                    onClick={(e) => {
-                      console.log('🔴 BUTTON CLICKED: Submit button was clicked');
-                      console.log('🔴 BUTTON: Form validation state:', form.formState);
-                      console.log('🔴 BUTTON: Form errors:', form.formState.errors);
-                      console.log('🔴 BUTTON: Form values:', form.getValues());
-      console.log('🖼️ IMAGES DEBUG: About to submit with', huntImages.length, 'images');
-                      // Don't prevent default - let form handle submission
-                    }}
                   >
                     {createHuntMutation.isPending ? (
                       <>
