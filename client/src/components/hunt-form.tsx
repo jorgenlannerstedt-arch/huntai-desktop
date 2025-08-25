@@ -310,14 +310,15 @@ export default function HuntForm() {
         longitude,
       };
       
-      const hunt = await apiRequest("/api/hunts", "POST", huntData);
+      const huntResponse = await apiRequest("/api/hunts", "POST", huntData);
+      const hunt = await huntResponse.json();
       
       console.log('🖼️ UPLOAD CHECK: huntImages.length:', huntImages.length);
       console.log('🖼️ UPLOAD CHECK: hunt:', hunt);
-      console.log('🖼️ UPLOAD CHECK: hunt.id:', hunt ? (hunt as any).id : 'NO HUNT');
+      console.log('🖼️ UPLOAD CHECK: hunt.id:', hunt ? hunt.id : 'NO HUNT');
       
-      if (huntImages.length > 0 && hunt && (hunt as any).id) {
-        console.log('🖼️ UPLOAD START: Starting image upload for hunt ID:', (hunt as any).id);
+      if (huntImages.length > 0 && hunt && hunt.id) {
+        console.log('🖼️ UPLOAD START: Starting image upload for hunt ID:', hunt.id);
         let failedUploads = 0;
         for (const file of huntImages) {
           try {
@@ -325,8 +326,8 @@ export default function HuntForm() {
             const formData = new FormData();
             formData.append('image', file);
             
-            console.log('🖼️ UPLOAD: Making API call to /api/hunts/' + (hunt as any).id + '/images');
-            const imageResponse = await apiRequest(`/api/hunts/${(hunt as any).id}/images`, 'POST', formData);
+            console.log('🖼️ UPLOAD: Making API call to /api/hunts/' + hunt.id + '/images');
+            const imageResponse = await apiRequest(`/api/hunts/${hunt.id}/images`, 'POST', formData);
             console.log('🖼️ UPLOAD: Response received:', imageResponse);
             
             if (!imageResponse) {
@@ -345,7 +346,7 @@ export default function HuntForm() {
           throw new Error(`${failedUploads} av ${huntImages.length} bilder misslyckades att laddas upp`);
         }
       } else {
-        console.log('🖼️ UPLOAD SKIP: Skipping image upload. Images:', huntImages.length, 'Hunt:', !!hunt, 'Hunt ID:', hunt ? (hunt as any).id : 'none');
+        console.log('🖼️ UPLOAD SKIP: Skipping image upload. Images:', huntImages.length, 'Hunt:', !!hunt, 'Hunt ID:', hunt ? hunt.id : 'none');
       }
       
       return hunt;
@@ -355,8 +356,8 @@ export default function HuntForm() {
       queryClient.invalidateQueries({ queryKey: ['/api/hunts'] });
       
       // If the hunt was assigned to a property, invalidate property-specific queries
-      if ((hunt as any).propertyId) {
-        queryClient.invalidateQueries({ queryKey: ['/api/properties', (hunt as any).propertyId, 'hunts'] });
+      if (hunt.propertyId) {
+        queryClient.invalidateQueries({ queryKey: ['/api/properties', hunt.propertyId, 'hunts'] });
         queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
       }
       
