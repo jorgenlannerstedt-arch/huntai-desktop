@@ -235,6 +235,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     }
 
     const checkForQuotaAlert = async () => {
+      if (!activeHuntId) return; // Don't check quota alerts if no active hunt
+      
       try {
         // Poll the API for quota alerts for this hunt
         const response = await fetch(`/api/mobile-hunt/${activeHuntId}/quota-alerts`);
@@ -736,6 +738,12 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
         console.log('🚫 User has no properties - skipping hunting stands load');
         setHuntingStands([]);
         setStandsError(null);
+        setStandsLoading(false);
+        return;
+      }
+      
+      if (!activeHuntId) {
+        console.log('🚫 No active hunt ID - cannot load hunting stands');
         setStandsLoading(false);
         return;
       }

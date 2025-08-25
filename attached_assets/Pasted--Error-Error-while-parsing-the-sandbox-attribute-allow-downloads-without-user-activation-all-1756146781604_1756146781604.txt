@@ -1,0 +1,491 @@
+[Error] Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation', 'allow-presentation', 'allow-orientation-lock' are invalid sandbox flags. (workspace_iframe.html, line 32)
+[Debug] [vite] connecting... (client, line 495)
+[Error] Unable to post message to https://staging.replit.com. Recipient has origin https://replit.com.
+
+	postMessage
+	postMessageToWorkspace (workspace_iframe.html:43)
+	(anonym funktion) (workspace_iframe.html:62)
+[Error] Unable to post message to https://firewalledreplit.com. Recipient has origin https://replit.com.
+
+	postMessage
+	postMessageToWorkspace (workspace_iframe.html:44)
+	(anonym funktion) (workspace_iframe.html:62)
+[Error] Unable to post message to https://staging.firewalledreplit.com. Recipient has origin https://replit.com.
+
+	postMessage
+	postMessageToWorkspace (workspace_iframe.html:45)
+	(anonym funktion) (workspace_iframe.html:62)
+[Error] Unable to post message to http://localhost:3000. Recipient has origin https://replit.com.
+
+	postMessage
+	postMessageToWorkspace (workspace_iframe.html:46)
+	(anonym funktion) (workspace_iframe.html:62)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=b5yaQ-9rxWdu' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=b5yaQ-9rxWdu
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 466)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 467)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 468)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 469)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 382)
+[Log] Router component rendered (App.tsx, line 66)
+[Log] 🔧 NavigateToStandPage rendering (navigate-to-stand.tsx, line 22)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 53)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – undefined – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – undefined – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – true (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – undefined – "assignments=" – undefined – "stands=" – undefined (NavigateToStand.tsx, line 1618)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1674)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "Gryt" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1694)
+[Log] 🔍 RENDER STATE: activeMode= – false – "selectedMode=" – null – "huntMode=" – "waiting" – "showModeSelection=" – false (NavigateToStand.tsx, line 1962)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2619)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Error] Warning: validateDOMNesting(...): <div> cannot appear as a descendant of <p>.
+div
+p
+div
+div
+div
+div
+TheBox@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/mobile/TheBox.tsx:23:11
+div
+NavigateToStand@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/mobile/NavigateToStand.tsx:31:53
+div
+NavigateToStandPage@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/navigate-to-stand.tsx:23:12
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:20
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:379:25
+Router
+div
+TooltipProviderProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-E7IAXTU4.js:38:52
+TooltipProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js:66:12
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+	printWarning (chunk-RPCDYKBN.js:521)
+	error (chunk-RPCDYKBN.js:505)
+	validateDOMNesting (chunk-RPCDYKBN.js:8256)
+	createInstance (chunk-RPCDYKBN.js:8328)
+	completeWork (chunk-RPCDYKBN.js:16290)
+	completeUnitOfWork (chunk-RPCDYKBN.js:19224)
+	performUnitOfWork (chunk-RPCDYKBN.js:19206)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performConcurrentWorkOnRoot (chunk-RPCDYKBN.js:18678:98)
+	workLoop (chunk-RPCDYKBN.js:197)
+	flushWork (chunk-RPCDYKBN.js:176)
+	performWorkUntilDeadline (chunk-RPCDYKBN.js:384)
+[Log] 🔧 MapboxHuntingMap setting token, length: – 89 (MapboxHuntingMap.tsx, line 922)
+[Log] 🔧 MapboxHuntingMap updating with – 0 – "stands" (MapboxHuntingMap.tsx, line 1371)
+[Log] 🎤 Voice recognition support check: (TheBox.tsx, line 105)
+[Log] 🎤 SpeechRecognition available: – true (TheBox.tsx, line 106)
+[Log] 🎤 Is HTTPS or localhost: – true (TheBox.tsx, line 107)
+[Log] 🎤 User agent: – "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15" (TheBox.tsx, line 108)
+[Log] 🎤 Final support status: – true (TheBox.tsx, line 109)
+[Log] 🎯 HUNT ASSIGNMENTS CHANGED: – undefined (NavigateToStand.tsx, line 521)
+[Log] 🎯 Assignment loading state: – false (NavigateToStand.tsx, line 522)
+[Log] 🔧 STARTUP: Checking if user has properties before loading hunting stands (NavigateToStand.tsx, line 544)
+[Log] 🚫 User has no properties - skipping hunting stands load (NavigateToStand.tsx, line 548)
+[Log] 🎯 STARTUP: Checking localStorage for selectedPass: – null (NavigateToStand.tsx, line 666)
+[Log] 🎯 CRITICAL DEBUG: Hunt assignments effect triggered (NavigateToStand.tsx, line 732)
+[Log] 🎯 huntAssignments: – undefined (NavigateToStand.tsx, line 733)
+[Log] 🎯 huntAssignments type: – "undefined" (NavigateToStand.tsx, line 734)
+[Log] 🎯 assignedStands: – undefined (NavigateToStand.tsx, line 735)
+[Log] 🎯 CRITICAL: Hunt assignments NOT loaded - missing or invalid data (NavigateToStand.tsx, line 764)
+[Log] 🎯 Has huntAssignments: – false (NavigateToStand.tsx, line 765)
+[Log] 🎯 Has assignedStands: – false (NavigateToStand.tsx, line 766)
+[Log] 🎯 Is array: – false (NavigateToStand.tsx, line 767)
+[Log] 🎯 Array length: – undefined (NavigateToStand.tsx, line 768)
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 772)
+[Log] 🔧 huntingStands state: – 0 – "stands" (NavigateToStand.tsx, line 773)
+[Log] 🔧 standsLoading: – true (NavigateToStand.tsx, line 774)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 0 – "stands" (NavigateToStand.tsx, line 775)
+[Log] ❌ No hunting stands data available (NavigateToStand.tsx, line 811)
+[Log] ✅ FINAL passLocations object: – {} (NavigateToStand.tsx, line 814)
+[Log] ✅ Available pass names: – [] (0) (NavigateToStand.tsx, line 815)
+[Log] 🔧 NavigateToStandPage mounted (navigate-to-stand.tsx, line 24)
+[Error] Failed to load resource: the server responded with a status of 403 () (css2, line 0)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 53)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – undefined – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "laddar...", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "laddar...", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – undefined – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – undefined – "assignments=" – undefined – "stands=" – undefined (NavigateToStand.tsx, line 1618)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1674)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "Gryt" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1694)
+[Log] 🔍 RENDER STATE: activeMode= – false – "selectedMode=" – null – "huntMode=" – "waiting" – "showModeSelection=" – false (NavigateToStand.tsx, line 1962)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2619)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🔧 MapboxHuntingMap updating with – 0 – "stands" (MapboxHuntingMap.tsx, line 1371)
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 772)
+[Log] 🔧 huntingStands state: – 0 – "stands" (NavigateToStand.tsx, line 773)
+[Log] 🔧 standsLoading: – false (NavigateToStand.tsx, line 774)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 0 – "stands" (NavigateToStand.tsx, line 775)
+[Log] ❌ No hunting stands data available (NavigateToStand.tsx, line 811)
+[Log] ✅ FINAL passLocations object: – {} (NavigateToStand.tsx, line 814)
+[Log] ✅ Available pass names: – [] (0) (NavigateToStand.tsx, line 815)
+[Error] Unable to post message to https://staging.replit.com. Recipient has origin https://replit.com.
+
+	postMessage
+	postMessageToWorkspace (workspace_iframe.html:43)
+	postLocation (workspace_iframe.html:118)
+	onIframeLoad (workspace_iframe.html:132)
+[Error] Unable to post message to https://firewalledreplit.com. Recipient has origin https://replit.com.
+
+	postMessage
+	postMessageToWorkspace (workspace_iframe.html:44)
+	postLocation (workspace_iframe.html:118)
+	onIframeLoad (workspace_iframe.html:132)
+[Error] Unable to post message to https://staging.firewalledreplit.com. Recipient has origin https://replit.com.
+
+	postMessage
+	postMessageToWorkspace (workspace_iframe.html:45)
+	postLocation (workspace_iframe.html:118)
+	onIframeLoad (workspace_iframe.html:132)
+[Error] Unable to post message to http://localhost:3000. Recipient has origin https://replit.com.
+
+	postMessage
+	postMessageToWorkspace (workspace_iframe.html:46)
+	postLocation (workspace_iframe.html:118)
+	onIframeLoad (workspace_iframe.html:132)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 53)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – undefined – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "laddar...", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "laddar...", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – undefined – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – undefined – "assignments=" – undefined – "stands=" – undefined (NavigateToStand.tsx, line 1618)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1674)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "Gryt" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1694)
+[Log] 🔍 RENDER STATE: activeMode= – false – "selectedMode=" – null – "huntMode=" – "waiting" – "showModeSelection=" – false (NavigateToStand.tsx, line 1962)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2619)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Error] Unable to post message to https://staging.replit.com. Recipient has origin https://replit.com.
+
+	postMessage
+	postMessageToWorkspace (workspace_iframe.html:43)
+	(anonym funktion) (workspace_iframe.html:98)
+[Error] Unable to post message to https://firewalledreplit.com. Recipient has origin https://replit.com.
+
+	postMessage
+	postMessageToWorkspace (workspace_iframe.html:44)
+	(anonym funktion) (workspace_iframe.html:98)
+[Error] Unable to post message to https://staging.firewalledreplit.com. Recipient has origin https://replit.com.
+
+	postMessage
+	postMessageToWorkspace (workspace_iframe.html:45)
+	(anonym funktion) (workspace_iframe.html:98)
+[Error] Unable to post message to http://localhost:3000. Recipient has origin https://replit.com.
+
+	postMessage
+	postMessageToWorkspace (workspace_iframe.html:46)
+	(anonym funktion) (workspace_iframe.html:98)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 53)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – undefined – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "laddar...", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "laddar...", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – undefined – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – undefined – "assignments=" – undefined – "stands=" – undefined (NavigateToStand.tsx, line 1618)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1674)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "Gryt" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1694)
+[Log] 🔍 RENDER STATE: activeMode= – false – "selectedMode=" – null – "huntMode=" – "waiting" – "showModeSelection=" – false (NavigateToStand.tsx, line 1962)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2619)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 53)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – undefined – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, laddar...", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, laddar...", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – undefined – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – undefined – "assignments=" – undefined – "stands=" – undefined (NavigateToStand.tsx, line 1618)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1674)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "Gryt" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1694)
+[Log] 🔍 RENDER STATE: activeMode= – false – "selectedMode=" – null – "huntMode=" – "waiting" – "showModeSelection=" – false (NavigateToStand.tsx, line 1962)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2619)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 53)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, laddar...", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, laddar...", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1618)
+[Log] 🔧 Hunt data incomplete, showing loading state. huntData: – undefined (NavigateToStand.tsx, line 1645)
+[Log] 🔧 STARTUP: Checking if user has properties before loading hunting stands (NavigateToStand.tsx, line 544)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 53)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1618)
+[Log] 🔧 Hunt data incomplete, showing loading state. huntData: – undefined (NavigateToStand.tsx, line 1645)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 53)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1618)
+[Log] 🔧 Hunt data incomplete, showing loading state. huntData: – undefined (NavigateToStand.tsx, line 1645)
+[Error] Failed to load resource: the server responded with a status of 500 (Internal Server Error) (hunting-stands, line 0)
+[Log] ❌ API failed, using corrected coordinates - "2" and "S2" are different locations (NavigateToStand.tsx, line 560)
+[Log] 🔧 Setting hunting stands in state: – 6 (NavigateToStand.tsx, line 586)
+[Log] 🔧 Sample stands: – ["S1 at 59.285876, 18.395489", "2 at 59.289123, 18.378456", "S2 at 59.2788, 18.385824"] (3) (NavigateToStand.tsx, line 587)
+[Log] ✅ ALL hunting stands loaded and set in state: – 6 (NavigateToStand.tsx, line 591)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 53)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1618)
+[Log] 🔧 Hunt data incomplete, showing loading state. huntData: – undefined (NavigateToStand.tsx, line 1645)
+[Log] ✅ Hunting stands ready for pass visibility: – 6 (NavigateToStand.tsx, line 602)
+[Log]   Available passes: – "S1, 2, S2, S3, S12, T5" (NavigateToStand.tsx, line 603)
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 772)
+[Log] 🔧 huntingStands state: – 6 – "stands" (NavigateToStand.tsx, line 773)
+[Log] 🔧 standsLoading: – false (NavigateToStand.tsx, line 774)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 6 – "stands" (NavigateToStand.tsx, line 775)
+[Log] 🔧 PROCESSING – 6 – "hunting stands from API" (NavigateToStand.tsx, line 778)
+[Log] 🔧 First few stands: – "S1 (59.285876, 18.395489), 2 (59.289123, 18.378456), S2 (59.2788, 18.385824), S3 (59.276234, 18.382156), S12 (59.283947, 18.390234)" (NavigateToStand.tsx, line 779)
+[Log] 🎯 FOUND S2 in hunting stands: – {id: 2, name: "2", latitude: 59.289123, …} (NavigateToStand.tsx, line 784)
+{id: 2, name: "2", latitude: 59.289123, longitude: 18.378456, propertyId: 47}Object
+[Log] 🎯 S2 coordinates: – {lat: 59.289123, lng: 18.378456} (NavigateToStand.tsx, line 785)
+[Log] 🔧 Processing stand: – "S1" – "lat:" – 59.285876 – "lng:" – 18.395489 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "S1" – "→" – {lat: 59.285876, lng: 18.395489} (NavigateToStand.tsx, line 797)
+[Log] 🔧 Processing stand: – "2" – "lat:" – 59.289123 – "lng:" – 18.378456 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "2" – "→" – {lat: 59.289123, lng: 18.378456} (NavigateToStand.tsx, line 797)
+[Log] 🎯 CRITICAL: S2/2 coordinates from database: – {lat: 59.289123, lng: 18.378456, name: "2", …} (NavigateToStand.tsx, line 799)
+{lat: 59.289123, lng: 18.378456, name: "2", id: 2}Object
+[Log] 🔧 Processing stand: – "S2" – "lat:" – 59.2788 – "lng:" – 18.385824 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "S2" – "→" – {lat: 59.2788, lng: 18.385824} (NavigateToStand.tsx, line 797)
+[Log] 🎯 CRITICAL: S2/2 coordinates from database: – {lat: 59.2788, lng: 18.385824, name: "S2", …} (NavigateToStand.tsx, line 799)
+{lat: 59.2788, lng: 18.385824, name: "S2", id: 3}Object
+[Log] 🔧 Processing stand: – "S3" – "lat:" – 59.276234 – "lng:" – 18.382156 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "S3" – "→" – {lat: 59.276234, lng: 18.382156} (NavigateToStand.tsx, line 797)
+[Log] 🔧 Processing stand: – "S12" – "lat:" – 59.283947 – "lng:" – 18.390234 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "S12" – "→" – {lat: 59.283947, lng: 18.390234} (NavigateToStand.tsx, line 797)
+[Log] 🔧 Processing stand: – "T5" – "lat:" – 59.278456 – "lng:" – 18.395782 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "T5" – "→" – {lat: 59.278456, lng: 18.395782} (NavigateToStand.tsx, line 797)
+[Log] ✅ FINAL passLocations object: – {2: {lat: 59.289123, lng: 18.378456}, S1: {lat: 59.285876, lng: 18.395489}, S2: {lat: 59.2788, lng: 18.385824}, …} (NavigateToStand.tsx, line 814)
+{2: {lat: 59.289123, lng: 18.378456}, S1: {lat: 59.285876, lng: 18.395489}, S2: {lat: 59.2788, lng: 18.385824}, S3: {lat: 59.276234, lng: 18.382156}, S12: {lat: 59.283947, lng: 18.390234}, T5: {lat: 59.278456, lng: 18.395782}}Object
+[Log] ✅ Available pass names: – ["2", "S1", "S2", …] (6) (NavigateToStand.tsx, line 815)
+["2", "S1", "S2", "S3", "S12", "T5"]Array (6)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 53)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🎯 ALL ASSIGNED PASSES WITH COORDS: – 0 – "passes ready for map" (NavigateToStand.tsx, line 869)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1618)
+[Log] 🔧 Hunt data incomplete, showing loading state. huntData: – undefined (NavigateToStand.tsx, line 1645)
+[Error] GPS error on – "laptop/desktop" – ":" – GeolocationPositionError {code: 3, message: "Timeout expired", PERMISSION_DENIED: 1, …}
+GeolocationPositionError {code: 3, message: "Timeout expired", PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3}GeolocationPositionError
+	(anonym funktion) (NavigateToStand.tsx:1010)
+[Log] 🎯 getCurrentPassLocation called for: – "Gryt" (NavigateToStand.tsx, line 883)
+[Log] 🎯 Available passLocations: – [] (0) (NavigateToStand.tsx, line 884)
+[Log] 🎯 Current passLocations object: – {} (NavigateToStand.tsx, line 885)
+[Log] 🎯 getCurrentPassLocation for – "\"Gryt\"" – "→" – undefined (NavigateToStand.tsx, line 887)
+[Log] 🎯 Available passes in passLocations: – [] (0) (NavigateToStand.tsx, line 888)
+[Log] 🎯 passLocations object has – 0 – "entries" (NavigateToStand.tsx, line 889)
+[Log] ❌ CRITICAL: Pass location not found for – "Gryt" (NavigateToStand.tsx, line 891)
+[Log] ❌ Not found in hunting stands either for – "Gryt" – "or" – "Gryt" (NavigateToStand.tsx, line 916)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 53)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1618)
+[Log] 🔧 Hunt data incomplete, showing loading state. huntData: – undefined (NavigateToStand.tsx, line 1645)
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 772)
+[Log] 🔧 huntingStands state: – 6 – "stands" (NavigateToStand.tsx, line 773)
+[Log] 🔧 standsLoading: – false (NavigateToStand.tsx, line 774)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 6 – "stands" (NavigateToStand.tsx, line 775)
+[Log] 🔧 PROCESSING – 6 – "hunting stands from API" (NavigateToStand.tsx, line 778)
+[Log] 🔧 First few stands: – "S1 (59.285876, 18.395489), 2 (59.289123, 18.378456), S2 (59.2788, 18.385824), S3 (59.276234, 18.382156), S12 (59.283947, 18.390234)" (NavigateToStand.tsx, line 779)
+[Log] 🎯 FOUND S2 in hunting stands: – {id: 2, name: "2", latitude: 59.289123, …} (NavigateToStand.tsx, line 784)
+{id: 2, name: "2", latitude: 59.289123, longitude: 18.378456, propertyId: 47}Object
+[Log] 🎯 S2 coordinates: – {lat: 59.289123, lng: 18.378456} (NavigateToStand.tsx, line 785)
+[Log] 🔧 Processing stand: – "S1" – "lat:" – 59.285876 – "lng:" – 18.395489 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "S1" – "→" – {lat: 59.285876, lng: 18.395489} (NavigateToStand.tsx, line 797)
+[Log] 🔧 Processing stand: – "2" – "lat:" – 59.289123 – "lng:" – 18.378456 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "2" – "→" – {lat: 59.289123, lng: 18.378456} (NavigateToStand.tsx, line 797)
+[Log] 🎯 CRITICAL: S2/2 coordinates from database: – {lat: 59.289123, lng: 18.378456, name: "2", …} (NavigateToStand.tsx, line 799)
+{lat: 59.289123, lng: 18.378456, name: "2", id: 2}Object
+[Log] 🔧 Processing stand: – "S2" – "lat:" – 59.2788 – "lng:" – 18.385824 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "S2" – "→" – {lat: 59.2788, lng: 18.385824} (NavigateToStand.tsx, line 797)
+[Log] 🎯 CRITICAL: S2/2 coordinates from database: – {lat: 59.2788, lng: 18.385824, name: "S2", …} (NavigateToStand.tsx, line 799)
+{lat: 59.2788, lng: 18.385824, name: "S2", id: 3}Object
+[Log] 🔧 Processing stand: – "S3" – "lat:" – 59.276234 – "lng:" – 18.382156 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "S3" – "→" – {lat: 59.276234, lng: 18.382156} (NavigateToStand.tsx, line 797)
+[Log] 🔧 Processing stand: – "S12" – "lat:" – 59.283947 – "lng:" – 18.390234 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "S12" – "→" – {lat: 59.283947, lng: 18.390234} (NavigateToStand.tsx, line 797)
+[Log] 🔧 Processing stand: – "T5" – "lat:" – 59.278456 – "lng:" – 18.395782 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "T5" – "→" – {lat: 59.278456, lng: 18.395782} (NavigateToStand.tsx, line 797)
+[Log] ✅ FINAL passLocations object: – {2: {lat: 59.289123, lng: 18.378456}, S1: {lat: 59.285876, lng: 18.395489}, S2: {lat: 59.2788, lng: 18.385824}, …} (NavigateToStand.tsx, line 814)
+{2: {lat: 59.289123, lng: 18.378456}, S1: {lat: 59.285876, lng: 18.395489}, S2: {lat: 59.2788, lng: 18.385824}, S3: {lat: 59.276234, lng: 18.382156}, S12: {lat: 59.283947, lng: 18.390234}, T5: {lat: 59.278456, lng: 18.395782}}Object
+[Log] ✅ Available pass names: – ["2", "S1", "S2", …] (6) (NavigateToStand.tsx, line 815)
+["2", "S1", "S2", "S3", "S12", "T5"]Array (6)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 53)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🎯 ALL ASSIGNED PASSES WITH COORDS: – 0 – "passes ready for map" (NavigateToStand.tsx, line 869)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1618)
+[Log] 🔧 Hunt data incomplete, showing loading state. huntData: – undefined (NavigateToStand.tsx, line 1645)
+[Log] 🎯 getCurrentPassLocation called for: – "Gryt" (NavigateToStand.tsx, line 883)
+[Log] 🎯 Available passLocations: – [] (0) (NavigateToStand.tsx, line 884)
+[Log] 🎯 Current passLocations object: – {} (NavigateToStand.tsx, line 885)
+[Log] 🎯 getCurrentPassLocation for – "\"Gryt\"" – "→" – undefined (NavigateToStand.tsx, line 887)
+[Log] 🎯 Available passes in passLocations: – [] (0) (NavigateToStand.tsx, line 888)
+[Log] 🎯 passLocations object has – 0 – "entries" (NavigateToStand.tsx, line 889)
+[Log] ❌ CRITICAL: Pass location not found for – "Gryt" (NavigateToStand.tsx, line 891)
+[Log] ❌ Not found in hunting stands either for – "Gryt" – "or" – "Gryt" (NavigateToStand.tsx, line 916)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 53)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1618)
+[Log] 🔧 Hunt data incomplete, showing loading state. huntData: – undefined (NavigateToStand.tsx, line 1645)
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 772)
+[Log] 🔧 huntingStands state: – 6 – "stands" (NavigateToStand.tsx, line 773)
+[Log] 🔧 standsLoading: – false (NavigateToStand.tsx, line 774)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 6 – "stands" (NavigateToStand.tsx, line 775)
+[Log] 🔧 PROCESSING – 6 – "hunting stands from API" (NavigateToStand.tsx, line 778)
+[Log] 🔧 First few stands: – "S1 (59.285876, 18.395489), 2 (59.289123, 18.378456), S2 (59.2788, 18.385824), S3 (59.276234, 18.382156), S12 (59.283947, 18.390234)" (NavigateToStand.tsx, line 779)
+[Log] 🎯 FOUND S2 in hunting stands: – {id: 2, name: "2", latitude: 59.289123, …} (NavigateToStand.tsx, line 784)
+{id: 2, name: "2", latitude: 59.289123, longitude: 18.378456, propertyId: 47}Object
+[Log] 🎯 S2 coordinates: – {lat: 59.289123, lng: 18.378456} (NavigateToStand.tsx, line 785)
+[Log] 🔧 Processing stand: – "S1" – "lat:" – 59.285876 – "lng:" – 18.395489 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "S1" – "→" – {lat: 59.285876, lng: 18.395489} (NavigateToStand.tsx, line 797)
+[Log] 🔧 Processing stand: – "2" – "lat:" – 59.289123 – "lng:" – 18.378456 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "2" – "→" – {lat: 59.289123, lng: 18.378456} (NavigateToStand.tsx, line 797)
+[Log] 🎯 CRITICAL: S2/2 coordinates from database: – {lat: 59.289123, lng: 18.378456, name: "2", …} (NavigateToStand.tsx, line 799)
+{lat: 59.289123, lng: 18.378456, name: "2", id: 2}Object
+[Log] 🔧 Processing stand: – "S2" – "lat:" – 59.2788 – "lng:" – 18.385824 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "S2" – "→" – {lat: 59.2788, lng: 18.385824} (NavigateToStand.tsx, line 797)
+[Log] 🎯 CRITICAL: S2/2 coordinates from database: – {lat: 59.2788, lng: 18.385824, name: "S2", …} (NavigateToStand.tsx, line 799)
+{lat: 59.2788, lng: 18.385824, name: "S2", id: 3}Object
+[Log] 🔧 Processing stand: – "S3" – "lat:" – 59.276234 – "lng:" – 18.382156 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "S3" – "→" – {lat: 59.276234, lng: 18.382156} (NavigateToStand.tsx, line 797)
+[Log] 🔧 Processing stand: – "S12" – "lat:" – 59.283947 – "lng:" – 18.390234 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "S12" – "→" – {lat: 59.283947, lng: 18.390234} (NavigateToStand.tsx, line 797)
+[Log] 🔧 Processing stand: – "T5" – "lat:" – 59.278456 – "lng:" – 18.395782 (NavigateToStand.tsx, line 791)
+[Log] ✅ Added location for – "T5" – "→" – {lat: 59.278456, lng: 18.395782} (NavigateToStand.tsx, line 797)
+[Log] ✅ FINAL passLocations object: – {2: {lat: 59.289123, lng: 18.378456}, S1: {lat: 59.285876, lng: 18.395489}, S2: {lat: 59.2788, lng: 18.385824}, …} (NavigateToStand.tsx, line 814)
+{2: {lat: 59.289123, lng: 18.378456}, S1: {lat: 59.285876, lng: 18.395489}, S2: {lat: 59.2788, lng: 18.385824}, S3: {lat: 59.276234, lng: 18.382156}, S12: {lat: 59.283947, lng: 18.390234}, T5: {lat: 59.278456, lng: 18.395782}}Object
+[Log] ✅ Available pass names: – ["2", "S1", "S2", …] (6) (NavigateToStand.tsx, line 815)
+["2", "S1", "S2", "S3", "S12", "T5"]Array (6)
+[Log] 🔧 NavigateToStand component starting to render (NavigateToStand.tsx, line 33)
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 53)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 512)
+[Log] 🎯 ALL ASSIGNED PASSES WITH COORDS: – 0 – "passes ready for map" (NavigateToStand.tsx, line 869)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1610)
+[Log] 🔧 Current hunt state in render: – {name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, …} (NavigateToStand.tsx, line 1611)
+{name: "Morgonjakten vid Bergvik", userName: "Jörgen Lannerstedt, vid jakt visas information om pass med mera här.", currentDay: 1, totalDays: 2, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1612)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1616)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1617)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1618)
+[Log] 🔧 Hunt data incomplete, showing loading state. huntData: – undefined (NavigateToStand.tsx, line 1645)

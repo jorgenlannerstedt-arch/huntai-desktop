@@ -64,7 +64,7 @@ function Router() {
       <Route path="/jakt/:huntId/inbjudan" component={HostedHuntInvitation} />
       <Route path="/hosted-hunt-invitation/:huntId" component={HostedHuntInvitation} />
       <Route path="/jakt/:huntId/fullstandig" component={FullHuntInvitation} />
-      <Route path="/mobile" component={NavigateToStandPage} />
+      <Route path="/mobile" component={MobileApp} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
       <Route path="/hunt-navigation-test" component={HuntNavigationTest} />
       <Route path="/test-tracking">
