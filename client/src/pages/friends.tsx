@@ -250,68 +250,8 @@ export default function Friends() {
                   orientation: index % 3 === 0 ? "portrait" : "landscape"
                 }))
                 : 
-                // Fallback to SVG placeholders if no images uploaded yet
-                [
-                {
-                  id: 1,
-                  imageUrl: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImEiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzM0NDkyMztzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxOTI2MjE7c3RvcC1vcGFjaXR5OjEiIC8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNhKSIvPjxwYXRoIGQ9Im0xNzUgMjMwYy0yMCAyNS0yNSA0NS0yMCA3MCA1IDMwIDEwIDQ1IDI1IDU1IDIwIDEwIDM1IDUgNDUgMCAxNS0xMCAyNS0yMCAzMC00MCA1LTI1LTUtNDUtMTUtNjUtMTUtMjAtMzUtMzAtNDUtMzAtMTAgMC0xNSA1LTIwIDEweiIgZmlsbD0iIzIyMSIgLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMTgwIiByeD0iOCIgcnk9IjE1IiBmaWxsPSIjMjIxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMjAwIDE4MCkiLz48cGF0aCBkPSJtMTg1IDIwNWMwIDEwIDUgMjAgMTAgMjUgNSA1IDE1IDUgMjAgMCA1LTUgNS0xNSA1LTI1IDAtMTAtNS0yMC0xMC0yNS01LTUtMTUtNS0yMCAwLTUgNS01IDE1LTUgMjV6IiBmaWxsPSIjMjIxIiAvPjx0ZXh0IHg9IjUwJSIgeT0iODUlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+VmlsZHN2aW48L3RleHQ+PC9zdmc+",
-                  userName: "Erik Andersson",
-                  message: "Stor vildsvingalt vid Skåne. Perfekt skott på 80m.",
-                  species: "Vildsvin",
-                  location: "Skåne",
-                  likes: 12,
-                  comments: 4,
-                  timestamp: "2024-08-20",
-                  orientation: "portrait"
-                },
-                {
-                  id: 2,
-                  imageUrl: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImIiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6Izc5NTU0ODtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0YTMzMjc7c3RvcC1vcGFjaXR5OjEiIC8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNiKSIvPjxwYXRoIGQ9Im0yNTAgMTcwYy0xNSAwLTMwIDEwLTM1IDI1LTUgMjAgMCE0NiAxNSA1NSAyMCAxMCA0MCA1IDUwIDAgMTAtMTAgMTUtMjUgMTAtNDAtNS0yMC0yNS0zNS00MC00MHoiIGZpbGw9IiMyMjEiIC8+PGVsbGlwc2UgY3g9IjI2MCIgY3k9IjE0MCIgcng9IjQiIHJ5PSI4IiBmaWxsPSIjMjIxIi8+PHBhdGggZD0ibTI0NSAxNTVjMCA1IDMgMTAgOCAxMCA1IDAgOC01IDgtMTAgMC01LTMtMTAtOC0xMC01IDAtOCA1LTggMTB6IiBmaWxsPSIjMjIxIiAvPjxwYXRoIGQ9Im0yNzAgMTM1Yy01LTEwLTUtMTUgMC0yMCA1LTUgMTUtNSAyMCAwIDUtNSA1IDEwIDAgMjAtMTAgMTAtMTUgMTAtMjAgMHoiIGZpbGw9IiMyMjEiIC8+PHBhdGggZD0ibTI0MiAxMzBjLTUtMTAtNS0xNSAwLTIwIDUtNSAxNS01IDIwIDAgNS01IDUgMTAgMCAyMC0xMCAxMC0xNSAxMC0yMCAweiIgZmlsbD0iIzIyMSIgLz48dGV4dCB4PSI1MCUiIHk9IjgyJSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjM2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPlLDpWRqdXI8L3RleHQ+PC9zdmc+",
-                  userName: "Anna Lindberg",
-                  message: "Vackert rådjur från årets första jakt i morgonljuset.",
-                  species: "Rådjur",
-                  location: "Värmland",
-                  likes: 8,
-                  comments: 2,
-                  timestamp: "2024-08-19",
-                  orientation: "landscape"
-                },
-                {
-                  id: 3,
-                  imageUrl: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImMiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6Izc5NDMzMTtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0ZTI4MTg7c3RvcC1vcGFjaXR5OjEiIC8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNjKSIvPjxwYXRoIGQ9Im0xNzAgMTUwYy0yNSA1LTQ1IDE1LTU1IDM1LTEwIDI1LTUgNTAgMTAgNjUgMjAgMjAgNDAgMjUgNjUgMjAgMzAtNSA1NS0yNSA2NS01MCA4LTIwIDUtNDUtNS02NS0xNS0yNS0zNS00MC01NS00NS0xNS01LTI1LTUtMjUgNXoiIGZpbGw9IiMyMjEiIC8+PGVsbGlwc2UgY3g9IjE4NSIgY3k9IjEzMCIgcng9IjYiIHJ5PSIxMiIgZmlsbD0iIzIyMSIgdHJhbnNmb3JtPSJyb3RhdGUoMTUgMTg1IDEzMCkiLz48cGF0aCBkPSJtMTc1IDEzNWM1LTMwIDEwLTQ1IDIwLTUwIDEwLTUgMjUtNSAzNSAwIDEwIDUgMTUgMjAgMjAgNTAgNSA0MCAyIDU1LTUgNjAtMTAgNS0yMCA1LTMwIDAtMTAtNS0xNS0yMC0yMC02MHoiIGZpbGw9IiMyMjEiIC8+PHRleHQgeD0iNTAlIiB5PSI4NyUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIsOEbGc8L3RleHQ+PC9zdmc+",
-                  userName: "Lars Johansson",
-                  message: "Magnifik älgtjur från Norrlands skogar efter tre dagars väntan.",
-                  species: "Älg",
-                  location: "Norrland",
-                  likes: 15,
-                  comments: 6,
-                  timestamp: "2024-08-18",
-                  orientation: "portrait"
-                },
-                {
-                  id: 4,
-                  imageUrl: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImQiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6Izk5NGUyZjtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM2ODMzMWQ7c3RvcC1vcGFjaXR5OjEiIC8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNkKSIvPjxwYXRoIGQ9Im0yNzAgMTEwYy0yMCAyMC0yNSA0NS0yMCA2NSA1IDI1IDEwIDQwIDI1IDUwIDIwIDEwIDM1IDUgNDUgMCAxNS0xMCAyNS0yMCAzMC00MCA1LTI1LTUtNDUtMTUtNjAtMTUtMjAtMzUtMzAtNDUtMzAtMTAgMC0xNSA1LTIwIDEweiIgZmlsbD0iIzIyMSIgLz48ZWxsaXBzZSBjeD0iMjk1IiBjeT0iOTAiIHJ4PSI2IiByeT0iMTAiIGZpbGw9IiMyMjEiIC8+PHBhdGggZD0ibTI4NSAxMDBjNS0yNSAxMC0zNSAyMC00MCA1LTUgMTUtNSAyMCAwIDUtNSAxMCAxNSAxNSA0MCA1IDMwIDAgNDAtNSA0NS01IDUtMTUgNS0yMCAwLTEwLTUtMTUtMTUtMzAtNDV6IiBmaWxsPSIjMjIxIiAvPjxwYXRoIGQ9Im0yOTUgODVjNS0xNSAxMC0yNSAxNS0zMCA1LTUgMTAtMTAgMTUtMTAgNS01IDEwLTUgMTUtNSA1IDAgMTAgMCAxMCA1IDAgMTAtNSAyNS0xMCA0MC01IDE1LTEwIDI1LTE1IDMwLTEwIDUtMjAgMC0yNS01LTUtNS0xMC0yMC01LTI1eiIgZmlsbD0iIzIyMSIgLz48dGV4dCB4PSI1MCUiIHk9IjgwJSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iS3Jvbmhqb3J0PC90ZXh0Pjwvc3ZnPg==",
-                  userName: "Maria Svensson",
-                  message: "Vacker kronhjort i kvällsljuset. Tacksam för naturen.",
-                  species: "Kronhjort",
-                  location: "Småland",
-                  likes: 9,
-                  comments: 3,
-                  timestamp: "2024-08-17",
-                  orientation: "landscape"
-                },
-                {
-                  id: 5,
-                  imageUrl: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQ1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImUiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2I0NzQ0NjtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM4MDUyMzI7c3RvcC1vcGFjaXR5OjEiIC8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNlKSIvPjxwYXRoIGQ9Im0xNzAgMTcwYy0xNSAwLTMwIDEwLTM1IDI1LTUgMjAgMCA0MCAxNSA1NSAyMCAxMCA0MCA1IDUwIDAgMTAtMTAgMTUtMjUgMTAtNDAtNS0yMC0yNS0zNS00MC00MHoiIGZpbGw9IiMyMjEiIC8+PGVsbGlwc2UgY3g9IjE4MCIgY3k9IjE0MCIgcng9IjQiIHJ5PSI4IiBmaWxsPSIjMjIxIi8+PHBhdGggZD0ibTE3NSAxNTVjMCA1IDMgMTAgOCAxMCA1IDAgOC01IDgtMTAgMC01LTMtMTAtOC0xMC01IDAtOCA1LTggMTB6IiBmaWxsPSIjMjIxIiAvPjxwYXRoIGQ9Im0xOTAgMTM1YzAtMTAtNS0xNSAwLTIwIDEwLTUgMTUtNSAyMCAwIDUtNSAwIDEwLTEwIDIwLTEwIDEwLTEwIDE1LTE1IDAtNS01LTUtMTAtNS0xNXoiIGZpbGw9IiMyMjEiIC8+PHBhdGggZD0ibTE2MiAxMzBjMC0xMC01LTE1IDAtMjAgMTAtNSAxNS01IDIwIDAgNS01IDAgMTAtMTAgMjAtMTAgMTAtMTAgMTUtMTUgMC01LTUtNS0xMC01LTE1eiIgZmlsbD0iIzIyMSIgLz48dGV4dCB4PSI1MCUiIHk9IjgyJSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iRG92aGpvcnQ8L3RleHQ+PC9zdmc+",
-                  userName: "Johan Petersson",
-                  message: "Första dovhjorten för säsongen. Gotland levererar!",
-                  species: "Dovhjort",
-                  location: "Gotland",
-                  likes: 11,
-                  comments: 5,
-                  timestamp: "2024-08-16",
-                  orientation: "portrait"
-                },
+                // Show empty when no real images are available
+                []
                 {
                   id: 6,
                   imageUrl: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImYiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzhjOGM4YztzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM1YTVhNWE7c3RvcC1vcGFjaXR5OjEiIC8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNmKSIvPjxwYXRoIGQ9Im0yNzAgMTUwYy0yNSAwLTQ1IDEwLTU1IDI1LTEwIDIwLTUgNDUgMTAgNjAgMjAgMTUgNDAgMjAgNjUgMTUgMzAtNSA1NS0yNSA2NS01MCA4LTIwIDUtNDAtNS02MC0xNS0yNS0zNS00MC01NS00NS0xNS01LTIwLTUtMjAgNXoiIGZpbGw9IiMyMjEiIC8+PGVsbGlwc2UgY3g9IjI4NSIgY3k9IjEzMCIgcng9IjUiIHJ5PSI4IiBmaWxsPSIjMjIxIi8+PHBhdGggZD0ibTI4MCA5MGM1LTIwIDEwLTMwIDIwLTM1IDEwLTUgMjAtNSAzMCAwIDEwIDUgMTUgMTUgMjAgMzUgNSAzMCAwIDQwLTUgNDUtMTAgNS0yMCA1LTMwIDAtMTAtNS0xNS0xNS0yMC0zMC01LTI1LTUtNDAtMTUtNDV6IiBmaWxsPSIjMjIxIiAvPjx0ZXh0IHg9IjUwJSIgeT0iODIlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+UmVuPC90ZXh0Pjwvc3ZnPg==",
