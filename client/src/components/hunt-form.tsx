@@ -296,6 +296,8 @@ export default function HuntForm() {
         huntDate: data.huntDate,
         huntImageUrl: null,
         shootingDistance: data.shootingDistance ? Number(data.shootingDistance) : undefined,
+        shotsFired: data.shotsFired ? Number(data.shotsFired) : undefined,
+        hitLocation: data.hitLocation ? Number(data.hitLocation) : undefined,
         latitude,
         longitude,
       };
@@ -584,8 +586,11 @@ export default function HuntForm() {
                             min={0}
                             max={50}
                             placeholder="1"
-                            {...field}
-                            onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)}
+                            value={field.value || ""}
+                            onChange={(e) => {
+                              const value = e.target.value;
+                              field.onChange(value === "" ? undefined : Number(value));
+                            }}
                             className="focus:ring-forest"
                           />
                         </FormControl>
@@ -608,8 +613,11 @@ export default function HuntForm() {
                             min={0}
                             max={50}
                             placeholder="Ej registrerat"
-                            {...field}
-                            onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)}
+                            value={field.value || ""}
+                            onChange={(e) => {
+                              const value = e.target.value;
+                              field.onChange(value === "" ? undefined : Number(value));
+                            }}
                             className="focus:ring-forest"
                           />
                         </FormControl>
