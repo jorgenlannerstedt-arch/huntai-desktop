@@ -311,13 +311,13 @@ export default function Friends() {
                 <div className="mb-6 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {viewMode === 'friends' && (
-                      <h3 className="text-lg font-semibold text-charcoal flex items-center gap-2">
+                      <h3 className="text-lg font-semibold text-charcoal flex items-center gap-2 mt-1">
                         <Users className="w-5 h-5" />
                         Dina vänners jaktbilder
                       </h3>
                     )}
                     {viewMode === 'community' && (
-                      <h3 className="text-lg font-semibold text-charcoal flex items-center gap-2">
+                      <h3 className="text-lg font-semibold text-charcoal flex items-center gap-2 mt-1">
                         <Camera className="w-5 h-5" />
                         HuntAi community
                       </h3>
