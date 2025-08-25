@@ -767,7 +767,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   // Hunt data from real hunt invitation system (current user's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
     name: hasActiveHunt ? "Morgonjakten vid Bergvik" : "HuntAi", // Show generic app name when no active hunt
-    userName: "Välkommen", // Will be updated when user data loads
+    userName: "", // Will be updated when user data loads
     currentDay: 1,
     totalDays: 2, // Based on real hunt invitation data
     currentPassIndex: 0, // Index in assigned stands array
