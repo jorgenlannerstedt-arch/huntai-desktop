@@ -341,7 +341,8 @@ export class DatabaseStorage implements IStorage {
   async getHunt(id: number): Promise<Hunt | undefined> {
     const result = await db
       .select({
-        hunt: hunts,
+        ...getTableColumns(hunts),
+        propertyBadgeUrl: huntingProperties.badgeUrl,
         property: huntingProperties,
       })
       .from(hunts)
@@ -352,7 +353,7 @@ export class DatabaseStorage implements IStorage {
       return undefined;
     }
     
-    const { hunt, property } = result[0];
+    const { property, ...hunt } = result[0];
     return {
       ...hunt,
       property: property || undefined,

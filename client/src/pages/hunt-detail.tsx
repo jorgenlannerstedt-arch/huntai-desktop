@@ -375,16 +375,27 @@ export default function HuntDetail() {
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6">
           <BackButton text="Tillbaka" />
-          <h1 className="text-3xl font-bold text-charcoal mb-2">
-            {hunt ? `${hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)} - ${(() => {
-              const date = new Date(hunt.huntDate);
-              const months = [
-                'januari', 'februari', 'mars', 'april', 'maj', 'juni',
-                'juli', 'augusti', 'september', 'oktober', 'november', 'december'
-              ];
-              return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-            })()}` : 'Laddar...'}
-          </h1>
+          <div className="flex items-center justify-between">
+            <h1 className="text-3xl font-bold text-charcoal mb-2">
+              {hunt ? `${hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)} - ${(() => {
+                const date = new Date(hunt.huntDate);
+                const months = [
+                  'januari', 'februari', 'mars', 'april', 'maj', 'juni',
+                  'juli', 'augusti', 'september', 'oktober', 'november', 'december'
+                ];
+                return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+              })()}` : 'Laddar...'}
+            </h1>
+            {hunt?.propertyBadgeUrl && (
+              <div className="flex-shrink-0 ml-4">
+                <img 
+                  src={hunt.propertyBadgeUrl} 
+                  alt="Jaktmarksmärke" 
+                  className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-lg"
+                />
+              </div>
+            )}
+          </div>
         </div>
         
         {isHuntLoading ? (
