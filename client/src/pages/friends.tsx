@@ -291,10 +291,9 @@ export default function Friends() {
             {/* Left Column - Activity Feed (Wider) */}
             <div className="lg:col-span-2">
               <div className="bg-transparent">
-                <div className="mb-6 flex items-center justify-between">
+                <div className="mb-6 flex items-center justify-end">
                   <div className="flex items-center gap-2">
-                    <Activity className="w-5 h-5 text-charcoal" />
-                    <h2 className="text-xl font-semibold text-charcoal">Aktivitet bland dina jaktvänner</h2>
+                    {/* Removed heading - just show the filter buttons */}
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="flex gap-2">
