@@ -54,6 +54,7 @@ export default function Friends() {
   const [friendToDelete, setFriendToDelete] = useState<any>(null);
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [isFriendsExpanded, setIsFriendsExpanded] = useState(false);
+  const [newComment, setNewComment] = useState('');
 
   const acceptFriendMutation = useMutation({
     mutationFn: async (requesterId: string) => {
@@ -324,86 +325,172 @@ export default function Friends() {
                   </div>
                 </div>
                 
-                {Array.isArray(wildlifeImages) && wildlifeImages.length > 0 ? (
-                  <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
-                    {wildlifeImages.map((image: any, index: number) => {
-                      // Create community authors for demo posts
-                      const communityAuthors = [
-                        { name: 'Erik Svensson', email: 'erik.svensson@email.com' },
-                        { name: 'Anna Karlsson', email: 'anna.karlsson@email.com' },
-                        { name: 'Magnus Lindberg', email: 'magnus.lindberg@email.com' },
-                        { name: 'Lisa Andersson', email: 'lisa.andersson@email.com' },
-                        { name: 'Johan Petersson', email: 'johan.petersson@email.com' },
-                        { name: 'Sara Nilsson', email: 'sara.nilsson@email.com' }
-                      ];
-                      
-                      const author = communityAuthors[index % communityAuthors.length];
-                      
-                      // Create a mock post structure for each image
-                      const mockPost = {
-                        id: image.id,
-                        imageUrl: image.imageUrl,
-                        content: `Fantastisk observation av ${image.species.toLowerCase()} under dagens jakt! Vilken upplevelse att få se detta vackra djur i sin naturliga miljö.`,
-                        authorName: author.name,
-                        authorEmail: author.email,
-                        timestamp: new Date().toLocaleDateString('sv-SE'),
-                        likes: Math.floor(Math.random() * 20) + 1,
-                        comments: Math.floor(Math.random() * 10),
-                        species: image.species,
-                        isUserPost: false, // Community posts
-                        commentsList: [
-                          {
-                            id: 1,
-                            author: 'Maria Svensson',
-                            content: 'Vilken fantastisk syn! Gratulerar till observationen.',
-                            timestamp: '1 timme sedan'
-                          },
-                          {
-                            id: 2,
-                            author: 'Henrik Lindqvist',
-                            content: 'Imponerande bild! Var någonstans såg du denna?',
-                            timestamp: '2 timmar sedan'
-                          }
-                        ]
-                      };
+{viewMode === 'friends' ? (
+                  // Friends photos section
+                  friends && friends.length > 0 ? (
+                    <div>
+                      <h3 className="text-lg font-semibold text-charcoal mb-4 flex items-center gap-2">
+                        <Users className="w-5 h-5" />
+                        Dina vänners jaktbilder
+                      </h3>
+                      <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+                        {wildlifeImages?.slice(0, Math.floor(wildlifeImages.length / 2)).map((image: any, index: number) => {
+                          // Use actual friend data for friend posts
+                          const friend = friends[index % friends.length];
+                          const friendName = friend.firstName && friend.lastName ? 
+                            `${friend.firstName} ${friend.lastName}` : 
+                            friend.email?.split('@')[0] || 'Okänd användare';
+                          
+                          const mockPost = {
+                            id: `friend-${image.id}`,
+                            imageUrl: image.imageUrl,
+                            content: `Underbar jakt idag! Fick syn på denna ${image.species.toLowerCase()} i skogen.`,
+                            authorName: friendName,
+                            authorEmail: friend.email,
+                            timestamp: new Date().toLocaleDateString('sv-SE'),
+                            likes: Math.floor(Math.random() * 15) + 3,
+                            comments: Math.floor(Math.random() * 8),
+                            species: image.species,
+                            isUserPost: false,
+                            isFriendPost: true,
+                            commentsList: [
+                              {
+                                id: 1,
+                                author: 'Du',
+                                content: 'Grattis till fin observation!',
+                                timestamp: '30 min sedan'
+                              }
+                            ]
+                          };
 
-                      return (
-                        <div 
-                          key={image.id} 
-                          className="break-inside-avoid mb-4 relative group cursor-pointer"
-                          onClick={() => {
-                            setSelectedPost(mockPost);
-                            setIsPostDetailOpen(true);
-                          }}
-                        >
-                          <img 
-                            src={image.imageUrl} 
-                            alt={image.species}
-                            className="w-full rounded-lg shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer"
-                          />
-                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors rounded-lg pointer-events-none"></div>
-                          <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded pointer-events-none flex items-center gap-1">
-                            {(user as any)?.profileImageUrl ? (
+                          return (
+                            <div 
+                              key={`friend-${image.id}`}
+                              className="break-inside-avoid mb-4 relative group cursor-pointer"
+                              onClick={() => {
+                                setSelectedPost(mockPost);
+                                setIsPostDetailOpen(true);
+                              }}
+                            >
                               <img 
-                                src={(user as any).profileImageUrl} 
-                                alt="Profile" 
-                                className="w-4 h-4 rounded-full object-cover"
+                                src={image.imageUrl} 
+                                alt={image.species}
+                                className="w-full rounded-lg shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer"
                               />
-                            ) : null}
-                            {user?.firstName || 'Jägare'} {user?.lastName || ''}
-                          </div>
-                          <div className="absolute top-2 right-2 bg-white/80 text-gray-800 text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                            Klicka för detaljer
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors rounded-lg pointer-events-none"></div>
+                              <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded pointer-events-none flex items-center gap-1">
+                                {friend.profileImageUrl ? (
+                                  <img 
+                                    src={friend.profileImageUrl} 
+                                    alt="Profile" 
+                                    className="w-4 h-4 rounded-full object-cover"
+                                  />
+                                ) : (
+                                  <div className="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-medium text-[10px]">
+                                    {friendName.split(' ').map(name => name[0]).join('')}
+                                  </div>
+                                )}
+                                {friendName}
+                              </div>
+                              <div className="absolute top-2 right-2 bg-white/80 text-gray-800 text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                                Klicka för detaljer
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="text-center py-16 text-gray-500">
+                      <Users className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+                      <p>Inga vänner har delat jaktbilder än</p>
+                    </div>
+                  )
                 ) : (
-                  <div className="text-center py-16 text-gray-500">
-                    <Camera className="w-12 h-12 mx-auto mb-3 text-gray-300" />
-                    <p>Ingen aktivitet att visa än</p>
-                  </div>
+                  // Community photos section
+                  Array.isArray(wildlifeImages) && wildlifeImages.length > 0 ? (
+                    <div>
+                      <h3 className="text-lg font-semibold text-charcoal mb-4 flex items-center gap-2">
+                        <Camera className="w-5 h-5" />
+                        HuntAi community
+                      </h3>
+                      <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+                        {wildlifeImages.map((image: any, index: number) => {
+                          // Create community authors for demo posts
+                          const communityAuthors = [
+                            { name: 'Erik Svensson', email: 'erik.svensson@email.com' },
+                            { name: 'Anna Karlsson', email: 'anna.karlsson@email.com' },
+                            { name: 'Magnus Lindberg', email: 'magnus.lindberg@email.com' },
+                            { name: 'Lisa Andersson', email: 'lisa.andersson@email.com' },
+                            { name: 'Johan Petersson', email: 'johan.petersson@email.com' },
+                            { name: 'Sara Nilsson', email: 'sara.nilsson@email.com' }
+                          ];
+                          
+                          const author = communityAuthors[index % communityAuthors.length];
+                          
+                          const mockPost = {
+                            id: image.id,
+                            imageUrl: image.imageUrl,
+                            content: `Fantastisk observation av ${image.species.toLowerCase()} under dagens jakt! Vilken upplevelse att få se detta vackra djur i sin naturliga miljö.`,
+                            authorName: author.name,
+                            authorEmail: author.email,
+                            timestamp: new Date().toLocaleDateString('sv-SE'),
+                            likes: Math.floor(Math.random() * 20) + 1,
+                            comments: Math.floor(Math.random() * 10),
+                            species: image.species,
+                            isUserPost: false,
+                            isFriendPost: false,
+                            commentsList: [
+                              {
+                                id: 1,
+                                author: 'Maria Svensson',
+                                content: 'Vilken fantastisk syn! Gratulerar till observationen.',
+                                timestamp: '1 timme sedan'
+                              },
+                              {
+                                id: 2,
+                                author: 'Henrik Lindqvist',
+                                content: 'Imponerande bild! Var någonstans såg du denna?',
+                                timestamp: '2 timmar sedan'
+                              }
+                            ]
+                          };
+
+                          return (
+                            <div 
+                              key={image.id} 
+                              className="break-inside-avoid mb-4 relative group cursor-pointer"
+                              onClick={() => {
+                                setSelectedPost(mockPost);
+                                setIsPostDetailOpen(true);
+                              }}
+                            >
+                              <img 
+                                src={image.imageUrl} 
+                                alt={image.species}
+                                className="w-full rounded-lg shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer"
+                              />
+                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors rounded-lg pointer-events-none"></div>
+                              <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded pointer-events-none flex items-center gap-1">
+                                <div className="w-4 h-4 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-[10px]">
+                                  {author.name.split(' ').map(name => name[0]).join('')}
+                                </div>
+                                {author.name}
+                              </div>
+                              <div className="absolute top-2 right-2 bg-white/80 text-gray-800 text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                                Klicka för detaljer
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="text-center py-16 text-gray-500">
+                      <Camera className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+                      <p>Ingen aktivitet att visa än</p>
+                    </div>
+                  )
                 )}
               </div>
             </div>
@@ -951,23 +1038,8 @@ export default function Friends() {
                     Gilla
                   </Button>
                   
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
-                    className="flex items-center gap-2 text-blue-600 hover:text-blue-700 hover:bg-blue-50"
-                    onClick={() => {
-                      toast({
-                        title: "Kommentar tillagd!",
-                        description: "Din kommentar har publicerats",
-                      });
-                    }}
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    Kommentera
-                  </Button>
-                  
-                  {/* Friend Request Button - only show for community posts from other users */}
-                  {selectedPost.authorEmail && selectedPost.authorEmail !== user?.email && !selectedPost.isUserPost && (
+                  {/* Friend Request Button - only show for community posts (not friend posts) */}
+                  {!selectedPost.isFriendPost && selectedPost.authorEmail && selectedPost.authorEmail !== user?.email && (
                     <Button 
                       variant="outline" 
                       size="sm" 
@@ -996,6 +1068,74 @@ export default function Friends() {
                       {sendFriendRequestMutation.isPending ? "Skickar..." : "Lägg till vän"}
                     </Button>
                   )}
+                </div>
+
+                {/* Comment Input Section */}
+                <div className="pt-4 border-t">
+                  <div className="flex gap-2">
+                    <Input
+                      value={newComment}
+                      onChange={(e) => setNewComment(e.target.value)}
+                      placeholder="Skriv en kommentar..."
+                      className="flex-1"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter' && newComment.trim()) {
+                          // Add new comment to the list
+                          const updatedPost = {
+                            ...selectedPost,
+                            commentsList: [
+                              {
+                                id: Date.now(),
+                                author: user?.firstName && user?.lastName ? 
+                                  `${user.firstName} ${user.lastName}` : 
+                                  user?.email?.split('@')[0] || 'Du',
+                                content: newComment.trim(),
+                                timestamp: 'nu'
+                              },
+                              ...(selectedPost.commentsList || [])
+                            ]
+                          };
+                          setSelectedPost(updatedPost);
+                          setNewComment('');
+                          toast({
+                            title: "Kommentar tillagd!",
+                            description: "Din kommentar har publicerats",
+                          });
+                        }
+                      }}
+                    />
+                    <Button 
+                      size="sm"
+                      onClick={() => {
+                        if (newComment.trim()) {
+                          // Add new comment to the list
+                          const updatedPost = {
+                            ...selectedPost,
+                            commentsList: [
+                              {
+                                id: Date.now(),
+                                author: user?.firstName && user?.lastName ? 
+                                  `${user.firstName} ${user.lastName}` : 
+                                  user?.email?.split('@')[0] || 'Du',
+                                content: newComment.trim(),
+                                timestamp: 'nu'
+                              },
+                              ...(selectedPost.commentsList || [])
+                            ]
+                          };
+                          setSelectedPost(updatedPost);
+                          setNewComment('');
+                          toast({
+                            title: "Kommentar tillagd!",
+                            description: "Din kommentar har publicerats",
+                          });
+                        }
+                      }}
+                      disabled={!newComment.trim()}
+                    >
+                      <Send className="w-4 h-4" />
+                    </Button>
+                  </div>
                 </div>
 
               </div>
