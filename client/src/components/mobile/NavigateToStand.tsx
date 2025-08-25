@@ -728,14 +728,15 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   const [standsError, setStandsError] = useState<Error | null>(null);
 
   useEffect(() => {
-    console.log('🔧 STARTUP: Checking if user has properties before loading hunting stands');
+    console.log('🔧 STARTUP: Checking if user has properties AND active hunt before loading hunting stands');
     
     const loadAllHuntingStands = async () => {
       let allPropertyStands = [];
       
-      // Only load hunting stands if user has properties
-      if (!hasProperties) {
-        console.log('🚫 User has no properties - skipping hunting stands load');
+      // Only load hunting stands if user has properties AND an active hunt
+      if (!hasProperties || !activeHuntId) {
+        console.log('🚫 User has no properties or no active hunt - skipping hunting stands load');
+        console.log('  hasProperties:', hasProperties, 'activeHuntId:', activeHuntId);
         setHuntingStands([]);
         setStandsError(null);
         setStandsLoading(false);
@@ -790,7 +791,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     };
     
     loadAllHuntingStands();
-  }, [hasProperties]);
+  }, [hasProperties, activeHuntId]);
 
 
   // Load allowed wildlife data for this hunt
