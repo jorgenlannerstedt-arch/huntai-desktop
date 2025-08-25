@@ -260,9 +260,6 @@ export default function HuntList() {
             })()}
             {(!hunts || hunts.length === 0) && (
               <div className="col-span-full text-center py-12">
-                <svg className="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
-                </svg>
                 <h3 className="text-lg font-medium text-gray-900 mb-2">Inga {speciesDisplayName.toLowerCase()} jakter registrerade</h3>
                 <p className="text-gray-500">Börja genom att lägga till din första jakt för denna art</p>
               </div>
