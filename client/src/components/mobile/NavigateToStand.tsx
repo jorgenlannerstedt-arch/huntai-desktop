@@ -24,8 +24,12 @@ interface NavigateToStandProps {
   onMenuOpen?: () => void;
 }
 
-export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
-  console.log('🔧 NavigateToStand component starting to render');
+interface ExtendedNavigateToStandProps extends NavigateToStandProps {
+  forceNoActiveHunt?: boolean;
+}
+
+export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false }: ExtendedNavigateToStandProps) {
+  console.log('🔧 NavigateToStand component starting to render', forceNoActiveHunt ? '(no active hunt mode)' : '');
   
   // Type guard for user with required properties
   const hasUserData = (user: any): user is { firstName: string; lastName: string; email: string } => {
@@ -42,7 +46,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   const { data: huntInvitationData } = useQuery({
     queryKey: [`/api/mobile-hunt/18`],
-    enabled: false, // Disable hardcoded hunt queries when no active hunts
+    enabled: !forceNoActiveHunt, // Only enabled if we're not forcing no active hunt
   });
   
   // State management
@@ -203,12 +207,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     };
   }, [wildlifeAlert, user]);
 
-  // Quota alert listener - check for manual quota alerts from hunt leader
-  // Disabled quota alerts polling since no active hunts
+  // Quota alert listener - only check if not forcing no active hunt
   useEffect(() => {
+    if (forceNoActiveHunt) {
+      console.log('Quota alerts polling disabled - no active hunts mode');
+      return;
+    }
     console.log('Quota alerts polling disabled - no active hunts');
     // No polling when no active hunts are available
-  }, []);
+  }, [forceNoActiveHunt]);
 
   // Hunt phase listener - checks localStorage for hunt leader phase updates
   useEffect(() => {

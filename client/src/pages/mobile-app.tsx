@@ -463,10 +463,16 @@ export default function MobileApp() {
     );
   }
 
-  // No active hunt screen - show map interface directly  
+  // No active hunt screen - show hunting interface without navigation features
   if (currentScreen === 'no-active-hunt') {
-    // Redirect directly to mobile navigation interface
-    return <NavigateToStand />;
+    // Show the same interface as active hunt but without navigation
+    const NoHuntNavigateToStand = require('@/components/mobile/NavigateToStand').default;
+    
+    return (
+      <div className="w-full h-screen overflow-hidden">
+        <NoHuntNavigateToStand forceNoActiveHunt={true} />
+      </div>
+    );
   }
 
   // Hunt verification demo screen
