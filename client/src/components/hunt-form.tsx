@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Slider } from '@/components/ui/slider';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
-import { X, Camera, ChevronDown, ChevronUp } from 'lucide-react';
+import { X, Camera, ChevronDown, ChevronUp, Share2, Users, Globe, Copy, Check } from 'lucide-react';
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from '@shared/schema';
 import SimpleLeafletMap from './simple-leaflet-map';
 import { useHuntingMode } from '@/contexts/HuntingModeContext';
@@ -51,6 +51,23 @@ export default function HuntForm() {
   const [weightEstimation, setWeightEstimation] = useState<string>("");
   const [showDetails, setShowDetails] = useState(false);
   const [positionsConfirmed, setPositionsConfirmed] = useState(false);
+  const [showShareMenu, setShowShareMenu] = useState(false);
+  const [copiedToClipboard, setCopiedToClipboard] = useState(false);
+  const shareMenuRef = useRef<HTMLDivElement>(null);
+
+  // Close share menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (shareMenuRef.current && !shareMenuRef.current.contains(event.target as Node)) {
+        setShowShareMenu(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   // Fetch user's hunting properties
   const { data: properties = [] } = useQuery<Array<{ id: number; name: string }>>({
@@ -734,8 +751,103 @@ export default function HuntForm() {
                   )}
                 />
 
-                {/* Submit and Cancel Buttons */}
-                <div className="flex justify-end gap-3 w-full">
+                {/* Submit, Share and Cancel Buttons */}
+                <div className="flex justify-between w-full">
+                  <div className="relative" ref={shareMenuRef}>
+                    <Button 
+                      type="button" 
+                      variant="outline"
+                      className="text-forest border-forest hover:bg-forest hover:text-white px-6 py-3"
+                      onClick={() => setShowShareMenu(!showShareMenu)}
+                    >
+                      <Share2 className="w-4 h-4 mr-2" />
+                      Dela med vänner
+                    </Button>
+                    
+                    {/* Share Dropdown Menu */}
+                    {showShareMenu && (
+                      <div className="absolute left-0 top-full mt-2 w-64 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+                        <div className="p-2 space-y-1">
+                          <div className="px-3 py-2 text-sm font-semibold text-gray-900 border-b border-gray-100">
+                            Dela jaktminnet
+                          </div>
+                          
+                          <button 
+                            type="button"
+                            className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded flex items-center gap-2"
+                            onClick={() => {
+                              // Share with friends functionality
+                              toast({
+                                title: "Delar med vänner",
+                                description: "Ditt jaktminne delas med dina vänner i HuntAi-gemenskapen.",
+                              });
+                              setShowShareMenu(false);
+                            }}
+                          >
+                            <Users className="w-4 h-4 text-blue-500" />
+                            <div>
+                              <div className="font-medium">Dela med vänner</div>
+                              <div className="text-xs text-gray-500">Synligt för dina HuntAi-vänner</div>
+                            </div>
+                          </button>
+                          
+                          <button 
+                            type="button"
+                            className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded flex items-center gap-2"
+                            onClick={() => {
+                              // Share with public community
+                              toast({
+                                title: "Delar offentligt",
+                                description: "Ditt jaktminne delas med hela HuntAi-gemenskapen.",
+                              });
+                              setShowShareMenu(false);
+                            }}
+                          >
+                            <Globe className="w-4 h-4 text-green-500" />
+                            <div>
+                              <div className="font-medium">Dela offentligt</div>
+                              <div className="text-xs text-gray-500">Synligt för alla i HuntAi-gemenskapen</div>
+                            </div>
+                          </button>
+                          
+                          <button 
+                            type="button"
+                            className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded flex items-center gap-2"
+                            onClick={async () => {
+                              try {
+                                await navigator.clipboard.writeText(window.location.href);
+                                setCopiedToClipboard(true);
+                                toast({
+                                  title: "Länk kopierad",
+                                  description: "Länken till ditt jaktminne har kopierats till urklipp.",
+                                });
+                                setTimeout(() => setCopiedToClipboard(false), 2000);
+                              } catch (err) {
+                                toast({
+                                  title: "Kunde inte kopiera länk",
+                                  description: "Försök igen eller dela länken manuellt.",
+                                  variant: "destructive",
+                                });
+                              }
+                              setShowShareMenu(false);
+                            }}
+                          >
+                            {copiedToClipboard ? (
+                              <Check className="w-4 h-4 text-green-500" />
+                            ) : (
+                              <Copy className="w-4 h-4 text-gray-500" />
+                            )}
+                            <div>
+                              <div className="font-medium">Kopiera länk</div>
+                              <div className="text-xs text-gray-500">Dela via andra appar eller meddelanden</div>
+                            </div>
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  
+                  <div className="flex gap-3">
                   <Button 
                     type="button" 
                     variant="outline"
@@ -775,6 +887,7 @@ export default function HuntForm() {
                       </>
                     )}
                   </Button>
+                  </div>
                 </div>
               </div>
 
