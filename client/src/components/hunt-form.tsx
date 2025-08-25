@@ -27,6 +27,8 @@ const formSchema = z.object({
   latitude: z.number().optional(),
   longitude: z.number().optional(),
   shootingDistance: z.number().min(1).max(1000).optional(),
+  shotsFired: z.number().min(0).max(50).optional(),
+  hitLocation: z.number().min(0).max(50).optional(),
   weapon: z.string().optional(),
   ammunition: z.string().optional(),
   animalType: z.string().optional(),
@@ -86,6 +88,8 @@ export default function HuntForm() {
       latitude: undefined,
       longitude: undefined,
       shootingDistance: 50,
+      shotsFired: 1,
+      hitLocation: undefined,
       weapon: "",
       ammunition: "",
       animalType: "",
@@ -558,6 +562,57 @@ export default function HuntForm() {
                             />
                           </FormControl>
                         )}
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Shot Details */}
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="shotsFired"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">
+                          Antal skott
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            min={0}
+                            max={50}
+                            placeholder="1"
+                            {...field}
+                            onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)}
+                            className="focus:ring-forest"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="hitLocation"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">
+                          Antal träff i vital del
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            min={0}
+                            max={50}
+                            placeholder="Ej registrerat"
+                            {...field}
+                            onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)}
+                            className="focus:ring-forest"
+                          />
+                        </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
