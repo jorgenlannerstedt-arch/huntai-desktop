@@ -467,7 +467,11 @@ export default function MobileApp() {
   if (currentScreen === 'no-active-hunt') {
     return (
       <div className="w-full h-screen overflow-hidden">
-        <NoActiveHuntMap 
+        <NoActiveHuntMap
+          onEnterApp={() => {
+            // Redirect to main web app instead of blocking user
+            window.location.href = '/';
+          }} 
           onLocationUpdate={(location) => {
             console.log('User location updated:', location);
           }}

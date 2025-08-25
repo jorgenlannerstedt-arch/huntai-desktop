@@ -5,9 +5,10 @@ import { Settings, Search, Calendar } from 'lucide-react';
 
 interface NoActiveHuntMapProps {
   onLocationUpdate?: (location: { latitude: number; longitude: number }) => void;
+  onEnterApp?: () => void;
 }
 
-const NoActiveHuntMap: React.FC<NoActiveHuntMapProps> = ({ onLocationUpdate }) => {
+const NoActiveHuntMap: React.FC<NoActiveHuntMapProps> = ({ onLocationUpdate, onEnterApp }) => {
   return (
     <div className="fixed inset-0 bg-white overflow-hidden">
       {/* Background image */}
@@ -56,7 +57,22 @@ const NoActiveHuntMap: React.FC<NoActiveHuntMapProps> = ({ onLocationUpdate }) =
           
           {/* Action buttons */}
           <button
+            onClick={onEnterApp}
             className="w-full bg-orange-500 text-white font-bold rounded-md mb-4 mobile-touch-target transition-colors hover:bg-orange-600 active:bg-orange-700 flex items-center justify-center"
+            style={{
+              fontFamily: 'Rockwell, serif',
+              fontSize: '16px',
+              maxWidth: '320px',
+              height: '52px',
+              paddingTop: '4px'
+            }}
+          >
+            Öppna HuntAi
+          </button>
+          
+          <button
+            onClick={onEnterApp}
+            className="w-full bg-black text-white font-bold rounded-md mb-4 mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900 flex items-center justify-center"
             style={{
               fontFamily: 'Rockwell, serif',
               fontSize: '16px',
@@ -70,7 +86,8 @@ const NoActiveHuntMap: React.FC<NoActiveHuntMapProps> = ({ onLocationUpdate }) =
           </button>
           
           <button
-            className="w-full bg-black text-white font-bold rounded-md mb-4 mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900 flex items-center justify-center"
+            onClick={onEnterApp}
+            className="w-full border-2 border-black text-black font-bold rounded-md mb-6 mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100 flex items-center justify-center"
             style={{
               fontFamily: 'Rockwell, serif',
               fontSize: '16px',
@@ -81,20 +98,6 @@ const NoActiveHuntMap: React.FC<NoActiveHuntMapProps> = ({ onLocationUpdate }) =
           >
             <Calendar className="w-5 h-5 mr-2" />
             Kommande jakter
-          </button>
-          
-          <button
-            className="w-full border-2 border-black text-black font-bold rounded-md mb-6 mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100 flex items-center justify-center"
-            style={{
-              fontFamily: 'Rockwell, serif',
-              fontSize: '16px',
-              maxWidth: '320px',
-              height: '52px',
-              paddingTop: '4px'
-            }}
-          >
-            <Settings className="w-5 h-5 mr-2" />
-            Inställningar
           </button>
         </div>
         
