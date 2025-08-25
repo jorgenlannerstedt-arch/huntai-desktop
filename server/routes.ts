@@ -3843,17 +3843,17 @@ Huntcenter
       const badgeUrl = `/uploads/${fileName}`;
       
       // Save file to uploads directory
-      const fs = require('fs');
-      const path = require('path');
-      const uploadsDir = path.join(process.cwd(), 'uploads');
+      const fs = await import('fs');
+      const path = await import('path');
+      const uploadsDir = path.default.join(process.cwd(), 'uploads');
       
       // Ensure uploads directory exists
-      if (!fs.existsSync(uploadsDir)) {
-        fs.mkdirSync(uploadsDir, { recursive: true });
+      if (!fs.default.existsSync(uploadsDir)) {
+        fs.default.mkdirSync(uploadsDir, { recursive: true });
       }
       
-      const filePath = path.join(uploadsDir, fileName);
-      fs.writeFileSync(filePath, req.file.buffer);
+      const filePath = path.default.join(uploadsDir, fileName);
+      fs.default.writeFileSync(filePath, req.file.buffer);
       
       // Update property with badge URL
       await storage.updateProperty(propertyId, { badgeUrl });
@@ -3885,11 +3885,11 @@ Huntcenter
       
       // Remove badge file if it exists
       if (property.badgeUrl) {
-        const fs = require('fs');
-        const path = require('path');
-        const filePath = path.join(process.cwd(), property.badgeUrl);
-        if (fs.existsSync(filePath)) {
-          fs.unlinkSync(filePath);
+        const fs = await import('fs');
+        const path = await import('path');
+        const filePath = path.default.join(process.cwd(), property.badgeUrl);
+        if (fs.default.existsSync(filePath)) {
+          fs.default.unlinkSync(filePath);
         }
       }
       
