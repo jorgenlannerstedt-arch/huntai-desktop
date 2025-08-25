@@ -42,7 +42,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   const { data: huntInvitationData } = useQuery({
     queryKey: [`/api/mobile-hunt/18`],
-    enabled: !!user,
+    enabled: false, // Disable hardcoded hunt queries when no active hunts
   });
   
   // State management
@@ -204,39 +204,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   }, [wildlifeAlert, user]);
 
   // Quota alert listener - check for manual quota alerts from hunt leader
+  // Disabled quota alerts polling since no active hunts
   useEffect(() => {
-    const checkForQuotaAlert = async () => {
-      try {
-        // Poll the API for quota alerts for this hunt
-        const response = await fetch('/api/mobile-hunt/18/quota-alerts');
-        if (response.ok) {
-          const data = await response.json();
-          
-          if (data.alert && !quotaAlert) {
-            console.log('🚨 Quota alert received from hunt leader:', data.alert);
-            
-            // Set the quota alert to display
-            setQuotaAlert(data.alert);
-            
-            // Trigger vibration for quota alert
-            if (navigator.vibrate) {
-              // Strong vibration pattern for critical quota alert: long-short-long-short-long
-              navigator.vibrate([800, 200, 800, 200, 800]);
-              console.log('🔔 Quota alert vibration triggered');
-            }
-          }
-        }
-      } catch (error) {
-        console.error('Error checking for quota alerts:', error);
-      }
-    };
-
-    // Check immediately and then periodically
-    checkForQuotaAlert();
-    const interval = setInterval(checkForQuotaAlert, 3000); // Check every 3 seconds
-    
-    return () => clearInterval(interval);
-  }, [quotaAlert]);
+    console.log('Quota alerts polling disabled - no active hunts');
+    // No polling when no active hunts are available
+  }, []);
 
   // Hunt phase listener - checks localStorage for hunt leader phase updates
   useEffect(() => {
@@ -3623,11 +3595,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 
                 // Tell server this alert has been acknowledged
                 try {
-                  await fetch(`/api/mobile-hunt/18/quota-alerts/${quotaAlert.id}/acknowledge`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' }
-                  });
-                  console.log(`✅ Quota alert ${quotaAlert.id} acknowledged on server`);
+                  // Disabled quota alert acknowledge - no active hunts
+                  // await fetch(`/api/mobile-hunt/18/quota-alerts/${quotaAlert.id}/acknowledge`, {
+                  //   method: 'POST',
+                  //   headers: { 'Content-Type': 'application/json' }
+                  // });
+                  console.log(`✅ Quota alert ${quotaAlert.id} acknowledged (disabled - no active hunts)`);
                 } catch (error) {
                   console.error('Error acknowledging quota alert:', error);
                 }

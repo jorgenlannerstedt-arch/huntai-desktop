@@ -330,7 +330,6 @@ export default function MobileApp() {
         onCreateAccount={handleCreateAccount}
         onLogin={handleLogin}
         onDevActiveHunt={handleDevActiveHunt}
-        onDevNavigate={handleDevNavigate}
       />
     );
   }
