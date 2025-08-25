@@ -1,6 +1,6 @@
 import React from 'react';
 import MobSplashBg from '@assets/Figma/mobsplash.jpg';
-import HuntbaseLogoVertical from '@assets/Figma/Web Save date/images/Huntbase_logo_vert.svg';
+import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface MobileWelcomeImprovedProps {
   onCreateAccount: () => void;
