@@ -46,7 +46,7 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
 
   const { data: huntInvitationData } = useQuery({
     queryKey: [`/api/mobile-hunt/18`],
-    enabled: !forceNoActiveHunt, // Only enabled if we're not forcing no active hunt
+    enabled: false, // Disabled - no hardcoded hunts
   });
   
   // State management
@@ -640,7 +640,7 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
   // Load hunt assignment data from actual hunt invitation system
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
     queryKey: ['/api/mobile-hunt/18/my-assignments'], // Hunt ID 18 = "Morgonjakten vid Bergvik"
-    enabled: true
+    enabled: false
   });
 
   // DEBUG: Log hunt assignments when they change
@@ -653,18 +653,19 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
   const { data: huntData, isLoading: huntDataLoading, error: huntDataError } = useQuery({
     queryKey: ['/api/mobile-hunt/18'],
     staleTime: 30000,
+    enabled: false,
   });
 
   // Query for hunting day status
   const { data: huntingDayStatus } = useQuery({
     queryKey: ['/api/mobile-hunt/18/hunting-day-status'],
-    enabled: true,
+    enabled: false,
   });
 
   // Fetch participant assignment data
   const { data: participantData } = useQuery({
     queryKey: ['/api/mobile-hunt/18/participants'],
-    enabled: true,
+    enabled: false,
   });
 
   // TEMPORARY WORKAROUND: Use known S2 coordinates while debugging network issue
@@ -679,8 +680,9 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
       let allPropertyStands = [];
       try {
         // Try to fetch ALL hunting stands from the property
-        const response = await fetch('/api/mobile-hunt/18/hunting-stands');
-        if (response.ok) {
+        // Disabled hardcoded hunt fetch
+        // const response = await fetch('/api/mobile-hunt/18/hunting-stands');
+        if (false) { // Disabled hardcoded hunt data
           allPropertyStands = await response.json();
           console.log('✅ Loaded ALL hunting stands from API:', allPropertyStands.length);
         } else {
@@ -725,7 +727,7 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
   // Load allowed wildlife data for this hunt
   const { data: allowedWildlife } = useQuery({
     queryKey: ['/api/mobile-hunt/18/allowed-wildlife'],
-    enabled: true
+    enabled: false
   });
 
   // Debug for hunting stands availability

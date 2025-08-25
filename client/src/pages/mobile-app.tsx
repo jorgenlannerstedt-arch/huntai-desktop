@@ -463,14 +463,11 @@ export default function MobileApp() {
     );
   }
 
-  // No active hunt screen - show hunting interface without navigation features
+  // No active hunt screen - show clean hunting interface without any hardcoded data
   if (currentScreen === 'no-active-hunt') {
-    // Show the same interface as active hunt but without navigation
-    const NoHuntNavigateToStand = require('@/components/mobile/NavigateToStand').default;
-    
     return (
       <div className="w-full h-screen overflow-hidden">
-        <NoHuntNavigateToStand forceNoActiveHunt={true} />
+        <NoActiveHuntMap />
       </div>
     );
   }
