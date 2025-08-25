@@ -463,22 +463,10 @@ export default function MobileApp() {
     );
   }
 
-  // No active hunt screen - show map centered on user position  
+  // No active hunt screen - show map interface directly  
   if (currentScreen === 'no-active-hunt') {
-    // Automatically transition to the map interface without buttons
-    return (
-      <div className="w-full h-screen overflow-hidden">
-        <NoActiveHuntMap
-          onEnterApp={() => {
-            // App is already open, no action needed
-            console.log('App is open and ready for exploration');
-          }} 
-          onLocationUpdate={(location) => {
-            console.log('User location updated:', location);
-          }}
-        />
-      </div>
-    );
+    // Redirect directly to mobile navigation interface
+    return <NavigateToStand />;
   }
 
   // Hunt verification demo screen
