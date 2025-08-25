@@ -328,7 +328,7 @@ export default function Friends() {
                   // Friends photos section
                   friends && friends.length > 0 ? (
                     <div>
-                      <h3 className="text-lg font-semibold text-charcoal mb-4 flex items-center gap-2">
+                      <h3 className="text-lg font-semibold text-charcoal mb-4 mt-1 flex items-center gap-2">
                         <Users className="w-5 h-5" />
                         Dina vänners jaktbilder
                       </h3>
@@ -409,7 +409,7 @@ export default function Friends() {
                   // Community photos section
                   Array.isArray(wildlifeImages) && wildlifeImages.length > 0 ? (
                     <div>
-                      <h3 className="text-lg font-semibold text-charcoal mb-4 flex items-center gap-2">
+                      <h3 className="text-lg font-semibold text-charcoal mb-4 mt-1 flex items-center gap-2">
                         <Camera className="w-5 h-5" />
                         HuntAi community
                       </h3>
@@ -500,7 +500,7 @@ export default function Friends() {
               <Card className="bg-white/95 backdrop-blur-sm shadow-lg border-0">
                 <CardHeader className="pb-2">
                   <CardTitle 
-                    className="text-lg text-charcoal flex items-center gap-2 cursor-pointer hover:text-gray-600 transition-colors"
+                    className="text-lg text-charcoal flex items-center gap-2 cursor-pointer hover:text-gray-600 transition-colors mt-1"
                     onClick={() => setIsFriendsExpanded(!isFriendsExpanded)}
                   >
                     <Users className="w-4 h-4" />
@@ -595,7 +595,7 @@ export default function Friends() {
               {/* Hitta nya vänner */}
               <Card className="bg-white/95 backdrop-blur-sm shadow-lg border-0">
                 <CardHeader className="pb-4">
-                  <CardTitle className="text-lg text-charcoal flex items-center gap-2">
+                  <CardTitle className="text-lg text-charcoal flex items-center gap-2 mt-1">
                     <UserPlus className="w-4 h-4" />
                     Hitta nya vänner
                   </CardTitle>
@@ -654,7 +654,7 @@ export default function Friends() {
               {/* Senaste aktivitet */}
               <Card className="bg-white/95 backdrop-blur-sm shadow-lg border-0">
                 <CardHeader className="pb-4">
-                  <CardTitle className="text-lg text-charcoal flex items-center gap-2">
+                  <CardTitle className="text-lg text-charcoal flex items-center gap-2 mt-1">
                     <Activity className="w-4 h-4" />
                     Senaste aktivitet
                   </CardTitle>
