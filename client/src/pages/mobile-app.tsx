@@ -290,26 +290,15 @@ export default function MobileApp() {
       console.log('User authenticated via auth service, caching data');
       cacheEssentialData(user);
       
-      // Check if we have active hunts data
-      if (!activeHuntsLoading && activeHunts) {
-        if (activeHunts.hasActiveHunts) {
-          console.log('User has active hunts, showing hunt interface');
-          setCurrentScreen('authenticated');
-        } else {
-          console.log('User has no active hunts, showing same interface with limited menu');  
-          setCurrentScreen('authenticated');
-        }
-      } else if (!activeHuntsLoading) {
-        // Default to authenticated if we can't determine active hunt status
-        console.log('No active hunt data, defaulting to authenticated interface');
-        setCurrentScreen('authenticated');
-      }
+      // Always proceed to authenticated screen - active hunt status will be handled by NavigateToStand
+      console.log('User authenticated, showing interface with conditional menu items based on active hunt status');
+      setCurrentScreen('authenticated');
     } else if (!isAuthenticated && currentScreen === 'authenticated') {
       // User was logged out, return to welcome screen
       console.log('User logged out, returning to welcome screen');
       setCurrentScreen('welcome');
     }
-  }, [isAuthenticated, user, isLoading, currentScreen, activeHunts, activeHuntsLoading]);
+  }, [isAuthenticated, user, isLoading, currentScreen]);
 
   // Loading screen
   if (currentScreen === 'loading') {

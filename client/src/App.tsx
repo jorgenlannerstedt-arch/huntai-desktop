@@ -89,6 +89,7 @@ function Router() {
       <Route path="/mobile/om-huntai" component={OmHuntAi} />
       <Route path="/mobile/voice-test" component={VoiceRecognitionTest} />
       <Route path="/mobile/hunt/:huntId" component={MobileHunt} />
+      <Route path="/mobile-app" component={MobileApp} />
       
       {/* All other routes require authentication */}
       <Route component={AuthenticatedRouter} />
