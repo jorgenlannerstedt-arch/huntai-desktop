@@ -19,6 +19,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { MessageCircle, Users, UserMinus, Camera, Plus, Heart, MessageSquare, Share2, MapPin } from "lucide-react";
 import type { User, Notification, WildlifeImage } from "@shared/schema";
+
+// Extended notification type with user info
+interface NotificationWithUser extends Notification {
+  fromUserName?: string;
+}
 import { COUNTRIES } from "@shared/schema";
 
 interface FriendPost {
@@ -186,7 +191,7 @@ export default function Friends() {
   }
 
   // Filter notifications for friend requests
-  const friendRequests = notifications?.filter(n => n.type === "friend_request" && n.isRead === 0) || [];
+  const friendRequests = (notifications as NotificationWithUser[])?.filter(n => n.type === "friend_request" && n.isRead === 0) || [];
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -293,7 +298,7 @@ export default function Friends() {
                         </div>
                       ))}
                     </div>
-                  ) : feedPosts && feedPosts.length > 0 ? (
+                  ) : feedPosts && Array.isArray(feedPosts) && feedPosts.length > 0 ? (
                     <div className="space-y-6">
                       {feedPosts.map((post: FriendPost) => (
                         <div key={post.id} className="border-b border-gray-100 pb-6">
@@ -371,7 +376,7 @@ export default function Friends() {
                         </div>
                       ))}
                     </div>
-                  ) : feedPosts && feedPosts.length > 0 ? (
+                  ) : feedPosts && Array.isArray(feedPosts) && feedPosts.length > 0 ? (
                     <div className="space-y-6">
                       {feedPosts.map((post: FriendPost) => (
                         <div key={post.id} className="border-b border-gray-100 pb-6">
@@ -452,12 +457,12 @@ export default function Friends() {
                 </div>
               ) : (
                 <div className="space-y-3 max-h-80 overflow-y-auto">
-                  {friends?.slice(0, 6).map((friend: User) => {
-                    const friendHuntNotifications = notifications?.filter(n => 
+                  {Array.isArray(friends) ? friends.slice(0, 6).map((friend: User) => {
+                    const friendHuntNotifications = Array.isArray(notifications) ? notifications.filter(n => 
                       n.type === "hunt_shared" && 
                       n.fromUserId === friend.id && 
                       n.isRead === 0
-                    ) || [];
+                    ) : [];
                     
                     return (
                       <div key={friend.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50">
@@ -538,15 +543,13 @@ export default function Friends() {
                         </div>
                       </div>
                     );
-                  })}
-                  
-                  {(!friends || friends.length === 0) && (
+                  }) : (
                     <p className="text-gray-500 text-center py-4">
                       Inga vänner än
                     </p>
                   )}
                   
-                  {friends && friends.length > 6 && (
+                  {Array.isArray(friends) && friends.length > 6 && (
                     <p className="text-xs text-gray-500 text-center mt-2">
                       ... och {friends.length - 6} till
                     </p>
@@ -570,15 +573,15 @@ export default function Friends() {
               </CardHeader>
               <CardContent className="p-6 pt-0">
                 <div className="space-y-3">
-                  {friendRequests.map((request: Notification) => (
+                  {friendRequests.map((request: NotificationWithUser) => (
                     <div key={request.id} className="flex items-center gap-3 p-3 border rounded-lg">
                       <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-sm">
-                        {request.fromUserName ? request.fromUserName[0] : '?'}
+                        {(request as NotificationWithUser).fromUserName ? (request as NotificationWithUser).fromUserName![0] : '?'}
                       </div>
                       
                       <div className="flex-1">
                         <p className="font-medium text-sm text-charcoal">
-                          {request.fromUserName || 'Okänd användare'}
+                          {(request as NotificationWithUser).fromUserName || 'Okänd användare'}
                         </p>
                         <p className="text-xs text-gray-600">
                           Vill bli din vän
@@ -629,11 +632,10 @@ export default function Friends() {
       {/* Chat Window */}
       {openChat && (
         <ChatWindow
-          isOpen={!!openChat}
+          friendId={openChat.friendId}
+          friendName={openChat.friendName}
+          friendImage={openChat.friendImage}
           onClose={() => setOpenChat(null)}
-          recipientId={openChat.friendId}
-          recipientName={openChat.friendName}
-          recipientImage={openChat.friendImage}
         />
       )}
     </div>
