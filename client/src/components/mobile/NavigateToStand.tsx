@@ -789,19 +789,15 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
           ? (user as any).email.split('@')[0]
           : "Användare";
       
-      console.log('🔧 DEBUG: displayName=', displayName, 'user=', user);
-      const newUserName = `Välkommen ${displayName}, vid jakt visas information om pass med mera här.`;
-      console.log('🔧 DEBUG: setting userName to=', newUserName);
-      
       setCurrentHunt(prev => ({
         ...prev,
-        userName: newUserName
+        userName: `${displayName}, vid jakt visas information om pass med mera här.`
       }));
     } else {
       // Set default message when no user
       setCurrentHunt(prev => ({
         ...prev,
-        userName: "Välkommen, vid jakt visas information om pass med mera här."
+        userName: "vid jakt visas information om pass med mera här."
       }));
     }
   }, [user]);
