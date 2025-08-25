@@ -740,7 +740,6 @@ export default function Friends() {
               {/* Post Content */}
               <div className="space-y-3">
                 <div>
-                  <h3 className="font-medium text-gray-900 mb-2">Innehåll</h3>
                   <p className="text-gray-700 leading-relaxed">{selectedPost.content}</p>
                 </div>
 
