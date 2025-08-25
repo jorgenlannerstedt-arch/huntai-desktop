@@ -312,28 +312,40 @@ export default function HuntForm() {
       
       const hunt = await apiRequest("/api/hunts", "POST", huntData);
       
+      console.log('🖼️ UPLOAD CHECK: huntImages.length:', huntImages.length);
+      console.log('🖼️ UPLOAD CHECK: hunt:', hunt);
+      console.log('🖼️ UPLOAD CHECK: hunt.id:', hunt ? (hunt as any).id : 'NO HUNT');
+      
       if (huntImages.length > 0 && hunt && (hunt as any).id) {
+        console.log('🖼️ UPLOAD START: Starting image upload for hunt ID:', (hunt as any).id);
         let failedUploads = 0;
         for (const file of huntImages) {
           try {
+            console.log('🖼️ UPLOAD: Uploading file:', file.name, file.size, 'bytes');
             const formData = new FormData();
             formData.append('image', file);
             
+            console.log('🖼️ UPLOAD: Making API call to /api/hunts/' + (hunt as any).id + '/images');
             const imageResponse = await apiRequest(`/api/hunts/${(hunt as any).id}/images`, 'POST', formData);
+            console.log('🖼️ UPLOAD: Response received:', imageResponse);
             
             if (!imageResponse) {
               failedUploads++;
-              console.warn('Failed to upload image:', file.name);
+              console.warn('🖼️ UPLOAD FAILED: No response for image:', file.name);
+            } else {
+              console.log('🖼️ UPLOAD SUCCESS: Image uploaded:', file.name);
             }
           } catch (error) {
             failedUploads++;
-            console.error('Error uploading image:', file.name, error);
+            console.error('🖼️ UPLOAD ERROR: Failed to upload image:', file.name, error);
           }
         }
         
         if (failedUploads > 0) {
           throw new Error(`${failedUploads} av ${huntImages.length} bilder misslyckades att laddas upp`);
         }
+      } else {
+        console.log('🖼️ UPLOAD SKIP: Skipping image upload. Images:', huntImages.length, 'Hunt:', !!hunt, 'Hunt ID:', hunt ? (hunt as any).id : 'none');
       }
       
       return hunt;
