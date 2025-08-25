@@ -17,7 +17,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { MessageCircle, Users, UserMinus, Camera, Plus, Heart, MessageSquare, Share2, MapPin, Activity, UserPlus, Search } from "lucide-react";
+import { MessageCircle, Users, UserMinus, Camera, Plus, Heart, MessageSquare, Share2, MapPin, Activity, UserPlus, Search, Send } from "lucide-react";
 import type { User, Notification, WildlifeImage } from "@shared/schema";
 
 // Extended notification type with user info
@@ -49,6 +49,8 @@ export default function Friends() {
   const [newPost, setNewPost] = useState({ content: '', image: null as File | null });
   const [searchEmail, setSearchEmail] = useState('');
   const [searchResult, setSearchResult] = useState<User | null>(null);
+  const [selectedPost, setSelectedPost] = useState<any>(null);
+  const [isPostDetailOpen, setIsPostDetailOpen] = useState(false);
 
   const acceptFriendMutation = useMutation({
     mutationFn: async (requesterId: string) => {
@@ -302,19 +304,37 @@ export default function Friends() {
                 
                 {Array.isArray(wildlifeImages) && wildlifeImages.length > 0 ? (
                   <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
-                    {wildlifeImages.map((image: any, index: number) => (
-                      <div key={image.id} className="break-inside-avoid mb-4 relative group">
-                        <img 
-                          src={image.imageUrl} 
-                          alt={image.species}
-                          className="w-full rounded-lg shadow-md hover:shadow-xl transition-shadow cursor-pointer"
-                        />
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors rounded-lg"></div>
-                        <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded">
-                          {user?.firstName || 'Jägare'} {user?.lastName || ''}
+                    {wildlifeImages.map((image: any, index: number) => {
+                      // Create a mock post structure for each image
+                      const mockPost = {
+                        id: image.id,
+                        imageUrl: image.imageUrl,
+                        content: `Fantastisk observation av ${image.species.toLowerCase()} under dagens jakt! Vilken upplevelse att få se detta vackra djur i sin naturliga miljö.`,
+                        authorName: `${user?.firstName || 'Jägare'} ${user?.lastName || ''}`,
+                        timestamp: new Date().toLocaleDateString('sv-SE'),
+                        likes: Math.floor(Math.random() * 20) + 1,
+                        comments: Math.floor(Math.random() * 10),
+                        species: image.species
+                      };
+
+                      return (
+                        <div key={image.id} className="break-inside-avoid mb-4 relative group">
+                          <img 
+                            src={image.imageUrl} 
+                            alt={image.species}
+                            className="w-full rounded-lg shadow-md hover:shadow-xl transition-shadow cursor-pointer"
+                            onClick={() => {
+                              setSelectedPost(mockPost);
+                              setIsPostDetailOpen(true);
+                            }}
+                          />
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors rounded-lg"></div>
+                          <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded">
+                            {user?.firstName || 'Jägare'} {user?.lastName || ''}
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 ) : (
                   <div className="text-center py-16 text-gray-500">
@@ -596,6 +616,108 @@ export default function Friends() {
               Publicera inlägg
             </Button>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Post Detail Dialog */}
+      <Dialog open={isPostDetailOpen} onOpenChange={setIsPostDetailOpen}>
+        <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto">
+          {selectedPost && (
+            <div className="space-y-4">
+              {/* Post Header */}
+              <div className="flex items-center gap-3 pb-2 border-b">
+                <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium">
+                  {selectedPost.authorName[0]}
+                </div>
+                <div className="flex-1">
+                  <div className="font-semibold text-gray-900">{selectedPost.authorName}</div>
+                  <div className="text-sm text-gray-500">{selectedPost.timestamp}</div>
+                </div>
+              </div>
+
+              {/* Post Image */}
+              <div className="w-full">
+                <img 
+                  src={selectedPost.imageUrl} 
+                  alt={selectedPost.species}
+                  className="w-full rounded-lg shadow-md"
+                />
+              </div>
+
+              {/* Post Content */}
+              <div className="space-y-3">
+                <div>
+                  <h3 className="font-medium text-gray-900 mb-2">Innehåll</h3>
+                  <p className="text-gray-700 leading-relaxed">{selectedPost.content}</p>
+                </div>
+
+                {/* Post Statistics */}
+                <div className="flex items-center gap-4 text-sm text-gray-500 py-2 border-t">
+                  <span>{selectedPost.likes} gillningar</span>
+                  <span>{selectedPost.comments} kommentarer</span>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex items-center gap-2 pt-2 border-t">
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className="flex items-center gap-2 text-red-600 hover:text-red-700 hover:bg-red-50"
+                    onClick={() => {
+                      toast({
+                        title: "Gillad!",
+                        description: "Du har gillat detta inlägg",
+                      });
+                    }}
+                  >
+                    <Heart className="w-4 h-4" />
+                    Gilla
+                  </Button>
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className="flex items-center gap-2 text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+                    onClick={() => {
+                      toast({
+                        title: "Kommentarer",
+                        description: "Kommentarsfunktion kommer snart",
+                      });
+                    }}
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    Kommentera
+                  </Button>
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className="flex items-center gap-2 text-green-600 hover:text-green-700 hover:bg-green-50"
+                    onClick={() => {
+                      toast({
+                        title: "Delat!",
+                        description: "Inlägget har delats",
+                      });
+                    }}
+                  >
+                    <Share2 className="w-4 h-4" />
+                    Dela
+                  </Button>
+                </div>
+
+                {/* Comment Input */}
+                <div className="pt-3 border-t">
+                  <div className="flex gap-2">
+                    <Input 
+                      placeholder="Skriv en kommentar..." 
+                      className="flex-1"
+                    />
+                    <Button size="sm" className="px-3">
+                      <Send className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
 
