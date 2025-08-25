@@ -290,10 +290,10 @@ export default function MobileApp() {
       console.log('User authenticated via auth service, caching data');
       cacheEssentialData(user);
       
-      // Always proceed to authenticated screen - active hunt status will be handled by NavigateToStand
-      console.log('User authenticated, showing interface with conditional menu items based on active hunt status');
-      setCurrentScreen('authenticated');
-    } else if (!isAuthenticated && currentScreen === 'authenticated') {
+      // Go directly to the hunting interface - no demo selection
+      console.log('User authenticated, showing hunting interface directly');
+      setCurrentScreen('navigate-to-stand');
+    } else if (!isAuthenticated && (currentScreen === 'authenticated' || currentScreen === 'navigate-to-stand')) {
       // User was logged out, return to welcome screen
       console.log('User logged out, returning to welcome screen');
       setCurrentScreen('welcome');
@@ -554,30 +554,12 @@ export default function MobileApp() {
   }
 
 
-  // Authenticated user screen - navigation options
+  // Authenticated user screen - redirect to hunting interface
   if (currentScreen === 'authenticated') {
-    return (
-      <div className="fixed inset-0 bg-white flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <h1 className="text-2xl font-bold text-black mb-8">Välj demo</h1>
-          <button
-            onClick={() => setCurrentScreen('hunt-verification')}
-            className="w-full bg-blue-600 text-white font-bold rounded-lg py-3 px-6 mb-4"
-          >
-            Jaktverifiering
-          </button>
-          <button
-            onClick={() => {
-              console.log('Jaktnavigation button clicked');
-              setCurrentScreen('hunt-navigation');
-            }}
-            className="w-full bg-green-600 text-white font-bold rounded-lg py-3 px-6"
-          >
-            Jaktnavigation
-          </button>
-        </div>
-      </div>
-    );
+    // This should not happen anymore as we go directly to navigate-to-stand
+    // But keeping as fallback
+    setCurrentScreen('navigate-to-stand');
+    return null;
   }
 
   return null;
