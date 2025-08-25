@@ -49,6 +49,32 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
 
   // Determine if user has hunting properties
   const hasProperties = userProperties && Array.isArray(userProperties) && userProperties.length > 0;
+  
+  // Get the first property ID for membership check
+  const firstPropertyId = hasProperties ? userProperties[0].id : null;
+  
+  // Check if user is a member of the first property
+  const { data: propertyMembers } = useQuery({
+    queryKey: [`/api/properties/${firstPropertyId}/members`],
+    enabled: !!firstPropertyId,
+    staleTime: 30000
+  });
+  
+  // Check if user is owner or member of the property
+  const isPropertyOwner = hasProperties && userProperties[0].ownerId === user?.id;
+  const isPropertyMember = propertyMembers && Array.isArray(propertyMembers) && 
+                          propertyMembers.some(member => member.userId === user?.id);
+  const hasPropertyAccess = isPropertyOwner || isPropertyMember;
+  
+  console.log('🏠 PROPERTY ACCESS DEBUG:', {
+    hasProperties,
+    firstPropertyId,
+    isPropertyOwner,
+    isPropertyMember,
+    hasPropertyAccess,
+    userId: user?.id,
+    propertyOwnerId: hasProperties ? userProperties[0].ownerId : null
+  });
 
   // Check for active hunts first
   const { data: activeHunts, isLoading: activeHuntsLoading } = useQuery({
@@ -733,25 +759,36 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     const loadAllHuntingStands = async () => {
       let allPropertyStands = [];
       
-      // Only load hunting stands if user has properties AND an active hunt
-      if (!hasProperties || !activeHuntId) {
-        console.log('🚫 User has no properties or no active hunt - skipping hunting stands load');
-        console.log('  hasProperties:', hasProperties, 'activeHuntId:', activeHuntId);
+      // Load hunting stands if user has property access OR has an active hunt
+      if (!hasProperties) {
+        console.log('🚫 User has no properties - skipping hunting stands load');
         setHuntingStands([]);
         setStandsError(null);
         setStandsLoading(false);
         return;
       }
       
-      if (!activeHuntId) {
-        console.log('🚫 No active hunt ID - cannot load hunting stands');
+      // Property owners/members can always see stands, others need active hunt
+      if (!hasPropertyAccess && !activeHuntId) {
+        console.log('🚫 User is not property owner/member and has no active hunt - skipping hunting stands load');
+        console.log('  hasPropertyAccess:', hasPropertyAccess, 'activeHuntId:', activeHuntId);
+        setHuntingStands([]);
+        setStandsError(null);
         setStandsLoading(false);
         return;
       }
       
+      // For property access, we can load stands from property API instead of hunt API
+      const usePropertyStands = hasPropertyAccess && !activeHuntId;
+      
       try {
-        // Try to fetch ALL hunting stands from the property
-        const response = await fetch(`/api/mobile-hunt/${activeHuntId}/hunting-stands`);
+        // Try to fetch ALL hunting stands - use property API if user has property access
+        const apiUrl = usePropertyStands 
+          ? `/api/properties/${firstPropertyId}/stands`
+          : `/api/mobile-hunt/${activeHuntId}/hunting-stands`;
+        
+        console.log('🔧 Loading hunting stands from:', apiUrl);
+        const response = await fetch(apiUrl);
         if (response.ok) {
           allPropertyStands = await response.json();
           console.log('✅ Loaded ALL hunting stands from API:', allPropertyStands.length);
@@ -791,7 +828,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     };
     
     loadAllHuntingStands();
-  }, [hasProperties, activeHuntId]);
+  }, [hasProperties, activeHuntId, hasPropertyAccess, firstPropertyId]);
 
 
   // Load allowed wildlife data for this hunt
