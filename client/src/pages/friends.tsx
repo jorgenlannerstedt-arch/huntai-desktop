@@ -343,7 +343,6 @@ export default function Friends() {
                           key={image.id} 
                           className="break-inside-avoid mb-4 relative group cursor-pointer"
                           onClick={() => {
-                            console.log('Image clicked:', mockPost);
                             setSelectedPost(mockPost);
                             setIsPostDetailOpen(true);
                           }}
@@ -354,7 +353,14 @@ export default function Friends() {
                             className="w-full rounded-lg shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer"
                           />
                           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors rounded-lg pointer-events-none"></div>
-                          <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded pointer-events-none">
+                          <div className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded pointer-events-none flex items-center gap-1">
+                            {(user as any)?.profileImageUrl ? (
+                              <img 
+                                src={(user as any).profileImageUrl} 
+                                alt="Profile" 
+                                className="w-4 h-4 rounded-full object-cover"
+                              />
+                            ) : null}
                             {user?.firstName || 'Jägare'} {user?.lastName || ''}
                           </div>
                           <div className="absolute top-2 right-2 bg-white/80 text-gray-800 text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
@@ -388,9 +394,17 @@ export default function Friends() {
                     <div className="space-y-3">
                       {friends.slice(0, 6).map((friend: any) => (
                         <div key={friend.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50">
-                          <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-sm">
-                            {(friend.firstName?.[0] || '') + (friend.lastName?.[0] || '') || friend.email?.[0] || '?'}
-                          </div>
+                          {friend.profileImageUrl ? (
+                            <img 
+                              src={friend.profileImageUrl} 
+                              alt="Profile" 
+                              className="w-8 h-8 rounded-full object-cover"
+                            />
+                          ) : (
+                            <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-sm">
+                              {(friend.firstName?.[0] || '') + (friend.lastName?.[0] || '') || friend.email?.[0] || '?'}
+                            </div>
+                          )}
                           <div className="flex-1 min-w-0">
                             <div className="font-medium text-sm text-gray-900 truncate">
                               {friend.firstName && friend.lastName ? 
@@ -476,9 +490,17 @@ export default function Friends() {
                   {searchResult && (
                     <div className="mt-4 p-3 bg-gray-50 rounded-lg">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-sm">
-                          {(searchResult.firstName?.[0] || '') + (searchResult.lastName?.[0] || '') || searchResult.email?.[0] || '?'}
-                        </div>
+                        {(searchResult as any)?.profileImageUrl ? (
+                          <img 
+                            src={(searchResult as any).profileImageUrl} 
+                            alt="Profile" 
+                            className="w-8 h-8 rounded-full object-cover"
+                          />
+                        ) : (
+                          <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-sm">
+                            {(searchResult.firstName?.[0] || '') + (searchResult.lastName?.[0] || '') || searchResult.email?.[0] || '?'}
+                          </div>
+                        )}
                         <div className="flex-1 min-w-0">
                           <div className="font-medium text-sm text-gray-900">
                             {searchResult.firstName && searchResult.lastName ? 
@@ -708,7 +730,6 @@ export default function Friends() {
 
       {/* Post Detail Dialog */}
       <Dialog open={isPostDetailOpen} onOpenChange={(open) => {
-        console.log('Dialog state changing to:', open);
         setIsPostDetailOpen(open);
         if (!open) {
           setSelectedPost(null);
@@ -719,9 +740,17 @@ export default function Friends() {
             <div className="space-y-4">
               {/* Post Header */}
               <div className="flex items-center gap-3 pb-2 border-b">
-                <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium">
-                  {user?.firstName?.[0] || ''}{user?.lastName?.[0] || ''}
-                </div>
+                {(user as any)?.profileImageUrl ? (
+                  <img 
+                    src={(user as any).profileImageUrl} 
+                    alt="Profile" 
+                    className="w-10 h-10 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium">
+                    {user?.firstName?.[0] || ''}{user?.lastName?.[0] || ''}
+                  </div>
+                )}
                 <div className="flex-1">
                   <div className="font-semibold text-gray-900">{selectedPost.authorName}</div>
                   <div className="text-sm text-gray-500">{selectedPost.timestamp}</div>
