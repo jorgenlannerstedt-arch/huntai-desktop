@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, ChevronLeft, Check } from 'lucide-react';
 import CreateAccountBg from '@assets/Figma/create_account.jpg';
-import HuntcenterLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface MobileCreateAccountProps {
   onBack: () => void;
@@ -109,12 +108,9 @@ export default function MobileCreateAccount({
         <div className="flex-1 flex flex-col items-center justify-start pt-20 px-4">
           {/* Logo */}
           <div className="mb-4">
-            <img 
-              src={HuntcenterLogoVertical} 
-              alt="Huntcenter Logo" 
-              className="mx-auto"
-              style={{ height: '80px', width: 'auto' }}
-            />
+            <div className="mx-auto h-20 bg-forest rounded flex items-center justify-center" style={{ aspectRatio: '2/3', width: '40px' }}>
+              <span className="text-lg font-bold text-white">HA</span>
+            </div>
           </div>
 
           {/* Title close to logo */}

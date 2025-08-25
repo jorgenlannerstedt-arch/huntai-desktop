@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Menu, X, ChevronDown, Settings, Shield, LogOut, Target, Users, Send, BarChart3, CheckCircle } from "lucide-react";
 import Logo from "@/components/logo";
-import HuntbaseLogo from '@assets/Figma/ Web Save date/images/Huntbase_liggande.svg';
 import ShotDialog from "@/components/ShotDialog";
 import { SuccessfulShotDialog } from "@/components/SuccessfulShotDialog";
 
@@ -68,7 +67,7 @@ export default function Navigation() {
     enabled: !!user,
   });
 
-  const isHuntcenterAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
+  const isHuntAiAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
   const hasActiveHunt = !!activeHunt;
   const canConnectToHunt = huntEligibilityMutation.data?.canConnect || false;
 
@@ -219,7 +218,7 @@ export default function Navigation() {
                 
 
                 {/* Shot Fired Button - Show for admin with active hunt */}
-                {(isHuntcenterAdmin && hasActiveHunt) && (
+                {(isHuntAiAdmin && hasActiveHunt) && (
                   <Button
                     onClick={handleShotFired}
                     className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
@@ -280,7 +279,7 @@ export default function Navigation() {
                         <Settings className="w-4 h-4 mr-3" />
                         Inställningar
                       </Link>
-                      {isHuntcenterAdmin && (
+                      {isHuntAiAdmin && (
                         <a 
                           href="/admin"
                           className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
@@ -415,7 +414,7 @@ export default function Navigation() {
                 )}
 
                 {/* Mobile Shot Fired Button - Show for admin in all modes, others only when hunt is active */}
-                {(hasActiveHunt || isHuntcenterAdmin) && (
+                {(hasActiveHunt || isHuntAiAdmin) && (
                   <Button
                     onClick={() => {
                       handleShotFired();
@@ -479,7 +478,7 @@ export default function Navigation() {
                     Inställningar
                   </Link>
                   
-                  {isHuntcenterAdmin && (
+                  {isHuntAiAdmin && (
                     <a 
                       href="/admin"
                       className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
