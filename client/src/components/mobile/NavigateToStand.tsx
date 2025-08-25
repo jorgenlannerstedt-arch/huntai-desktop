@@ -46,7 +46,7 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
 
   const { data: huntInvitationData } = useQuery({
     queryKey: [`/api/mobile-hunt/18`],
-    enabled: false, // Disabled - no hardcoded hunts
+    enabled: !forceNoActiveHunt, // Only enabled when not in force no-active-hunt mode
   });
   
   // State management
@@ -162,8 +162,8 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
   // Wildlife notification listener - checks localStorage for hunt leader notifications
   useEffect(() => {
     const checkForWildlifeAlerts = () => {
-      if (!user || typeof user !== 'object' || !('firstName' in user) || !('lastName' in user)) return;
-      const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
+      if (!hasUserData(user)) return;
+      const hunterName = `${user.firstName} ${user.lastName}`;
       const alertKey = `wildlifeAlert_${hunterName}`;
       const alertData = localStorage.getItem(alertKey);
       
@@ -225,8 +225,8 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
         return;
       }
       
-      if (!user?.firstName as any || !user?.lastName as any) return;
-      const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
+      if (!hasUserData(user)) return;
+      const hunterName = `${user.firstName} ${user.lastName}`;
       const phaseKey = `huntPhase_${hunterName}`;
       const phaseData = localStorage.getItem(phaseKey);
       
@@ -282,8 +282,8 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
         return;
       }
       
-      if (!user?.firstName as any || !user?.lastName as any) return;
-      const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
+      if (!hasUserData(user)) return;
+      const hunterName = `${user.firstName} ${user.lastName}`;
       const terminationKey = `huntTerminated_${hunterName}`;
       const terminationData = localStorage.getItem(terminationKey);
       
@@ -2019,8 +2019,8 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
       }
       
       // Remove the alert for this hunter
-      if (!user || typeof user !== 'object' || !('firstName' in user) || !('lastName' in user)) return;
-      const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
+      if (!hasUserData(user)) return;
+      const hunterName = `${user.firstName} ${user.lastName}`;
       const alertKey = `wildlifeAlert_${hunterName}`;
       localStorage.removeItem(alertKey);
       

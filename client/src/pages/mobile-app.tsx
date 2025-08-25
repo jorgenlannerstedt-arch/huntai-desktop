@@ -463,11 +463,11 @@ export default function MobileApp() {
     );
   }
 
-  // No active hunt screen - show clean hunting interface without any hardcoded data
+  // No active hunt screen - show hunting interface without navigation features
   if (currentScreen === 'no-active-hunt') {
     return (
       <div className="w-full h-screen overflow-hidden">
-        <NoActiveHuntMap />
+        <NavigateToStand forceNoActiveHunt={true} />
       </div>
     );
   }

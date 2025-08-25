@@ -70,7 +70,7 @@ const MobileHuntingInterface: React.FC<MobileHuntingInterfaceProps> = ({ activeH
   // Fetch hunter locations
   const { data: locations, isLoading: isLocationsLoading } = useQuery<HunterLocation[]>({
     queryKey: ['/api/active-hunts', activeHuntId, 'locations'],
-    refetchInterval: 3000, // Refresh every 3 seconds
+    refetchInterval: false, // Disabled - no hardcoded polling
   });
 
   // Update location mutation

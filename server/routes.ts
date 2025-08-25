@@ -6640,24 +6640,10 @@ Huntcenter
     }
   });
 
-  // Get quota notifications for a hunt
+  // QUOTA ALERTS DISABLED - return 404 to break persistent calls
   app.get("/api/mobile-hunt/:huntId/quota-alerts", async (req, res) => {
-    try {
-      const { huntId } = req.params;
-      
-      // Check for quota alerts for this hunt
-      const alerts = global.quotaAlerts || {};
-      const huntAlert = alerts[huntId];
-      
-      if (huntAlert && !huntAlert.acknowledged) {
-        res.json({ alert: huntAlert });
-      } else {
-        res.json({ alert: null });
-      }
-    } catch (error) {
-      console.error("Error fetching quota alerts:", error);
-      res.status(500).json({ error: "Failed to fetch quota alerts" });
-    }
+    console.log(`❌ Blocked quota-alerts call for hunt ${req.params.huntId}`);
+    res.status(404).json({ error: "Quota alerts disabled" });
   });
 
   // Get hunting day status for mobile interface
@@ -6718,26 +6704,7 @@ Huntcenter
     }
   });
 
-  // Acknowledge a quota alert
-  app.post("/api/mobile-hunt/:huntId/quota-alerts/:alertId/acknowledge", async (req, res) => {
-    try {
-      const { huntId, alertId } = req.params;
-      
-      console.log(`✅ Acknowledging quota alert ${alertId} for hunt ${huntId}`);
-      
-      // Mark the alert as acknowledged
-      const alerts = global.quotaAlerts || {};
-      if (alerts[huntId] && alerts[huntId].id === alertId) {
-        alerts[huntId].acknowledged = true;
-        console.log(`✅ Quota alert ${alertId} marked as acknowledged`);
-      }
-      
-      res.json({ success: true, message: 'Alert acknowledged successfully' });
-    } catch (error) {
-      console.error("Error acknowledging quota alert:", error);
-      res.status(500).json({ error: "Failed to acknowledge alert" });
-    }
-  });
+  // QUOTA ALERT ACKNOWLEDGE DISABLED - no hardcoded hunt data
 
   // Reset shots for a specific species in a hunt (admin function)
   app.delete("/api/mobile-hunt/:huntId/reset-shots/:species", async (req, res) => {
