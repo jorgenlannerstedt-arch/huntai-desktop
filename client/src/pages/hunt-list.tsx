@@ -188,6 +188,17 @@ export default function HuntList() {
                           </div>
                         </div>
                       )}
+                      {/* Property badge overlay */}
+                      {hunt.propertyBadgeUrl && (
+                        <div className="absolute top-2 left-2">
+                          <img
+                            src={hunt.propertyBadgeUrl}
+                            alt="Jaktmarksmärke"
+                            className="w-8 h-8 object-cover rounded-full border-2 border-white shadow-md"
+                          />
+                        </div>
+                      )}
+
                       {/* Date overlay */}
                       <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-xs font-medium">
                         {(() => {

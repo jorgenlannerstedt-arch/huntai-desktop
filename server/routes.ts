@@ -3816,6 +3816,93 @@ Huntcenter
     }
   });
 
+  // Property badge upload
+  app.post('/api/properties/:id/badge', isAuthenticated, upload.single('badge'), async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      if (!req.file) {
+        return res.status(400).json({ message: "No badge file provided" });
+      }
+      
+      // Verify user has permission to update this property
+      const property = await storage.getProperty(propertyId);
+      if (!property) {
+        return res.status(404).json({ message: "Property not found" });
+      }
+      
+      // Check if user is property owner or has proper permissions
+      const isOwner = property.ownerId === userId;
+      if (!isOwner) {
+        return res.status(403).json({ message: "Not authorized to update this property" });
+      }
+      
+      // Construct file path for badge
+      const fileName = `badge-${propertyId}-${Date.now()}.${req.file.originalname.split('.').pop()}`;
+      const badgeUrl = `/uploads/${fileName}`;
+      
+      // Save file to uploads directory
+      const fs = require('fs');
+      const path = require('path');
+      const uploadsDir = path.join(process.cwd(), 'uploads');
+      
+      // Ensure uploads directory exists
+      if (!fs.existsSync(uploadsDir)) {
+        fs.mkdirSync(uploadsDir, { recursive: true });
+      }
+      
+      const filePath = path.join(uploadsDir, fileName);
+      fs.writeFileSync(filePath, req.file.buffer);
+      
+      // Update property with badge URL
+      await storage.updateProperty(propertyId, { badgeUrl });
+      
+      res.json({ badgeUrl });
+    } catch (error) {
+      console.error("Error uploading property badge:", error);
+      res.status(500).json({ message: "Failed to upload badge" });
+    }
+  });
+
+  // Property badge delete
+  app.delete('/api/properties/:id/badge', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // Verify user has permission to update this property
+      const property = await storage.getProperty(propertyId);
+      if (!property) {
+        return res.status(404).json({ message: "Property not found" });
+      }
+      
+      // Check if user is property owner or has proper permissions
+      const isOwner = property.ownerId === userId;
+      if (!isOwner) {
+        return res.status(403).json({ message: "Not authorized to update this property" });
+      }
+      
+      // Remove badge file if it exists
+      if (property.badgeUrl) {
+        const fs = require('fs');
+        const path = require('path');
+        const filePath = path.join(process.cwd(), property.badgeUrl);
+        if (fs.existsSync(filePath)) {
+          fs.unlinkSync(filePath);
+        }
+      }
+      
+      // Update property to remove badge URL
+      await storage.updateProperty(propertyId, { badgeUrl: null });
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting property badge:", error);
+      res.status(500).json({ message: "Failed to delete badge" });
+    }
+  });
+
   app.delete('/api/properties/:id', isAuthenticated, async (req: any, res) => {
     try {
       const propertyId = parseInt(req.params.id);

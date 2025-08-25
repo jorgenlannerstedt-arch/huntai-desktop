@@ -231,6 +231,7 @@ export const huntingProperties = pgTable("hunting_properties", {
   boundaryCoordinates: jsonb("boundary_coordinates").notNull(), // [[lat, lng], [lat, lng], ...]
   centerLatitude: real("center_latitude").notNull(),
   centerLongitude: real("center_longitude").notNull(),
+  badgeUrl: text("badge_url"), // URL to property badge image
   isActive: boolean("is_active").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),

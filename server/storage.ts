@@ -328,6 +328,7 @@ export class DatabaseStorage implements IStorage {
       .select({
         ...getTableColumns(hunts),
         propertyName: huntingProperties.name,
+        propertyBadgeUrl: huntingProperties.badgeUrl,
       })
       .from(hunts)
       .leftJoin(huntingProperties, eq(hunts.propertyId, huntingProperties.id))
@@ -1084,6 +1085,7 @@ export class DatabaseStorage implements IStorage {
         boundaryCoordinates: parsedCoordinates,
         centerLatitude: row.center_latitude,
         centerLongitude: row.center_longitude,
+        badgeUrl: row.badge_url,
         isActive: row.is_active,
         createdAt: row.created_at,
         updatedAt: row.updated_at,
@@ -1132,11 +1134,12 @@ export class DatabaseStorage implements IStorage {
       boundaryCoordinates: parsedCoordinates,
       centerLatitude: row.center_latitude,
       centerLongitude: row.center_longitude,
+      badgeUrl: row.badge_url,
       isActive: row.is_active,
       createdAt: row.created_at,
       updatedAt: row.updated_at,
       memberCount: parseInt(row.member_count),
-    } as HuntingProperty & { memberCount: number };
+    } as HuntingProperty & { memberCount: number; badgeUrl?: string };
     
 
     
@@ -2615,6 +2618,7 @@ export class DatabaseStorage implements IStorage {
         boundaryCoordinates: parsedCoordinates,
         centerLatitude: row.center_latitude,
         centerLongitude: row.center_longitude,
+        badgeUrl: row.badge_url,
         isActive: row.is_active,
         createdAt: row.created_at,
         updatedAt: row.updated_at,
