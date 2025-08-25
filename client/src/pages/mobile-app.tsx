@@ -9,7 +9,6 @@ import HuntVerification from '@/components/mobile/hunt-verification';
 import MapboxHuntNavigation from '@/components/mobile/MapboxHuntNavigation';
 import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
 import NavigateToStand from '@/components/mobile/NavigateToStand';
-import NoActiveHuntMap from '@/components/mobile/NoActiveHuntMap';
 
 
 import { 
@@ -24,11 +23,9 @@ import {
   cacheEssentialData
 } from '@/services/mobile-auth';
 import { apiRequest } from '@/lib/queryClient';
-import { useQuery } from '@tanstack/react-query';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'no-active-hunt' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
-  const [manualNavigation, setManualNavigation] = useState(false);
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
   
 
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
@@ -41,13 +38,6 @@ export default function MobileApp() {
   const [passwordRecoverySuccess, setPasswordRecoverySuccess] = useState(false);
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
 
-  // Check for active hunts when user is authenticated
-  const { data: activeHunts, isLoading: huntsLoading } = useQuery({
-    queryKey: ['/api/my-active-hunts'],
-    enabled: !!isAuthenticated && !!user,
-    retry: false
-  });
-
   useEffect(() => {
     // Temporarily disable mobile device check for development
     // if (!isMobileDevice()) {
@@ -58,12 +48,12 @@ export default function MobileApp() {
     // Enable offline functionality
     enableOfflineMode();
 
-    // Check URL for direct access to NavigateToStand for iPhone testing (disabled for now)
-    // const urlParams = new URLSearchParams(window.location.search);
-    // if (urlParams.get('test') === 'navigate') {
-    //   setCurrentScreen('navigate-to-stand');
-    //   return;
-    // }
+    // Check URL for direct access to NavigateToStand for iPhone testing
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('test') === 'navigate') {
+      setCurrentScreen('navigate-to-stand');
+      return;
+    }
 
     // Check if user is already authenticated offline
     if (isUserAuthenticated()) {
@@ -87,7 +77,7 @@ export default function MobileApp() {
     // Check if user is already authenticated
     if (isAuthenticated && user) {
       await cacheEssentialData(user);
-      // Don't set screen here - let the effect handle hunt checking
+      setCurrentScreen('authenticated');
       return;
     }
 
@@ -279,7 +269,6 @@ export default function MobileApp() {
   };
 
   // Second useEffect to handle authentication state changes after initial load
-  // Handle authentication and hunt checking
   useEffect(() => {
     // Skip if we're still loading or in development mode
     const urlParams = new URLSearchParams(window.location.search);
@@ -290,26 +279,16 @@ export default function MobileApp() {
     }
 
     // Handle authentication state changes
-    if (isAuthenticated && user && !manualNavigation) {
+    if (isAuthenticated && user) {
       console.log('User authenticated via auth service, caching data');
       cacheEssentialData(user);
-      
-      // Wait for hunt data if still loading, otherwise check for hunts
-      if (!huntsLoading && activeHunts) {
-        if (activeHunts.hasActiveHunts && activeHunts.activeHunts.length > 0) {
-          console.log('User has active hunts, showing authenticated screen');
-          setCurrentScreen('authenticated');
-        } else {
-          console.log('User has no active hunts, showing map screen');
-          setCurrentScreen('no-active-hunt');
-        }
-      }
-    } else if (!isAuthenticated && (currentScreen === 'authenticated' || currentScreen === 'no-active-hunt')) {
+      setCurrentScreen('authenticated');
+    } else if (!isAuthenticated && currentScreen === 'authenticated') {
       // User was logged out, return to welcome screen
       console.log('User logged out, returning to welcome screen');
       setCurrentScreen('welcome');
     }
-  }, [isAuthenticated, user, isLoading, currentScreen, activeHunts, huntsLoading]);
+  }, [isAuthenticated, user, isLoading, currentScreen]);
 
   // Loading screen
   if (currentScreen === 'loading') {
@@ -330,6 +309,7 @@ export default function MobileApp() {
         onCreateAccount={handleCreateAccount}
         onLogin={handleLogin}
         onDevActiveHunt={handleDevActiveHunt}
+        onDevNavigate={handleDevNavigate}
       />
     );
   }
@@ -463,15 +443,6 @@ export default function MobileApp() {
     );
   }
 
-  // No active hunt screen - show hunting interface without navigation features
-  if (currentScreen === 'no-active-hunt') {
-    return (
-      <div className="w-full h-screen overflow-hidden">
-        <NavigateToStand forceNoActiveHunt={true} />
-      </div>
-    );
-  }
-
   // Hunt verification demo screen
   if (currentScreen === 'hunt-verification') {
     const demoUser = {
@@ -562,15 +533,8 @@ export default function MobileApp() {
     }
   }
 
-  // Navigate to Stand screen (Navigera till S1) - only if there are active hunts
+  // Navigate to Stand screen (Navigera till S1)
   if (currentScreen === 'navigate-to-stand') {
-    // Check if user has active hunts before allowing access to navigation
-    if (!activeHunts?.hasActiveHunts || !activeHunts.activeHunts.length) {
-      // Redirect to no-active-hunt screen if no hunts
-      setCurrentScreen('no-active-hunt');
-      return null;
-    }
-    
     return (
       <div className="w-full h-screen overflow-hidden">
         <NavigateToStand />
@@ -578,11 +542,30 @@ export default function MobileApp() {
     );
   }
 
-  // Authenticated user screen - automatically open the app
+  // Authenticated user screen - navigation options
   if (currentScreen === 'authenticated') {
-    // Automatically open the app without requiring button clicks
-    setCurrentScreen('no-active-hunt');
-    return null;
+    return (
+      <div className="fixed inset-0 bg-white flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <h1 className="text-2xl font-bold text-black mb-8">Välj demo</h1>
+          <button
+            onClick={() => setCurrentScreen('hunt-verification')}
+            className="w-full bg-blue-600 text-white font-bold rounded-lg py-3 px-6 mb-4"
+          >
+            Jaktverifiering
+          </button>
+          <button
+            onClick={() => {
+              console.log('Jaktnavigation button clicked');
+              setCurrentScreen('hunt-navigation');
+            }}
+            className="w-full bg-green-600 text-white font-bold rounded-lg py-3 px-6"
+          >
+            Jaktnavigation
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return null;

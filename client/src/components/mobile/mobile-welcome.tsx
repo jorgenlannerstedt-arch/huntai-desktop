@@ -12,7 +12,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
       {/* SVG Background */}
       <img 
         src={welcomeSvg} 
-        alt="HuntAi Welcome" 
+        alt="Huntcenter Welcome" 
         className="w-full h-full object-cover min-h-screen"
       />
       
@@ -34,7 +34,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
         }}
       >
         <p className="m-0 break-words">
-          HuntAi är det optimala jaktverktyget för jägare, jaktledare och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
+          Huntcenter är det optimala jaktverktyget för jägare, jaktledare och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
         </p>
       </div>
 

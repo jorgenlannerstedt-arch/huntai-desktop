@@ -73,9 +73,7 @@ function Router() {
       <Route path="/simple-mobile-test" component={SimpleMobileTest} />
       <Route path="/mapbox-test" component={MapboxTest} />
       <Route path="/mapbox-hunting-test" component={MapboxHuntingTest} />
-      {/* Redirect navigate-to-stand to mobile app flow */}
-      <Route path="/navigate-to-stand" component={MobileApp} />
-      <Route path="/mobile-app" component={MobileApp} />
+      <Route path="/navigate-to-stand" component={NavigateToStandPage} />
       <Route path="/advanced-dog-test" component={AdvancedDogTest} />
       <Route path="/demo-active-hunt" component={DemoActiveHunt} />
       

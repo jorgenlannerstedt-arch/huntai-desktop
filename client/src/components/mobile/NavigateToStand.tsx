@@ -24,12 +24,8 @@ interface NavigateToStandProps {
   onMenuOpen?: () => void;
 }
 
-interface ExtendedNavigateToStandProps extends NavigateToStandProps {
-  forceNoActiveHunt?: boolean;
-}
-
-export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false }: ExtendedNavigateToStandProps) {
-  console.log('🔧 NavigateToStand component starting to render', forceNoActiveHunt ? '(no active hunt mode)' : '');
+export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
+  console.log('🔧 NavigateToStand component starting to render');
   
   // Type guard for user with required properties
   const hasUserData = (user: any): user is { firstName: string; lastName: string; email: string } => {
@@ -46,7 +42,7 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
 
   const { data: huntInvitationData } = useQuery({
     queryKey: [`/api/mobile-hunt/18`],
-    enabled: !forceNoActiveHunt, // Only enabled when not in force no-active-hunt mode
+    enabled: !!user,
   });
   
   // State management
@@ -162,8 +158,8 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
   // Wildlife notification listener - checks localStorage for hunt leader notifications
   useEffect(() => {
     const checkForWildlifeAlerts = () => {
-      if (!hasUserData(user)) return;
-      const hunterName = `${user.firstName} ${user.lastName}`;
+      if (!user || typeof user !== 'object' || !('firstName' in user) || !('lastName' in user)) return;
+      const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
       const alertKey = `wildlifeAlert_${hunterName}`;
       const alertData = localStorage.getItem(alertKey);
       
@@ -207,15 +203,40 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
     };
   }, [wildlifeAlert, user]);
 
-  // Quota alert listener - only check if not forcing no active hunt
+  // Quota alert listener - check for manual quota alerts from hunt leader
   useEffect(() => {
-    if (forceNoActiveHunt) {
-      console.log('Quota alerts polling disabled - no active hunts mode');
-      return;
-    }
-    console.log('Quota alerts polling disabled - no active hunts');
-    // No polling when no active hunts are available
-  }, [forceNoActiveHunt]);
+    const checkForQuotaAlert = async () => {
+      try {
+        // Poll the API for quota alerts for this hunt
+        const response = await fetch('/api/mobile-hunt/18/quota-alerts');
+        if (response.ok) {
+          const data = await response.json();
+          
+          if (data.alert && !quotaAlert) {
+            console.log('🚨 Quota alert received from hunt leader:', data.alert);
+            
+            // Set the quota alert to display
+            setQuotaAlert(data.alert);
+            
+            // Trigger vibration for quota alert
+            if (navigator.vibrate) {
+              // Strong vibration pattern for critical quota alert: long-short-long-short-long
+              navigator.vibrate([800, 200, 800, 200, 800]);
+              console.log('🔔 Quota alert vibration triggered');
+            }
+          }
+        }
+      } catch (error) {
+        console.error('Error checking for quota alerts:', error);
+      }
+    };
+
+    // Check immediately and then periodically
+    checkForQuotaAlert();
+    const interval = setInterval(checkForQuotaAlert, 3000); // Check every 3 seconds
+    
+    return () => clearInterval(interval);
+  }, [quotaAlert]);
 
   // Hunt phase listener - checks localStorage for hunt leader phase updates
   useEffect(() => {
@@ -225,8 +246,8 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
         return;
       }
       
-      if (!hasUserData(user)) return;
-      const hunterName = `${user.firstName} ${user.lastName}`;
+      if (!user?.firstName as any || !user?.lastName as any) return;
+      const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
       const phaseKey = `huntPhase_${hunterName}`;
       const phaseData = localStorage.getItem(phaseKey);
       
@@ -282,8 +303,8 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
         return;
       }
       
-      if (!hasUserData(user)) return;
-      const hunterName = `${user.firstName} ${user.lastName}`;
+      if (!user?.firstName as any || !user?.lastName as any) return;
+      const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
       const terminationKey = `huntTerminated_${hunterName}`;
       const terminationData = localStorage.getItem(terminationKey);
       
@@ -640,7 +661,7 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
   // Load hunt assignment data from actual hunt invitation system
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
     queryKey: ['/api/mobile-hunt/18/my-assignments'], // Hunt ID 18 = "Morgonjakten vid Bergvik"
-    enabled: false
+    enabled: true
   });
 
   // DEBUG: Log hunt assignments when they change
@@ -653,19 +674,18 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
   const { data: huntData, isLoading: huntDataLoading, error: huntDataError } = useQuery({
     queryKey: ['/api/mobile-hunt/18'],
     staleTime: 30000,
-    enabled: false,
   });
 
   // Query for hunting day status
   const { data: huntingDayStatus } = useQuery({
     queryKey: ['/api/mobile-hunt/18/hunting-day-status'],
-    enabled: false,
+    enabled: true,
   });
 
   // Fetch participant assignment data
   const { data: participantData } = useQuery({
     queryKey: ['/api/mobile-hunt/18/participants'],
-    enabled: false,
+    enabled: true,
   });
 
   // TEMPORARY WORKAROUND: Use known S2 coordinates while debugging network issue
@@ -680,9 +700,8 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
       let allPropertyStands = [];
       try {
         // Try to fetch ALL hunting stands from the property
-        // Disabled hardcoded hunt fetch
-        // const response = await fetch('/api/mobile-hunt/18/hunting-stands');
-        if (false) { // Disabled hardcoded hunt data
+        const response = await fetch('/api/mobile-hunt/18/hunting-stands');
+        if (response.ok) {
           allPropertyStands = await response.json();
           console.log('✅ Loaded ALL hunting stands from API:', allPropertyStands.length);
         } else {
@@ -727,7 +746,7 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
   // Load allowed wildlife data for this hunt
   const { data: allowedWildlife } = useQuery({
     queryKey: ['/api/mobile-hunt/18/allowed-wildlife'],
-    enabled: false
+    enabled: true
   });
 
   // Debug for hunting stands availability
@@ -932,18 +951,22 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
       }
       
       huntingStands.forEach((stand: any) => {
-        // Processing stand (logging disabled for performance)
+        console.log('🔧 Processing stand:', stand.name, 'lat:', stand.latitude, 'lng:', stand.longitude);
         if (stand.name && stand.latitude && stand.longitude) {
           locations[stand.name] = {
             lat: stand.latitude,
             lng: stand.longitude
           };
-          // Added location (logging disabled for performance)
+          console.log('✅ Added location for', stand.name, '→', locations[stand.name]);
           
           // CRITICAL DEBUG: Log S2 coordinates specifically
           if (stand.name === 'S2' || stand.name === '2') {
-            // S2/2 coordinates from database (logging disabled for performance)
-            // stand data: { lat: stand.latitude, lng: stand.longitude, name: stand.name, id: stand.id }
+            console.log('🎯 CRITICAL: S2/2 coordinates from database:', {
+              lat: stand.latitude,
+              lng: stand.longitude,
+              name: stand.name,
+              id: stand.id
+            });
           }
         } else {
           console.log('❌ Skipping invalid stand:', stand);
@@ -956,8 +979,8 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
     // CRITICAL: Update passLocations state with new hunting stands data + hardcoded mapping
     setPassLocations(locations);
     
-    // FINAL passLocations object (logging disabled for performance)
-    // Available pass names (logging disabled for performance)
+    console.log("✅ FINAL passLocations object:", locations);
+    console.log("✅ Available pass names:", Object.keys(locations));
     
     // Recalculate distance if we have user location and this is the current pass
     if (userLocation && currentHunt.passName && locations[currentHunt.passName]) {
@@ -966,7 +989,7 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
       const bearing = calculateBearing(userLocation, currentPassLocation);
       setDistanceToPass(distance);
       setDirectionToPass(bearing);
-      // AUTO-RECALCULATED distance and bearing (logging disabled for performance)
+      console.log(`🎯 AUTO-RECALCULATED: Distance to ${currentHunt.passName}: ${Math.round(distance)}m, Bearing: ${Math.round(bearing)}°`);
     }
   }, [huntingStands, userLocation, currentHunt.passName, standsLoading]);
 
@@ -2019,8 +2042,8 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
       }
       
       // Remove the alert for this hunter
-      if (!hasUserData(user)) return;
-      const hunterName = `${user.firstName} ${user.lastName}`;
+      if (!user || typeof user !== 'object' || !('firstName' in user) || !('lastName' in user)) return;
+      const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
       const alertKey = `wildlifeAlert_${hunterName}`;
       localStorage.removeItem(alertKey);
       
@@ -3604,12 +3627,11 @@ export default function NavigateToStand({ onMenuOpen, forceNoActiveHunt = false 
                 
                 // Tell server this alert has been acknowledged
                 try {
-                  // Disabled quota alert acknowledge - no active hunts
-                  // await fetch(`/api/mobile-hunt/18/quota-alerts/${quotaAlert.id}/acknowledge`, {
-                  //   method: 'POST',
-                  //   headers: { 'Content-Type': 'application/json' }
-                  // });
-                  console.log(`✅ Quota alert ${quotaAlert.id} acknowledged (disabled - no active hunts)`);
+                  await fetch(`/api/mobile-hunt/18/quota-alerts/${quotaAlert.id}/acknowledge`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                  });
+                  console.log(`✅ Quota alert ${quotaAlert.id} acknowledged on server`);
                 } catch (error) {
                   console.error('Error acknowledging quota alert:', error);
                 }

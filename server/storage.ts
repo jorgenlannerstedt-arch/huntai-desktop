@@ -74,7 +74,7 @@ import {
   type InsertMapDownloadRequest,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, or, sql, count, ne, isNull, gte, lte, getTableColumns } from "drizzle-orm";
+import { eq, desc, and, or, sql, count, ne, isNull, gte, getTableColumns } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -727,15 +727,6 @@ export class DatabaseStorage implements IStorage {
       const user = await this.getUser(userId);
       if (!user?.email) return [];
 
-      // Calculate tomorrow's date - hunts only become visible the day before they start
-      const now = new Date();
-      const tomorrow = new Date(now);
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      tomorrow.setHours(0, 0, 0, 0); // Start of tomorrow
-      
-      const today = new Date(now);
-      today.setHours(0, 0, 0, 0); // Start of today
-
       const invitations = await db
         .select({
           id: huntInvitations.id,
@@ -750,15 +741,8 @@ export class DatabaseStorage implements IStorage {
         .where(
           and(
             eq(huntInvitationRecipients.recipientEmail, user.email),
-            or(
-              eq(huntInvitations.status, "sent"),
-              eq(huntInvitations.status, "aktiv")
-            ),
-            // Hunt becomes visible the day before: hunt date must be tomorrow or today
-            and(
-              gte(huntInvitations.huntDate, today),
-              lte(huntInvitations.huntDate, tomorrow)
-            )
+            eq(huntInvitations.status, "sent"),
+            gte(huntInvitations.huntDate, new Date())
           )
         );
 
