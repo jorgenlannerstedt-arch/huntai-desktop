@@ -252,8 +252,7 @@ export default function Friends() {
                 : 
                 // Show empty when no real images are available
                 []
-                {
-                  id: 6,
+              ).map((photo) => (
                   imageUrl: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImYiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzhjOGM4YztzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM1YTVhNWE7c3RvcC1vcGFjaXR5OjEiIC8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNmKSIvPjxwYXRoIGQ9Im0yNzAgMTUwYy0yNSAwLTQ1IDEwLTU1IDI1LTEwIDIwLTUgNDUgMTAgNjAgMjAgMTUgNDAgMjAgNjUgMTUgMzAtNSA1NS0yNSA2NS01MCA4LTIwIDUtNDAtNS02MC0xNS0yNS0zNS00MC01NS00NS0xNS01LTIwLTUtMjAgNXoiIGZpbGw9IiMyMjEiIC8+PGVsbGlwc2UgY3g9IjI4NSIgY3k9IjEzMCIgcng9IjUiIHJ5PSI4IiBmaWxsPSIjMjIxIi8+PHBhdGggZD0ibTI4MCA5MGM1LTIwIDEwLTMwIDIwLTM1IDEwLTUgMjAtNSAzMCAwIDEwIDUgMTUgMTUgMjAgMzUgNSAzMCAwIDQwLTUgNDUtMTAgNS0yMCA1LTMwIDAtMTAtNS0xNS0xNS0yMC0zMC01LTI1LTUtNDAtMTUtNDV6IiBmaWxsPSIjMjIxIiAvPjx0ZXh0IHg9IjUwJSIgeT0iODIlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+UmVuPC90ZXh0Pjwvc3ZnPg==",
                   userName: "Peter Lindström",
                   message: "Morgondimma och perfekt renbock i Lappland.",
