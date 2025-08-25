@@ -766,18 +766,18 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
 
   // Hunt data from real hunt invitation system (current user's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
-    name: "Morgonjakten vid Bergvik",
+    name: hasActiveHunt ? "Morgonjakten vid Bergvik" : "HuntAi", // Show generic app name when no active hunt
     userName: "Välkommen", // Will be updated when user data loads
     currentDay: 1,
     totalDays: 2, // Based on real hunt invitation data
     currentPassIndex: 0, // Index in assigned stands array
     totalPasses: 1, // Will be updated from real assignments
-    passName: "Gryt", // Magnus's actual assigned pass from database
+    passName: hasActiveHunt ? "Gryt" : "", // No pass when no active hunt
     huntType: "älgjakt",
     currentDayStatus: 'inactive' as 'active' | 'inactive', // Start as inactive (waiting for hunt leader)
-    assignedStands: [
+    assignedStands: hasActiveHunt ? [
       { standName: "Gryt", description: "Norra skogsdungen", day: 1 }
-    ] as Array<{ standName: string; description: string; day?: number }> // Will be updated from hunt invitation
+    ] : [] as Array<{ standName: string; description: string; day?: number }> // Empty when no active hunt
   });
 
   // Update userName when user data loads
@@ -795,6 +795,23 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
       }));
     }
   }, [user]);
+
+  // Update hunt data when hunt invitation data loads (only if hasActiveHunt)
+  useEffect(() => {
+    if (hasActiveHunt && huntData && (huntData as any).title) {
+      setCurrentHunt(prev => ({
+        ...prev,
+        name: (huntData as any).title
+      }));
+    } else if (!hasActiveHunt) {
+      // Reset to generic app name when no active hunt
+      setCurrentHunt(prev => ({
+        ...prev,
+        name: "HuntAi",
+        passName: ""
+      }));
+    }
+  }, [huntData, hasActiveHunt]);
 
   // Check for selected pass from localStorage on component mount and when storage changes
   useEffect(() => {
