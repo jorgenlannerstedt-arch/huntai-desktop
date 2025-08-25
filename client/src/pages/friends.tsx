@@ -17,7 +17,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { MessageCircle, Users, UserMinus, Camera, Plus, Heart, MessageSquare, Share2, MapPin, Activity, UserPlus, Search, Send, Trash2 } from "lucide-react";
+import { MessageCircle, Users, UserMinus, Camera, Plus, Heart, MessageSquare, Share2, MapPin, Activity, UserPlus, Search, Send, Trash2, ChevronDown, ChevronUp } from "lucide-react";
 import type { User, Notification, WildlifeImage } from "@shared/schema";
 
 // Extended notification type with user info
@@ -53,6 +53,7 @@ export default function Friends() {
   const [isPostDetailOpen, setIsPostDetailOpen] = useState(false);
   const [friendToDelete, setFriendToDelete] = useState<any>(null);
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [isFriendsExpanded, setIsFriendsExpanded] = useState(false);
 
   const acceptFriendMutation = useMutation({
     mutationFn: async (requesterId: string) => {
@@ -411,16 +412,35 @@ export default function Friends() {
             <div className="space-y-6">
               {/* Dina vänner */}
               <Card className="bg-white/95 backdrop-blur-sm shadow-lg border-0">
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-lg text-charcoal flex items-center gap-2">
+                <CardHeader className="pb-2">
+                  <CardTitle 
+                    className="text-lg text-charcoal flex items-center gap-2 cursor-pointer hover:text-gray-600 transition-colors"
+                    onClick={() => setIsFriendsExpanded(!isFriendsExpanded)}
+                  >
                     <Users className="w-4 h-4" />
                     Dina vänner
+                    {isFriendsExpanded ? (
+                      <ChevronUp className="w-4 h-4 ml-auto" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 ml-auto" />
+                    )}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="p-6 pt-0">
-                  {Array.isArray(friends) && friends.length > 0 ? (
-                    <div className="space-y-3">
-                      {friends.slice(0, 6).map((friend: any) => (
+                {isFriendsExpanded && (
+                  <CardContent className="p-6 pt-0">
+                    {Array.isArray(friends) && friends.length > 0 ? (
+                      <div className="space-y-3">
+                        {friends
+                          .sort((a: any, b: any) => {
+                            const nameA = a.firstName && a.lastName ? 
+                              `${a.firstName} ${a.lastName}` : 
+                              a.email?.split('@')[0] || 'Okänd användare';
+                            const nameB = b.firstName && b.lastName ? 
+                              `${b.firstName} ${b.lastName}` : 
+                              b.email?.split('@')[0] || 'Okänd användare';
+                            return nameA.localeCompare(nameB, 'sv');
+                          })
+                          .slice(0, 6).map((friend: any) => (
                         <div key={friend.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50">
                           {friend.profileImageUrl ? (
                             <img 
@@ -470,19 +490,20 @@ export default function Friends() {
                           </div>
                         </div>
                       ))}
-                      
-                      {friends.length > 6 && (
-                        <p className="text-xs text-gray-500 text-center mt-2">
-                          ... och {friends.length - 6} till
-                        </p>
-                      )}
-                    </div>
-                  ) : (
-                    <p className="text-gray-500 text-center py-4 text-sm">
-                      Inga vänner än
-                    </p>
-                  )}
-                </CardContent>
+                        
+                        {friends.length > 6 && (
+                          <p className="text-xs text-gray-500 text-center mt-2">
+                            ... och {friends.length - 6} till
+                          </p>
+                        )}
+                      </div>
+                    ) : (
+                      <p className="text-gray-500 text-center py-4 text-sm">
+                        Inga vänner än
+                      </p>
+                    )}
+                  </CardContent>
+                )}
               </Card>
 
               {/* Hitta nya vänner */}
