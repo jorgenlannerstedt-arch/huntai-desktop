@@ -49,6 +49,14 @@ export default function HuntForm() {
   const [selectedShotSession, setSelectedShotSession] = useState<string | null>(null);
   const [mapKey, setMapKey] = useState(0);
   const [huntImages, setHuntImages] = useState<File[]>([]);
+  
+  // Debug logging for image state
+  useEffect(() => {
+    console.log('🖼️ IMAGES DEBUG: huntImages state:', huntImages.length, 'files');
+    huntImages.forEach((file, index) => {
+      console.log(`🖼️ IMAGES DEBUG: File ${index}:`, file.name, file.size, 'bytes');
+    });
+  }, [huntImages]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [weightEstimation, setWeightEstimation] = useState<string>("");
   const [showDetails, setShowDetails] = useState(false);
@@ -944,6 +952,7 @@ export default function HuntForm() {
                       console.log('🔴 BUTTON: Form validation state:', form.formState);
                       console.log('🔴 BUTTON: Form errors:', form.formState.errors);
                       console.log('🔴 BUTTON: Form values:', form.getValues());
+      console.log('🖼️ IMAGES DEBUG: About to submit with', huntImages.length, 'images');
                       // Don't prevent default - let form handle submission
                     }}
                   >
