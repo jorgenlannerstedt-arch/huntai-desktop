@@ -787,11 +787,11 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
         ? `${(user as any).firstName} ${(user as any).lastName}`
         : (user as any).email 
           ? (user as any).email.split('@')[0]
-          : "Välkommen";
+          : "Användare";
       
       setCurrentHunt(prev => ({
         ...prev,
-        userName: displayName
+        userName: `Välkommen ${displayName}, vid jakt visas information om pass med mera här.`
       }));
     }
   }, [user]);
