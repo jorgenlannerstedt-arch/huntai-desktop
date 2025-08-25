@@ -41,9 +41,18 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     queryKey: ["/api/auth/user"],
   });
 
+  // Check if user has any properties (jaktmark)
+  const { data: userProperties } = useQuery({
+    queryKey: ["/api/properties"],
+    enabled: !!user, // Only load when user is authenticated
+  });
+
+  // Determine if user has hunting properties
+  const hasProperties = userProperties && Array.isArray(userProperties) && userProperties.length > 0;
+
   const { data: huntInvitationData } = useQuery({
     queryKey: [`/api/mobile-hunt/18`],
-    enabled: !!user && hasActiveHunt, // Only load when there's an active hunt
+    enabled: !!user && hasActiveHunt && hasProperties, // Only load when user has properties and active hunt
   });
   
   // State management
@@ -680,19 +689,19 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   const { data: huntData, isLoading: huntDataLoading, error: huntDataError } = useQuery({
     queryKey: ['/api/mobile-hunt/18'],
     staleTime: 30000,
-    enabled: hasActiveHunt // Only load when there's an active hunt
+    enabled: hasActiveHunt && hasProperties // Only load when user has properties and active hunt
   });
 
   // Query for hunting day status
   const { data: huntingDayStatus } = useQuery({
     queryKey: ['/api/mobile-hunt/18/hunting-day-status'],
-    enabled: hasActiveHunt, // Only load when there's an active hunt
+    enabled: hasActiveHunt && hasProperties, // Only load when user has properties and active hunt
   });
 
   // Fetch participant assignment data
   const { data: participantData } = useQuery({
     queryKey: ['/api/mobile-hunt/18/participants'],
-    enabled: hasActiveHunt, // Only load when there's an active hunt
+    enabled: hasActiveHunt && hasProperties, // Only load when user has properties and active hunt
   });
 
   // TEMPORARY WORKAROUND: Use known S2 coordinates while debugging network issue
@@ -701,10 +710,20 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   const [standsError, setStandsError] = useState<Error | null>(null);
 
   useEffect(() => {
-    console.log('🔧 STARTUP: Loading ALL hunting stands from Bergvik property');
+    console.log('🔧 STARTUP: Checking if user has properties before loading hunting stands');
     
     const loadAllHuntingStands = async () => {
       let allPropertyStands = [];
+      
+      // Only load hunting stands if user has properties
+      if (!hasProperties) {
+        console.log('🚫 User has no properties - skipping hunting stands load');
+        setHuntingStands([]);
+        setStandsError(null);
+        setStandsLoading(false);
+        return;
+      }
+      
       try {
         // Try to fetch ALL hunting stands from the property
         const response = await fetch('/api/mobile-hunt/18/hunting-stands');
@@ -747,13 +766,13 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     };
     
     loadAllHuntingStands();
-  }, []);
+  }, [hasProperties]);
 
 
   // Load allowed wildlife data for this hunt
   const { data: allowedWildlife } = useQuery({
     queryKey: ['/api/mobile-hunt/18/allowed-wildlife'],
-    enabled: hasActiveHunt // Only load when there's an active hunt
+    enabled: hasActiveHunt && hasProperties // Only load when user has properties and active hunt
   });
 
   // Debug for hunting stands availability
@@ -762,7 +781,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
       console.log('✅ Hunting stands ready for pass visibility:', huntingStands.length);
       console.log('  Available passes:', huntingStands.map(s => s.name).join(', '));
     }
-  }, [huntingStands]);
+  }, [hasProperties, huntingStands]);
 
   // Hunt data from real hunt invitation system (current user's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
@@ -789,18 +808,29 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
           ? (user as any).email.split('@')[0]
           : "Användare";
       
+      // Different message based on whether user has properties
+      let message;
+      if (hasProperties === false) {
+        message = `${displayName}, gå med i en jakt eller skapa din jaktmark för att komma igång.`;
+      } else if (hasProperties === true) {
+        message = `${displayName}, vid jakt visas information om pass med mera här.`;
+      } else {
+        // Still loading properties
+        message = `${displayName}, laddar...`;
+      }
+      
       setCurrentHunt(prev => ({
         ...prev,
-        userName: `${displayName}, vid jakt visas information om pass med mera här.`
+        userName: message
       }));
     } else {
       // Set default message when no user
       setCurrentHunt(prev => ({
         ...prev,
-        userName: "vid jakt visas information om pass med mera här."
+        userName: "laddar..."
       }));
     }
-  }, [user]);
+  }, [user, hasProperties]);
 
   // Update hunt data when hunt invitation data loads (only if hasActiveHunt)
   useEffect(() => {
