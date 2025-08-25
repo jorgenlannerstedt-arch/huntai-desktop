@@ -50,9 +50,23 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   // Determine if user has hunting properties
   const hasProperties = userProperties && Array.isArray(userProperties) && userProperties.length > 0;
 
+  // Check for active hunts first
+  const { data: activeHunts, isLoading: activeHuntsLoading } = useQuery({
+    queryKey: ['/api/my-active-hunts'],
+    enabled: !!user,
+    staleTime: 30000
+  });
+
+  // Get the first active hunt ID, if any
+  const activeHuntId = activeHunts && activeHunts.length > 0 ? activeHunts[0].id : null;
+  const hasActiveHuntData = !!activeHuntId;
+  
+  console.log('🔧 ACTIVE HUNT DEBUG - activeHunts:', activeHunts, 'activeHuntId:', activeHuntId, 'hasActiveHuntData:', hasActiveHuntData);
+
   const { data: huntInvitationData } = useQuery({
-    queryKey: [`/api/mobile-hunt/18`],
-    enabled: !!user && hasActiveHunt && hasProperties, // Only load when user has properties and active hunt
+    queryKey: [`/api/mobile-hunt/${activeHuntId}`],
+    enabled: !!user && !!activeHuntId && hasProperties, // Only load when we have an active hunt and properties
+    staleTime: 30000
   });
   
   // State management
@@ -223,7 +237,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     const checkForQuotaAlert = async () => {
       try {
         // Poll the API for quota alerts for this hunt
-        const response = await fetch('/api/mobile-hunt/18/quota-alerts');
+        const response = await fetch(`/api/mobile-hunt/${activeHuntId}/quota-alerts`);
         if (response.ok) {
           const data = await response.json();
           
@@ -674,10 +688,10 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   }, [huntTerminated]);
 
   // Load hunt assignment data from actual hunt invitation system
-  console.log('🎯 ASSIGNMENT QUERY CONDITIONS - hasActiveHunt:', hasActiveHunt, 'hasProperties:', hasProperties, 'enabled:', hasActiveHunt && hasProperties);
+  console.log('🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId:', activeHuntId, 'hasProperties:', hasProperties, 'enabled:', !!activeHuntId && hasProperties);
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
-    queryKey: ['/api/mobile-hunt/18/my-assignments'], // Hunt ID 18 = "Morgonjakten vid Bergvik"
-    enabled: hasActiveHunt && hasProperties, // Only load when user has properties and active hunt
+    queryKey: [`/api/mobile-hunt/${activeHuntId}/my-assignments`],
+    enabled: !!activeHuntId && hasProperties, // Only load when we have an active hunt and properties
     retry: false // Don't retry if user has no access
   });
 
@@ -689,21 +703,21 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
 
   // Load hunt data with hunt day configurations for meeting points
   const { data: huntData, isLoading: huntDataLoading, error: huntDataError } = useQuery({
-    queryKey: ['/api/mobile-hunt/18'],
+    queryKey: [`/api/mobile-hunt/${activeHuntId}`],
     staleTime: 30000,
-    enabled: hasActiveHunt && hasProperties // Only load when user has properties and active hunt
+    enabled: !!activeHuntId && hasProperties // Only load when we have an active hunt and properties
   });
 
   // Query for hunting day status
   const { data: huntingDayStatus } = useQuery({
-    queryKey: ['/api/mobile-hunt/18/hunting-day-status'],
-    enabled: hasActiveHunt && hasProperties, // Only load when user has properties and active hunt
+    queryKey: [`/api/mobile-hunt/${activeHuntId}/hunting-day-status`],
+    enabled: !!activeHuntId && hasProperties, // Only load when we have an active hunt and properties
   });
 
   // Fetch participant assignment data
   const { data: participantData } = useQuery({
-    queryKey: ['/api/mobile-hunt/18/participants'],
-    enabled: hasActiveHunt && hasProperties, // Only load when user has properties and active hunt
+    queryKey: [`/api/mobile-hunt/${activeHuntId}/participants`],
+    enabled: !!activeHuntId && hasProperties, // Only load when we have an active hunt and properties
   });
 
   // TEMPORARY WORKAROUND: Use known S2 coordinates while debugging network issue
@@ -728,7 +742,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
       
       try {
         // Try to fetch ALL hunting stands from the property
-        const response = await fetch('/api/mobile-hunt/18/hunting-stands');
+        const response = await fetch(`/api/mobile-hunt/${activeHuntId}/hunting-stands`);
         if (response.ok) {
           allPropertyStands = await response.json();
           console.log('✅ Loaded ALL hunting stands from API:', allPropertyStands.length);
@@ -773,8 +787,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
 
   // Load allowed wildlife data for this hunt
   const { data: allowedWildlife } = useQuery({
-    queryKey: ['/api/mobile-hunt/18/allowed-wildlife'],
-    enabled: hasActiveHunt && hasProperties // Only load when user has properties and active hunt
+    queryKey: [`/api/mobile-hunt/${activeHuntId}/allowed-wildlife`],
+    enabled: !!activeHuntId && hasProperties // Only load when we have an active hunt and properties
   });
 
   // Debug for hunting stands availability
@@ -3083,7 +3097,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
                               setShowVoicePopup(false);
                               
                               // Send voice observation to API
-                              const huntId = 18;
+                              const huntId = activeHuntId;
                               const userId = user?.id || '';
                               
                               const voiceObservation = {
@@ -3287,7 +3301,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
                     // Send voice observation to hunt leader admin panel
                     console.log('🎙️ Sending voice observation to hunt leader:', editableText);
                     
-                    const response = await fetch(`/api/mobile-hunt/18/voice-observations`, {
+                    const response = await fetch(`/api/mobile-hunt/${activeHuntId}/voice-observations`, {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
                       body: JSON.stringify({
@@ -3296,7 +3310,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
                         sessionNumber: 1, // Current session number
                         standName: currentHunt.passName, // Current pass name
                         huntDate: huntInvitationData?.huntDate ? new Date(huntInvitationData.huntDate).toISOString().split('T')[0] : '2025-08-06', // Hunt date from invitation
-                        huntInvitationId: 18 // Hunt invitation ID
+                        huntInvitationId: activeHuntId // Dynamic hunt invitation ID
                       })
                     });
 
@@ -3711,7 +3725,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
                 
                 // Tell server this alert has been acknowledged
                 try {
-                  await fetch(`/api/mobile-hunt/18/quota-alerts/${quotaAlert.id}/acknowledge`, {
+                  await fetch(`/api/mobile-hunt/${activeHuntId}/quota-alerts/${quotaAlert.id}/acknowledge`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' }
                   });
