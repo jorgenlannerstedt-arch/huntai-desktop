@@ -1,186 +1,113 @@
-import React, { useEffect, useRef, useState } from 'react';
-import mapboxgl from 'mapbox-gl';
-import 'mapbox-gl/dist/mapbox-gl.css';
-import { MapPin, Navigation } from 'lucide-react';
-
-// Set your Mapbox access token using the configured secret
-const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
-mapboxgl.accessToken = MAPBOX_TOKEN || '';
+import React from 'react';
+import MobSplashBg from '@assets/Figma/mobsplash.jpg';
+import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
+import { Settings, Search, Calendar } from 'lucide-react';
 
 interface NoActiveHuntMapProps {
   onLocationUpdate?: (location: { latitude: number; longitude: number }) => void;
 }
 
 const NoActiveHuntMap: React.FC<NoActiveHuntMapProps> = ({ onLocationUpdate }) => {
-  const mapContainer = useRef<HTMLDivElement>(null);
-  const map = useRef<mapboxgl.Map | null>(null);
-  const [userLocation, setUserLocation] = useState<{ latitude: number; longitude: number } | null>(null);
-  const [locationError, setLocationError] = useState<string>('');
-
-  useEffect(() => {
-    if (!mapContainer.current || map.current) return;
-
-    // Check if token is available
-    const token = mapboxgl.accessToken;
-    console.log('Initializing Mapbox map with token length:', token?.length);
-    
-    if (!token || token.length === 0) {
-      console.error('Mapbox token not available - cannot initialize map');
-      setLocationError('Kartan kunde inte laddas');
-      return;
-    }
-
-    // Get user's current position first
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const location = {
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude
-          };
-          setUserLocation(location);
-          onLocationUpdate?.(location);
-          initializeMap(location);
-        },
-        (error) => {
-          console.error('Geolocation error:', error);
-          setLocationError('Kunde inte få din position');
-          // Initialize map with default location (Bergvik)
-          const defaultLocation = { latitude: 59.290707, longitude: 18.388554 };
-          setUserLocation(defaultLocation);
-          initializeMap(defaultLocation);
-        },
-        {
-          enableHighAccuracy: true,
-          timeout: 10000,
-          maximumAge: 300000
-        }
-      );
-    } else {
-      setLocationError('Geolokalisering stöds inte');
-      // Initialize map with default location
-      const defaultLocation = { latitude: 59.290707, longitude: 18.388554 };
-      setUserLocation(defaultLocation);
-      initializeMap(defaultLocation);
-    }
-
-    function initializeMap(location: { latitude: number; longitude: number }) {
-      if (!mapContainer.current) return;
-
-      try {
-        // Initialize map
-        map.current = new mapboxgl.Map({
-          container: mapContainer.current,
-          style: 'mapbox://styles/mapbox/outdoors-v12', // Perfect for hunting
-          center: [location.longitude, location.latitude],
-          zoom: 14,
-          bearing: 0,
-          pitch: 0,
-          attributionControl: false,
-          logoPosition: 'bottom-left'
-        });
-
-        map.current.on('load', () => {
-          console.log('Mapbox map loaded successfully');
-        });
-
-        map.current.on('error', (e) => {
-          console.error('Mapbox error:', e);
-          setLocationError('Fel vid laddning av karta');
-        });
-
-        // Add geolocation control
-        const geolocateControl = new mapboxgl.GeolocateControl({
-          positionOptions: {
-            enableHighAccuracy: true,
-            maximumAge: 30000,
-            timeout: 27000
-          },
-          trackUserLocation: true,
-          showUserHeading: true,
-          showAccuracyCircle: false,
-          showUserLocation: true
-        });
-
-        if (map.current) {
-          map.current.addControl(geolocateControl);
-          
-          // Add navigation controls
-          map.current.addControl(new mapboxgl.NavigationControl(), 'top-right');
-        }
-
-        // Handle geolocation updates
-        geolocateControl.on('geolocate', (position) => {
-          const { longitude, latitude } = position.coords;
-          const newLocation = { latitude, longitude };
-          setUserLocation(newLocation);
-          onLocationUpdate?.(newLocation);
-        });
-
-      } catch (error) {
-        console.error('Failed to initialize Mapbox:', error);
-        setLocationError('Kartan kunde inte initieras');
-      }
-    }
-
-    return () => {
-      if (map.current) {
-        map.current.remove();
-        map.current = null;
-      }
-    };
-  }, [onLocationUpdate]);
-
   return (
-    <div className="relative w-full h-full overflow-hidden bg-gray-100">
-      {/* Header */}
-      <div className="absolute top-0 left-0 right-0 z-20 bg-white/90 backdrop-blur-sm border-b border-gray-200">
-        <div className="flex items-center justify-between p-4">
-          <div className="flex items-center space-x-2">
-            <Navigation className="w-5 h-5 text-orange-500" />
-            <h1 className="text-lg font-semibold text-gray-900">HuntAi</h1>
-          </div>
-          <div className="flex items-center space-x-2 text-sm text-gray-600">
-            <MapPin className="w-4 h-4" />
-            {userLocation ? (
-              <span>
-                {userLocation.latitude.toFixed(6)}, {userLocation.longitude.toFixed(6)}
-              </span>
-            ) : (
-              <span>Hämtar position...</span>
-            )}
-          </div>
-        </div>
+    <div className="fixed inset-0 bg-white overflow-hidden">
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <img 
+          src={MobSplashBg} 
+          alt="HuntAi Mobile Background" 
+          className="w-full h-full object-cover min-h-screen"
+        />
       </div>
-
-      {/* Map Container */}
-      <div 
-        ref={mapContainer} 
-        className="absolute inset-0 w-full h-full"
-        style={{ 
-          paddingTop: '80px' // Account for header
-        }}
-      />
-
-      {/* Status Message */}
-      <div className="absolute bottom-4 left-4 right-4 z-20">
-        <div className="bg-white/90 backdrop-blur-sm rounded-lg p-4 shadow-lg border border-gray-200">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-semibold text-gray-900">Ingen aktiv jakt</h3>
-              <p className="text-sm text-gray-600">
-                Kartan visar din nuvarande position
-              </p>
-            </div>
-            <div className="text-orange-500">
-              <Navigation className="w-6 h-6" />
-            </div>
+      
+      {/* Content overlay */}
+      <div className="relative z-10 flex flex-col h-full">
+        {/* Logo at the top */}
+        <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
+          <img 
+            src={HuntbaseLogoVertical} 
+            alt="HuntAi Logo" 
+            className="w-40 h-auto"
+          />
+        </div>
+        
+        {/* Main content */}
+        <div className="flex flex-col items-center px-4 max-w-xl mx-auto w-full" style={{ paddingTop: '16px' }}>
+          
+          {/* Status message */}
+          <div className="mb-6 px-2">
+            <h2 className="text-gray-700 text-center mb-2"
+               style={{ 
+                 fontFamily: 'Rockwell, serif',
+                 fontSize: '24px',
+                 fontWeight: 'normal'
+               }}>
+              Ingen jakt för närvarande
+            </h2>
+            <p className="text-gray-600 text-center mobile-text-safe"
+               style={{ 
+                 fontSize: 'clamp(17px, 4.4vw, 21px)',
+                 lineHeight: '1.3',
+                 wordBreak: 'keep-all',
+                 overflowWrap: 'break-word'
+               }}>
+              Du har inga aktiva jakter just nu. Sök efter jakter eller vänta på inbjudningar från jaktledare.
+            </p>
           </div>
-          {locationError && (
-            <div className="mt-2 p-2 bg-red-50 border border-red-200 rounded text-sm text-red-600">
-              {locationError}
-            </div>
-          )}
+          
+          {/* Action buttons */}
+          <button
+            className="w-full bg-orange-500 text-white font-bold rounded-md mb-4 mobile-touch-target transition-colors hover:bg-orange-600 active:bg-orange-700 flex items-center justify-center"
+            style={{
+              fontFamily: 'Rockwell, serif',
+              fontSize: '16px',
+              maxWidth: '320px',
+              height: '52px',
+              paddingTop: '4px'
+            }}
+          >
+            <Search className="w-5 h-5 mr-2" />
+            Sök efter jakter
+          </button>
+          
+          <button
+            className="w-full bg-black text-white font-bold rounded-md mb-4 mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900 flex items-center justify-center"
+            style={{
+              fontFamily: 'Rockwell, serif',
+              fontSize: '16px',
+              maxWidth: '320px',
+              height: '52px',
+              paddingTop: '4px'
+            }}
+          >
+            <Calendar className="w-5 h-5 mr-2" />
+            Kommande jakter
+          </button>
+          
+          <button
+            className="w-full border-2 border-black text-black font-bold rounded-md mb-6 mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100 flex items-center justify-center"
+            style={{
+              fontFamily: 'Rockwell, serif',
+              fontSize: '16px',
+              maxWidth: '320px',
+              height: '52px',
+              paddingTop: '4px'
+            }}
+          >
+            <Settings className="w-5 h-5 mr-2" />
+            Inställningar
+          </button>
+        </div>
+        
+        {/* Bottom copyright */}
+        <div className="mt-auto mb-4 flex justify-center">
+          <p className="text-gray-500 text-center"
+             style={{ 
+               fontFamily: 'Rockwell, serif',
+               fontSize: '12px',
+               fontWeight: 'normal'
+             }}>
+            © 2025 HuntAi
+          </p>
         </div>
       </div>
     </div>
