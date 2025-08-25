@@ -282,30 +282,30 @@ export default function MobileApp() {
     setCurrentScreen('navigate-to-stand');
   };
 
-  // TEMPORARILY DISABLED: Second useEffect to handle authentication state changes after initial load
-  // useEffect(() => {
-  //   // Skip if we're still loading or in development mode
-  //   const urlParams = new URLSearchParams(window.location.search);
-  //   const isDevelopmentMode = urlParams.get('dev') === 'true';
-  //   
-  //   if (isDevelopmentMode || isLoading) {
-  //     return;
-  //   }
+  // Second useEffect to handle authentication state changes after initial load
+  useEffect(() => {
+    // Skip if we're still loading or in development mode
+    const urlParams = new URLSearchParams(window.location.search);
+    const isDevelopmentMode = urlParams.get('dev') === 'true';
+    
+    if (isDevelopmentMode || isLoading) {
+      return;
+    }
 
-  //   // Handle authentication state changes
-  //   if (isAuthenticated && user) {
-  //     console.log('User authenticated via auth service, caching data');
-  //     cacheEssentialData(user);
-  //     
-  //     // Go directly to the hunting interface - no demo selection
-  //     console.log('User authenticated, showing hunting interface directly');
-  //     setCurrentScreen('navigate-to-stand');
-  //   } else if (!isAuthenticated && (currentScreen === 'authenticated' || currentScreen === 'navigate-to-stand')) {
-  //     // User was logged out, return to welcome screen
-  //     console.log('User logged out, returning to welcome screen');
-  //     setCurrentScreen('welcome');
-  //   }
-  // }, [isAuthenticated, user, isLoading, currentScreen]);
+    // Handle authentication state changes
+    if (isAuthenticated && user) {
+      console.log('User authenticated via auth service, caching data');
+      cacheEssentialData(user);
+      
+      // Go directly to the hunting interface - no demo selection
+      console.log('User authenticated, showing hunting interface directly');
+      setCurrentScreen('navigate-to-stand');
+    } else if (!isAuthenticated && (currentScreen === 'authenticated' || currentScreen === 'navigate-to-stand')) {
+      // User was logged out, return to welcome screen
+      console.log('User logged out, returning to welcome screen');
+      setCurrentScreen('welcome');
+    }
+  }, [isAuthenticated, user, isLoading, currentScreen]);
 
   // Loading screen
   if (currentScreen === 'loading') {
