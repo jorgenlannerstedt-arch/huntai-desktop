@@ -113,15 +113,12 @@ export default function SimpleLeafletMap({
                 position: absolute;
                 width: 12px;
                 height: 12px;
-                top: -18px;
-                left: 50%;
-                margin-left: -6px;
-                transform-origin: 6px 34px;
+                top: -16px;
+                left: calc(50% - 6px);
+                transform-origin: 6px 32px;
                 transition: transform 0.1s ease;
                 cursor: pointer;
-                display: flex;
-                align-items: center;
-                justify-content: center;
+                z-index: 1000;
               ">
                 <div style="
                   width: 0;
@@ -129,6 +126,7 @@ export default function SimpleLeafletMap({
                   border-left: 6px solid transparent;
                   border-right: 6px solid transparent;
                   border-bottom: 12px solid #dc2626;
+                  transform: rotate(-90deg);
                 "></div>
               </div>
             </div>`,
@@ -164,7 +162,7 @@ export default function SimpleLeafletMap({
           const deltaX = mouseX - centerX;
           const deltaY = mouseY - centerY;
           
-          const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI);
+          const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI) + 90;
           triangle.style.transform = `rotate(${angle}deg)`;
         };
         
@@ -191,7 +189,7 @@ export default function SimpleLeafletMap({
               const deltaX = moveEvent.clientX - centerX;
               const deltaY = moveEvent.clientY - centerY;
               
-              const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI);
+              const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI) + 90;
               savedAngle = angle;
               triangle.style.transform = `rotate(${angle}deg)`;
             };
