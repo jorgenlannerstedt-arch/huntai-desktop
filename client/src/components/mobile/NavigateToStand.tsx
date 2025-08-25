@@ -676,7 +676,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   // Load hunt assignment data from actual hunt invitation system
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
     queryKey: ['/api/mobile-hunt/18/my-assignments'], // Hunt ID 18 = "Morgonjakten vid Bergvik"
-    enabled: hasActiveHunt // Only load when there's an active hunt
+    enabled: hasActiveHunt, // Only load when there's an active hunt (regardless of properties)
+    retry: false // Don't retry if user has no access
   });
 
   // DEBUG: Log hunt assignments when they change
@@ -2124,8 +2125,14 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   console.log('🔧 Current hunt mode in render:', huntMode);
   
   // Show loading state while hunt data is being fetched - but only if we have an active hunt
-  if (hasActiveHunt && (huntDataLoading || assignmentsLoading || standsLoading)) {
+  // Only wait for queries that are actually enabled based on user properties
+  const shouldWaitForHuntData = hasActiveHunt && hasProperties && huntDataLoading;
+  const shouldWaitForAssignments = hasActiveHunt && assignmentsLoading;
+  const shouldWaitForStands = hasActiveHunt && hasProperties && standsLoading;
+  
+  if (shouldWaitForHuntData || shouldWaitForAssignments || shouldWaitForStands) {
     console.log('🔧 Showing loading state - huntDataLoading:', huntDataLoading, 'assignmentsLoading:', assignmentsLoading, 'standsLoading:', standsLoading);
+    console.log('🔧 hasProperties:', hasProperties, 'hasActiveHunt:', hasActiveHunt);
     return (
       <div className="relative w-full h-screen bg-gray-900 flex items-center justify-center">
         <div className="text-white text-xl">Laddar jaktdata...</div>
@@ -2144,7 +2151,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   }
 
   // Show loading state if hunt data is empty/incomplete - but only if we expect hunt data
-  if (hasActiveHunt && (!huntData || !(huntData as any)?.currentDayMeetingPoint)) {
+  if (hasActiveHunt && hasProperties && (!huntData || !(huntData as any)?.currentDayMeetingPoint)) {
     console.log('🔧 Hunt data incomplete, showing loading state. huntData:', huntData);
     return (
       <div className="relative w-full h-screen bg-gray-900 flex items-center justify-center">
