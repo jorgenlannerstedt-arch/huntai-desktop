@@ -48,7 +48,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   });
 
   // Determine if user has hunting properties
-  const hasProperties = userProperties && Array.isArray(userProperties) && userProperties.length > 0;
+  const hasProperties = false; // TEMPORARY: Force no properties for demo
 
   const { data: huntInvitationData } = useQuery({
     queryKey: [`/api/mobile-hunt/18`],
