@@ -697,7 +697,7 @@ export default function Friends() {
                 <CardHeader className="pb-4">
                   <CardTitle className="text-lg text-charcoal flex items-center gap-2 mt-1">
                     <Activity className="w-4 h-4" />
-                    Senaste aktivitet
+                    Senaste vänaktivitet
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="p-6 pt-0">
@@ -721,7 +721,9 @@ export default function Friends() {
                         const postDate = new Date(post.createdAt);
                         const oneWeekAgo = new Date();
                         oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
-                        return postDate >= oneWeekAgo;
+                        // Only show posts from friends
+                        const isFriendPost = friends && Array.isArray(friends) && friends.some((friend: any) => friend.id === post.userId);
+                        return postDate >= oneWeekAgo && isFriendPost;
                       }).slice(0, 6).map((post: any) => (
                         <div key={post.id} className="text-sm">
                           <div className="flex items-start gap-2">
@@ -745,7 +747,7 @@ export default function Friends() {
                     </div>
                   ) : (
                     <div className="space-y-3 max-h-[240px] overflow-y-auto">
-                      {/* Demo activity data - recent activities only */}
+                      {/* Demo friend activity data - recent activities only */}
                       <div className="text-sm">
                         <div className="flex items-start gap-2">
                           <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-xs">
