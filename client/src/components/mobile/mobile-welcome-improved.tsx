@@ -1,6 +1,5 @@
 import React from 'react';
 import MobSplashBg from '@assets/Figma/mobsplash.jpg';
-import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface MobileWelcomeImprovedProps {
   onCreateAccount: () => void;
@@ -28,17 +27,8 @@ export default function MobileWelcomeImproved({
       
       {/* Content overlay with proper React components */}
       <div className="relative z-10 flex flex-col h-full">
-        {/* Logo at the top with consistent positioning */}
-        <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
-          <img 
-            src={HuntbaseLogoVertical} 
-            alt="HuntAi Logo" 
-            className="w-40 h-auto"
-          />
-        </div>
-        
-        {/* Main content positioned closer to logo */}
-        <div className="flex flex-col items-center px-4 max-w-xl mx-auto w-full" style={{ paddingTop: '16px' }}>
+        {/* Main content positioned with top padding */}
+        <div className="flex flex-col items-center px-4 max-w-xl mx-auto w-full" style={{ paddingTop: '72px' }}>
           
           {/* Description text */}
           <div className="mb-6 px-2">
