@@ -281,7 +281,7 @@ function HeatmapLayer({ hunts, wildlifeObservations, selectedSpecies, showHunts,
       const huntPoints: [number, number, number][] = filteredHunts.map((hunt: Hunt) => [
         hunt.latitude,
         hunt.longitude,
-        2.0 // Higher intensity for shots
+        4.0 // Higher intensity for shots
       ]);
       combinedHeatPoints.push(...huntPoints);
     }
@@ -312,7 +312,7 @@ function HeatmapLayer({ hunts, wildlifeObservations, selectedSpecies, showHunts,
       const observationPoints: [number, number, number][] = filteredObservations.map((observation: any) => [
         observation.latitude,
         observation.longitude,
-        1.0 // Lower intensity for observations
+        2.5 // Lower intensity for observations
       ]);
       combinedHeatPoints.push(...observationPoints);
     }
@@ -320,18 +320,18 @@ function HeatmapLayer({ hunts, wildlifeObservations, selectedSpecies, showHunts,
     if (combinedHeatPoints.length === 0) return;
 
     heatLayerRef.current = (L as any).heatLayer(combinedHeatPoints, {
-      radius: 25,
+      radius: 30,
       blur: 35,
       maxZoom: 18,
-      max: 3,
-      minOpacity: 0.2,
+      max: 4,
+      minOpacity: 0.4,
       gradient: {
         0.0: 'transparent',
-        0.2: 'rgba(0, 100, 255, 0.4)',
-        0.4: 'rgba(0, 200, 255, 0.5)',
-        0.6: 'rgba(100, 255, 100, 0.6)',
-        0.8: 'rgba(255, 200, 0, 0.7)',
-        1.0: 'rgba(255, 100, 0, 0.8)'
+        0.2: 'rgba(0, 100, 255, 0.6)',
+        0.4: 'rgba(0, 200, 255, 0.7)',
+        0.6: 'rgba(100, 255, 100, 0.8)',
+        0.8: 'rgba(255, 200, 0, 0.9)',
+        1.0: 'rgba(255, 100, 0, 1.0)'
       }
     }).addTo(map);
   }, [hunts, wildlifeObservations, selectedSpecies, showHunts, showWildlifeObservations, map]);
