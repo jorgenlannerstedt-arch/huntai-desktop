@@ -572,8 +572,15 @@ export default function MobileApp() {
     }
   }
 
-  // Navigate to Stand screen (Navigera till S1)
+  // Navigate to Stand screen (Navigera till S1) - only if there are active hunts
   if (currentScreen === 'navigate-to-stand') {
+    // Check if user has active hunts before allowing access to navigation
+    if (!activeHunts?.hasActiveHunts || !activeHunts.activeHunts.length) {
+      // Redirect to no-active-hunt screen if no hunts
+      setCurrentScreen('no-active-hunt');
+      return null;
+    }
+    
     return (
       <div className="w-full h-screen overflow-hidden">
         <NavigateToStand />
@@ -581,27 +588,73 @@ export default function MobileApp() {
     );
   }
 
-  // Authenticated user screen - navigation options
+  // Authenticated user screen - full mobile app interface without active hunts
   if (currentScreen === 'authenticated') {
     return (
-      <div className="fixed inset-0 bg-white flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <h1 className="text-2xl font-bold text-black mb-8">Välj demo</h1>
-          <button
-            onClick={() => setCurrentScreen('hunt-verification')}
-            className="w-full bg-blue-600 text-white font-bold rounded-lg py-3 px-6 mb-4"
-          >
-            Jaktverifiering
-          </button>
-          <button
-            onClick={() => {
-              console.log('Jaktnavigation button clicked');
-              setCurrentScreen('hunt-navigation');
-            }}
-            className="w-full bg-green-600 text-white font-bold rounded-lg py-3 px-6"
-          >
-            Jaktnavigation
-          </button>
+      <div className="h-screen w-full bg-gray-50 overflow-auto">
+        {/* Header */}
+        <div className="bg-white shadow-sm px-4 py-3 sticky top-0 z-10">
+          <div className="flex items-center justify-between">
+            <h1 className="text-lg font-semibold text-black">HuntAi</h1>
+            <button 
+              onClick={() => window.location.href = '/api/logout'}
+              className="text-gray-600 hover:text-gray-800 text-sm"
+            >
+              Logga ut
+            </button>
+          </div>
+        </div>
+
+        {/* Main content */}
+        <div className="p-4 space-y-6">
+          {/* No active hunts message */}
+          <div className="bg-white rounded-lg p-6 shadow-sm">
+            <h2 className="text-xl font-semibold text-gray-800 mb-2">Inga aktiva jakter</h2>
+            <p className="text-gray-600 mb-4">
+              Du har för närvarande inga aktiva jakter. Jakter blir synliga dagen före de börjar.
+            </p>
+          </div>
+
+          {/* App features preview */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-medium text-gray-800">Upptäck HuntAi</h3>
+            
+            <div className="bg-white rounded-lg p-4 shadow-sm">
+              <h4 className="font-medium text-gray-800 mb-2">🗺️ Navigering & Kartor</h4>
+              <p className="text-gray-600 text-sm">
+                GPS-navigation till jaktpass, detaljerade kartor och realtidsposition
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg p-4 shadow-sm">
+              <h4 className="font-medium text-gray-800 mb-2">🦌 Viltregistrering</h4>
+              <p className="text-gray-600 text-sm">
+                Röstregistrering av skott och viltobservationer med AI-assistans
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg p-4 shadow-sm">
+              <h4 className="font-medium text-gray-800 mb-2">🐕 Hundspårning</h4>
+              <p className="text-gray-600 text-sm">
+                Realtidsposition för hundar och säkerhetsvarningar
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg p-4 shadow-sm">
+              <h4 className="font-medium text-gray-800 mb-2">👥 Social jakt</h4>
+              <p className="text-gray-600 text-sm">
+                Chatta med andra jägare och dela jaktminnen
+              </p>
+            </div>
+          </div>
+
+          {/* Contact info */}
+          <div className="bg-white rounded-lg p-4 shadow-sm">
+            <h4 className="font-medium text-gray-800 mb-2">Väntar på en jaktinbjudan?</h4>
+            <p className="text-gray-600 text-sm">
+              Kontakta din jaktledare eller begär tillgång till en jakt via QR-kod eller länk.
+            </p>
+          </div>
         </div>
       </div>
     );
