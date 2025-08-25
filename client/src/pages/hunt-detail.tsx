@@ -52,6 +52,7 @@ export default function HuntDetail() {
   const [isShared, setIsShared] = useState(false);
   const [newImages, setNewImages] = useState<File[]>([]);
   const [showImageUpload, setShowImageUpload] = useState(false);
+  const [showBadgeModal, setShowBadgeModal] = useState(false);
   // Redirect to home if not authenticated
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
@@ -391,7 +392,8 @@ export default function HuntDetail() {
                 <img 
                   src={hunt.propertyBadgeUrl} 
                   alt="Jaktmarksmärke" 
-                  className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-lg"
+                  className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-lg cursor-pointer hover:scale-105 transition-transform"
+                  onClick={() => setShowBadgeModal(true)}
                 />
               </div>
             )}
@@ -1123,6 +1125,27 @@ export default function HuntDetail() {
         )}
         </main>
       </div>
+      
+      {/* Badge Detail Modal */}
+      <Dialog open={showBadgeModal} onOpenChange={setShowBadgeModal}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Jaktmarksmärke</DialogTitle>
+            <DialogDescription>
+              {hunt?.propertyName ? `Märke för ${hunt.propertyName}` : 'Jaktmarksmärke'}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex justify-center py-4">
+            {hunt?.propertyBadgeUrl && (
+              <img
+                src={hunt.propertyBadgeUrl}
+                alt="Jaktmarksmärke"
+                className="w-64 h-64 object-cover rounded-lg border border-gray-200 shadow-lg"
+              />
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

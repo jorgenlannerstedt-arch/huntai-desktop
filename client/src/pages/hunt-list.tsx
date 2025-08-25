@@ -1,10 +1,11 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import Navigation from "@/components/navigation";
 import { Card, CardContent } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MapPin, Calendar, Target, Crosshair } from "lucide-react";
@@ -14,6 +15,8 @@ import BackButton from "@/components/back-button";
 
 export default function HuntList() {
   const { toast } = useToast();
+  const [showBadgeModal, setShowBadgeModal] = useState(false);
+  const [selectedBadge, setSelectedBadge] = useState<{url: string, propertyName?: string} | null>(null);
   const { isAuthenticated, isLoading } = useAuth();
   const [location] = useLocation();
   
@@ -194,7 +197,12 @@ export default function HuntList() {
                           <img
                             src={hunt.propertyBadgeUrl}
                             alt="Jaktmarksmärke"
-                            className="w-8 h-8 object-cover rounded-full border-2 border-white shadow-md"
+                            className="w-8 h-8 object-cover rounded-full border-2 border-white shadow-md cursor-pointer hover:scale-110 transition-transform"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedBadge({url: hunt.propertyBadgeUrl!, propertyName: hunt.propertyName});
+                              setShowBadgeModal(true);
+                            }}
                           />
                         </div>
                       )}
@@ -282,6 +290,27 @@ export default function HuntList() {
         )}
       </main>
       </div>
+      
+      {/* Badge Detail Modal */}
+      <Dialog open={showBadgeModal} onOpenChange={setShowBadgeModal}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Jaktmarksmärke</DialogTitle>
+            <DialogDescription>
+              {selectedBadge?.propertyName ? `Märke för ${selectedBadge.propertyName}` : 'Jaktmarksmärke'}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex justify-center py-4">
+            {selectedBadge?.url && (
+              <img
+                src={selectedBadge.url}
+                alt="Jaktmarksmärke"
+                className="w-64 h-64 object-cover rounded-lg border border-gray-200 shadow-lg"
+              />
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
