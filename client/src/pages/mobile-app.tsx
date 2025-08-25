@@ -88,6 +88,10 @@ export default function MobileApp() {
       return;
     }
 
+    // TEMPORARY: Force welcome screen to show login interface
+    setCurrentScreen('welcome');
+    return;
+    
     // Check if user is already authenticated
     if (isAuthenticated && user) {
       await cacheEssentialData(user);
