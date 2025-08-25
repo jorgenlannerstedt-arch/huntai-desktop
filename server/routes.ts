@@ -921,15 +921,6 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     try {
       const userId = req.user.claims.sub;
 
-      // TEMPORARY: Force return no active hunts for user 43466662 to test mobile app no-hunt behavior  
-      if (userId === "43466662") {
-        const response = {
-          hasActiveHunts: false,
-          activeHunts: []
-        };
-        
-        return res.json(response);
-      }
 
       // Get active hunt invitations for the user
       const activeInvitations = await storage.getActiveHuntInvitationsForUser(userId);
