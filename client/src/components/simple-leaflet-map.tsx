@@ -372,7 +372,7 @@ export default function SimpleLeafletMap({
       <CardHeader>
         <CardTitle className="text-lg font-semibold text-charcoal">Välj skottplats</CardTitle>
         <p className="text-sm text-gray-600">
-          Dra markören till rätt position på kartan, justera skottriktning med den röda triangeln
+          Dra markören till din skottposition, justera skottriktning med den röda triangeln
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
