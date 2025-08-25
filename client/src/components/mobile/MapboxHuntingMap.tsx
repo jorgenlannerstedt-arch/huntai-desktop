@@ -354,6 +354,7 @@ interface MapboxHuntingMapProps {
   selectedPassName?: string;
   selectedAreaName?: string | null;
   huntMode?: 'briefing' | 'waiting' | 'started';
+  hasProperties?: boolean;
 }
 
 export default function MapboxHuntingMap({ 
@@ -379,7 +380,8 @@ export default function MapboxHuntingMap({
   targetPassName: propsTargetPassName = null,
   selectedPassName = "",
   selectedAreaName = null,
-  huntMode = 'waiting'
+  huntMode = 'waiting',
+  hasProperties = true
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -415,7 +417,7 @@ export default function MapboxHuntingMap({
     id: 18,
     name: "Morgonjakten vid Bergvik",
     date: "2025-07-21",
-    participants: [
+    participants: hasProperties ? [
       // Don't include Magnus as participant marker - he's only shown when "Find my location" is pressed
       { 
         name: "Erik Johansson", 
@@ -431,7 +433,7 @@ export default function MapboxHuntingMap({
         latitude: 59.295873, 
         longitude: 18.390347
       }
-    ]
+    ] : []
   };
 
   // Current user's assigned pass - dynamically based on props  
@@ -645,8 +647,8 @@ export default function MapboxHuntingMap({
     });
   }, [selectedAreaName, mapLoaded, huntMode]);
 
-  // Actual Bergvik property data from database (complete boundary)
-  const bergvikProperty = {
+  // Actual Bergvik property data from database (complete boundary) - only show if user has properties
+  const bergvikProperty = hasProperties ? {
     id: 1,
     name: "Bergvik",
     boundaries: [
@@ -858,7 +860,7 @@ export default function MapboxHuntingMap({
         ]
       }
     ]
-  };
+  } : { boundaries: [], huntingStands: [], huntingAreas: [] };
 
   useEffect(() => {
     if (!mapContainer.current) return;

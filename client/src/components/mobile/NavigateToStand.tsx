@@ -48,7 +48,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   });
 
   // Determine if user has hunting properties
-  const hasProperties = false; // TEMPORARY: Force no properties for demo
+  const hasProperties = userProperties && Array.isArray(userProperties) && userProperties.length > 0;
 
   const { data: huntInvitationData } = useQuery({
     queryKey: [`/api/mobile-hunt/18`],
@@ -1198,8 +1198,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     return location;
   };
 
-  // Hundförare locations for safety warnings
-  const hundforareData = [
+  // Hundförare locations for safety warnings - only when user has properties
+  const hundforareData = hasProperties ? [
     {
       id: 1,
       name: "Erik Johansson",
@@ -1207,7 +1207,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
       lng: 18.395389,
       role: "Hundförare"
     }
-  ];
+  ] : [];
 
   // Device orientation detection
   const detectMobileOS = () => {
@@ -1693,8 +1693,11 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
       console.log('🔕 Vibration not supported on this device');
     }
     
-    setShotFromOther({ hunterName: "Erik Johansson", pass: "S12", animalType: "Älg", preyDown: false }); // Demo: shooter answered "Nej" - using S12 which exists in assigned stands
-    setShotMessage(`Skott från: Erik Johansson, S12`);
+    // Only show demo shots if user has properties
+    if (hasProperties) {
+      setShotFromOther({ hunterName: "Erik Johansson", pass: "S12", animalType: "Älg", preyDown: false }); // Demo: shooter answered "Nej" - using S12 which exists in assigned stands
+      setShotMessage(`Skott från: Erik Johansson, S12`);
+    }
     // No auto-hide for other hunter shots - only manual dismiss with OK button
   };
 
@@ -2162,6 +2165,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
           hideCurrentStand={false}
           targetPassName={targetPassName}
           huntMode={huntMode as 'briefing' | 'waiting' | 'started' | undefined}
+          hasProperties={hasProperties}
           passLocation={(() => {
             // Don't pass pass location during briefing mode, waiting mode, or waiting-for-leader to prevent auto-zoom
             if (huntMode === 'briefing' || huntMode === 'waiting' || huntMode === 'waiting-for-leader') {
