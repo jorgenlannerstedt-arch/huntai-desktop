@@ -291,9 +291,20 @@ export default function Friends() {
             {/* Left Column - Activity Feed (Wider) */}
             <div className="lg:col-span-2">
               <div className="bg-transparent">
-                <div className="mb-6 flex items-center justify-end">
+                <div className="mb-6 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    {/* Removed heading - just show the filter buttons */}
+                    {viewMode === 'friends' && (
+                      <h3 className="text-lg font-semibold text-charcoal flex items-center gap-2">
+                        <Users className="w-5 h-5" />
+                        Dina vänners jaktbilder
+                      </h3>
+                    )}
+                    {viewMode === 'community' && (
+                      <h3 className="text-lg font-semibold text-charcoal flex items-center gap-2">
+                        <Camera className="w-5 h-5" />
+                        HuntAi community
+                      </h3>
+                    )}
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="flex gap-2">
@@ -328,10 +339,6 @@ export default function Friends() {
                   // Friends photos section
                   friends && friends.length > 0 ? (
                     <div>
-                      <h3 className="text-lg font-semibold text-charcoal mb-4 mt-1 flex items-center gap-2">
-                        <Users className="w-5 h-5" />
-                        Dina vänners jaktbilder
-                      </h3>
                       <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
                         {wildlifeImages?.slice(0, Math.floor(wildlifeImages.length / 2)).map((image: any, index: number) => {
                           // Use actual friend data for friend posts
@@ -409,10 +416,6 @@ export default function Friends() {
                   // Community photos section
                   Array.isArray(wildlifeImages) && wildlifeImages.length > 0 ? (
                     <div>
-                      <h3 className="text-lg font-semibold text-charcoal mb-4 mt-1 flex items-center gap-2">
-                        <Camera className="w-5 h-5" />
-                        HuntAi community
-                      </h3>
                       <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
                         {wildlifeImages.map((image: any, index: number) => {
                           // Create community authors for demo posts
