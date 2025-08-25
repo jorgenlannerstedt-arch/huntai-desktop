@@ -55,50 +55,28 @@ const NoActiveHuntMap: React.FC<NoActiveHuntMapProps> = ({ onLocationUpdate, onE
             </p>
           </div>
           
-          {/* Action buttons */}
-          <button
-            onClick={onEnterApp}
-            className="w-full bg-orange-500 text-white font-bold rounded-md mb-4 mobile-touch-target transition-colors hover:bg-orange-600 active:bg-orange-700 flex items-center justify-center"
-            style={{
-              fontFamily: 'Rockwell, serif',
-              fontSize: '16px',
-              maxWidth: '320px',
-              height: '52px',
-              paddingTop: '4px'
-            }}
-          >
-            Öppna HuntAi
-          </button>
+          {/* App is ready to explore */}
+          <div className="text-center">
+            <p className="text-gray-500 text-sm" style={{ fontSize: '14px' }}>
+              Appen är redo att utforskas
+            </p>
+          </div>
           
-          <button
-            onClick={onEnterApp}
-            className="w-full bg-black text-white font-bold rounded-md mb-4 mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900 flex items-center justify-center"
-            style={{
-              fontFamily: 'Rockwell, serif',
-              fontSize: '16px',
-              maxWidth: '320px',
-              height: '52px',
-              paddingTop: '4px'
-            }}
-          >
-            <Search className="w-5 h-5 mr-2" />
-            Sök efter jakter
-          </button>
-          
-          <button
-            onClick={onEnterApp}
-            className="w-full border-2 border-black text-black font-bold rounded-md mb-6 mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100 flex items-center justify-center"
-            style={{
-              fontFamily: 'Rockwell, serif',
-              fontSize: '16px',
-              maxWidth: '320px',
-              height: '52px',
-              paddingTop: '4px'
-            }}
-          >
-            <Calendar className="w-5 h-5 mr-2" />
-            Kommande jakter
-          </button>
+          {/* Additional feature info */}
+          <div className="mt-6 space-y-3">
+            <div className="flex items-center text-gray-600">
+              <Calendar className="w-5 h-5 mr-3" />
+              <span className="text-sm">Få inbjudningar från jaktledare</span>
+            </div>
+            <div className="flex items-center text-gray-600">
+              <Search className="w-5 h-5 mr-3" />
+              <span className="text-sm">Hitta närliggande jakter</span>
+            </div>
+            <div className="flex items-center text-gray-600">
+              <Settings className="w-5 h-5 mr-3" />
+              <span className="text-sm">Hantera dina jaktinställningar</span>
+            </div>
+          </div>
         </div>
         
         {/* Bottom copyright */}

@@ -463,15 +463,15 @@ export default function MobileApp() {
     );
   }
 
-  // No active hunt screen - show map centered on user position
+  // No active hunt screen - show map centered on user position  
   if (currentScreen === 'no-active-hunt') {
+    // Automatically transition to the map interface without buttons
     return (
       <div className="w-full h-screen overflow-hidden">
         <NoActiveHuntMap
           onEnterApp={() => {
-            // Stay in mobile app but don't go to authenticated state
-            // Since there are no active hunts, just stay on this screen
-            console.log('User clicked Öppna HuntAi - staying on no-active-hunt screen');
+            // App is already open, no action needed
+            console.log('App is open and ready for exploration');
           }} 
           onLocationUpdate={(location) => {
             console.log('User location updated:', location);
@@ -587,9 +587,9 @@ export default function MobileApp() {
     );
   }
 
-  // Authenticated user screen - redirect to no-active-hunt since no hunts are available
+  // Authenticated user screen - automatically open the app
   if (currentScreen === 'authenticated') {
-    // If user is authenticated but has no active hunts, show the no-active-hunt screen
+    // Automatically open the app without requiring button clicks
     setCurrentScreen('no-active-hunt');
     return null;
   }
