@@ -461,7 +461,7 @@ export default function Friends() {
                               }
                             </div>
                           </div>
-                          <div className="flex gap-1">
+                          <div className="flex gap-1 -mt-1">
                             <Button
                               variant="ghost"
                               size="sm"
