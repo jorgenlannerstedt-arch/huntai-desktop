@@ -23,6 +23,8 @@ import { gpsTrackerService } from "./gps-tracker-service";
 import { parseWildlifeObservation } from "./wildlife-observation-service";
 import { WebSocketServer } from 'ws';
 import * as QRCode from 'qrcode';
+import * as fs from 'fs';
+import * as path from 'path';
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Configure multer for file uploads
@@ -30,6 +32,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Auth middleware
   await setupAuth(app);
+
+  // Serve uploaded files
+  app.get('/uploads/:filename', (req, res) => {
+    const filename = req.params.filename;
+    const filePath = path.join(process.cwd(), 'uploads', filename);
+    
+    if (!fs.existsSync(filePath)) {
+      return res.status(404).json({ message: "File not found" });
+    }
+    
+    res.sendFile(filePath);
+  });
 
   // Mobile route removed from here - now handled in index.ts before other middleware
 
@@ -3843,17 +3857,15 @@ Huntcenter
       const badgeUrl = `/uploads/${fileName}`;
       
       // Save file to uploads directory
-      const fs = await import('fs');
-      const path = await import('path');
-      const uploadsDir = path.default.join(process.cwd(), 'uploads');
+      const uploadsDir = path.join(process.cwd(), 'uploads');
       
       // Ensure uploads directory exists
-      if (!fs.default.existsSync(uploadsDir)) {
-        fs.default.mkdirSync(uploadsDir, { recursive: true });
+      if (!fs.existsSync(uploadsDir)) {
+        fs.mkdirSync(uploadsDir, { recursive: true });
       }
       
-      const filePath = path.default.join(uploadsDir, fileName);
-      fs.default.writeFileSync(filePath, req.file.buffer);
+      const filePath = path.join(uploadsDir, fileName);
+      fs.writeFileSync(filePath, req.file.buffer);
       
       // Update property with badge URL
       await storage.updateProperty(propertyId, { badgeUrl });
@@ -3885,11 +3897,9 @@ Huntcenter
       
       // Remove badge file if it exists
       if (property.badgeUrl) {
-        const fs = await import('fs');
-        const path = await import('path');
-        const filePath = path.default.join(process.cwd(), property.badgeUrl);
-        if (fs.default.existsSync(filePath)) {
-          fs.default.unlinkSync(filePath);
+        const filePath = path.join(process.cwd(), property.badgeUrl);
+        if (fs.existsSync(filePath)) {
+          fs.unlinkSync(filePath);
         }
       }
       
