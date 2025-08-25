@@ -470,9 +470,9 @@ export default function MobileApp() {
       <div className="w-full h-screen overflow-hidden">
         <NoActiveHuntMap
           onEnterApp={() => {
-            // Stay in mobile app, go to authenticated state
-            setManualNavigation(true);
-            setCurrentScreen('authenticated');
+            // Stay in mobile app but don't go to authenticated state
+            // Since there are no active hunts, just stay on this screen
+            console.log('User clicked Öppna HuntAi - staying on no-active-hunt screen');
           }} 
           onLocationUpdate={(location) => {
             console.log('User location updated:', location);
@@ -588,30 +588,11 @@ export default function MobileApp() {
     );
   }
 
-  // Authenticated user screen - navigation options
+  // Authenticated user screen - redirect to no-active-hunt since no hunts are available
   if (currentScreen === 'authenticated') {
-    return (
-      <div className="fixed inset-0 bg-white flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <h1 className="text-2xl font-bold text-black mb-8">Välj demo</h1>
-          <button
-            onClick={() => setCurrentScreen('hunt-verification')}
-            className="w-full bg-blue-600 text-white font-bold rounded-lg py-3 px-6 mb-4"
-          >
-            Jaktverifiering
-          </button>
-          <button
-            onClick={() => {
-              console.log('Jaktnavigation button clicked');
-              setCurrentScreen('hunt-navigation');
-            }}
-            className="w-full bg-green-600 text-white font-bold rounded-lg py-3 px-6"
-          >
-            Jaktnavigation
-          </button>
-        </div>
-      </div>
-    );
+    // If user is authenticated but has no active hunts, show the no-active-hunt screen
+    setCurrentScreen('no-active-hunt');
+    return null;
   }
 
   return null;
