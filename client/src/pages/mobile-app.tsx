@@ -75,8 +75,15 @@ export default function MobileApp() {
     // Development mode: Check for ?dev=true in URL to show prototypes
     const urlParams = new URLSearchParams(window.location.search);
     const isDevelopmentMode = urlParams.get('dev') === 'true';
+    const showLogin = urlParams.get('login') === 'true';
     
-    if (isDevelopmentMode) {
+    if (isDevelopmentMode || showLogin) {
+      // Clear authentication to show login screens
+      localStorage.removeItem('mobile_auth_data');
+      localStorage.removeItem('mobile_auth_timestamp');
+      localStorage.removeItem('mobile_auth_method');
+      localStorage.removeItem('guest_access_token');
+      localStorage.removeItem('guest_hunt_data');
       setCurrentScreen('welcome');
       return;
     }
