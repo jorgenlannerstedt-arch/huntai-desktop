@@ -983,6 +983,35 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  // Get user's active hunts (for mobile app mode detection)
+  app.get("/api/my-active-hunts", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      // Get active hunt invitations for the user
+      const activeInvitations = await storage.getActiveHuntInvitationsForUser(userId);
+      
+      // Format the hunts for mobile app consumption
+      const formattedHunts = activeInvitations.map(invitation => ({
+        id: invitation.id,
+        title: invitation.title,
+        huntDate: invitation.huntDate,
+        huntEndDate: invitation.huntEndDate,
+        status: invitation.status,
+        propertyId: invitation.propertyId
+      }));
+      
+      res.json({
+        hasActiveHunts: activeInvitations.length > 0,
+        hunts: formattedHunts,
+        count: activeInvitations.length
+      });
+    } catch (error) {
+      console.error("Error fetching my active hunts:", error);
+      res.status(500).json({ message: "Failed to fetch active hunts" });
+    }
+  });
+
   // Hunt images endpoints
   app.get("/api/hunts/:id/images", isAuthenticated, async (req: any, res) => {
     try {
