@@ -303,19 +303,28 @@ export default function HuntForm() {
       };
       
       const hunt = await apiRequest("/api/hunts", "POST", huntData);
-      console.log('🔧 DEBUG: Hunt creation response:', hunt);
       
       if (huntImages.length > 0 && hunt && (hunt as any).id) {
-        console.log('🔧 DEBUG: Hunt ID for image upload:', (hunt as any).id);
+        let failedUploads = 0;
         for (const file of huntImages) {
-          const formData = new FormData();
-          formData.append('image', file);
-          
-          const imageResponse = await apiRequest(`/api/hunts/${(hunt as any).id}/images`, 'POST', formData);
-          
-          if (!imageResponse) {
-            console.warn('Failed to upload image:', file.name);
+          try {
+            const formData = new FormData();
+            formData.append('image', file);
+            
+            const imageResponse = await apiRequest(`/api/hunts/${(hunt as any).id}/images`, 'POST', formData);
+            
+            if (!imageResponse) {
+              failedUploads++;
+              console.warn('Failed to upload image:', file.name);
+            }
+          } catch (error) {
+            failedUploads++;
+            console.error('Error uploading image:', file.name, error);
           }
+        }
+        
+        if (failedUploads > 0) {
+          throw new Error(`${failedUploads} av ${huntImages.length} bilder misslyckades att laddas upp`);
         }
       }
       
@@ -331,9 +340,12 @@ export default function HuntForm() {
         queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
       }
       
+      const imageCount = huntImages.length;
       toast({
         title: "Jaktminne tillagt",
-        description: "Ditt jaktminne har sparats framgångsrikt.",
+        description: imageCount > 0 
+          ? `Ditt jaktminne med ${imageCount} bild${imageCount > 1 ? 'er' : ''} har sparats framgångsrikt.`
+          : "Ditt jaktminne har sparats framgångsrikt.",
       });
       form.reset();
       setHuntImages([]);

@@ -986,9 +986,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const huntId = parseInt(req.params.id);
       const userId = req.user.claims.sub;
       
-      console.log('🔧 DEBUG: Image upload - huntId param:', req.params.id, 'parsed:', huntId);
-      
       if (isNaN(huntId)) {
+        console.error('Invalid hunt ID received:', req.params.id);
         return res.status(400).json({ message: "Invalid hunt ID" });
       }
       
