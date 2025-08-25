@@ -59,6 +59,11 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
 
+// Helper function to capitalize species names
+const getSpeciesDisplayName = (species: string): string => {
+  return species.charAt(0).toUpperCase() + species.slice(1);
+};
+
 // Custom icons
 const huntIcon = new L.DivIcon({
   className: 'hunt-marker-icon',
@@ -75,24 +80,6 @@ const huntIcon = new L.DivIcon({
       <path fill="#fff" d="M461,146.6c-12.1-28.6-29.4-54.3-51.4-76.3-21.9-22-47.6-39.3-76.2-51.4C303.8,6.4,272.4,0,240,0s-63.8,6.3-93.4,18.9c-28.6,12.1-54.3,29.4-76.3,51.4-22,22-39.3,47.7-51.4,76.3C6.4,176.2,0,207.6,0,240s6.3,63.8,18.9,93.4c12.1,28.6,29.4,54.3,51.4,76.3,22,22,47.7,39.3,76.3,51.4,29.6,12.5,61,18.9,93.4,18.9s63.8-6.3,93.4-18.9c28.6-12.1,54.3-29.4,76.3-51.4s39.3-47.7,51.4-76.3c12.5-29.6,18.9-61,18.9-93.4-.1-32.4-6.5-63.9-19-93.4h0ZM472.3,240c0,128.2-104.2,232.4-232.4,232.4S7.5,368.1,7.5,240,111.8,7.6,239.9,7.6s232.4,104.2,232.4,232.4Z"/>
       <path fill="#fff" d="M239.9,282.1c-11.33,0-21.04-4.04-29.11-12.11-8.07-8.07-12.11-17.77-12.11-29.11s4.04-21.04,12.11-29.11,17.77-12.11,29.11-12.11,21.04,4.04,29.11,12.11,12.11,17.77,12.11,29.11-4.04,21.04-12.11,29.11c-8.07,8.07-17.77,12.11-29.11,12.11h0ZM219.29,158.46V55.42h41.21v103.03h-41.21ZM219.29,426.34v-103.03h41.21v103.03h-41.21ZM322.33,261.49v-41.21h103.03v41.21h-103.03ZM54.44,261.49v-41.21h103.03v41.21H54.44Z"/>
     </svg>
-    <div style="
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      top: -12px;
-      left: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    ">
-      <div style="
-        width: 0;
-        height: 0;
-        border-left: 4px solid transparent;
-        border-right: 4px solid transparent;
-        border-bottom: 8px solid #dc2626;
-      "></div>
-    </div>
   </div>`,
   iconSize: [24, 24],
   iconAnchor: [12, 12]
@@ -1201,7 +1188,7 @@ export default function PropertyDetailPage() {
                   >
                     <Popup>
                       <div className="text-sm">
-                        <div className="font-medium">{hunt.species}</div>
+                        <div className="font-medium">{getSpeciesDisplayName(hunt.species)}</div>
                         <div>{hunt.huntDate}</div>
                       </div>
                     </Popup>
