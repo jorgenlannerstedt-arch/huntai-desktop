@@ -34,7 +34,7 @@ const NoActiveHuntMap: React.FC<NoActiveHuntMapProps> = ({ onLocationUpdate, onE
         {/* Main content */}
         <div className="flex flex-col items-center px-4 max-w-xl mx-auto w-full" style={{ paddingTop: '16px' }}>
           
-          {/* Status message */}
+          {/* Welcome message */}
           <div className="mb-6 px-2">
             <h2 className="text-gray-700 text-center mb-2"
                style={{ 
@@ -42,7 +42,7 @@ const NoActiveHuntMap: React.FC<NoActiveHuntMapProps> = ({ onLocationUpdate, onE
                  fontSize: '24px',
                  fontWeight: 'normal'
                }}>
-              Ingen jakt för närvarande
+              Välkommen till HuntAi
             </h2>
             <p className="text-gray-600 text-center mobile-text-safe"
                style={{ 
@@ -51,7 +51,7 @@ const NoActiveHuntMap: React.FC<NoActiveHuntMapProps> = ({ onLocationUpdate, onE
                  wordBreak: 'keep-all',
                  overflowWrap: 'break-word'
                }}>
-              Du har inga aktiva jakter just nu. Sök efter jakter eller vänta på inbjudningar från jaktledare.
+              Utforska kartor, hantera egendomar och förbered dig för nästa jakt.
             </p>
           </div>
           
