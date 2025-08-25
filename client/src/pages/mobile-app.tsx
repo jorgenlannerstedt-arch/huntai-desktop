@@ -469,8 +469,8 @@ export default function MobileApp() {
       <div className="w-full h-screen overflow-hidden">
         <NoActiveHuntMap
           onEnterApp={() => {
-            // Redirect to main web app instead of blocking user
-            window.location.href = '/';
+            // Stay in mobile app, go to authenticated state
+            setCurrentScreen('authenticated');
           }} 
           onLocationUpdate={(location) => {
             console.log('User location updated:', location);
