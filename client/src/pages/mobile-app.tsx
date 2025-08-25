@@ -28,6 +28,7 @@ import { useQuery } from '@tanstack/react-query';
 
 export default function MobileApp() {
   const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'no-active-hunt' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
+  const [manualNavigation, setManualNavigation] = useState(false);
   
 
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
@@ -289,7 +290,7 @@ export default function MobileApp() {
     }
 
     // Handle authentication state changes
-    if (isAuthenticated && user) {
+    if (isAuthenticated && user && !manualNavigation) {
       console.log('User authenticated via auth service, caching data');
       cacheEssentialData(user);
       
@@ -470,6 +471,7 @@ export default function MobileApp() {
         <NoActiveHuntMap
           onEnterApp={() => {
             // Stay in mobile app, go to authenticated state
+            setManualNavigation(true);
             setCurrentScreen('authenticated');
           }} 
           onLocationUpdate={(location) => {
