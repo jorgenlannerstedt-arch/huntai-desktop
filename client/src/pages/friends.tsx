@@ -766,48 +766,8 @@ export default function Friends() {
                     <Heart className="w-4 h-4" />
                     Gilla
                   </Button>
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
-                    className="flex items-center gap-2 text-blue-600 hover:text-blue-700 hover:bg-blue-50"
-                    onClick={() => {
-                      toast({
-                        title: "Kommentarer",
-                        description: "Kommentarsfunktion kommer snart",
-                      });
-                    }}
-                  >
-                    <MessageSquare className="w-4 h-4" />
-                    Kommentera
-                  </Button>
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
-                    className="flex items-center gap-2 text-green-600 hover:text-green-700 hover:bg-green-50"
-                    onClick={() => {
-                      toast({
-                        title: "Delat!",
-                        description: "Inlägget har delats",
-                      });
-                    }}
-                  >
-                    <Share2 className="w-4 h-4" />
-                    Dela
-                  </Button>
                 </div>
 
-                {/* Comment Input */}
-                <div className="pt-3 border-t">
-                  <div className="flex gap-2">
-                    <Input 
-                      placeholder="Skriv en kommentar..." 
-                      className="flex-1"
-                    />
-                    <Button size="sm" className="px-3">
-                      <Send className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </div>
               </div>
             </div>
           )}
