@@ -690,11 +690,21 @@ export default function HuntForm() {
                   )}
                 />
 
-                {/* Submit Button */}
-                <div className="flex justify-end w-full">
+                {/* Submit and Cancel Buttons */}
+                <div className="flex justify-end gap-3 w-full">
+                  <Button 
+                    type="button" 
+                    variant="outline"
+                    className="text-gray-600 hover:text-gray-800 border-gray-300 hover:bg-gray-50 px-8 py-3"
+                    onClick={() => {
+                      window.location.href = '/';
+                    }}
+                  >
+                    Avbryt
+                  </Button>
                   <Button 
                     type="submit" 
-                    className="bg-forest hover:bg-orange-500 text-white font-medium px-8 py-3 ml-auto"
+                    className="bg-forest hover:bg-orange-500 text-white font-medium px-8 py-3"
                     disabled={createHuntMutation.isPending}
                     onClick={(e) => {
                       console.log('🔴 BUTTON CLICKED: Submit button was clicked');
