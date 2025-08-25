@@ -563,9 +563,103 @@ export default function Friends() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-gray-500 text-center py-4 text-sm">
-                      Ingen aktivitet att visa
-                    </p>
+                    <div className="space-y-3 max-h-60 overflow-y-auto">
+                      {/* Demo activity data */}
+                      <div className="text-sm">
+                        <div className="flex items-start gap-2">
+                          <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-xs">
+                            MO
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="font-medium text-gray-900 text-xs">
+                              Mats Olsson
+                            </div>
+                            <div className="text-gray-600 text-xs line-clamp-2">
+                              Delade en fantastisk bild på ett rådjur från dagens morgonpass
+                            </div>
+                            <div className="text-xs text-gray-400 mt-1">
+                              2 timmar sedan
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="text-sm">
+                        <div className="flex items-start gap-2">
+                          <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-xs">
+                            AL
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="font-medium text-gray-900 text-xs">
+                              Anders Larsson
+                            </div>
+                            <div className="text-gray-600 text-xs line-clamp-2">
+                              Observerade en björn i närområdet. Var extra försiktiga!
+                            </div>
+                            <div className="text-xs text-gray-400 mt-1">
+                              4 timmar sedan
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="text-sm">
+                        <div className="flex items-start gap-2">
+                          <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-xs">
+                            LN
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="font-medium text-gray-900 text-xs">
+                              Lisa Nilsson
+                            </div>
+                            <div className="text-gray-600 text-xs line-clamp-2">
+                              Slutförde passet vid Bergvik - såg flera älgspår längs stigen
+                            </div>
+                            <div className="text-xs text-gray-400 mt-1">
+                              1 dag sedan
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="text-sm">
+                        <div className="flex items-start gap-2">
+                          <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-xs">
+                            PJ
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="font-medium text-gray-900 text-xs">
+                              Per Johansson
+                            </div>
+                            <div className="text-gray-600 text-xs line-clamp-2">
+                              Gick med i jaktsällskapet Norrstigen - ser fram emot säsongen!
+                            </div>
+                            <div className="text-xs text-gray-400 mt-1">
+                              2 dagar sedan
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="text-sm">
+                        <div className="flex items-start gap-2">
+                          <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-xs">
+                            EK
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="font-medium text-gray-900 text-xs">
+                              Erik Karlsson
+                            </div>
+                            <div className="text-gray-600 text-xs line-clamp-2">
+                              Upptäckte nya vildsvinsspår vid södra porten - viktigt att hålla utkik
+                            </div>
+                            <div className="text-xs text-gray-400 mt-1">
+                              3 dagar sedan
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   )}
                 </CardContent>
               </Card>
