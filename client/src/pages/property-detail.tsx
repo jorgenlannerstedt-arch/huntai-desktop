@@ -49,6 +49,7 @@ interface Hunt {
   shootingDistance?: number;
   notes?: string;
   huntImageUrl?: string;
+  shooterName?: string;
 }
 
 // Leaflet icon fixes
@@ -1190,6 +1191,9 @@ export default function PropertyDetailPage() {
                       <div className="text-sm">
                         <div className="font-medium">{getSpeciesDisplayName(hunt.species)}</div>
                         <div>{hunt.huntDate}</div>
+                        {hunt.shooterName && (
+                          <div className="text-gray-600 mt-1">Skytt: {hunt.shooterName}</div>
+                        )}
                       </div>
                     </Popup>
                   </Marker>

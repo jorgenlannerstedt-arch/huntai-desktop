@@ -166,7 +166,7 @@ export interface IStorage {
   getProperty(id: number): Promise<HuntingProperty | undefined>;
   updateProperty(id: number, updates: Partial<HuntingProperty>): Promise<HuntingProperty>;
   deleteProperty(id: number): Promise<void>;
-  getPropertyHunts(propertyId: number, userId?: string): Promise<Hunt[]>;
+  getPropertyHunts(propertyId: number, userId?: string): Promise<(Hunt & { shooterName?: string })[]>;
   getPropertyPassStatistics(propertyId: number, species?: string): Promise<Array<{ pass: string; count: number; species: string[] }>>;
   isPointInProperty(propertyId: number, latitude: number, longitude: number): Promise<boolean>;
   
@@ -1248,7 +1248,7 @@ export class DatabaseStorage implements IStorage {
       .where(eq(huntingProperties.id, id));
   }
 
-  async getPropertyHunts(propertyId: number, userId?: string): Promise<Hunt[]> {
+  async getPropertyHunts(propertyId: number, userId?: string): Promise<(Hunt & { shooterName?: string })[]> {
     const property = await this.getProperty(propertyId);
     if (!property) return [];
 
@@ -1280,8 +1280,23 @@ export class DatabaseStorage implements IStorage {
       return this.isPointInPolygon(hunt.latitude, hunt.longitude, coordinates);
     });
 
-    // Combine both direct property hunts and boundary-filtered legacy hunts
-    return [...directHunts, ...boundaryFilteredHunts];
+    // Combine hunts and add shooter names
+    const allCombinedHunts = [...directHunts, ...boundaryFilteredHunts];
+    
+    // Get user information for all hunts
+    const huntWithShooters = await Promise.all(
+      allCombinedHunts.map(async (hunt) => {
+        try {
+          const user = await this.getUser(hunt.userId);
+          const shooterName = user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() || user.email || 'Okänd jägare' : 'Okänd jägare';
+          return { ...hunt, shooterName };
+        } catch (error) {
+          return { ...hunt, shooterName: 'Okänd jägare' };
+        }
+      })
+    );
+
+    return huntWithShooters;
   }
 
   async getPropertyPassStatistics(propertyId: number, species?: string): Promise<Array<{ pass: string; count: number; species: string[] }>> {
