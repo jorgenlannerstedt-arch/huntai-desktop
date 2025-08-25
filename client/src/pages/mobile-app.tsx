@@ -57,12 +57,12 @@ export default function MobileApp() {
     // Enable offline functionality
     enableOfflineMode();
 
-    // Check URL for direct access to NavigateToStand for iPhone testing
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('test') === 'navigate') {
-      setCurrentScreen('navigate-to-stand');
-      return;
-    }
+    // Check URL for direct access to NavigateToStand for iPhone testing (disabled for now)
+    // const urlParams = new URLSearchParams(window.location.search);
+    // if (urlParams.get('test') === 'navigate') {
+    //   setCurrentScreen('navigate-to-stand');
+    //   return;
+    // }
 
     // Check if user is already authenticated offline
     if (isUserAuthenticated()) {

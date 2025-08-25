@@ -951,22 +951,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       }
       
       huntingStands.forEach((stand: any) => {
-        console.log('🔧 Processing stand:', stand.name, 'lat:', stand.latitude, 'lng:', stand.longitude);
+        // Processing stand (logging disabled for performance)
         if (stand.name && stand.latitude && stand.longitude) {
           locations[stand.name] = {
             lat: stand.latitude,
             lng: stand.longitude
           };
-          console.log('✅ Added location for', stand.name, '→', locations[stand.name]);
+          // Added location (logging disabled for performance)
           
           // CRITICAL DEBUG: Log S2 coordinates specifically
           if (stand.name === 'S2' || stand.name === '2') {
-            console.log('🎯 CRITICAL: S2/2 coordinates from database:', {
-              lat: stand.latitude,
-              lng: stand.longitude,
-              name: stand.name,
-              id: stand.id
-            });
+            // S2/2 coordinates from database (logging disabled for performance)
+            // stand data: { lat: stand.latitude, lng: stand.longitude, name: stand.name, id: stand.id }
           }
         } else {
           console.log('❌ Skipping invalid stand:', stand);
@@ -979,8 +975,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     // CRITICAL: Update passLocations state with new hunting stands data + hardcoded mapping
     setPassLocations(locations);
     
-    console.log("✅ FINAL passLocations object:", locations);
-    console.log("✅ Available pass names:", Object.keys(locations));
+    // FINAL passLocations object (logging disabled for performance)
+    // Available pass names (logging disabled for performance)
     
     // Recalculate distance if we have user location and this is the current pass
     if (userLocation && currentHunt.passName && locations[currentHunt.passName]) {
@@ -989,7 +985,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       const bearing = calculateBearing(userLocation, currentPassLocation);
       setDistanceToPass(distance);
       setDirectionToPass(bearing);
-      console.log(`🎯 AUTO-RECALCULATED: Distance to ${currentHunt.passName}: ${Math.round(distance)}m, Bearing: ${Math.round(bearing)}°`);
+      // AUTO-RECALCULATED distance and bearing (logging disabled for performance)
     }
   }, [huntingStands, userLocation, currentHunt.passName, standsLoading]);
 
