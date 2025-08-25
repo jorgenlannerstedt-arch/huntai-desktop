@@ -62,10 +62,6 @@ export default function MobileApp() {
       return;
     }
 
-    // TEMPORARY: Force welcome screen to show login interface
-    setCurrentScreen('welcome');
-    return;
-    
     // Check if user is already authenticated offline
     if (isUserAuthenticated()) {
       setCurrentScreen('authenticated');
@@ -92,10 +88,6 @@ export default function MobileApp() {
       return;
     }
 
-    // TEMPORARY: Force welcome screen to show login interface
-    setCurrentScreen('welcome');
-    return;
-    
     // Check if user is already authenticated
     if (isAuthenticated && user) {
       await cacheEssentialData(user);
@@ -193,11 +185,11 @@ export default function MobileApp() {
       // Simulate Google authentication with offline credentials check
       try {
         const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { provider: 'google' });
-        setUserEmail(authData.email);
+        setUserEmail(authData?.email || '');
         setOauthMethod('google');
         
         // Check if user needs to set up offline credentials
-        if (!authData.hasOfflineCredentials) {
+        if (!authData?.hasOfflineCredentials) {
           setCurrentScreen('offline-setup');
         } else {
           setCurrentScreen('authenticated');
@@ -220,11 +212,11 @@ export default function MobileApp() {
       // Simulate Apple authentication with offline credentials check
       try {
         const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { provider: 'apple' });
-        setUserEmail(authData.email);
+        setUserEmail(authData?.email || '');
         setOauthMethod('apple');
         
         // Check if user needs to set up offline credentials
-        if (!authData.hasOfflineCredentials) {
+        if (!authData?.hasOfflineCredentials) {
           setCurrentScreen('offline-setup');
         } else {
           setCurrentScreen('authenticated');
@@ -560,7 +552,7 @@ export default function MobileApp() {
 
   // Navigate to Stand screen (Navigera till S1)
   if (currentScreen === 'navigate-to-stand') {
-    const hasActiveHunts = !activeHuntsLoading && activeHunts?.hasActiveHunts;
+    const hasActiveHunts = !activeHuntsLoading && activeHunts && typeof activeHunts === 'object' && 'hasActiveHunts' in activeHunts && activeHunts.hasActiveHunts;
     return (
       <div className="w-full h-screen overflow-hidden">
         <NavigateToStand hasActiveHunt={hasActiveHunts} />

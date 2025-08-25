@@ -1501,9 +1501,11 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
           const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
           console.warn('GPS watch error on', isMobileDevice ? 'mobile device' : 'laptop/desktop', ':', error);
           
-          // Use Magnus's starting position for consistent testing
-          const magnusStartLocation = { lat: 59.290707, lng: 18.388554 }; // Bergvik center
-          setUserLocation(magnusStartLocation);
+          // Use fallback location for consistent operation
+          const fallbackLocation = { lat: 59.290707, lng: 18.388554 }; // Bergvik center
+          setUserLocation(fallbackLocation);
+          
+          // Don't block the app from continuing - GPS errors are common
           
           // Calculate distance when GPS watch fails using fixed target
           const targetLocation = targetPassLocation || getCurrentPassLocation();
