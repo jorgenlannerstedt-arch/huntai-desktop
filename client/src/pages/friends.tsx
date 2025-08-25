@@ -46,7 +46,8 @@ export default function Friends() {
   const [openChat, setOpenChat] = useState<{ friendId: string; friendName: string; friendImage?: string } | null>(null);
   const [viewMode, setViewMode] = useState<'friends' | 'community'>('friends');
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
-  const [newPost, setNewPost] = useState({ content: '', image: null as File | null });
+  const [newPost, setNewPost] = useState({ content: '', image: null as File | null });  
+  const [shareWithCommunity, setShareWithCommunity] = useState(false);
   const [searchEmail, setSearchEmail] = useState('');
   const [searchResult, setSearchResult] = useState<User | null>(null);
   const [selectedPost, setSelectedPost] = useState<any>(null);
@@ -902,6 +903,38 @@ export default function Friends() {
                 className="resize-none"
               />
             </div>
+            
+            <div>
+              <Label>Var vill du dela ditt inlägg?</Label>
+              <div className="space-y-2 mt-2">
+                <div className="flex items-center space-x-2">
+                  <input
+                    type="radio"
+                    id="friends-only"
+                    name="sharing"
+                    checked={!shareWithCommunity}
+                    onChange={() => setShareWithCommunity(false)}
+                    className="w-4 h-4 text-orange-500 border-gray-300 focus:ring-orange-500"
+                  />
+                  <Label htmlFor="friends-only" className="text-sm font-normal cursor-pointer">
+                    Endast till mina vänner
+                  </Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input
+                    type="radio"
+                    id="friends-and-community"
+                    name="sharing"
+                    checked={shareWithCommunity}
+                    onChange={() => setShareWithCommunity(true)}
+                    className="w-4 h-4 text-orange-500 border-gray-300 focus:ring-orange-500"
+                  />
+                  <Label htmlFor="friends-and-community" className="text-sm font-normal cursor-pointer">
+                    Till mina vänner och HuntAi community
+                  </Label>
+                </div>
+              </div>
+            </div>
             <div>
               <Label htmlFor="image">Bild (valfritt)</Label>
               <Input
@@ -924,9 +957,12 @@ export default function Friends() {
                 // Placeholder for create post functionality
                 toast({
                   title: "Inlägg skapat",
-                  description: "Ditt inlägg har publicerats",
+                  description: shareWithCommunity 
+                    ? "Ditt inlägg har publicerats till vänner och HuntAi community"
+                    : "Ditt inlägg har publicerats till dina vänner",
                 });
                 setNewPost({ content: '', image: null });
+                setShareWithCommunity(false);
                 setIsCreatePostOpen(false);
               }}
               disabled={!newPost.content.trim()}
