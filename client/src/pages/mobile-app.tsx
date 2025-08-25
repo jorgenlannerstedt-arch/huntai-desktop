@@ -9,7 +9,6 @@ import HuntVerification from '@/components/mobile/hunt-verification';
 import MapboxHuntNavigation from '@/components/mobile/MapboxHuntNavigation';
 import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
 import NavigateToStand from '@/components/mobile/NavigateToStand';
-import MobileBrowsingInterface from '@/components/mobile/MobileBrowsingInterface';
 
 import { 
   useMobileAuth, 
@@ -23,10 +22,9 @@ import {
   cacheEssentialData
 } from '@/services/mobile-auth';
 import { apiRequest } from '@/lib/queryClient';
-import { useQuery } from '@tanstack/react-query';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'browsing' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
   
 
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
@@ -38,13 +36,6 @@ export default function MobileApp() {
   const [passwordRecoveryError, setPasswordRecoveryError] = useState<string>('');
   const [passwordRecoverySuccess, setPasswordRecoverySuccess] = useState(false);
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
-
-  // Check for active hunts when authenticated
-  const { data: activeHunts, isLoading: activeHuntsLoading } = useQuery({
-    queryKey: ['/api/my-active-hunts'],
-    enabled: isAuthenticated && !!user,
-    refetchInterval: 30000, // Check every 30 seconds
-  });
 
   useEffect(() => {
     // Temporarily disable mobile device check for development
@@ -290,27 +281,13 @@ export default function MobileApp() {
     if (isAuthenticated && user) {
       console.log('User authenticated via auth service, caching data');
       cacheEssentialData(user);
-      
-      // Check if we have active hunts data
-      if (!activeHuntsLoading && activeHunts) {
-        if (activeHunts.hasActiveHunts) {
-          console.log('User has active hunts, showing hunt interface');
-          setCurrentScreen('authenticated');
-        } else {
-          console.log('User has no active hunts, showing browsing mode');  
-          setCurrentScreen('browsing');
-        }
-      } else if (!activeHuntsLoading) {
-        // Default to browsing mode if we can't determine active hunt status
-        console.log('No active hunt data, defaulting to browsing mode');
-        setCurrentScreen('browsing');
-      }
-    } else if (!isAuthenticated && (currentScreen === 'authenticated' || currentScreen === 'browsing')) {
+      setCurrentScreen('authenticated');
+    } else if (!isAuthenticated && currentScreen === 'authenticated') {
       // User was logged out, return to welcome screen
       console.log('User logged out, returning to welcome screen');
       setCurrentScreen('welcome');
     }
-  }, [isAuthenticated, user, isLoading, currentScreen, activeHunts, activeHuntsLoading]);
+  }, [isAuthenticated, user, isLoading, currentScreen]);
 
   // Loading screen
   if (currentScreen === 'loading') {
@@ -564,10 +541,6 @@ export default function MobileApp() {
     );
   }
 
-  // Browsing mode for users without active hunts
-  if (currentScreen === 'browsing') {
-    return <MobileBrowsingInterface />;
-  }
 
   // Authenticated user screen - navigation options
   if (currentScreen === 'authenticated') {
