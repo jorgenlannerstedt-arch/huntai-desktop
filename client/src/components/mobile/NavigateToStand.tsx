@@ -22,9 +22,10 @@ import DogTrackingOverlay from './DogTrackingOverlay';
 
 interface NavigateToStandProps {
   onMenuOpen?: () => void;
+  hasActiveHunt?: boolean;
 }
 
-export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
+export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: NavigateToStandProps) {
   console.log('🔧 NavigateToStand component starting to render');
   
   // Type guard for user with required properties
@@ -3354,49 +3355,53 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 <ChevronRight className="w-5 h-5 text-gray-300" />
               </button>
 
-              {/* 4. Visa tillåtet vilt */}
-              <button
-                onClick={() => {
-                  setMenuOpen(false);
-                  setLocation('/mobile/allowed-wildlife');
-                }}
-                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
-              >
-                <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                    <List className="w-5 h-5 text-gray-700" />
+              {/* 4. Visa tillåtet vilt - Only show if has active hunt */}
+              {hasActiveHunt && (
+                <button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setLocation('/mobile/allowed-wildlife');
+                  }}
+                  className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
+                >
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                      <List className="w-5 h-5 text-gray-700" />
+                    </div>
+                    <span 
+                      className="text-base text-white"
+                      style={{ fontFamily: 'Rockwell, serif' }}
+                    >
+                      Visa tillåtet vilt
+                    </span>
                   </div>
-                  <span 
-                    className="text-base text-white"
-                    style={{ fontFamily: 'Rockwell, serif' }}
-                  >
-                    Visa tillåtet vilt
-                  </span>
-                </div>
-                <ChevronRight className="w-5 h-5 text-gray-300" />
-              </button>
+                  <ChevronRight className="w-5 h-5 text-gray-300" />
+                </button>
+              )}
 
-              {/* 5. Visa QR-kod för jakten */}
-              <button
-                onClick={() => {
-                  setMenuOpen(false);
-                  setLocation('/mobile/hunt-qr-code');
-                }}
-                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
-              >
-                <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                    <QrCode className="w-5 h-5 text-gray-700" />
+              {/* 5. Visa QR-kod för jakten - Only show if has active hunt */}
+              {hasActiveHunt && (
+                <button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setLocation('/mobile/hunt-qr-code');
+                  }}
+                  className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
+                >
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                      <QrCode className="w-5 h-5 text-gray-700" />
+                    </div>
+                    <span 
+                      className="text-base text-white"
+                      style={{ fontFamily: 'Rockwell, serif' }}
+                    >
+                      Visa QR-kod för jakten
+                    </span>
                   </div>
-                  <span 
-                    className="text-base text-white"
-                    style={{ fontFamily: 'Rockwell, serif' }}
-                  >
-                    Visa QR-kod för jakten
-                  </span>
-                </div>
-                <ChevronRight className="w-5 h-5 text-gray-300" />
-              </button>
+                  <ChevronRight className="w-5 h-5 text-gray-300" />
+                </button>
+              )}
 
               {/* 6. Jaktledare admin - Only show during development */}
               <button
@@ -3420,27 +3425,29 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 <ChevronRight className="w-5 h-5 text-gray-300" />
               </button>
 
-              {/* 7. Kontakta jaktledaren */}
-              <button
-                onClick={() => {
-                  setMenuOpen(false);
-                  setLocation('/mobile/contact-hunt-leader');
-                }}
-                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
-              >
-                <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                    <MessageCircle className="w-5 h-5 text-gray-700" />
+              {/* 7. Kontakta jaktledaren - Only show if has active hunt */}
+              {hasActiveHunt && (
+                <button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setLocation('/mobile/contact-hunt-leader');
+                  }}
+                  className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
+                >
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                      <MessageCircle className="w-5 h-5 text-gray-700" />
+                    </div>
+                    <span 
+                      className="text-base text-white"
+                      style={{ fontFamily: 'Rockwell, serif' }}
+                    >
+                      Kontakta jaktledaren
+                    </span>
                   </div>
-                  <span 
-                    className="text-base text-white"
-                    style={{ fontFamily: 'Rockwell, serif' }}
-                  >
-                    Kontakta jaktledaren
-                  </span>
-                </div>
-                <ChevronRight className="w-5 h-5 text-gray-300" />
-              </button>
+                  <ChevronRight className="w-5 h-5 text-gray-300" />
+                </button>
+              )}
 
               {/* 8. Om HuntAi */}
               <button
