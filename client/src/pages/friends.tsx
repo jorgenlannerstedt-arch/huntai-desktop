@@ -695,7 +695,7 @@ export default function Friends() {
               {/* Senaste aktivitet */}
               <Card className="bg-white/95 backdrop-blur-sm shadow-lg border-0">
                 <CardHeader className="pb-4">
-                  <CardTitle className="text-lg text-charcoal flex items-center gap-2 mt-1">
+                  <CardTitle className="text-lg text-charcoal flex items-center gap-2 mt-2">
                     <Activity className="w-4 h-4" />
                     Senaste vänaktivitet
                   </CardTitle>
