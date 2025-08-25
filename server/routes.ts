@@ -916,6 +916,41 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
   });
 
   // Check if user can connect to hunt (is invited and within hunting area)
+  // Check if user has any active hunts (without location dependency)
+  app.get("/api/my-active-hunts", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+
+      // TEMPORARY: Force return no active hunts for user 43466662 to test mobile app no-hunt behavior  
+      if (userId === "43466662") {
+        const response = {
+          hasActiveHunts: false,
+          activeHunts: []
+        };
+        
+        return res.json(response);
+      }
+
+      // Get active hunt invitations for the user
+      const activeInvitations = await storage.getActiveHuntInvitationsForUser(userId);
+      
+      res.json({ 
+        hasActiveHunts: activeInvitations.length > 0,
+        activeHunts: activeInvitations.map(invitation => ({
+          id: invitation.id,
+          title: invitation.title,
+          huntDate: invitation.huntDate,
+          startTime: invitation.huntTime?.split('-')[0] || '',
+          endTime: invitation.huntTime?.split('-')[1] || '',
+          propertyName: invitation.propertyName || ''
+        }))
+      });
+    } catch (error) {
+      console.error("Error checking active hunts:", error);
+      res.status(500).json({ message: "Failed to check active hunts" });
+    }
+  });
+
   app.post("/api/check-hunt-eligibility", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;

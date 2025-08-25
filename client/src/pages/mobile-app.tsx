@@ -9,6 +9,7 @@ import HuntVerification from '@/components/mobile/hunt-verification';
 import MapboxHuntNavigation from '@/components/mobile/MapboxHuntNavigation';
 import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
 import NavigateToStand from '@/components/mobile/NavigateToStand';
+import NoActiveHuntMap from '@/components/mobile/NoActiveHuntMap';
 
 
 import { 
@@ -23,9 +24,10 @@ import {
   cacheEssentialData
 } from '@/services/mobile-auth';
 import { apiRequest } from '@/lib/queryClient';
+import { useQuery } from '@tanstack/react-query';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'no-active-hunt' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
   
 
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
@@ -37,6 +39,13 @@ export default function MobileApp() {
   const [passwordRecoveryError, setPasswordRecoveryError] = useState<string>('');
   const [passwordRecoverySuccess, setPasswordRecoverySuccess] = useState(false);
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
+
+  // Check for active hunts when user is authenticated
+  const { data: activeHunts, isLoading: huntsLoading } = useQuery({
+    queryKey: ['/api/my-active-hunts'],
+    enabled: !!isAuthenticated && !!user,
+    retry: false
+  });
 
   useEffect(() => {
     // Temporarily disable mobile device check for development
@@ -77,7 +86,7 @@ export default function MobileApp() {
     // Check if user is already authenticated
     if (isAuthenticated && user) {
       await cacheEssentialData(user);
-      setCurrentScreen('authenticated');
+      // Don't set screen here - let the effect handle hunt checking
       return;
     }
 
@@ -269,6 +278,7 @@ export default function MobileApp() {
   };
 
   // Second useEffect to handle authentication state changes after initial load
+  // Handle authentication and hunt checking
   useEffect(() => {
     // Skip if we're still loading or in development mode
     const urlParams = new URLSearchParams(window.location.search);
@@ -282,13 +292,23 @@ export default function MobileApp() {
     if (isAuthenticated && user) {
       console.log('User authenticated via auth service, caching data');
       cacheEssentialData(user);
-      setCurrentScreen('authenticated');
-    } else if (!isAuthenticated && currentScreen === 'authenticated') {
+      
+      // Wait for hunt data if still loading, otherwise check for hunts
+      if (!huntsLoading && activeHunts) {
+        if (activeHunts.hasActiveHunts && activeHunts.activeHunts.length > 0) {
+          console.log('User has active hunts, showing authenticated screen');
+          setCurrentScreen('authenticated');
+        } else {
+          console.log('User has no active hunts, showing map screen');
+          setCurrentScreen('no-active-hunt');
+        }
+      }
+    } else if (!isAuthenticated && (currentScreen === 'authenticated' || currentScreen === 'no-active-hunt')) {
       // User was logged out, return to welcome screen
       console.log('User logged out, returning to welcome screen');
       setCurrentScreen('welcome');
     }
-  }, [isAuthenticated, user, isLoading, currentScreen]);
+  }, [isAuthenticated, user, isLoading, currentScreen, activeHunts, huntsLoading]);
 
   // Loading screen
   if (currentScreen === 'loading') {
@@ -439,6 +459,19 @@ export default function MobileApp() {
             </div>
           )}
         </div>
+      </div>
+    );
+  }
+
+  // No active hunt screen - show map centered on user position
+  if (currentScreen === 'no-active-hunt') {
+    return (
+      <div className="w-full h-screen overflow-hidden">
+        <NoActiveHuntMap 
+          onLocationUpdate={(location) => {
+            console.log('User location updated:', location);
+          }}
+        />
       </div>
     );
   }
