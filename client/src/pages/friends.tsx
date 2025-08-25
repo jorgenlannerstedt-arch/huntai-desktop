@@ -48,7 +48,9 @@ export default function Friends() {
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
   const [newPost, setNewPost] = useState({ content: '', image: null as File | null });  
   const [shareWithCommunity, setShareWithCommunity] = useState(false);
-  const [searchEmail, setSearchEmail] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [searchResults, setSearchResults] = useState<User[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
   const [searchResult, setSearchResult] = useState<User | null>(null);
   const [selectedPost, setSelectedPost] = useState<any>(null);
   const [isPostDetailOpen, setIsPostDetailOpen] = useState(false);
@@ -108,19 +110,18 @@ export default function Friends() {
   });
 
   const sendFriendRequestMutation = useMutation({
-    mutationFn: async (email: string) => {
-      const response = await apiRequest('/api/friends/request', 'POST', { email });
+    mutationFn: async (addresseeId: string) => {
+      const response = await apiRequest('/api/friends/request', 'POST', { addresseeId });
       return response.json();
     },
     onSuccess: (data) => {
-      if (data.user) {
-        setSearchResult(data.user);
-      }
       toast({
         title: "Vänförfrågan skickad",
-        description: `Förfrågan skickad till ${searchEmail}`,
+        description: "Förfrågan har skickats",
       });
-      setSearchEmail('');
+      setSearchTerm('');
+      setSearchResults([]);
+      setSearchResult(null);
     },
     onError: (error: any) => {
       toast({
@@ -133,8 +134,23 @@ export default function Friends() {
 
   const handleSearchSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!searchEmail.trim()) return;
-    sendFriendRequestMutation.mutate(searchEmail.trim());
+    if (!searchTerm.trim()) return;
+    
+    setIsSearching(true);
+    try {
+      const response = await apiRequest(`/api/users/search?query=${encodeURIComponent(searchTerm.trim())}`, 'GET');
+      const results = await response.json();
+      setSearchResults(Array.isArray(results) ? results : []);
+    } catch (error) {
+      toast({
+        title: "Fel",
+        description: "Kunde inte söka användare",
+        variant: "destructive",
+      });
+      setSearchResults([]);
+    } finally {
+      setIsSearching(false);
+    }
   };
 
   const { data: friends, isLoading: isFriendsLoading } = useQuery({
@@ -609,47 +625,68 @@ export default function Friends() {
                     <div className="relative">
                       <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                       <Input
-                        type="email"
-                        placeholder="Sök efter e-postadress..."
-                        value={searchEmail}
-                        onChange={(e) => setSearchEmail(e.target.value)}
+                        type="text"
+                        placeholder="Sök efter namn eller e-postadress..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
                         className="pl-10 text-sm"
                       />
                     </div>
                     <Button 
                       type="submit" 
-                      disabled={sendFriendRequestMutation.isPending}
+                      disabled={isSearching || !searchTerm.trim()}
                       className="w-full text-sm"
                       size="sm"
                     >
-                      {sendFriendRequestMutation.isPending ? "Skickar..." : "Skicka vänförfrågan"}
+                      {isSearching ? "Söker..." : "Sök"}
                     </Button>
                   </form>
                   
-                  {searchResult && (
-                    <div className="mt-4 p-3 bg-gray-50 rounded-lg">
-                      <div className="flex items-center gap-3">
-                        {(searchResult as any)?.profileImageUrl ? (
-                          <img 
-                            src={(searchResult as any).profileImageUrl} 
-                            alt="Profile" 
-                            className="w-8 h-8 rounded-full object-cover"
-                          />
-                        ) : (
-                          <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-sm">
-                            {(searchResult.firstName?.[0] || '') + (searchResult.lastName?.[0] || '') || searchResult.email?.[0] || '?'}
+                  {searchResults.length > 0 && (
+                    <div className="mt-4 space-y-2">
+                      <h4 className="text-sm font-medium text-gray-700">Sökresultat:</h4>
+                      <div className="space-y-2 max-h-60 overflow-y-auto">
+                        {searchResults.map((result) => (
+                          <div key={result.id} className="p-3 bg-gray-50 rounded-lg">
+                            <div className="flex items-center gap-3">
+                              {result.profileImageUrl ? (
+                                <img 
+                                  src={result.profileImageUrl} 
+                                  alt="Profile" 
+                                  className="w-8 h-8 rounded-full object-cover"
+                                />
+                              ) : (
+                                <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-sm">
+                                  {(result.firstName?.[0] || '') + (result.lastName?.[0] || '') || result.email?.[0] || '?'}
+                                </div>
+                              )}
+                              <div className="flex-1 min-w-0">
+                                <div className="font-medium text-sm text-gray-900">
+                                  {result.firstName && result.lastName ? 
+                                    `${result.firstName} ${result.lastName}` : 
+                                    result.email?.split('@')[0] || 'Okänd användare'
+                                  }
+                                </div>
+                                <div className="text-xs text-gray-500">{result.email}</div>
+                              </div>
+                              <Button
+                                size="sm"
+                                onClick={() => sendFriendRequestMutation.mutate(result.id)}
+                                disabled={sendFriendRequestMutation.isPending}
+                                className="text-xs px-3 py-1 h-7"
+                              >
+                                {sendFriendRequestMutation.isPending ? "Skickar..." : "Skicka vänförfrågan"}
+                              </Button>
+                            </div>
                           </div>
-                        )}
-                        <div className="flex-1 min-w-0">
-                          <div className="font-medium text-sm text-gray-900">
-                            {searchResult.firstName && searchResult.lastName ? 
-                              `${searchResult.firstName} ${searchResult.lastName}` : 
-                              searchResult.email?.split('@')[0] || 'Okänd användare'
-                            }
-                          </div>
-                          <div className="text-xs text-gray-500">{searchResult.email}</div>
-                        </div>
+                        ))}
                       </div>
+                    </div>
+                  )}
+                  
+                  {searchTerm && searchResults.length === 0 && !isSearching && (
+                    <div className="mt-4 p-3 bg-gray-50 rounded-lg text-center text-sm text-gray-500">
+                      Inga användare hittades för "{searchTerm}"
                     </div>
                   )}
                 </CardContent>

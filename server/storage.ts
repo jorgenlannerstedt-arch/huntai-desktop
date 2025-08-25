@@ -280,6 +280,23 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
+  async searchUsers(searchTerm: string): Promise<User[]> {
+    const trimmedTerm = searchTerm.trim().toLowerCase();
+    if (!trimmedTerm) return [];
+    
+    const matchedUsers = await db.select()
+      .from(users)
+      .where(or(
+        sql`LOWER(${users.email}) LIKE ${`%${trimmedTerm}%`}`,
+        sql`LOWER(${users.firstName}) LIKE ${`%${trimmedTerm}%`}`,
+        sql`LOWER(${users.lastName}) LIKE ${`%${trimmedTerm}%`}`,
+        sql`LOWER(CONCAT(${users.firstName}, ' ', ${users.lastName})) LIKE ${`%${trimmedTerm}%`}`
+      ))
+      .limit(10);
+    
+    return matchedUsers;
+  }
+
   async updateUserProfile(id: string, updates: Partial<Pick<User, 'profileImageUrl' | 'username' | 'country'>>): Promise<User> {
     const [user] = await db
       .update(users)
