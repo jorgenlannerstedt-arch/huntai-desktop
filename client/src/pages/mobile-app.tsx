@@ -185,11 +185,11 @@ export default function MobileApp() {
       // Simulate Google authentication with offline credentials check
       try {
         const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { provider: 'google' });
-        setUserEmail(authData?.email || '');
+        setUserEmail(authData.email || '');
         setOauthMethod('google');
         
         // Check if user needs to set up offline credentials
-        if (!authData?.hasOfflineCredentials) {
+        if (!authData.hasOfflineCredentials) {
           setCurrentScreen('offline-setup');
         } else {
           setCurrentScreen('authenticated');
@@ -212,11 +212,11 @@ export default function MobileApp() {
       // Simulate Apple authentication with offline credentials check
       try {
         const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { provider: 'apple' });
-        setUserEmail(authData?.email || '');
+        setUserEmail(authData.email || '');
         setOauthMethod('apple');
         
         // Check if user needs to set up offline credentials
-        if (!authData?.hasOfflineCredentials) {
+        if (!authData.hasOfflineCredentials) {
           setCurrentScreen('offline-setup');
         } else {
           setCurrentScreen('authenticated');
@@ -558,7 +558,7 @@ export default function MobileApp() {
     
     return (
       <div className="w-full h-screen overflow-hidden">
-        <NavigateToStand hasActiveHunt={hasActiveHunts} />
+        <NavigateToStand hasActiveHunt={hasActiveHunts || false} />
       </div>
     );
   }
