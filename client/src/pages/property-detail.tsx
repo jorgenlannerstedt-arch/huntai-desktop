@@ -1869,7 +1869,7 @@ export default function PropertyDetailPage() {
                   <span className="text-sm">{hunts.length} jakter</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 bg-red-600 rounded-full border border-white shadow"></div>
+                  <div className="w-2.5 h-2.5 bg-red-600 rounded-full border border-white shadow"></div>
                   <span className="text-sm">{hunts.filter((hunt: Hunt) => !SPECIES_CATEGORIES.FÅGEL?.includes(hunt.species as any)).length} fällt vilt</span>
                 </div>
                 <div className="flex items-center gap-2">
