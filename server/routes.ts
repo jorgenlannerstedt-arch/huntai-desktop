@@ -571,6 +571,60 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
+  // Account deletion endpoint
+  app.delete("/api/auth/account", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUserById(userId);
+      const { confirmationText } = req.body;
+      
+      if (!confirmationText || confirmationText !== "DELETE") {
+        return res.status(400).json({ error: 'Du måste skriva "DELETE" för att bekräfta radering' });
+      }
+      
+      console.log(`🗑️ Account deletion requested for user: ${user?.email} (ID: ${userId})`);
+      
+      // Send notification email to support
+      try {
+        await sendEmail({
+          to: 'support@huntai.se',
+          from: 'huntcenter@resend.dev',
+          subject: `HuntAi Konto raderat - ${user?.firstName} ${user?.lastName}`,
+          html: `
+            <h2>Konto raderat från HuntAi</h2>
+            <p><strong>Användare:</strong> ${user?.firstName} ${user?.lastName}</p>
+            <p><strong>E-post:</strong> ${user?.email}</p>
+            ${user?.phone ? `<p><strong>Telefon:</strong> ${user.phone}</p>` : ''}
+            <p><strong>Användar-ID:</strong> ${userId}</p>
+            <p><strong>Datum:</strong> ${new Date().toLocaleString('sv-SE')}</p>
+            <p><strong>Status:</strong> Konto och all data har raderats permanent</p>
+          `,
+          text: `Konto raderat från HuntAi\n\nAnvändare: ${user?.firstName} ${user?.lastName}\nE-post: ${user?.email}\n${user?.phone ? `Telefon: ${user.phone}\n` : ''}Användar-ID: ${userId}\nDatum: ${new Date().toLocaleString('sv-SE')}\nStatus: Konto och all data har raderats permanent`
+        });
+      } catch (emailError) {
+        console.error('Failed to send deletion notification email:', emailError);
+      }
+      
+      // Delete all user data
+      await storage.deleteUserAccount(userId);
+      
+      // Clear session
+      req.session.destroy((err: any) => {
+        if (err) {
+          console.error('Session destruction error:', err);
+        }
+      });
+      
+      res.json({ 
+        success: true,
+        message: 'Ditt konto och all data har raderats permanent'
+      });
+    } catch (error) {
+      console.error('Account deletion error:', error);
+      res.status(500).json({ error: 'Fel vid radering av konto' });
+    }
+  });
+
   // Test email endpoint for debugging delivery issues
   app.post("/api/test-email", isAuthenticated, async (req: any, res) => {
     try {

@@ -9,6 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { AlertTriangle } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Check, X } from "lucide-react";
 import { COUNTRIES } from "@shared/schema";
@@ -28,6 +31,9 @@ export default function Settings() {
   const [phone, setPhone] = useState((user as any)?.phone || "");
   const [phoneValid, setPhoneValid] = useState<boolean>(true);
   const [feedbackMessage, setFeedbackMessage] = useState("");
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [deleteConfirmed, setDeleteConfirmed] = useState(false);
+  const [deleteConfirmationText, setDeleteConfirmationText] = useState("");
 
   // Update selectedCountry and email when user data changes
   useEffect(() => {
@@ -107,6 +113,39 @@ export default function Settings() {
         description: error.message || "Kunde inte skicka feedback just nu",
         variant: "destructive",
       });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel vid skickande",
+        description: error.message || "Kunde inte skicka feedback just nu",
+        variant: "destructive",
+      });
+    }
+  });
+
+  const deleteAccountMutation = useMutation({
+    mutationFn: async (confirmationText: string) => {
+      return await apiRequest("/api/auth/account", "DELETE", { confirmationText });
+    },
+    onSuccess: (data: any) => {
+      toast({
+        title: data.success ? "Konto raderat" : "Fel vid radering",
+        description: data.message || "Ditt konto har raderats permanent",
+        variant: data.success ? "default" : "destructive",
+      });
+      if (data.success) {
+        // Redirect to logout after successful deletion
+        setTimeout(() => {
+          window.location.href = '/api/logout';
+        }, 2000);
+      }
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel vid radering av konto",
+        description: error.message || "Kunde inte radera kontot just nu",
+        variant: "destructive",
+      });
     }
   });
 
@@ -166,6 +205,18 @@ export default function Settings() {
       return;
     }
     supportFeedbackMutation.mutate(feedbackMessage.trim());
+  };
+
+  const handleDeleteAccount = () => {
+    if (!deleteConfirmed || deleteConfirmationText !== "DELETE") {
+      toast({
+        title: "Bekräftelse krävs",
+        description: "Du måste markera kryssrutan och skriva 'DELETE' för att bekräfta",
+        variant: "destructive",
+      });
+      return;
+    }
+    deleteAccountMutation.mutate(deleteConfirmationText);
   };
 
   // Redirect to home if not authenticated
@@ -493,6 +544,102 @@ export default function Settings() {
                       Skriv minst 10 tecken för att skicka feedback
                     </p>
                   )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Danger Zone - Account Deletion */}
+          <div className="lg:col-span-2 mt-12 pt-8 border-t border-red-200">
+            <div className="bg-red-50 border border-red-200 rounded-xl p-6">
+              <div className="flex items-start space-x-3">
+                <AlertTriangle className="h-6 w-6 text-red-500 mt-0.5 flex-shrink-0" />
+                <div className="flex-1">
+                  <h3 className="text-lg font-semibold text-red-800 mb-2">Farlig zon</h3>
+                  <p className="text-red-700 mb-4">
+                    Radera ditt konto permanent. Denna åtgärd kan inte ångras och kommer att ta bort all din data inklusive jakter, egenskaper, bilder och meddelanden.
+                  </p>
+                  
+                  <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+                    <DialogTrigger asChild>
+                      <Button variant="destructive" className="bg-red-600 hover:bg-red-700">
+                        Radera mitt konto
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-md">
+                      <DialogHeader>
+                        <DialogTitle className="flex items-center space-x-2 text-red-800">
+                          <AlertTriangle className="h-5 w-5" />
+                          <span>Bekräfta kontoborttagning</span>
+                        </DialogTitle>
+                        <DialogDescription className="text-gray-700">
+                          Detta kommer att radera ditt konto permanent och all din data. Denna åtgärd kan INTE ångras.
+                        </DialogDescription>
+                      </DialogHeader>
+                      
+                      <div className="space-y-4 py-4">
+                        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+                          <h4 className="font-semibold text-red-800 mb-2">Följande data kommer att raderas permanent:</h4>
+                          <ul className="text-sm text-red-700 space-y-1">
+                            <li>• Alla dina jakter och jaktminnen</li>
+                            <li>• Alla jaktbilder och kommentarer</li>
+                            <li>• Alla jaktmarker du äger</li>
+                            <li>• Alla jaktinbjudningar du skapat</li>
+                            <li>• All chathistorik och meddelanden</li>
+                            <li>• Dina vänskapskontakter</li>
+                            <li>• All hundspårningsdata</li>
+                          </ul>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <div className="flex items-center space-x-2">
+                            <Checkbox 
+                              id="delete-confirmation"
+                              checked={deleteConfirmed}
+                              onCheckedChange={setDeleteConfirmed}
+                            />
+                            <label htmlFor="delete-confirmation" className="text-sm text-gray-700">
+                              Jag förstår att denna åtgärd inte kan ångras
+                            </label>
+                          </div>
+                          
+                          <div>
+                            <Label htmlFor="delete-text" className="text-sm text-gray-700">
+                              Skriv <strong>DELETE</strong> för att bekräfta:
+                            </Label>
+                            <Input
+                              id="delete-text"
+                              value={deleteConfirmationText}
+                              onChange={(e) => setDeleteConfirmationText(e.target.value)}
+                              placeholder="Skriv DELETE här"
+                              className="mt-1"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <DialogFooter className="flex justify-between">
+                        <Button 
+                          variant="outline" 
+                          onClick={() => {
+                            setShowDeleteDialog(false);
+                            setDeleteConfirmed(false);
+                            setDeleteConfirmationText("");
+                          }}
+                        >
+                          Avbryt
+                        </Button>
+                        <Button 
+                          variant="destructive"
+                          onClick={handleDeleteAccount}
+                          disabled={deleteAccountMutation.isPending || !deleteConfirmed || deleteConfirmationText !== "DELETE"}
+                          className="bg-red-600 hover:bg-red-700"
+                        >
+                          {deleteAccountMutation.isPending ? "Raderar..." : "Radera konto permanent"}
+                        </Button>
+                      </DialogFooter>
+                    </DialogContent>
+                  </Dialog>
                 </div>
               </div>
             </div>

@@ -89,6 +89,7 @@ export interface IStorage {
   upsertUser(user: UpsertUser): Promise<User>;
   updateUserProfile(id: string, updates: Partial<Pick<User, 'profileImageUrl' | 'username' | 'country'>>): Promise<User>;
   checkUsernameAvailability(username: string): Promise<boolean>;
+  deleteUserAccount(userId: string): Promise<void>;
   
   // Hunt operations
   createHunt(userId: string, hunt: InsertHunt): Promise<Hunt>;
@@ -312,6 +313,110 @@ export class DatabaseStorage implements IStorage {
   async checkUsernameAvailability(username: string): Promise<boolean> {
     const [existingUser] = await db.select().from(users).where(sql`LOWER(${users.username}) = LOWER(${username})`);
     return !existingUser;
+  }
+
+  async deleteUserAccount(userId: string): Promise<void> {
+    // Delete all user data in order (respecting foreign key constraints)
+    
+    // Delete hunt images first (references hunts)
+    const userHunts = await db.select({ id: hunts.id }).from(hunts).where(eq(hunts.userId, userId));
+    const huntIds = userHunts.map(h => h.id);
+    
+    if (huntIds.length > 0) {
+      await db.delete(huntImages).where(sql`${huntImages.huntId} IN (${huntIds.join(',')})`);
+    }
+    
+    // Delete user hunts
+    await db.delete(hunts).where(eq(hunts.userId, userId));
+    
+    // Delete hunt likes and comments
+    await db.delete(huntLikes).where(eq(huntLikes.userId, userId));
+    await db.delete(huntComments).where(eq(huntComments.userId, userId));
+    
+    // Delete friendships (both as requester and addressee)
+    await db.delete(friendships).where(or(
+      eq(friendships.requesterId, userId),
+      eq(friendships.addresseeId, userId)
+    ));
+    
+    // Delete notifications (both sent and received)
+    await db.delete(notifications).where(or(
+      eq(notifications.userId, userId),
+      eq(notifications.fromUserId, userId)
+    ));
+    
+    // Delete chat messages
+    await db.delete(chatMessages).where(or(
+      eq(chatMessages.senderId, userId),
+      eq(chatMessages.receiverId, userId)
+    ));
+    
+    // Delete property-related data
+    const userProperties = await db.select({ id: huntingProperties.id }).from(huntingProperties).where(eq(huntingProperties.ownerId, userId));
+    const propertyIds = userProperties.map(p => p.id);
+    
+    if (propertyIds.length > 0) {
+      // Delete hunting stands and areas
+      await db.delete(huntingStands).where(sql`${huntingStands.propertyId} IN (${propertyIds.join(',')})`);
+      await db.delete(huntingAreas).where(sql`${huntingAreas.propertyId} IN (${propertyIds.join(',')})`);
+      
+      // Delete property members and invitations
+      await db.delete(propertyMembers).where(sql`${propertyMembers.propertyId} IN (${propertyIds.join(',')})`);
+      await db.delete(propertyInvitations).where(sql`${propertyInvitations.propertyId} IN (${propertyIds.join(',')})`);
+      
+      // Delete map download requests
+      await db.delete(mapDownloadRequests).where(sql`${mapDownloadRequests.propertyId} IN (${propertyIds.join(',')})`);
+    }
+    
+    // Delete property memberships (user as member)
+    await db.delete(propertyMembers).where(eq(propertyMembers.userId, userId));
+    
+    // Delete properties owned by user
+    await db.delete(huntingProperties).where(eq(huntingProperties.ownerId, userId));
+    
+    // Delete hunt invitations and related data
+    const userHuntInvitations = await db.select({ id: huntInvitations.id }).from(huntInvitations).where(eq(huntInvitations.creatorId, userId));
+    const invitationIds = userHuntInvitations.map(i => i.id);
+    
+    if (invitationIds.length > 0) {
+      await db.delete(huntInvitationRecipients).where(sql`${huntInvitationRecipients.huntInvitationId} IN (${invitationIds.join(',')})`);
+      await db.delete(huntInvitationStates).where(sql`${huntInvitationStates.huntInvitationId} IN (${invitationIds.join(',')})`);
+    }
+    
+    // Delete hunt invitations as recipient
+    await db.delete(huntInvitationRecipients).where(eq(huntInvitationRecipients.email, 
+      (await db.select({ email: users.email }).from(users).where(eq(users.id, userId)))[0]?.email || ''
+    ));
+    
+    // Delete hunt invitations created by user
+    await db.delete(huntInvitations).where(eq(huntInvitations.creatorId, userId));
+    
+    // Delete active hunts and hunter data
+    await db.delete(hunterLocations).where(eq(hunterLocations.userId, userId));
+    await db.delete(hunterAssignments).where(eq(hunterAssignments.userId, userId));
+    await db.delete(activeHunts).where(eq(activeHunts.huntLeaderId, userId));
+    
+    // Delete dog trackers and positions
+    const userTrackers = await db.select({ id: dogTrackers.id }).from(dogTrackers).where(eq(dogTrackers.ownerId, userId));
+    const trackerIds = userTrackers.map(t => t.id);
+    
+    if (trackerIds.length > 0) {
+      await db.delete(dogPositions).where(sql`${dogPositions.trackerId} IN (${trackerIds.join(',')})`);
+      await db.delete(dogActivityEvents).where(sql`${dogActivityEvents.trackerId} IN (${trackerIds.join(',')})`);
+    }
+    
+    await db.delete(dogTrackers).where(eq(dogTrackers.ownerId, userId));
+    
+    // Delete guest hunter invitations
+    await db.delete(guestHunterInvitations).where(eq(guestHunterInvitations.userId, userId));
+    
+    // Delete map download requests
+    await db.delete(mapDownloadRequests).where(eq(mapDownloadRequests.requesterId, userId));
+    
+    // Finally, delete the user account
+    await db.delete(users).where(eq(users.id, userId));
+    
+    console.log(`🗑️ Successfully deleted all data for user: ${userId}`);
   }
 
   // Hunt operations
