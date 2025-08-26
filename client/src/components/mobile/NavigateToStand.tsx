@@ -42,7 +42,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   });
 
   // Check if user has any properties (jaktmark)
-  const { data: userProperties } = useQuery({
+  const { data: userProperties, isLoading: propertiesLoading } = useQuery({
     queryKey: ["/api/properties"],
     enabled: !!user, // Only load when user is authenticated
   });
@@ -759,6 +759,12 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     const loadAllHuntingStands = async () => {
       let allPropertyStands = [];
       
+      // Wait for properties query to finish loading before making decisions
+      if (propertiesLoading || (userProperties === undefined)) {
+        console.log('⏳ Still loading properties data - waiting...');
+        return;
+      }
+      
       // Load hunting stands if user has property access OR has an active hunt
       if (!hasProperties) {
         console.log('🚫 User has no properties - skipping hunting stands load');
@@ -828,7 +834,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     };
     
     loadAllHuntingStands();
-  }, [hasProperties, activeHuntId, hasPropertyAccess, firstPropertyId]);
+  }, [hasProperties, activeHuntId, hasPropertyAccess, firstPropertyId, propertiesLoading, userProperties]);
 
 
   // Load allowed wildlife data for this hunt
