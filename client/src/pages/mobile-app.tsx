@@ -554,13 +554,13 @@ export default function MobileApp() {
 
   // Navigate to Stand screen (Navigera till S1)
   if (currentScreen === 'navigate-to-stand') {
-    // Check if user has any active hunts (array of hunt objects)
-    const hasActiveHunts = !activeHuntsLoading && activeHunts && Array.isArray(activeHunts) && activeHunts.length > 0;
+    // Check if user has any active hunts (API returns object with hasActiveHunts boolean)
+    const hasActiveHunts = !activeHuntsLoading && activeHunts && (activeHunts as any)?.hasActiveHunts === true;
     console.log('🔧 MobileApp: activeHunts =', activeHunts, 'hasActiveHunts =', hasActiveHunts, 'loading =', activeHuntsLoading);
     
     return (
       <div className="w-full h-screen overflow-hidden">
-        <NavigateToStand hasActiveHunt={hasActiveHunts || false} user={user} />
+        <NavigateToStand hasActiveHunt={hasActiveHunts} user={user} />
       </div>
     );
   }
