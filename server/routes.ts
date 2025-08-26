@@ -511,12 +511,13 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
   app.post('/api/auth/profile/update', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { profileImageUrl, country, username } = req.body;
+      const { profileImageUrl, country, username, email } = req.body;
       
       const updates: any = {};
       if (profileImageUrl !== undefined) updates.profileImageUrl = profileImageUrl;
       if (country !== undefined) updates.country = country;
       if (username !== undefined) updates.username = username;
+      if (email !== undefined) updates.email = email;
       
       const updatedUser = await storage.updateUserProfile(userId, updates);
       res.json(updatedUser);

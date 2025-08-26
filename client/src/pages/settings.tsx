@@ -23,11 +23,16 @@ export default function Settings() {
   const [checkingUsername, setCheckingUsername] = useState(false);
   const [usernameAvailable, setUsernameAvailable] = useState<boolean | null>(null);
   const [selectedCountry, setSelectedCountry] = useState((user as any)?.country || "");
+  const [email, setEmail] = useState((user as any)?.email || "");
+  const [emailValid, setEmailValid] = useState<boolean>(true);
 
-  // Update selectedCountry when user data changes
+  // Update selectedCountry and email when user data changes
   useEffect(() => {
     if (user && (user as any).country) {
       setSelectedCountry((user as any).country);
+    }
+    if (user && (user as any).email) {
+      setEmail((user as any).email);
     }
   }, [user]);
 
@@ -51,7 +56,7 @@ export default function Settings() {
   };
 
   const updateProfileMutation = useMutation({
-    mutationFn: async (updates: { username?: string; country?: string }) => {
+    mutationFn: async (updates: { username?: string; country?: string; email?: string }) => {
       return await apiRequest("/api/auth/profile/update", "POST", updates);
     },
     onSuccess: (data) => {
@@ -64,6 +69,7 @@ export default function Settings() {
       // Update local state to reflect the saved data
       if (data.username) setUsername(data.username);
       if (data.country) setSelectedCountry(data.country);
+      if (data.email) setEmail(data.email);
     },
     onError: (error: any) => {
       toast({
@@ -111,6 +117,21 @@ export default function Settings() {
     if (username && username !== (user as any)?.username && usernameAvailable) {
       updateProfileMutation.mutate({ username });
     }
+  };
+
+  const validateEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const handleEmailChange = (value: string) => {
+    setEmail(value);
+    setEmailValid(validateEmail(value));
+  };
+
+  const handleSaveEmail = () => {
+    if (!email || !emailValid) return;
+    updateProfileMutation.mutate({ email });
   };
 
   // Redirect to home if not authenticated
@@ -162,6 +183,58 @@ export default function Settings() {
               {user?.firstName} {user?.lastName}
             </p>
             <p className="text-gray-600 text-sm mt-1">{user?.email}</p>
+          </div>
+        </div>
+
+        {/* Edit Email Address */}
+        <div className="mb-8">
+          <h2 className="text-xl font-semibold text-charcoal mb-4">E-postadress</h2>
+          <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
+            <div>
+              <Label htmlFor="email">Din e-postadress</Label>
+              <div className="relative">
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => handleEmailChange(e.target.value)}
+                  placeholder="din@email.com"
+                  className="pr-10"
+                />
+                <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                  {email && emailValid && (
+                    <Check className="h-4 w-4 text-green-500" />
+                  )}
+                  {email && !emailValid && (
+                    <X className="h-4 w-4 text-red-500" />
+                  )}
+                </div>
+              </div>
+              {email && !emailValid && (
+                <p className="text-sm text-red-500 mt-1">Ange en giltig e-postadress</p>
+              )}
+              {email && emailValid && (
+                <p className="text-sm text-green-500 mt-1">E-postadressen är giltig</p>
+              )}
+              
+              {email && email.trim() && email !== (user as any)?.email && emailValid && (
+                <Button 
+                  onClick={handleSaveEmail} 
+                  disabled={updateProfileMutation.isPending || !emailValid}
+                  variant="outline"
+                  className="mt-3 w-full"
+                  size="sm"
+                >
+                  {updateProfileMutation.isPending ? "Sparar..." : "Spara e-postadress"}
+                </Button>
+              )}
+              
+              {(user as any)?.email && (
+                <p className="text-sm text-gray-600 mt-2">
+                  Nuvarande: <span className="font-medium">{(user as any).email}</span>
+                </p>
+              )}
+            </div>
           </div>
         </div>
 
