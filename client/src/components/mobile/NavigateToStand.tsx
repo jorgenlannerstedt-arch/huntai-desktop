@@ -2225,8 +2225,9 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true, user
     );
   }
 
-  // Show loading state if hunt data is empty/incomplete - but only if we expect hunt data
-  if (hasActiveHunt && hasProperties && (!huntData || !(huntData as any)?.currentDayMeetingPoint)) {
+  // Show loading state if hunt data is empty/incomplete - but only if we ACTUALLY have an active hunt
+  // Don't get stuck loading if there's no active hunt ID (prevents infinite loading when navigating back from submenus)
+  if (hasActiveHunt && hasProperties && activeHuntId && (!huntData || !(huntData as any)?.currentDayMeetingPoint)) {
     console.log('🔧 Hunt data incomplete, showing loading state. huntData:', huntData);
     return (
       <div className="relative w-full h-screen bg-gray-900 flex items-center justify-center">

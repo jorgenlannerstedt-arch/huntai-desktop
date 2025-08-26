@@ -1,0 +1,127 @@
+[Warning] 2370 console messages are not shown.
+[Log] huntingStandsLoading: – false (NewPassForm.tsx, line 195)
+[Log] huntingStandsError: – null (NewPassForm.tsx, line 196)
+[Log] allPasses length: – 250 (NewPassForm.tsx, line 197)
+[Log] filteredPasses length: – 250 (NewPassForm.tsx, line 198)
+[Log] searchTerm: – "" (NewPassForm.tsx, line 199)
+[Log] First 3 allPasses: – Array (3) (NewPassForm.tsx, line 200)
+Array (3)
+[Log] First 3 filteredPasses: – Array (3) (NewPassForm.tsx, line 201)
+Array (3)
+[Log] mapInstance: – true (NewPassForm.tsx, line 202)
+[Log] userLocation: – Object (NewPassForm.tsx, line 203)
+Object
+[Log] ✅ NewPassForm: huntingStands loaded successfully with – 250 – "stands" (NewPassForm.tsx, line 205)
+[Log] First hunting stand: – Object (NewPassForm.tsx, line 206)
+Object
+[Log] Mapped allAssignedPasses first 3: – Array (3) (NewPassForm.tsx, line 213)
+Array (3)
+[Log] 🔧 NavigateToStandPage rendering (navigate-to-stand.tsx, line 22)
+[Log] 🏠 PROPERTY ACCESS DEBUG: – Object (NavigateToStand.tsx, line 54)
+Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 70)
+Object
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 530)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1644)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1645)
+Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1646)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1650)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – true (NavigateToStand.tsx, line 1651)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – true (NavigateToStand.tsx, line 1652)
+[Log] 🔧 Showing loading state - waiting for data (NavigateToStand.tsx, line 1654)
+[Log] 🔧 hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1655)
+[Log] 🎯 HUNT ASSIGNMENTS CHANGED: – undefined (NavigateToStand.tsx, line 539)
+[Log] 🎯 Assignment loading state: – false (NavigateToStand.tsx, line 540)
+[Log] 🔧 STARTUP: Checking if user has properties AND active hunt before loading hunting stands (NavigateToStand.tsx, line 562)
+[Log] 🚫 User is not property owner/member and has no active hunt - skipping hunting stands load (NavigateToStand.tsx, line 577)
+[Log]   hasPropertyAccess: – false – "activeHuntId:" – null (NavigateToStand.tsx, line 578)
+[Log] 🎯 STARTUP: Checking localStorage for selectedPass: – null (NavigateToStand.tsx, line 699)
+[Log] 🎯 CRITICAL DEBUG: Hunt assignments effect triggered (NavigateToStand.tsx, line 765)
+[Log] 🎯 huntAssignments: – undefined (NavigateToStand.tsx, line 766)
+[Log] 🎯 huntAssignments type: – "undefined" (NavigateToStand.tsx, line 767)
+[Log] 🎯 assignedStands: – undefined (NavigateToStand.tsx, line 768)
+[Log] 🎯 CRITICAL: Hunt assignments NOT loaded - missing or invalid data (NavigateToStand.tsx, line 797)
+[Log] 🎯 Has huntAssignments: – false (NavigateToStand.tsx, line 798)
+[Log] 🎯 Has assignedStands: – false (NavigateToStand.tsx, line 799)
+[Log] 🎯 Is array: – false (NavigateToStand.tsx, line 800)
+[Log] 🎯 Array length: – undefined (NavigateToStand.tsx, line 801)
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 805)
+[Log] 🔧 huntingStands state: – 0 – "stands" (NavigateToStand.tsx, line 806)
+[Log] 🔧 standsLoading: – true (NavigateToStand.tsx, line 807)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 0 – "stands" (NavigateToStand.tsx, line 808)
+[Log] ❌ No hunting stands data available (NavigateToStand.tsx, line 844)
+[Log] ✅ FINAL passLocations object: – Object (NavigateToStand.tsx, line 847)
+Object
+[Log] ✅ Available pass names: – Array (0) (NavigateToStand.tsx, line 848)
+Array (0)
+[Log] 🔧 NavigateToStandPage mounted (navigate-to-stand.tsx, line 24)
+[Log] 🎯 getCurrentPassLocation called for: – "Gryt" (NavigateToStand.tsx, line 916)
+[Log] 🎯 Available passLocations: – Array (0) (NavigateToStand.tsx, line 917)
+Array (0)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 918)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"Gryt\"" – "→" – undefined (NavigateToStand.tsx, line 920)
+[Log] 🎯 Available passes in passLocations: – Array (0) (NavigateToStand.tsx, line 921)
+Array (0)
+[Log] 🎯 passLocations object has – 0 – "entries" (NavigateToStand.tsx, line 922)
+[Log] ❌ CRITICAL: Pass location not found for – "Gryt" (NavigateToStand.tsx, line 924)
+[Log] ❌ Not found in hunting stands either for – "Gryt" – "or" – "Gryt" (NavigateToStand.tsx, line 949)
+[Log] 🎯 getCurrentPassLocation called for: – "Gryt" (NavigateToStand.tsx, line 916)
+[Log] 🎯 Available passLocations: – Array (0) (NavigateToStand.tsx, line 917)
+Array (0)
+[Log] 🎯 Current passLocations object: – Object (NavigateToStand.tsx, line 918)
+Object
+[Log] 🎯 getCurrentPassLocation for – "\"Gryt\"" – "→" – undefined (NavigateToStand.tsx, line 920)
+[Log] 🎯 Available passes in passLocations: – Array (0) (NavigateToStand.tsx, line 921)
+Array (0)
+[Log] 🎯 passLocations object has – 0 – "entries" (NavigateToStand.tsx, line 922)
+[Log] ❌ CRITICAL: Pass location not found for – "Gryt" (NavigateToStand.tsx, line 924)
+[Log] ❌ Not found in hunting stands either for – "Gryt" – "or" – "Gryt" (NavigateToStand.tsx, line 949)
+[Log] 🏠 PROPERTY ACCESS DEBUG: – Object (NavigateToStand.tsx, line 54)
+Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 70)
+Object
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 530)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1644)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1645)
+Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1646)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1650)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1651)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1652)
+[Log] 🔧 Hunt data incomplete, showing loading state. huntData: – undefined (NavigateToStand.tsx, line 1679)
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 805)
+[Log] 🔧 huntingStands state: – 0 – "stands" (NavigateToStand.tsx, line 806)
+[Log] 🔧 standsLoading: – false (NavigateToStand.tsx, line 807)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 0 – "stands" (NavigateToStand.tsx, line 808)
+[Log] ❌ No hunting stands data available (NavigateToStand.tsx, line 844)
+[Log] ✅ FINAL passLocations object: – Object (NavigateToStand.tsx, line 847)
+Object
+[Log] ✅ Available pass names: – Array (0) (NavigateToStand.tsx, line 848)
+Array (0)
+[Log] 🏠 PROPERTY ACCESS DEBUG: – Object (NavigateToStand.tsx, line 54)
+Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 70)
+Object
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 530)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1644)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1645)
+Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1646)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1650)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1651)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1652)
+[Log] 🔧 Hunt data incomplete, showing loading state. huntData: – undefined (NavigateToStand.tsx, line 1679)
