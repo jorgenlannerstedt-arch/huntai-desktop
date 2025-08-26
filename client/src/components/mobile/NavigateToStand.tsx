@@ -856,18 +856,16 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true, user
 
   // Hunt data from real hunt invitation system (current user's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
-    name: hasActiveHunt ? "Morgonjakten vid Bergvik" : "HuntAi", // Show generic app name when no active hunt
+    name: "HuntAi", // Generic app name - only show hunt name when real hunt data loads
     userName: "", // Will be updated when user data loads
     currentDay: 1,
-    totalDays: 2, // Based on real hunt invitation data
+    totalDays: 1, // Default to 1 day
     currentPassIndex: 0, // Index in assigned stands array
-    totalPasses: 1, // Will be updated from real assignments
-    passName: hasActiveHunt ? "Gryt" : "", // No pass when no active hunt
+    totalPasses: 0, // Will be updated from real assignments
+    passName: "", // No pass when no active hunt
     huntType: "älgjakt",
     currentDayStatus: 'inactive' as 'active' | 'inactive', // Start as inactive (waiting for hunt leader)
-    assignedStands: hasActiveHunt ? [
-      { standName: "Gryt", description: "Norra skogsdungen", day: 1 }
-    ] : [] as Array<{ standName: string; description: string; day?: number }> // Empty when no active hunt
+    assignedStands: [] as any[] // Empty - only populate from real hunt data
   });
 
   // Update userName when user data loads
