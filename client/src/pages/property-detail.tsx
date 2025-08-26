@@ -1460,85 +1460,6 @@ export default function PropertyDetailPage() {
               </div>
             )}
 
-            {/* Property Badge Section */}
-            <div className="space-y-3">
-              <h3 className="font-bold text-sm">Märke</h3>
-              <div className="space-y-3">
-                {property.badgeUrl ? (
-                  <div className="relative">
-                    <img
-                      src={property.badgeUrl}
-                      alt="Jaktmarksmärke"
-                      className="w-20 h-20 object-cover rounded-lg border border-gray-200"
-                    />
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={async () => {
-                        try {
-                          await apiRequest(`/api/properties/${property.id}/badge`, 'DELETE', {});
-                          toast({
-                            title: "Märke borttaget",
-                            description: "Jaktmarksmärket har tagits bort",
-                          });
-                          queryClient.invalidateQueries({ queryKey: [`/api/properties/${params?.id}`] });
-                        } catch (error) {
-                          toast({
-                            title: "Fel",
-                            description: "Kunde inte ta bort märket",
-                            variant: "destructive",
-                          });
-                        }
-                      }}
-                      className="absolute -top-2 -right-2 h-6 w-6 p-0 bg-red-500 text-white hover:bg-red-600 rounded-full"
-                    >
-                      <X className="h-3 w-3" />
-                    </Button>
-                  </div>
-                ) : (
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
-                    <div className="text-gray-400 text-sm mb-2">Inget märke uppladdat</div>
-                    <div className="text-gray-500 text-xs mb-3">Rekommenderad storlek: 256×256 pixlar (png)</div>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      id="badge-upload"
-                      onChange={async (e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                          try {
-                            const formData = new FormData();
-                            formData.append('badge', file);
-                            
-                            await apiRequest(`/api/properties/${property.id}/badge`, 'POST', formData);
-                            toast({
-                              title: "Märke uppladdat",
-                              description: "Jaktmarksmärket har laddats upp",
-                            });
-                            queryClient.invalidateQueries({ queryKey: [`/api/properties/${params?.id}`] });
-                          } catch (error) {
-                            toast({
-                              title: "Fel",
-                              description: "Kunde inte ladda upp märket",
-                              variant: "destructive",
-                            });
-                          }
-                        }
-                      }}
-                    />
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => document.getElementById('badge-upload')?.click()}
-                      className="text-gray-600"
-                    >
-                      Ladda upp märke
-                    </Button>
-                  </div>
-                )}
-              </div>
-            </div>
             
             {/* Map Controls */}
             <div className="space-y-3">
@@ -1971,6 +1892,86 @@ export default function PropertyDetailPage() {
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
+              </div>
+            </div>
+
+            {/* Property Badge Section */}
+            <div className="space-y-3">
+              <h3 className="font-bold text-sm">Märke</h3>
+              <div className="space-y-3">
+                {property.badgeUrl ? (
+                  <div className="relative">
+                    <img
+                      src={property.badgeUrl}
+                      alt="Jaktmarksmärke"
+                      className="w-20 h-20 object-cover rounded-lg border border-gray-200"
+                    />
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={async () => {
+                        try {
+                          await apiRequest(`/api/properties/${property.id}/badge`, 'DELETE', {});
+                          toast({
+                            title: "Märke borttaget",
+                            description: "Jaktmarksmärket har tagits bort",
+                          });
+                          queryClient.invalidateQueries({ queryKey: [`/api/properties/${params?.id}`] });
+                        } catch (error) {
+                          toast({
+                            title: "Fel",
+                            description: "Kunde inte ta bort märket",
+                            variant: "destructive",
+                          });
+                        }
+                      }}
+                      className="absolute -top-2 -right-2 h-6 w-6 p-0 bg-red-500 text-white hover:bg-red-600 rounded-full"
+                    >
+                      <X className="h-3 w-3" />
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+                    <div className="text-gray-400 text-sm mb-2">Inget märke uppladdat</div>
+                    <div className="text-gray-500 text-xs mb-3">Rekommenderad storlek: 256×256 pixlar (png)</div>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      id="badge-upload"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          try {
+                            const formData = new FormData();
+                            formData.append('badge', file);
+                            
+                            await apiRequest(`/api/properties/${property.id}/badge`, 'POST', formData);
+                            toast({
+                              title: "Märke uppladdat",
+                              description: "Jaktmarksmärket har laddats upp",
+                            });
+                            queryClient.invalidateQueries({ queryKey: [`/api/properties/${params?.id}`] });
+                          } catch (error) {
+                            toast({
+                              title: "Fel",
+                              description: "Kunde inte ladda upp märket",
+                              variant: "destructive",
+                            });
+                          }
+                        }
+                      }}
+                    />
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => document.getElementById('badge-upload')?.click()}
+                      className="text-gray-600"
+                    >
+                      Ladda upp märke
+                    </Button>
+                  </div>
+                )}
               </div>
             </div>
 
