@@ -528,6 +528,49 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
+  // Support feedback endpoint
+  app.post("/api/support-feedback", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUserById(userId);
+      const { message } = req.body;
+      
+      if (!message || message.trim().length < 10) {
+        return res.status(400).json({ error: 'Meddelandet måste vara minst 10 tecken långt' });
+      }
+      
+      console.log(`📧 Sending support feedback from user: ${user?.email}`);
+      
+      const success = await sendEmail({
+        to: 'support@huntai.se',
+        from: 'huntcenter@resend.dev',
+        subject: `HuntAi Feedback från ${user?.firstName} ${user?.lastName}`,
+        html: `
+          <h2>Feedback från HuntAi användare</h2>
+          <p><strong>Från:</strong> ${user?.firstName} ${user?.lastName}</p>
+          <p><strong>E-post:</strong> ${user?.email}</p>
+          ${user?.phone ? `<p><strong>Telefon:</strong> ${user.phone}</p>` : ''}
+          <p><strong>Användar-ID:</strong> ${userId}</p>
+          <p><strong>Datum:</strong> ${new Date().toLocaleString('sv-SE')}</p>
+          <hr>
+          <h3>Meddelande:</h3>
+          <p style="white-space: pre-wrap;">${message}</p>
+          <hr>
+          <p><em>Skickat från HuntAi inställningar</em></p>
+        `,
+        text: `Feedback från HuntAi användare\n\nFrån: ${user?.firstName} ${user?.lastName}\nE-post: ${user?.email}\n${user?.phone ? `Telefon: ${user.phone}\n` : ''}Användar-ID: ${userId}\nDatum: ${new Date().toLocaleString('sv-SE')}\n\n--- Meddelande ---\n${message}\n\nSkickat från HuntAi inställningar`
+      });
+
+      res.json({ 
+        success, 
+        message: success ? 'Din feedback har skickats till HuntAi support!' : 'Kunde inte skicka feedback just nu',
+      });
+    } catch (error) {
+      console.error('Support feedback error:', error);
+      res.status(500).json({ error: 'Fel vid skickande av feedback' });
+    }
+  });
+
   // Test email endpoint for debugging delivery issues
   app.post("/api/test-email", isAuthenticated, async (req: any, res) => {
     try {

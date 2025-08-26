@@ -8,6 +8,7 @@ import ProfileImageUpload from "@/components/profile-image-upload";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Check, X } from "lucide-react";
 import { COUNTRIES } from "@shared/schema";
@@ -26,6 +27,7 @@ export default function Settings() {
   const [emailValid, setEmailValid] = useState<boolean>(true);
   const [phone, setPhone] = useState((user as any)?.phone || "");
   const [phoneValid, setPhoneValid] = useState<boolean>(true);
+  const [feedbackMessage, setFeedbackMessage] = useState("");
 
   // Update selectedCountry and email when user data changes
   useEffect(() => {
@@ -85,6 +87,29 @@ export default function Settings() {
     },
   });
 
+  const supportFeedbackMutation = useMutation({
+    mutationFn: async (message: string) => {
+      return await apiRequest("/api/support-feedback", "POST", { message });
+    },
+    onSuccess: (data: any) => {
+      toast({
+        title: data.success ? "Feedback skickad!" : "Fel vid skickande",
+        description: data.message || "Din feedback har skickats till HuntAi support",
+        variant: data.success ? "default" : "destructive",
+      });
+      if (data.success) {
+        setFeedbackMessage(""); // Clear the message on success
+      }
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel vid skickande",
+        description: error.message || "Kunde inte skicka feedback just nu",
+        variant: "destructive",
+      });
+    }
+  });
+
 
   const handleUsernameChange = (value: string) => {
     setUsername(value);
@@ -129,6 +154,18 @@ export default function Settings() {
   const handleSavePhone = () => {
     if (!phone || !phoneValid) return;
     updateProfileMutation.mutate({ phone });
+  };
+
+  const handleSendFeedback = () => {
+    if (!feedbackMessage.trim() || feedbackMessage.trim().length < 10) {
+      toast({
+        title: "Meddelandet är för kort",
+        description: "Skriv minst 10 tecken för att skicka feedback",
+        variant: "destructive",
+      });
+      return;
+    }
+    supportFeedbackMutation.mutate(feedbackMessage.trim());
   };
 
   // Redirect to home if not authenticated
@@ -414,6 +451,52 @@ export default function Settings() {
                 </div>
               </div>
               
+            </div>
+          </div>
+
+          {/* Support Feedback Section - Full Width */}
+          <div className="lg:col-span-2 mt-8 pt-8 border-t border-gray-200">
+            <div>
+              <h3 className="text-lg font-semibold text-charcoal mb-4">Kontakta HuntAi</h3>
+              <div className="space-y-4">
+                <div>
+                  <Label htmlFor="feedback">Kontakta HuntAi om du har önskemål om nya funktioner eller upptäcker fel som behöver åtgärdas.</Label>
+                  <Textarea
+                    id="feedback"
+                    value={feedbackMessage}
+                    onChange={(e) => setFeedbackMessage(e.target.value)}
+                    placeholder="Beskriv ditt önskemål eller rapportera fel..."
+                    className="mt-2 min-h-[120px] resize-vertical"
+                    maxLength={2000}
+                  />
+                  <div className="flex justify-between items-center mt-2">
+                    <p className="text-sm text-gray-500">
+                      Minst 10 tecken ({feedbackMessage.length}/2000)
+                    </p>
+                    {feedbackMessage.trim().length >= 10 && (
+                      <p className="text-sm text-green-600">
+                        Redo att skicka till support@huntai.se
+                      </p>
+                    )}
+                  </div>
+                  
+                  {feedbackMessage.trim().length >= 10 && (
+                    <Button 
+                      onClick={handleSendFeedback} 
+                      disabled={supportFeedbackMutation.isPending}
+                      className="mt-3 bg-orange-600 hover:bg-orange-700 text-white"
+                    >
+                      {supportFeedbackMutation.isPending ? "Skickar feedback..." : "Skicka till HuntAi Support"}
+                    </Button>
+                  )}
+                  
+                  {feedbackMessage.trim().length > 0 && feedbackMessage.trim().length < 10 && (
+                    <p className="text-sm text-red-500 mt-2">
+                      Skriv minst 10 tecken för att skicka feedback
+                    </p>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>
