@@ -637,18 +637,18 @@ export default function Settings() {
                   </Dialog>
                 </div>
               </div>
-            </div>
-            
-            {/* Privacy Policy */}
-            <div className="mt-8">
-              <Collapsible open={isPrivacyPolicyOpen} onOpenChange={setIsPrivacyPolicyOpen}>
-                <CollapsibleTrigger asChild>
-                  <Button variant="outline" className="w-full justify-between text-gray-700 hover:text-gray-900">
-                    <span>Integritetspolicy</span>
-                    <ChevronDown className={`h-4 w-4 transition-transform ${isPrivacyPolicyOpen ? 'rotate-180' : ''}`} />
-                  </Button>
-                </CollapsibleTrigger>
-                <CollapsibleContent className="mt-4">
+          </div>
+
+          {/* Privacy Policy */}
+          <div className="mt-8">
+            <Collapsible open={isPrivacyPolicyOpen} onOpenChange={setIsPrivacyPolicyOpen}>
+              <CollapsibleTrigger asChild>
+                <Button variant="outline" className="w-full justify-between text-gray-700 hover:text-gray-900">
+                  <span>Integritetspolicy</span>
+                  <ChevronDown className={`h-4 w-4 transition-transform ${isPrivacyPolicyOpen ? 'rotate-180' : ''}`} />
+                </Button>
+              </CollapsibleTrigger>
+              <CollapsibleContent className="mt-4">
                 <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 prose prose-sm max-w-none">
                   <h2 className="text-lg font-semibold text-gray-900 mb-4">Integritetspolicy för HuntAi</h2>
                   <p className="text-sm text-gray-600 mb-4"><strong>Senast uppdaterad:</strong> 26 augusti 2025</p>
@@ -717,13 +717,107 @@ export default function Settings() {
                     </p>
                   </div>
                 </div>
-                </CollapsibleContent>
-              </Collapsible>
+              </CollapsibleContent>
+            </Collapsible>
+          </div>
+
+          {/* Danger Zone - Account Deletion */}
+          <div className="mt-12 pt-8 border-t border-red-200">
+            <div className="bg-red-50 border border-red-200 rounded-xl p-6">
+              <div className="flex items-start space-x-3">
+                <AlertTriangle className="h-6 w-6 text-red-500 mt-0.5 flex-shrink-0" />
+                <div className="flex-1">
+                  <h3 className="text-lg font-semibold text-red-800 mb-2">Borttagning av konto</h3>
+                  <p className="text-red-700 mb-4">
+                    Radera ditt konto permanent. Denna åtgärd kan inte ångras och kommer att ta bort all din data inklusive jakter, bilder och meddelanden.
+                  </p>
+                  
+                  <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+                    <DialogTrigger asChild>
+                      <Button variant="destructive" className="bg-red-600 hover:bg-red-700">
+                        Radera mitt konto
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-md">
+                      <DialogHeader>
+                        <DialogTitle className="flex items-center space-x-2 text-red-800">
+                          <AlertTriangle className="h-5 w-5" />
+                          <span>Bekräfta kontoborttagning</span>
+                        </DialogTitle>
+                        <DialogDescription className="text-gray-700">
+                          Detta kommer att radera ditt konto permanent och all din data. Denna åtgärd kan INTE ångras.
+                        </DialogDescription>
+                      </DialogHeader>
+                      
+                      <div className="space-y-4 py-4">
+                        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+                          <h4 className="font-semibold text-red-800 mb-2">Följande data kommer att raderas permanent:</h4>
+                          <ul className="text-sm text-red-700 space-y-1">
+                            <li>• Alla dina jakter och jaktminnen</li>
+                            <li>• Alla jaktbilder och kommentarer</li>
+                            <li>• Alla jaktmarker du äger</li>
+                            <li>• Alla jaktinbjudningar du skapat</li>
+                            <li>• All chathistorik och meddelanden</li>
+                            <li>• Dina vänskapskontakter</li>
+                            <li>• All hundspårningsdata</li>
+                          </ul>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <div className="flex items-center space-x-2">
+                            <Checkbox 
+                              id="delete-confirmation"
+                              checked={deleteConfirmed}
+                              onCheckedChange={(checked) => setDeleteConfirmed(checked === true)}
+                            />
+                            <label htmlFor="delete-confirmation" className="text-sm text-gray-700">
+                              Jag förstår att denna åtgärd inte kan ångras
+                            </label>
+                          </div>
+                          
+                          <div>
+                            <Label htmlFor="delete-text" className="text-sm text-gray-700">
+                              Skriv <strong>DELETE</strong> för att bekräfta:
+                            </Label>
+                            <Input
+                              id="delete-text"
+                              value={deleteConfirmationText}
+                              onChange={(e) => setDeleteConfirmationText(e.target.value)}
+                              placeholder="Skriv DELETE här"
+                              className="mt-1"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <DialogFooter className="flex justify-between">
+                        <Button 
+                          variant="outline" 
+                          onClick={() => {
+                            setShowDeleteDialog(false);
+                            setDeleteConfirmed(false);
+                            setDeleteConfirmationText("");
+                          }}
+                        >
+                          Avbryt
+                        </Button>
+                        <Button 
+                          variant="destructive"
+                          onClick={handleDeleteAccount}
+                          disabled={deleteAccountMutation.isPending || !deleteConfirmed || deleteConfirmationText !== "DELETE"}
+                          className="bg-red-600 hover:bg-red-700"
+                        >
+                          {deleteAccountMutation.isPending ? "Raderar..." : "Radera konto permanent"}
+                        </Button>
+                      </DialogFooter>
+                    </DialogContent>
+                  </Dialog>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
-        </main>
+      </main>
       </div>
     </div>
   );
