@@ -1,0 +1,68 @@
+## Integritetspolicy för HuntAi
+
+**Senast uppdaterad:** 26 augusti 2025
+
+Välkommen till **HuntAi**, appen för jägare. Din integritet är viktig för oss. Denna integritetspolicy beskriver hur vi samlar in, använder, skyddar och delar din information när du använder vår app och våra tjänster.
+
+### 1. Information vi samlar in
+
+Vi samlar in information för att kunna tillhandahålla och förbättra våra tjänster. Denna information delas in i två huvudkategorier:
+
+### A. Information du ger oss direkt
+
+- **Kontoinformation:** När du registrerar dig skapar du ett konto hos oss. Vi samlar in information som ditt namn, e-postadress och annan kontaktinformation.
+- **Jaktdata:** Du kan välja att spara information om dina jaktminnen, inklusive plats för fällt vilt, bilder, anteckningar och viltart. Denna information sparas i kartan i appen.
+- **Planeringsdata:** Om du är markägare eller jaktledare kan du lägga till information relaterad till jaktplanering, såsom posteringar, såtar, samlingsplatser och transportvägar.
+
+### B. Information vi samlar in automatiskt
+
+- **Platsdata:** För att funktioner som att hitta till pass och se drev eller hundförare i skottzonen ska fungera, samlar vi in din platsinformation i realtid. Du kan när som helst stänga av denna funktion i din enhet.
+- **Enhetsinformation:** Vi samlar in teknisk information om din enhet, såsom operativsystem, enhets-ID och IP-adress, för att säkerställa att appen fungerar korrekt.
+- **Användningsdata:** Vi samlar in anonymiserad data om hur du använder appen, t.ex. vilka funktioner du använder mest och hur länge du använder appen, för att förbättra användarupplevelsen.
+- **Ljuddata:** Appen kan använda röstigenkänning och skottdetektering. Ljuddata analyseras lokalt på din enhet och sparas inte på våra servrar.
+
+### 2. Hur vi använder din information
+
+Vi använder den insamlade informationen för att:
+
+- Tillhandahålla, underhålla och förbättra **HuntAi**appens funktioner.
+- Göra det möjligt för dig att spara och dela dina jaktminnen med ditt jaktlag.
+- Underlätta planering av jakter för markägare och jaktledare.
+- Ge dig varningar om drev eller hundförare är i närheten av ditt skjutområde.
+- Skapa heatmaps och sammanställa jaktjournaler som kan delas med ditt jaktlag.
+- Analysera användarbeteende för att förbättra appens prestanda och design.
+- Kommunicera med dig om din användning av tjänsten, uppdateringar och supportärenden.
+
+### 3. Delning av information
+
+Din integritet är viktig. Vi delar endast din information under följande omständigheter:
+
+- **Med ditt jaktlag:** Information som du väljer att dela, t.ex. jaktminnen och observationsdata, delas säkert med de jaktkamrater som ingår i det jaktlag du tillhör.
+- **Med tjänsteleverantörer:** Vi kan anlita tredje parter för att utföra tjänster åt oss, t.ex. hosting av servrar eller dataanalys. Dessa parter har endast tillgång till den information som krävs för att utföra sina uppgifter och är bundna av sekretessavtal.
+- **Rättsliga krav:** Vi kan vara skyldiga att lämna ut din information om det krävs enligt lag, domstolsbeslut eller annan rättslig process.
+
+### 4. Dina val och rättigheter
+
+Du har kontroll över din information.
+
+- **Tillgång och korrigering:** Du har rätt att begära tillgång till den personliga information vi har om dig och att korrigera eventuella felaktigheter.
+- **Radering:** Du kan när som helst radera ditt konto och all din personliga information. Observera att viss anonymiserad data kan behållas för statistikändamål.
+- **Platsdata:** Du kan när som helst stänga av platstjänster för **HuntAi** i din enhets inställningar. Observera att vissa funktioner kanske inte fungerar korrekt utan denna information.
+
+### 5. Dataskydd
+
+Vi vidtar rimliga tekniska och organisatoriska åtgärder för att skydda din information mot obehörig åtkomst, förlust eller missbruk. All data som sparas i appen hanteras med högsta möjliga säkerhet.
+
+### 6. Kontakta oss
+
+Om du har frågor om denna integritetspolicy eller hur vi hanterar din information, kontakta oss via e-post på info@huntai.se
+
+HuntAi är producerad och framtagen av:
+
+Medcontent AB
+
+Levertinsgatan 3
+
+112 52 Stockholm
+
+Org. 559243-4186
