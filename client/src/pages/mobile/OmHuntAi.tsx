@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronLeft, Mail, Send } from 'lucide-react';
+import { ChevronLeft, Mail, Send, LogOut } from 'lucide-react';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -75,13 +75,32 @@ Datum: ${new Date().toLocaleDateString('sv-SE')}
     }
   };
 
+  const handleLogout = () => {
+    // Clear all authentication data
+    localStorage.removeItem('mobile_auth_data');
+    localStorage.removeItem('mobile_auth_timestamp');
+    localStorage.removeItem('mobile_auth_method');
+    localStorage.removeItem('guest_access_token');
+    localStorage.removeItem('guest_hunt_data');
+    
+    toast({
+      title: "Utloggad",
+      description: "Du har loggats ut från HuntAi.",
+    });
+    
+    // Navigate to mobile app welcome screen
+    setTimeout(() => {
+      setLocation('/mobile?login=true');
+    }, 1000);
+  };
+
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#6B7280' }}>
       {/* Header */}
       <div className="sticky top-0 z-50" style={{ backgroundColor: '#6B7280' }}>
         <div className="flex items-center justify-between px-4 py-4">
           <button
-            onClick={() => setLocation('/navigate-to-stand')}
+            onClick={() => setLocation('/mobile')}
             className="flex items-center text-white hover:text-gray-200 transition-colors"
           >
             <ChevronLeft className="w-6 h-6 mr-2" />
@@ -170,6 +189,22 @@ Datum: ${new Date().toLocaleDateString('sv-SE')}
             Appen hjälper dig att organisera jakter, bjuda in jaktkamrater, dokumentera 
             upplevelser och få överblick över din jaktmark. Se mer på www.huntai.se
           </p>
+        </div>
+
+        {/* Logout Button */}
+        <div className="bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg">
+          <h2 className="text-xl font-bold text-gray-800 mb-4">Kontoinställningar</h2>
+          <p className="text-gray-600 mb-4">
+            Logga ut från HuntAi och återgå till välkomstskärmen.
+          </p>
+          
+          <Button
+            onClick={handleLogout}
+            className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 rounded-lg transition-colors"
+          >
+            <LogOut className="w-4 h-4 mr-2" />
+            Logga ut
+          </Button>
         </div>
       </div>
     </div>
