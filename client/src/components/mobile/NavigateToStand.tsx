@@ -37,26 +37,25 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true, user
            typeof (user as any).email === 'string';
   };
   
-  // Use prop user if available, fallback to query
-  const { data: queryUser } = useQuery({
-    queryKey: ["/api/auth/user"],
-    enabled: !propUser, // Only query if no prop user
-  });
-  
-  const user = propUser || queryUser;
+  // Use prop user directly - no redundant queries
+  const user = propUser;
 
-  // Check if user has any properties (jaktmark)
+  // Fetch properties data directly when user is available
   const { data: userProperties, isLoading: propertiesLoading } = useQuery({
     queryKey: ["/api/properties"],
-    enabled: !!user, // Only load when user is authenticated
-    staleTime: 30000
+    enabled: !!user,
+    staleTime: 30000,
+    retry: 3,
+    retryDelay: 1000
   });
 
   console.log('🏠 PROPERTIES QUERY DEBUG:', {
     user: !!user,
+    userId: user?.id,
     userProperties,
     propertiesLoading,
-    enabled: !!user
+    enabled: !!user,
+    queryEnabled: !!user
   });
 
   // Determine if user has hunting properties

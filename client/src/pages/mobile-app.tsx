@@ -53,6 +53,7 @@ export default function MobileApp() {
     currentScreen,
     isAuthenticated,
     user: user?.email,
+    fullUser: user,
     isLoading,
     canAccessOffline
   });
