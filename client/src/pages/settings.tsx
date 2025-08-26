@@ -480,15 +480,13 @@ export default function Settings() {
                     )}
                   </div>
                   
-                  {feedbackMessage.trim().length >= 10 && (
-                    <Button 
-                      onClick={handleSendFeedback} 
-                      disabled={supportFeedbackMutation.isPending}
-                      className="mt-3 bg-orange-600 hover:bg-orange-700 text-white"
-                    >
-                      {supportFeedbackMutation.isPending ? "Skickar feedback..." : "Skicka till HuntAi Support"}
-                    </Button>
-                  )}
+                  <Button 
+                    onClick={handleSendFeedback} 
+                    disabled={supportFeedbackMutation.isPending || feedbackMessage.trim().length < 10}
+                    className="mt-3 bg-orange-600 hover:bg-orange-700 text-white disabled:bg-gray-400 disabled:cursor-not-allowed"
+                  >
+                    {supportFeedbackMutation.isPending ? "Skickar feedback..." : "Skicka till HuntAi Support"}
+                  </Button>
                   
                   {feedbackMessage.trim().length > 0 && feedbackMessage.trim().length < 10 && (
                     <p className="text-sm text-red-500 mt-2">
