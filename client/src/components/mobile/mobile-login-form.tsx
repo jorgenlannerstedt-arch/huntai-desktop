@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Lock, Eye, EyeOff, ChevronLeft } from 'lucide-react';
 import MobSplashBg from '@assets/Figma/mobsplash.jpg';
+import HuntbaseLogoVert from '@assets/Figma/ Web Save date/images/Huntbase_logo_vert.svg';
 
 interface MobileLoginFormProps {
   onBack: () => void;
@@ -51,8 +52,17 @@ export default function MobileLoginForm({
           </button>
         </div>
         
+        {/* Logo */}
+        <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
+          <img 
+            src={HuntbaseLogoVert} 
+            alt="HuntAi Logo"
+            className="w-32 h-auto"
+          />
+        </div>
+        
         {/* Main content */}
-        <div className="flex flex-col items-center px-4 max-w-xl mx-auto w-full" style={{ paddingTop: '80px' }}>
+        <div className="flex flex-col items-center px-4 max-w-xl mx-auto w-full" style={{ paddingTop: '16px' }}>
           {/* Title */}
           <div className="mb-4">
             <h1 className="text-gray-700 text-center"
