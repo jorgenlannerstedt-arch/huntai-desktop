@@ -38,11 +38,12 @@ export default function MobileApp() {
   const [passwordRecoverySuccess, setPasswordRecoverySuccess] = useState(false);
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
 
-  // Check for active hunts when authenticated
+  // Check for active hunts when authenticated - only when needed for navigation screen
   const { data: activeHunts, isLoading: activeHuntsLoading } = useQuery({
     queryKey: ['/api/my-active-hunts'],
-    enabled: isAuthenticated && !!user,
-    refetchInterval: 30000, // Check every 30 seconds
+    enabled: isAuthenticated && !!user && currentScreen === 'navigate-to-stand',
+    staleTime: 60000, // Cache for 1 minute
+    refetchOnWindowFocus: false, // Don't refetch on window focus
   });
 
   // Mobile app state management
@@ -555,7 +556,8 @@ export default function MobileApp() {
   // Navigate to Stand screen (Navigera till S1)
   if (currentScreen === 'navigate-to-stand') {
     // Check if user has any active hunts (API returns object with hasActiveHunts boolean)
-    const hasActiveHunts = !activeHuntsLoading && activeHunts && (activeHunts as any)?.hasActiveHunts === true;
+    // Only show loading if we're actively loading, otherwise default to false
+    const hasActiveHunts = activeHunts ? (activeHunts as any)?.hasActiveHunts === true : false;
     console.log('🔧 MobileApp: activeHunts =', activeHunts, 'hasActiveHunts =', hasActiveHunts, 'loading =', activeHuntsLoading);
     
     return (
