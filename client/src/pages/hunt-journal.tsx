@@ -254,14 +254,14 @@ export default function HuntJournal() {
       formatDate(invitation.huntDate);
     
     if (hunts.length === 0) {
-      return `Under ${huntDates} genomförde ${statistics.totalParticipants} jägare en minnesvärd jakt vid ${invitation.property.name}. Trots att inget vilt fälldes blev dagen rik på viltobservationer och naturupplevelser.`;
+      return `Under ${huntDates} genomförde ${statistics.totalParticipants} jägare en jakt vid ${invitation.property.name}. Trots att inget vilt fälldes blev dagen rik på viltobservationer och naturupplevelser.`;
     }
 
     const primaryHunt = hunts[0];
     const weather = getWeatherDescription(primaryHunt);
     const weatherText = weather ? ` under ${weather}` : '';
     
-    return `Under ${huntDates}${weatherText} lyckades ${statistics.totalParticipants} jägare fälla ${statistics.totalKills} djur vid ${invitation.property.name}. ${invitation.description || 'En framgångsrik jakt med goda förutsättningar och rik fauna.'}`;
+    return `Under ${huntDates}${weatherText} lyckades ${statistics.totalParticipants} jägare fälla ${statistics.totalKills} djur vid ${invitation.property.name}.`;
   };
 
   return (
@@ -325,6 +325,11 @@ export default function HuntJournal() {
                 <p className="text-lg leading-relaxed text-gray-800 font-medium">
                   {getLeadParagraph()}
                 </p>
+                {invitation.description && (
+                  <p className="text-gray-700 mt-4 italic">
+                    "{invitation.description}"
+                  </p>
+                )}
               </CardContent>
             </Card>
 
@@ -381,11 +386,16 @@ export default function HuntJournal() {
                           {hunt.dogName && (
                             <div className="flex items-start gap-3 p-4 bg-amber-50 rounded-lg text-amber-800">
                               <PawPrint className="h-5 w-5 mt-1" />
-                              <p className="m-0">
-                                Hunden {hunt.dogName} ({hunt.dogBreed}) bidrog till framgången
-                                {hunt.dogOwner && ` under ledning av ${hunt.dogOwner}`}
-                                {hunt.dogRole && ` genom ${hunt.dogRole.toLowerCase()}`}.
-                              </p>
+                              <div className="flex-1">
+                                <p className="m-0 font-medium">
+                                  Hundförare: {hunt.dogOwner || 'Okänd'}
+                                </p>
+                                <p className="m-0 text-sm">
+                                  Hund: {hunt.dogName} ({hunt.dogBreed})
+                                  {hunt.dogRole && ` - ${hunt.dogRole}`}
+                                  {hunt.dogAge && `, ${hunt.dogAge} år`}
+                                </p>
+                              </div>
                             </div>
                           )}
                           
@@ -473,8 +483,7 @@ export default function HuntJournal() {
               </CardHeader>
               <CardContent className="p-8">
                 <p className="text-lg text-gray-700 mb-6">
-                  Jakten genomfördes av en erfaren grupp på {statistics.totalParticipants} jägare med 
-                  välplanerad organisation och tydliga ansvarsområden.
+                  Jakten genomfördes av {statistics.totalParticipants} jägare med organiserade ansvarsområden och passfördelning.
                 </p>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -547,10 +556,10 @@ export default function HuntJournal() {
                 </div>
                 
                 <p className="text-lg text-gray-700 mb-4">
-                  Jakten vid {invitation.property.name} blir en minnesvärd upplevelse med 
+                  Jakten vid {invitation.property.name} dokumenterade
                   {statistics.totalKills > 0 && ` ${statistics.totalKills} fällda djur,`}
                   {statistics.totalObservations > 0 && ` ${statistics.totalObservations} viltobservationer,`}
-                  {` och ${statistics.totalParticipants} engagerade jägare`}.
+                  {` med ${statistics.totalParticipants} deltagande jägare`}.
                 </p>
                 
                 <div className="text-sm text-gray-600">
