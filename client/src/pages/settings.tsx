@@ -557,7 +557,7 @@ export default function Settings() {
                 <div className="flex-1">
                   <h3 className="text-lg font-semibold text-red-800 mb-2">Farlig zon</h3>
                   <p className="text-red-700 mb-4">
-                    Radera ditt konto permanent. Denna åtgärd kan inte ångras och kommer att ta bort all din data inklusive jakter, egenskaper, bilder och meddelanden.
+                    Radera ditt konto permanent. Denna åtgärd kan inte ångras och kommer att ta bort all din data inklusive jakter, bilder och meddelanden.
                   </p>
                   
                   <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
