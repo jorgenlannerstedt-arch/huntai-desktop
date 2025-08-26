@@ -27,7 +27,6 @@ interface NavigateToStandProps {
 }
 
 export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true, user: propUser }: NavigateToStandProps) {
-  console.log('🔧 NavigateToStand component starting to render');
   
   // Type guard for user with required properties
   const hasUserData = (user: any): user is { firstName: string; lastName: string; email: string } => {
@@ -49,14 +48,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true, user
     retryDelay: 1000
   });
 
-  console.log('🏠 PROPERTIES QUERY DEBUG:', {
-    user: !!user,
-    userId: user?.id,
-    userProperties,
-    propertiesLoading,
-    enabled: !!user,
-    queryEnabled: !!user
-  });
+  // Properties data management
 
   // Determine if user has hunting properties
   const hasProperties = userProperties && Array.isArray(userProperties) && userProperties.length > 0;
