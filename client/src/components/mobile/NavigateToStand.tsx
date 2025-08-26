@@ -61,9 +61,9 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   });
   
   // Check if user is owner or member of the property
-  const isPropertyOwner = hasProperties && userProperties[0].ownerId === user?.id;
+  const isPropertyOwner = hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] && userProperties[0].ownerId === user?.id;
   const isPropertyMember = propertyMembers && Array.isArray(propertyMembers) && 
-                          propertyMembers.some(member => member.userId === user?.id);
+                          propertyMembers.some((member: any) => member && typeof member === 'object' && member.userId === user?.id);
   const hasPropertyAccess = isPropertyOwner || isPropertyMember;
   
   console.log('🏠 PROPERTY ACCESS DEBUG:', {
@@ -73,7 +73,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     isPropertyMember,
     hasPropertyAccess,
     userId: user?.id,
-    propertyOwnerId: hasProperties ? userProperties[0].ownerId : null
+    propertyOwnerId: hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] ? userProperties[0].ownerId : null
   });
 
   // Check for active hunts first
@@ -84,14 +84,14 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   });
 
   // Get the first active hunt ID, if any
-  const activeHuntId = activeHunts && activeHunts.length > 0 ? activeHunts[0].id : null;
+  const activeHuntId = activeHunts && Array.isArray(activeHunts) && activeHunts.length > 0 ? activeHunts[0]?.id : null;
   const hasActiveHuntData = !!activeHuntId;
   
   console.log('🔧 ACTIVE HUNT DEBUG - activeHunts:', activeHunts, 'activeHuntId:', activeHuntId, 'hasActiveHuntData:', hasActiveHuntData);
 
   const { data: huntInvitationData } = useQuery({
     queryKey: [`/api/mobile-hunt/${activeHuntId}`],
-    enabled: !!user && !!activeHuntId && hasProperties, // Only load when we have an active hunt and properties
+    enabled: Boolean(user && activeHuntId && hasProperties), // Only load when we have an active hunt and properties
     staleTime: 30000
   });
   
@@ -303,7 +303,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
         return;
       }
       
-      if (!user?.firstName as any || !user?.lastName as any) return;
+      if (!user || typeof user !== 'object' || !('firstName' in user) || !('lastName' in user)) return;
       const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
       const phaseKey = `huntPhase_${hunterName}`;
       const phaseData = localStorage.getItem(phaseKey);
@@ -360,7 +360,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
         return;
       }
       
-      if (!user?.firstName as any || !user?.lastName as any) return;
+      if (!user || typeof user !== 'object' || !('firstName' in user) || !('lastName' in user)) return;
       const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
       const terminationKey = `huntTerminated_${hunterName}`;
       const terminationData = localStorage.getItem(terminationKey);
@@ -719,7 +719,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   console.log('🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId:', activeHuntId, 'hasProperties:', hasProperties, 'enabled:', !!activeHuntId && hasProperties);
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
     queryKey: [`/api/mobile-hunt/${activeHuntId}/my-assignments`],
-    enabled: !!activeHuntId && hasProperties, // Only load when we have an active hunt and properties
+    enabled: Boolean(activeHuntId && hasProperties), // Only load when we have an active hunt and properties
     retry: false // Don't retry if user has no access
   });
 
@@ -733,19 +733,19 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   const { data: huntData, isLoading: huntDataLoading, error: huntDataError } = useQuery({
     queryKey: [`/api/mobile-hunt/${activeHuntId}`],
     staleTime: 30000,
-    enabled: !!activeHuntId && hasProperties // Only load when we have an active hunt and properties
+    enabled: Boolean(activeHuntId && hasProperties) // Only load when we have an active hunt and properties
   });
 
   // Query for hunting day status
   const { data: huntingDayStatus } = useQuery({
     queryKey: [`/api/mobile-hunt/${activeHuntId}/hunting-day-status`],
-    enabled: !!activeHuntId && hasProperties, // Only load when we have an active hunt and properties
+    enabled: Boolean(activeHuntId && hasProperties), // Only load when we have an active hunt and properties
   });
 
   // Fetch participant assignment data
   const { data: participantData } = useQuery({
     queryKey: [`/api/mobile-hunt/${activeHuntId}/participants`],
-    enabled: !!activeHuntId && hasProperties, // Only load when we have an active hunt and properties
+    enabled: Boolean(activeHuntId && hasProperties), // Only load when we have an active hunt and properties
   });
 
   // TEMPORARY WORKAROUND: Use known S2 coordinates while debugging network issue
@@ -834,7 +834,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   // Load allowed wildlife data for this hunt
   const { data: allowedWildlife } = useQuery({
     queryKey: [`/api/mobile-hunt/${activeHuntId}/allowed-wildlife`],
-    enabled: !!activeHuntId && hasProperties // Only load when we have an active hunt and properties
+    enabled: Boolean(activeHuntId && hasProperties) // Only load when we have an active hunt and properties
   });
 
   // Debug for hunting stands availability
@@ -1199,7 +1199,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   const getCurrentPassLocation = () => {
     // Get assigned pass from participant data - show current user's assignment
     let assignedPassFromParticipants = null;
-    if (participantData && Array.isArray(participantData) && participantData.length > 0 && user?.firstName as any && user?.lastName as any) {
+    if (participantData && Array.isArray(participantData) && participantData.length > 0 && user && typeof user === 'object' && 'firstName' in user && 'lastName' in user) {
       // Find current user's assignment
       const currentUserName = `${(user as any).firstName} ${(user as any).lastName}`;
       const userAssignment = (participantData as any[]).find((p: any) => p.name === currentUserName);
@@ -1572,8 +1572,9 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
           // Calculate distance when GPS watch fails using fixed target
           const targetLocation = targetPassLocation || getCurrentPassLocation();
           if (targetLocation) {
-            const distance = calculateDistance(magnusStartLocation, targetLocation);
-            const bearing = calculateBearing(magnusStartLocation, targetLocation);
+            const fallbackLocation = { lat: 59.290707, lng: 18.388554 }; // Bergvik center
+            const distance = calculateDistance(fallbackLocation, targetLocation);
+            const bearing = calculateBearing(fallbackLocation, targetLocation);
             setDistanceToPass(distance);
             setDirectionToPass(bearing);
             console.log(`🎯 GPS watch fallback - Distance to ${currentHunt.passName}: ${Math.round(distance)}m`);
@@ -2126,7 +2127,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
     const checkForWildlifeAlert = () => {
       try {
         // Check for individual hunter alert using authenticated user
-        if (!user?.firstName as any || !user?.lastName as any) return;
+        if (!user || typeof user !== 'object' || !('firstName' in user) || !('lastName' in user)) return;
         const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
         const alertKey = `wildlifeAlert_${hunterName}`;
         const alertData = localStorage.getItem(alertKey);
@@ -2239,7 +2240,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
           hideCurrentStand={false}
           targetPassName={targetPassName}
           huntMode={huntMode as 'briefing' | 'waiting' | 'started' | undefined}
-          hasProperties={hasProperties}
+          hasProperties={Boolean(hasProperties)}
           passLocation={(() => {
             // Don't pass pass location during briefing mode, waiting mode, or waiting-for-leader to prevent auto-zoom
             if (huntMode === 'briefing' || huntMode === 'waiting' || huntMode === 'waiting-for-leader') {
@@ -2259,7 +2260,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
           passName={(() => {
             // Get assigned pass from participant data - show current user's assignment
             let assignedPassFromParticipants = null;
-            if (participantData && Array.isArray(participantData) && participantData.length > 0 && user?.firstName as any && user?.lastName as any) {
+            if (participantData && Array.isArray(participantData) && participantData.length > 0 && user && typeof user === 'object' && 'firstName' in user && 'lastName' in user) {
               // Find current user's assignment
               const currentUserName = `${(user as any).firstName} ${(user as any).lastName}`;
               const userAssignment = (participantData as any[]).find((p: any) => p.name === currentUserName);
@@ -2407,10 +2408,6 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
 
       {/* TheBox - only show when not in active mode */}
       {/* DEBUG INFO: activeMode=${activeMode}, selectedMode=${selectedMode}, huntMode=${huntMode} */}
-      {(() => { 
-        console.log('🔍 RENDER STATE: activeMode=', activeMode, 'selectedMode=', selectedMode, 'huntMode=', huntMode, 'showModeSelection=', showModeSelection); 
-        return null; 
-      })()}
       {!activeMode && (
         <TheBox 
           huntName={currentHunt.name}
@@ -3144,7 +3141,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
                               
                               // Send voice observation to API
                               const huntId = activeHuntId;
-                              const userId = user?.id || '';
+                              const userId = user && typeof user === 'object' && 'id' in user ? (user as any).id : '';
                               
                               const voiceObservation = {
                                 participantUserId: userId,
@@ -3351,11 +3348,11 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
                       body: JSON.stringify({
-                        participantUserId: user?.id || '', // Current user ID
+                        participantUserId: user && typeof user === 'object' && 'id' in user ? (user as any).id : '', // Current user ID
                         transcribedText: editableText,
                         sessionNumber: 1, // Current session number
                         standName: currentHunt.passName, // Current pass name
-                        huntDate: huntInvitationData?.huntDate ? new Date(huntInvitationData.huntDate).toISOString().split('T')[0] : '2025-08-06', // Hunt date from invitation
+                        huntDate: huntInvitationData && typeof huntInvitationData === 'object' && 'huntDate' in huntInvitationData ? new Date((huntInvitationData as any).huntDate).toISOString().split('T')[0] : '2025-08-06', // Hunt date from invitation
                         huntInvitationId: activeHuntId // Dynamic hunt invitation ID
                       })
                     });
@@ -3802,7 +3799,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
               
               // Clear any hunt termination states that might interfere  
               setHuntTerminated(false);
-              if (user?.firstName as any && user?.lastName as any) {
+              if (user && typeof user === 'object' && 'firstName' in user && 'lastName' in user) {
                 const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
                 localStorage.removeItem(`huntTerminated_${hunterName}`);
               }
@@ -3811,7 +3808,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
               setDevVoiceMode(false);
               
               // Clear any hunt leader phase data that might auto-trigger briefing
-              if (user?.firstName as any && user?.lastName as any) {
+              if (user && typeof user === 'object' && 'firstName' in user && 'lastName' in user) {
                 const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
                 localStorage.removeItem(`huntPhase_${hunterName}`);
               }
@@ -3886,7 +3883,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
               // Set up proper Day 2/2 scenario using participant assignment data
               // Get assigned pass from participant data - show current user's assignment  
               let assignedPassFromParticipants = 'Gryt'; // fallback
-              if (participantData && Array.isArray(participantData) && participantData.length > 0 && user?.firstName as any && user?.lastName as any) {
+              if (participantData && Array.isArray(participantData) && participantData.length > 0 && user && typeof user === 'object' && 'firstName' in user && 'lastName' in user) {
                 // Find current user's assignment
                 const currentUserName = `${(user as any).firstName} ${(user as any).lastName}`;
                 const userAssignment = (participantData as any[]).find((p: any) => p.name === currentUserName);
