@@ -545,89 +545,7 @@ export default function Settings() {
             </div>
           </div>
 
-          {/* Privacy Policy */}
-          <div className="lg:col-span-2 mt-8">
-            <Collapsible open={isPrivacyPolicyOpen} onOpenChange={setIsPrivacyPolicyOpen}>
-              <CollapsibleTrigger asChild>
-                <Button variant="outline" className="w-full justify-between text-gray-700 hover:text-gray-900">
-                  <span>Integritetspolicy</span>
-                  <ChevronDown className={`h-4 w-4 transition-transform ${isPrivacyPolicyOpen ? 'rotate-180' : ''}`} />
-                </Button>
-              </CollapsibleTrigger>
-              <CollapsibleContent className="mt-4">
-                <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 prose prose-sm max-w-none">
-                  <h2 className="text-lg font-semibold text-gray-900 mb-4">Integritetspolicy för HuntAi</h2>
-                  <p className="text-sm text-gray-600 mb-4"><strong>Senast uppdaterad:</strong> 26 augusti 2025</p>
-                  
-                  <p className="mb-4">Välkommen till <strong>HuntAi</strong>, appen för jägare. Din integritet är viktig för oss. Denna integritetspolicy beskriver hur vi samlar in, använder, skyddar och delar din information när du använder vår app och våra tjänster.</p>
-
-                  <h3 className="text-base font-semibold text-gray-900 mt-6 mb-3">1. Information vi samlar in</h3>
-                  <p className="mb-4">Vi samlar in information för att kunna tillhandahålla och förbättra våra tjänster. Denna information delas in i två huvudkategorier:</p>
-
-                  <h4 className="text-sm font-semibold text-gray-900 mt-4 mb-2">A. Information du ger oss direkt</h4>
-                  <ul className="mb-4 space-y-1">
-                    <li><strong>Kontoinformation:</strong> När du registrerar dig skapar du ett konto hos oss. Vi samlar in information som ditt namn, e-postadress och annan kontaktinformation.</li>
-                    <li><strong>Jaktdata:</strong> Du kan välja att spara information om dina jaktminnen, inklusive plats för fällt vilt, bilder, anteckningar och viltart. Denna information sparas i kartan i appen.</li>
-                    <li><strong>Planeringsdata:</strong> Om du är markägare eller jaktledare kan du lägga till information relaterad till jaktplanering, såsom posteringar, såtar, samlingsplatser och transportvägar.</li>
-                  </ul>
-
-                  <h4 className="text-sm font-semibold text-gray-900 mt-4 mb-2">B. Information vi samlar in automatiskt</h4>
-                  <ul className="mb-4 space-y-1">
-                    <li><strong>Platsdata:</strong> För att funktioner som att hitta till pass och se drev eller hundförare i skottzonen ska fungera, samlar vi in din platsinformation i realtid. Du kan när som helst stänga av denna funktion i din enhet.</li>
-                    <li><strong>Enhetsinformation:</strong> Vi samlar in teknisk information om din enhet, såsom operativsystem, enhets-ID och IP-adress, för att säkerställa att appen fungerar korrekt.</li>
-                    <li><strong>Användningsdata:</strong> Vi samlar in anonymiserad data om hur du använder appen, t.ex. vilka funktioner du använder mest och hur länge du använder appen, för att förbättra användarupplevelsen.</li>
-                    <li><strong>Ljuddata:</strong> Appen kan använda röstigenkänning och skottdetektering. Ljuddata analyseras lokalt på din enhet och sparas inte på våra servrar.</li>
-                  </ul>
-
-                  <h3 className="text-base font-semibold text-gray-900 mt-6 mb-3">2. Hur vi använder din information</h3>
-                  <p className="mb-2">Vi använder den insamlade informationen för att:</p>
-                  <ul className="mb-4 space-y-1">
-                    <li>Tillhandahålla, underhålla och förbättra <strong>HuntAi</strong>appens funktioner.</li>
-                    <li>Göra det möjligt för dig att spara och dela dina jaktminnen med ditt jaktlag.</li>
-                    <li>Underlätta planering av jakter för markägare och jaktledare.</li>
-                    <li>Ge dig varningar om drev eller hundförare är i närheten av ditt skjutområde.</li>
-                    <li>Skapa heatmaps och sammanställa jaktjournaler som kan delas med ditt jaktlag.</li>
-                    <li>Analysera användarbeteende för att förbättra appens prestanda och design.</li>
-                    <li>Kommunicera med dig om din användning av tjänsten, uppdateringar och supportärenden.</li>
-                  </ul>
-
-                  <h3 className="text-base font-semibold text-gray-900 mt-6 mb-3">3. Delning av information</h3>
-                  <p className="mb-2">Din integritet är viktig. Vi delar endast din information under följande omständigheter:</p>
-                  <ul className="mb-4 space-y-1">
-                    <li><strong>Med ditt jaktlag:</strong> Information som du väljer att dela, t.ex. jaktminnen och observationsdata, delas säkert med de jaktkamrater som ingår i det jaktlag du tillhör.</li>
-                    <li><strong>Med tjänsteleverantörer:</strong> Vi kan anlita tredje parter för att utföra tjänster åt oss, t.ex. hosting av servrar eller dataanalys. Dessa parter har endast tillgång till den information som krävs för att utföra sina uppgifter och är bundna av sekretessavtal.</li>
-                    <li><strong>Rättsliga krav:</strong> Vi kan vara skyldiga att lämna ut din information om det krävs enligt lag, domstolsbeslut eller annan rättslig process.</li>
-                  </ul>
-
-                  <h3 className="text-base font-semibold text-gray-900 mt-6 mb-3">4. Dina val och rättigheter</h3>
-                  <p className="mb-2">Du har kontroll över din information.</p>
-                  <ul className="mb-4 space-y-1">
-                    <li><strong>Tillgång och korrigering:</strong> Du har rätt att begära tillgång till den personliga information vi har om dig och att korrigera eventuella felaktigheter.</li>
-                    <li><strong>Radering:</strong> Du kan när som helst radera ditt konto och all din personliga information. Observera att viss anonymiserad data kan behållas för statistikändamål.</li>
-                    <li><strong>Platsdata:</strong> Du kan när som helst stänga av platstjänster för <strong>HuntAi</strong> i din enhets inställningar. Observera att vissa funktioner kanske inte fungerar korrekt utan denna information.</li>
-                  </ul>
-
-                  <h3 className="text-base font-semibold text-gray-900 mt-6 mb-3">5. Dataskydd</h3>
-                  <p className="mb-4">Vi vidtar rimliga tekniska och organisatoriska åtgärder för att skydda din information mot obehörig åtkomst, förlust eller missbruk. All data som sparas i appen hanteras med högsta möjliga säkerhet.</p>
-
-                  <h3 className="text-base font-semibold text-gray-900 mt-6 mb-3">6. Kontakta oss</h3>
-                  <p className="mb-4">Om du har frågor om denna integritetspolicy eller hur vi hanterar din information, kontakta oss via e-post på info@huntai.se</p>
-                  
-                  <div className="mt-6 pt-4 border-t border-gray-200">
-                    <p className="text-sm text-gray-600 mb-1"><strong>HuntAi är producerad och framtagen av:</strong></p>
-                    <p className="text-sm text-gray-600">
-                      Medcontent AB<br />
-                      Levertinsgatan 3<br />
-                      112 52 Stockholm<br />
-                      Org. 559243-4186
-                    </p>
-                  </div>
-                </div>
-              </CollapsibleContent>
-            </Collapsible>
-          </div>
-
-          {/* Danger Zone - Account Deletion */}
+          {/* Danger Zone - Account Deletion */
           <div className="lg:col-span-2 mt-12 pt-8 border-t border-red-200">
             <div className="bg-red-50 border border-red-200 rounded-xl p-6">
               <div className="flex items-start space-x-3">
@@ -721,6 +639,88 @@ export default function Settings() {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Privacy Policy */}
+          <div className="lg:col-span-2 mt-8">
+            <Collapsible open={isPrivacyPolicyOpen} onOpenChange={setIsPrivacyPolicyOpen}>
+              <CollapsibleTrigger asChild>
+                <Button variant="outline" className="w-full justify-between text-gray-700 hover:text-gray-900">
+                  <span>Integritetspolicy</span>
+                  <ChevronDown className={`h-4 w-4 transition-transform ${isPrivacyPolicyOpen ? 'rotate-180' : ''}`} />
+                </Button>
+              </CollapsibleTrigger>
+              <CollapsibleContent className="mt-4">
+                <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 prose prose-sm max-w-none">
+                  <h2 className="text-lg font-semibold text-gray-900 mb-4">Integritetspolicy för HuntAi</h2>
+                  <p className="text-sm text-gray-600 mb-4"><strong>Senast uppdaterad:</strong> 26 augusti 2025</p>
+                  
+                  <p className="mb-4">Välkommen till <strong>HuntAi</strong>, appen för jägare. Din integritet är viktig för oss. Denna integritetspolicy beskriver hur vi samlar in, använder, skyddar och delar din information när du använder vår app och våra tjänster.</p>
+
+                  <h3 className="text-base font-semibold text-gray-900 mt-6 mb-3">1. Information vi samlar in</h3>
+                  <p className="mb-4">Vi samlar in information för att kunna tillhandahålla och förbättra våra tjänster. Denna information delas in i två huvudkategorier:</p>
+
+                  <h4 className="text-sm font-semibold text-gray-900 mt-4 mb-2">A. Information du ger oss direkt</h4>
+                  <ul className="mb-4 space-y-1">
+                    <li><strong>Kontoinformation:</strong> När du registrerar dig skapar du ett konto hos oss. Vi samlar in information som ditt namn, e-postadress och annan kontaktinformation.</li>
+                    <li><strong>Jaktdata:</strong> Du kan välja att spara information om dina jaktminnen, inklusive plats för fällt vilt, bilder, anteckningar och viltart. Denna information sparas i kartan i appen.</li>
+                    <li><strong>Planeringsdata:</strong> Om du är markägare eller jaktledare kan du lägga till information relaterad till jaktplanering, såsom posteringar, såtar, samlingsplatser och transportvägar.</li>
+                  </ul>
+
+                  <h4 className="text-sm font-semibold text-gray-900 mt-4 mb-2">B. Information vi samlar in automatiskt</h4>
+                  <ul className="mb-4 space-y-1">
+                    <li><strong>Platsdata:</strong> För att funktioner som att hitta till pass och se drev eller hundförare i skottzonen ska fungera, samlar vi in din platsinformation i realtid. Du kan när som helst stänga av denna funktion i din enhet.</li>
+                    <li><strong>Enhetsinformation:</strong> Vi samlar in teknisk information om din enhet, såsom operativsystem, enhets-ID och IP-adress, för att säkerställa att appen fungerar korrekt.</li>
+                    <li><strong>Användningsdata:</strong> Vi samlar in anonymiserad data om hur du använder appen, t.ex. vilka funktioner du använder mest och hur länge du använder appen, för att förbättra användarupplevelsen.</li>
+                    <li><strong>Ljuddata:</strong> Appen kan använda röstigenkänning och skottdetektering. Ljuddata analyseras lokalt på din enhet och sparas inte på våra servrar.</li>
+                  </ul>
+
+                  <h3 className="text-base font-semibold text-gray-900 mt-6 mb-3">2. Hur vi använder din information</h3>
+                  <p className="mb-2">Vi använder den insamlade informationen för att:</p>
+                  <ul className="mb-4 space-y-1">
+                    <li>Tillhandahålla, underhålla och förbättra <strong>HuntAi</strong>appens funktioner.</li>
+                    <li>Göra det möjligt för dig att spara och dela dina jaktminnen med ditt jaktlag.</li>
+                    <li>Underlätta planering av jakter för markägare och jaktledare.</li>
+                    <li>Ge dig varningar om drev eller hundförare är i närheten av ditt skjutområde.</li>
+                    <li>Skapa heatmaps och sammanställa jaktjournaler som kan delas med ditt jaktlag.</li>
+                    <li>Analysera användarbeteende för att förbättra appens prestanda och design.</li>
+                    <li>Kommunicera med dig om din användning av tjänsten, uppdateringar och supportärenden.</li>
+                  </ul>
+
+                  <h3 className="text-base font-semibold text-gray-900 mt-6 mb-3">3. Delning av information</h3>
+                  <p className="mb-2">Din integritet är viktig. Vi delar endast din information under följande omständigheter:</p>
+                  <ul className="mb-4 space-y-1">
+                    <li><strong>Med ditt jaktlag:</strong> Information som du väljer att dela, t.ex. jaktminnen och observationsdata, delas säkert med de jaktkamrater som ingår i det jaktlag du tillhör.</li>
+                    <li><strong>Med tjänsteleverantörer:</strong> Vi kan anlita tredje parter för att utföra tjänster åt oss, t.ex. hosting av servrar eller dataanalys. Dessa parter har endast tillgång till den information som krävs för att utföra sina uppgifter och är bundna av sekretessavtal.</li>
+                    <li><strong>Rättsliga krav:</strong> Vi kan vara skyldiga att lämna ut din information om det krävs enligt lag, domstolsbeslut eller annan rättslig process.</li>
+                  </ul>
+
+                  <h3 className="text-base font-semibold text-gray-900 mt-6 mb-3">4. Dina val och rättigheter</h3>
+                  <p className="mb-2">Du har kontroll över din information.</p>
+                  <ul className="mb-4 space-y-1">
+                    <li><strong>Tillgång och korrigering:</strong> Du har rätt att begära tillgång till den personliga information vi har om dig och att korrigera eventuella felaktigheter.</li>
+                    <li><strong>Radering:</strong> Du kan när som helst radera ditt konto och all din personliga information. Observera att viss anonymiserad data kan behållas för statistikändamål.</li>
+                    <li><strong>Platsdata:</strong> Du kan när som helst stänga av platstjänster för <strong>HuntAi</strong> i din enhets inställningar. Observera att vissa funktioner kanske inte fungerar korrekt utan denna information.</li>
+                  </ul>
+
+                  <h3 className="text-base font-semibold text-gray-900 mt-6 mb-3">5. Dataskydd</h3>
+                  <p className="mb-4">Vi vidtar rimliga tekniska och organisatoriska åtgärder för att skydda din information mot obehörig åtkomst, förlust eller missbruk. All data som sparas i appen hanteras med högsta möjliga säkerhet.</p>
+
+                  <h3 className="text-base font-semibold text-gray-900 mt-6 mb-3">6. Kontakta oss</h3>
+                  <p className="mb-4">Om du har frågor om denna integritetspolicy eller hur vi hanterar din information, kontakta oss via e-post på info@huntai.se</p>
+                  
+                  <div className="mt-6 pt-4 border-t border-gray-200">
+                    <p className="text-sm text-gray-600 mb-1"><strong>HuntAi är producerad och framtagen av:</strong></p>
+                    <p className="text-sm text-gray-600">
+                      Medcontent AB<br />
+                      Levertinsgatan 3<br />
+                      112 52 Stockholm<br />
+                      Org. 559243-4186
+                    </p>
+                  </div>
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
           </div>
         </div>
 
