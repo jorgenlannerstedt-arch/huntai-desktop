@@ -153,7 +153,7 @@ export default function HuntList() {
                 <Card 
                   key={hunt.id}
                   className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all duration-200 overflow-hidden"
-                  onClick={() => window.location.href = `/jaktminnen/${hunt.id}`}
+                  onClick={() => window.location.href = `/hunt-list/${hunt.id}`}
                 >
                   {/* Always show satellite map with hunting location */}
                   <div className="relative h-32 bg-gray-100">

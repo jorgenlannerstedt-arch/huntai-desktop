@@ -265,7 +265,7 @@ export default function Navigation() {
                   {isUserDropdownOpen && (
                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
                       <a 
-                        href="/statistik"
+                        href="/statistics"
                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
                         onClick={() => setIsUserDropdownOpen(false)}
                       >
@@ -273,7 +273,7 @@ export default function Navigation() {
                         Statistik
                       </a>
                       <Link 
-                        href="/inställningar"
+                        href="/settings"
                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
                         onClick={() => setIsUserDropdownOpen(false)}
                       >
@@ -343,9 +343,9 @@ export default function Navigation() {
                   Jaktminnen
                 </a>
                 <a 
-                  href="/nytt-vilt"
+                  href="/add-hunt"
                   className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                    isActive("/nytt-vilt") 
+                    isActive("/add-hunt") 
                       ? "bg-orange-100 border-orange-200 text-orange-900" 
                       : "border-gray-200 hover:border-orange-300"
                   }`}
@@ -357,9 +357,9 @@ export default function Navigation() {
                   Nytt vilt
                 </a>
                 <a 
-                  href="/jaktmarker"
+                  href="/properties"
                   className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                    isActive("/jaktmarker") 
+                    isActive("/properties") 
                       ? "bg-orange-100 border-orange-200 text-orange-900" 
                       : "border-gray-200 hover:border-orange-300"
                   }`}
@@ -372,9 +372,9 @@ export default function Navigation() {
                   Jaktmarker
                 </a>
                 <a 
-                  href="/jaktinbjudningar"
+                  href="/hunt-invitations"
                   className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                    isActive("/jaktinbjudningar") 
+                    isActive("/hunt-invitations") 
                       ? "bg-orange-100 border-orange-200 text-orange-900" 
                       : "border-gray-200 hover:border-orange-300"
                   }`}
@@ -384,9 +384,9 @@ export default function Navigation() {
                   Jaktinbjudningar
                 </a>
                 <a 
-                  href="/vanner"
+                  href="/friends"
                   className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border relative ${
-                    isActive("/vanner") 
+                    isActive("/friends") 
                       ? "bg-orange-100 border-orange-200 text-orange-900" 
                       : "border-gray-200 hover:border-orange-300"
                   }`}
@@ -454,9 +454,9 @@ export default function Navigation() {
                   </div>
                   
                   <a 
-                    href="/statistik"
+                    href="/statistics"
                     className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                      isActive("/statistik") 
+                      isActive("/statistics") 
                         ? "bg-orange-100 border-orange-200 text-orange-900" 
                         : "border-gray-200 hover:border-orange-300"
                     }`}
@@ -467,9 +467,9 @@ export default function Navigation() {
                   </a>
                   
                   <Link 
-                    href="/inställningar"
+                    href="/settings"
                     className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                      isActive("/inställningar") 
+                      isActive("/settings") 
                         ? "bg-orange-100 border-orange-200 text-orange-900" 
                         : "border-gray-200 hover:border-orange-300"
                     }`}

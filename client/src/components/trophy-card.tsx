@@ -45,7 +45,7 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
   const handleClick = () => {
     console.log('Default trophy card clicked for species:', species);
     console.log('Trophy data:', { species, count, lastHuntDate, bestDistance });
-    const urlWithParams = `/jaktminnen?art=${encodeURIComponent(species)}`;
+    const urlWithParams = `/hunt-list?art=${encodeURIComponent(species)}`;
     console.log('Navigating to:', urlWithParams);
     navigate(urlWithParams);
   };

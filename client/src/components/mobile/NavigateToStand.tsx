@@ -3587,7 +3587,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
               <button
                 onClick={() => {
                   setMenuOpen(false);
-                  setLocation('/mobile/om-huntai');
+                  setLocation('/mobile/about-huntai');
                 }}
                 className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
               >

@@ -331,7 +331,7 @@ export default function HostedHuntInvitation() {
       window.open(searchUrl, '_blank');
     } else {
       // Final fallback to property page
-      const fallbackUrl = `/jaktmark/${invitation?.propertyId}`;
+      const fallbackUrl = `/properties/${invitation?.propertyId}`;
       console.log('🔍 No coordinates or property name, using fallback URL:', fallbackUrl);
       window.open(fallbackUrl, '_blank');
     }

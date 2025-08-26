@@ -243,7 +243,7 @@ export default function HostedHuntInvitation() {
       window.open(mapsUrl, '_blank');
     } else {
       // Fallback to property page if no coordinates available
-      window.open(`/jaktmark/${invitation.propertyId}`, '_blank');
+      window.open(`/properties/${invitation.propertyId}`, '_blank');
     }
   };
 
