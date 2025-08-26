@@ -5636,6 +5636,25 @@ Huntcenter
     }
   });
 
+  // Get hunt journal data
+  app.get("/api/hunt-journal/:id", async (req, res) => {
+    try {
+      const invitationId = parseInt(req.params.id);
+      if (isNaN(invitationId)) {
+        return res.status(400).json({ error: "Invalid invitation ID" });
+      }
+
+      const journalData = await storage.getHuntJournal(invitationId);
+      res.json(journalData);
+    } catch (error: any) {
+      console.error("Error fetching hunt journal:", error);
+      if (error.message === "Hunt invitation not found") {
+        return res.status(404).json({ error: "Hunt invitation not found" });
+      }
+      res.status(500).json({ error: "Failed to fetch hunt journal" });
+    }
+  });
+
   app.put("/api/hunt-invitations/:id", isAuthenticated, async (req: any, res) => {
     try {
       const invitationId = parseInt(req.params.id);

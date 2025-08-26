@@ -23,6 +23,7 @@ import PropertyDetail from "@/pages/property-detail";
 import GuestAccess from "@/pages/guest-access-simple";
 
 import HuntInvitations from "@/pages/hunt-invitations";
+import HuntJournal from "@/pages/hunt-journal";
 import HuntPassAssignment from "@/pages/hunt-pass-assignment";
 import MobileHunt from "@/pages/mobile-hunt";
 import HuntStart from "@/pages/hunt-start";
@@ -130,6 +131,7 @@ function AuthenticatedRouter() {
         <Route path="/create-property" component={CreateProperty} />
         <Route path="/properties/:id" component={PropertyDetail} />
         <Route path="/hunt-invitations" component={HuntInvitations} />
+        <Route path="/hunt-journal/:id" component={HuntJournal} />
         <Route path="/hunt-invitations/:invitationId/pass-assignment" component={HuntPassAssignment} />
         <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
         <Route path="/hunt-start" component={HuntStart} />

@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Calendar, Clock, Users, MapPin, Plus, Send, Eye, Edit, Trash2, Mail, Map, CheckCircle, XCircle, Clock4 } from "lucide-react";
+import { Calendar, Clock, Users, MapPin, Plus, Send, Eye, Edit, Trash2, Mail, Map, CheckCircle, XCircle, Clock4, BookOpen } from "lucide-react";
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
 import HuntInvitationForm from "@/components/hunt-invitation-form";
@@ -471,14 +471,25 @@ export default function HuntInvitations() {
                           <Badge variant="outline" className="text-green-600 border-green-600">
                             Genomförd
                           </Badge>
-                          <Button 
-                            size="sm"
-                            className="bg-black text-white hover:bg-gray-800"
-                            onClick={() => handleEdit(invitation)}
-                          >
-                            <Eye className="h-4 w-4 mr-1" />
-                            Inbjudan
-                          </Button>
+                          <div className="flex gap-2">
+                            <Button 
+                              size="sm"
+                              className="bg-black text-white hover:bg-gray-800"
+                              onClick={() => handleEdit(invitation)}
+                            >
+                              <Eye className="h-4 w-4 mr-1" />
+                              Inbjudan
+                            </Button>
+                            <Button 
+                              size="sm"
+                              className="bg-orange-500 text-white hover:bg-orange-600"
+                            >
+                              <Link href={`/hunt-journal/${invitation.id}`} className="flex items-center">
+                                <BookOpen className="h-4 w-4 mr-1" />
+                                Jaktjournal
+                              </Link>
+                            </Button>
+                          </div>
                         </div>
                       </div>
                     </div>

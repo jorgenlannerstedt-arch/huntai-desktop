@@ -315,6 +315,251 @@ export class DatabaseStorage implements IStorage {
     return !existingUser;
   }
 
+  async getHuntJournal(invitationId: number): Promise<any> {
+    // Get the hunt invitation details
+    const [invitation] = await db
+      .select({
+        id: huntInvitations.id,
+        title: huntInvitations.title,
+        description: huntInvitations.description,
+        huntDate: huntInvitations.huntDate,
+        huntEndDate: huntInvitations.huntEndDate,
+        huntTime: huntInvitations.huntTime,
+        propertyName: huntingProperties.name,
+        propertyLocation: huntingProperties.location,
+      })
+      .from(huntInvitations)
+      .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
+      .where(eq(huntInvitations.id, invitationId));
+
+    if (!invitation) {
+      throw new Error('Hunt invitation not found');
+    }
+
+    // Get recipients/participants
+    const recipients = await db
+      .select({
+        id: huntInvitationRecipients.id,
+        name: huntInvitationRecipients.name,
+        email: huntInvitationRecipients.email,
+        phone: huntInvitationRecipients.phone,
+        role: huntInvitationRecipients.role,
+        status: huntInvitationRecipients.status,
+        assignedStands: huntInvitationRecipients.assignedStands,
+      })
+      .from(huntInvitationRecipients)
+      .where(eq(huntInvitationRecipients.huntInvitationId, invitationId));
+
+    // Get hunts (actual game killed) related to this invitation's property and date range
+    const huntsWithImages = await db
+      .select({
+        huntId: hunts.id,
+        userId: hunts.userId,
+        userName: users.name,
+        species: hunts.species,
+        animalType: hunts.animalType,
+        huntDate: hunts.huntDate,
+        huntTime: hunts.huntTime,
+        location: hunts.location,
+        pass: hunts.pass,
+        latitude: hunts.latitude,
+        longitude: hunts.longitude,
+        shotLatitude: hunts.shotLatitude,
+        shotLongitude: hunts.shotLongitude,
+        shootingDistance: hunts.shootingDistance,
+        shotsFired: hunts.shotsFired,
+        weapon: hunts.weapon,
+        ammunitionType: hunts.ammunitionType,
+        animalAge: hunts.animalAge,
+        animalWeight: hunts.animalWeight,
+        hitLocation: hunts.hitLocation,
+        notes: hunts.notes,
+        dogName: hunts.dogName,
+        dogOwner: hunts.dogOwner,
+        dogBreed: hunts.dogBreed,
+        dogAge: hunts.dogAge,
+        dogRole: hunts.dogRole,
+        weatherTemp: hunts.weatherTemp,
+        weatherDescription: hunts.weatherDescription,
+        weatherWindSpeed: hunts.weatherWindSpeed,
+        weatherWindDirection: hunts.weatherWindDirection,
+        weatherHumidity: hunts.weatherHumidity,
+        weatherPressure: hunts.weatherPressure,
+        imageId: huntImages.id,
+        imageUrl: huntImages.imageUrl,
+        imageCaption: huntImages.caption,
+        isPrimary: huntImages.isPrimary,
+      })
+      .from(hunts)
+      .leftJoin(users, eq(hunts.userId, users.id))
+      .leftJoin(huntImages, eq(hunts.id, huntImages.huntId))
+      .where(
+        and(
+          gte(hunts.huntDate, invitation.huntDate),
+          lte(hunts.huntDate, invitation.huntEndDate || invitation.huntDate)
+        )
+      )
+      .orderBy(hunts.huntDate, huntImages.isPrimary);
+
+    // Group hunts with their images
+    const huntsMap = new Map();
+    huntsWithImages.forEach(row => {
+      if (!huntsMap.has(row.huntId)) {
+        huntsMap.set(row.huntId, {
+          id: row.huntId,
+          userId: row.userId,
+          userName: row.userName,
+          species: row.species,
+          animalType: row.animalType,
+          huntDate: row.huntDate,
+          huntTime: row.huntTime,
+          location: row.location,
+          pass: row.pass,
+          latitude: row.latitude,
+          longitude: row.longitude,
+          shotLatitude: row.shotLatitude,
+          shotLongitude: row.shotLongitude,
+          shootingDistance: row.shootingDistance,
+          shotsFired: row.shotsFired,
+          weapon: row.weapon,
+          ammunitionType: row.ammunitionType,
+          animalAge: row.animalAge,
+          animalWeight: row.animalWeight,
+          hitLocation: row.hitLocation,
+          notes: row.notes,
+          dogName: row.dogName,
+          dogOwner: row.dogOwner,
+          dogBreed: row.dogBreed,
+          dogAge: row.dogAge,
+          dogRole: row.dogRole,
+          weatherTemp: row.weatherTemp,
+          weatherDescription: row.weatherDescription,
+          weatherWindSpeed: row.weatherWindSpeed,
+          weatherWindDirection: row.weatherWindDirection,
+          weatherHumidity: row.weatherHumidity,
+          weatherPressure: row.weatherPressure,
+          images: [],
+          likes: 0, // TODO: Implement likes count
+          comments: [], // TODO: Implement comments
+        });
+      }
+      
+      if (row.imageId) {
+        huntsMap.get(row.huntId).images.push({
+          id: row.imageId,
+          imageUrl: row.imageUrl,
+          caption: row.imageCaption,
+          isPrimary: row.isPrimary,
+        });
+      }
+    });
+
+    const huntsList = Array.from(huntsMap.values());
+
+    // Get wildlife observations for the same period
+    const observations = await db
+      .select({
+        id: wildlifeObservations.id,
+        userId: wildlifeObservations.userId,
+        userName: users.name,
+        species: wildlifeObservations.species,
+        count: wildlifeObservations.count,
+        action: wildlifeObservations.action,
+        location: wildlifeObservations.location,
+        latitude: wildlifeObservations.latitude,
+        longitude: wildlifeObservations.longitude,
+        timestamp: wildlifeObservations.timestamp,
+        notes: wildlifeObservations.notes,
+      })
+      .from(wildlifeObservations)
+      .leftJoin(users, eq(wildlifeObservations.userId, users.id))
+      .where(
+        and(
+          gte(wildlifeObservations.timestamp, new Date(invitation.huntDate)),
+          lte(wildlifeObservations.timestamp, new Date(invitation.huntEndDate || invitation.huntDate))
+        )
+      )
+      .orderBy(wildlifeObservations.timestamp);
+
+    // Calculate statistics
+    const speciesBreakdown = new Map();
+    
+    // Count kills by species
+    huntsList.forEach(hunt => {
+      const species = hunt.species;
+      if (!speciesBreakdown.has(species)) {
+        speciesBreakdown.set(species, { species, kills: 0, observations: 0 });
+      }
+      speciesBreakdown.get(species).kills += 1;
+    });
+
+    // Count observations by species
+    observations.forEach(obs => {
+      const species = obs.species;
+      if (!speciesBreakdown.has(species)) {
+        speciesBreakdown.set(species, { species, kills: 0, observations: 0 });
+      }
+      speciesBreakdown.get(species).observations += obs.count;
+    });
+
+    // Calculate pass activity
+    const passActivityMap = new Map();
+    huntsList.forEach(hunt => {
+      if (hunt.pass) {
+        if (!passActivityMap.has(hunt.pass)) {
+          passActivityMap.set(hunt.pass, {
+            passName: hunt.pass,
+            hunterName: hunt.userName,
+            activity: 0
+          });
+        }
+        passActivityMap.get(hunt.pass).activity += 1;
+      }
+    });
+
+    observations.forEach(obs => {
+      // Extract pass from location if possible
+      const passMatch = obs.location.match(/\b([A-Za-z]+\d+)\b/);
+      if (passMatch) {
+        const passName = passMatch[1];
+        if (!passActivityMap.has(passName)) {
+          passActivityMap.set(passName, {
+            passName,
+            hunterName: obs.userName,
+            activity: 0
+          });
+        }
+        passActivityMap.get(passName).activity += 1;
+      }
+    });
+
+    return {
+      invitation: {
+        id: invitation.id,
+        title: invitation.title,
+        description: invitation.description,
+        huntDate: invitation.huntDate,
+        huntEndDate: invitation.huntEndDate,
+        huntTime: invitation.huntTime,
+        property: {
+          name: invitation.propertyName,
+          location: invitation.propertyLocation,
+        },
+        recipients,
+      },
+      hunts: huntsList,
+      wildlifeObservations: observations,
+      statistics: {
+        totalParticipants: recipients.length,
+        totalShots: huntsList.reduce((sum, hunt) => sum + (hunt.shotsFired || 0), 0),
+        totalKills: huntsList.length,
+        totalObservations: observations.reduce((sum, obs) => sum + obs.count, 0),
+        speciesBreakdown: Array.from(speciesBreakdown.values()),
+        passActivity: Array.from(passActivityMap.values()),
+      },
+    };
+  }
+
   async deleteUserAccount(userId: string): Promise<void> {
     // Delete all user data in order (respecting foreign key constraints)
     
