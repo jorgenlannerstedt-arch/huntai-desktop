@@ -551,7 +551,7 @@ export default function Settings() {
               <div className="flex items-start space-x-3">
                 <AlertTriangle className="h-6 w-6 text-red-500 mt-0.5 flex-shrink-0" />
                 <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-red-800 mb-2">Farlig zon</h3>
+                  <h3 className="text-lg font-semibold text-red-800 mb-2">Borttagning av konto</h3>
                   <p className="text-red-700 mb-4">
                     Radera ditt konto permanent. Denna åtgärd kan inte ångras och kommer att ta bort all din data inklusive jakter, bilder och meddelanden.
                   </p>
