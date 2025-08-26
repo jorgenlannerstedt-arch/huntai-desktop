@@ -340,22 +340,22 @@ export class DatabaseStorage implements IStorage {
     const recipients = await db
       .select({
         id: huntInvitationRecipients.id,
-        name: huntInvitationRecipients.name,
-        email: huntInvitationRecipients.email,
-        phone: huntInvitationRecipients.phone,
-        role: huntInvitationRecipients.role,
+        name: huntInvitationRecipients.recipientName,
+        email: huntInvitationRecipients.recipientEmail,
+        phone: huntInvitationRecipients.recipientPhone,
+        role: huntInvitationRecipients.recipientRole,
         status: huntInvitationRecipients.status,
         assignedStands: huntInvitationRecipients.assignedStands,
       })
       .from(huntInvitationRecipients)
-      .where(eq(huntInvitationRecipients.huntInvitationId, invitationId));
+      .where(eq(huntInvitationRecipients.invitationId, invitationId));
 
     // Get hunts (actual game killed) related to this invitation's property and date range
     const huntsWithImages = await db
       .select({
         huntId: hunts.id,
         userId: hunts.userId,
-        userName: users.name,
+        userName: sql<string>`CONCAT(${users.firstName}, ' ', ${users.lastName})`,
         species: hunts.species,
         animalType: hunts.animalType,
         huntDate: hunts.huntDate,
@@ -457,29 +457,49 @@ export class DatabaseStorage implements IStorage {
     const huntsList = Array.from(huntsMap.values());
 
     // Get wildlife observations for the same period
-    const observations = await db
+    const observationsRaw = await db
       .select({
         id: wildlifeObservations.id,
         userId: wildlifeObservations.userId,
-        userName: users.name,
-        species: wildlifeObservations.species,
-        count: wildlifeObservations.count,
-        action: wildlifeObservations.action,
-        location: wildlifeObservations.location,
+        userName: sql<string>`CONCAT(${users.firstName}, ' ', ${users.lastName})`,
+        parsedAnimals: wildlifeObservations.parsedAnimals,
+        standName: wildlifeObservations.standName,
         latitude: wildlifeObservations.latitude,
         longitude: wildlifeObservations.longitude,
-        timestamp: wildlifeObservations.timestamp,
-        notes: wildlifeObservations.notes,
+        observationTime: wildlifeObservations.observationTime,
+        originalText: wildlifeObservations.originalText,
       })
       .from(wildlifeObservations)
       .leftJoin(users, eq(wildlifeObservations.userId, users.id))
       .where(
         and(
-          gte(wildlifeObservations.timestamp, new Date(invitation.huntDate)),
-          lte(wildlifeObservations.timestamp, new Date(invitation.huntEndDate || invitation.huntDate))
+          gte(wildlifeObservations.observationTime, new Date(invitation.huntDate)),
+          lte(wildlifeObservations.observationTime, new Date(invitation.huntEndDate || invitation.huntDate))
         )
       )
-      .orderBy(wildlifeObservations.timestamp);
+      .orderBy(wildlifeObservations.observationTime);
+
+    // Parse wildlife observations from JSON
+    const observations = observationsRaw.flatMap(row => {
+      try {
+        const animals = JSON.parse(row.parsedAnimals || '[]');
+        return animals.map((animal: any) => ({
+          id: row.id,
+          userId: row.userId,
+          userName: row.userName,
+          species: animal.species,
+          count: animal.count,
+          action: animal.action,
+          location: row.standName || 'Okänd plats',
+          latitude: row.latitude,
+          longitude: row.longitude,
+          timestamp: row.observationTime,
+          notes: row.originalText,
+        }));
+      } catch {
+        return [];
+      }
+    });
 
     // Calculate statistics
     const speciesBreakdown = new Map();
