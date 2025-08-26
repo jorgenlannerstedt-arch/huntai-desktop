@@ -614,7 +614,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
                 <Button 
                   size="sm"
                   className="bg-white text-black border border-black hover:bg-gray-50 h-9 px-3 text-sm"
-                  onClick={() => window.location.href = `/hunt-invitations/${invitation.id}/passfordelning`}
+                  onClick={() => window.location.href = `/hunt-invitations/${invitation.id}/pass-assignment`}
                 >
                   <MapPin className="h-4 w-4 mr-1" />
                   Passfördelning
@@ -624,7 +624,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
                 <Button 
                   size="sm"
                   className="bg-white text-black border border-black hover:bg-gray-50 h-9 px-3 text-sm"
-                  onClick={() => window.location.href = `/hunt-invitations/${invitation.id}/passfordelning`}
+                  onClick={() => window.location.href = `/hunt-invitations/${invitation.id}/pass-assignment`}
                 >
                   <MapPin className="h-4 w-4 mr-1" />
                   Redigera pass
