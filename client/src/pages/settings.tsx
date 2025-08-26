@@ -12,7 +12,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Check, X } from "lucide-react";
 import { COUNTRIES } from "@shared/schema";
 import BackButton from "@/components/back-button";
-import Logo from "@/components/logo";
 
 
 export default function Settings() {
@@ -86,30 +85,6 @@ export default function Settings() {
     },
   });
 
-  const testEmailMutation = useMutation({
-    mutationFn: async () => {
-      return await apiRequest("/api/test-email", "POST", { 
-        email: (user as any)?.email,
-        name: (user as any)?.firstName || 'Test User'
-      });
-    },
-    onSuccess: (data: any) => {
-      toast({
-        title: data.success ? "Test e-post skickad" : "E-posttest misslyckades",
-        description: data.success 
-          ? `E-post skickad till ${data.testEmail}. Kontrollera din inkorg och skräppost inom 5 minuter.`
-          : "Kunde inte skicka test e-post. Kontrollera loggarna för mer information.",
-        variant: data.success ? "default" : "destructive",
-      });
-    },
-    onError: (error: any) => {
-      toast({
-        title: "E-posttest misslyckades",
-        description: error.message || "Kunde inte skicka test e-post",
-        variant: "destructive",
-      });
-    }
-  });
 
   const handleUsernameChange = (value: string) => {
     setUsername(value);
@@ -429,53 +404,6 @@ export default function Settings() {
           </div>
         </div>
 
-        <div className="mt-8">
-          <h2 className="text-xl font-semibold text-charcoal mb-4">E-posttest</h2>
-          <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
-            <div>
-              <h3 className="font-medium text-charcoal">Testa e-postleverans</h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Om du inte får e-post från gästjägarinbjudningar, testa leveransen här
-              </p>
-              <Button
-                onClick={() => testEmailMutation.mutate()}
-                disabled={testEmailMutation.isPending}
-                className="bg-orange-600 hover:bg-orange-700 text-white"
-              >
-                {testEmailMutation.isPending ? 'Skickar test...' : 'Skicka test e-post'}
-              </Button>
-              <p className="text-xs text-gray-500 mt-2">
-                Skickar test e-post till {(user as any)?.email}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-8">
-          <h2 className="text-xl font-semibold text-charcoal mb-4">Information</h2>
-          <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
-            <div className="flex items-center space-x-4">
-              <Logo type="horizontal" size="large" />
-              <div>
-                <h3 className="font-medium text-charcoal">HuntAi</h3>
-                <p className="text-sm text-gray-600">
-                  Din digitala jaktdagbok med trofévägg, detaljerad jaktspårning och social delning
-                </p>
-              </div>
-            </div>
-            
-            <div>
-              <h4 className="font-medium text-charcoal text-sm">Funktioner:</h4>
-              <ul className="text-sm text-gray-600 space-y-1 mt-1">
-                <li>• Spåra jakter med detaljerad information</li>
-                <li>• Jaktminnen med artspecifika statistik</li>
-                <li>• Vänskap och notifikationer</li>
-                <li>• Chattfunktionalitet</li>
-                <li>• Nordiska jaktbara arter</li>
-              </ul>
-            </div>
-          </div>
-        </div>
         </main>
       </div>
     </div>
