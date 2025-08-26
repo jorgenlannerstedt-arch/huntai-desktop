@@ -45,6 +45,14 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
   const { data: userProperties, isLoading: propertiesLoading } = useQuery({
     queryKey: ["/api/properties"],
     enabled: !!user, // Only load when user is authenticated
+    staleTime: 30000
+  });
+
+  console.log('🏠 PROPERTIES QUERY DEBUG:', {
+    user: !!user,
+    userProperties,
+    propertiesLoading,
+    enabled: !!user
   });
 
   // Determine if user has hunting properties
