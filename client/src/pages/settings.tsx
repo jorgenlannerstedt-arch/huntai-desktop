@@ -74,7 +74,7 @@ export default function Settings() {
     mutationFn: async (updates: { username?: string; country?: string; email?: string; phone?: string }) => {
       return await apiRequest("/api/auth/profile/update", "POST", updates);
     },
-    onSuccess: (data) => {
+    onSuccess: (data: any) => {
       toast({
         title: "Profil uppdaterad",
         description: "Dina inställningar har sparats framgångsrikt.",
@@ -592,7 +592,7 @@ export default function Settings() {
                             <Checkbox 
                               id="delete-confirmation"
                               checked={deleteConfirmed}
-                              onCheckedChange={setDeleteConfirmed}
+                              onCheckedChange={(checked) => setDeleteConfirmed(checked === true)}
                             />
                             <label htmlFor="delete-confirmation" className="text-sm text-gray-700">
                               Jag förstår att denna åtgärd inte kan ångras
@@ -640,7 +640,6 @@ export default function Settings() {
               </div>
             </div>
           </div>
-
           {/* Privacy Policy */}
           <div className="lg:col-span-2 mt-8">
             <Collapsible open={isPrivacyPolicyOpen} onOpenChange={setIsPrivacyPolicyOpen}>
