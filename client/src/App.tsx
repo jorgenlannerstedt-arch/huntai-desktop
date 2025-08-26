@@ -148,12 +148,10 @@ function App() {
   try {
     return (
       <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <div style={{ minHeight: '100vh' }}>
-            <Router />
-          </div>
-          <Toaster />
-        </TooltipProvider>
+        <div style={{ minHeight: '100vh' }}>
+          <Router />
+        </div>
+        <Toaster />
       </QueryClientProvider>
     );
   } catch (error) {
