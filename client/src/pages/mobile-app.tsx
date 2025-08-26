@@ -25,6 +25,9 @@ import { apiRequest } from '@/lib/queryClient';
 import { useQuery } from '@tanstack/react-query';
 
 export default function MobileApp() {
+  console.log('🔥 MOBILE APP COMPONENT STARTING TO RENDER');
+  console.log('🔥 Location:', window.location.href);
+  
   const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
   
 
