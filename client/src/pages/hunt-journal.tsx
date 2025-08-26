@@ -4,7 +4,6 @@ import { useRoute } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
@@ -25,7 +24,8 @@ import {
   PawPrint,
   Thermometer,
   Wind,
-  ArrowLeft
+  ArrowLeft,
+  Quote
 } from "lucide-react";
 
 interface HuntJournalData {
@@ -160,7 +160,7 @@ export default function HuntJournal() {
         <div className="absolute inset-0 bg-sage/90"></div>
         <div className="relative z-10">
           <Navigation />
-          <div className="max-w-6xl mx-auto p-4">
+          <div className="max-w-4xl mx-auto p-4">
             <div className="animate-pulse space-y-4">
               {[1, 2, 3].map(i => (
                 <div key={i} className="bg-white rounded-lg h-32"></div>
@@ -188,7 +188,7 @@ export default function HuntJournal() {
         <div className="absolute inset-0 bg-sage/90"></div>
         <div className="relative z-10">
           <Navigation />
-          <div className="max-w-6xl mx-auto p-4">
+          <div className="max-w-4xl mx-auto p-4">
             <Card className="text-center py-12">
               <CardContent>
                 <BookOpen className="h-16 w-16 mx-auto text-gray-400 mb-4" />
@@ -210,6 +210,60 @@ export default function HuntJournal() {
 
   const { invitation, hunts, wildlifeObservations, statistics } = journalData;
 
+  // Helper functions for article content
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('sv-SE', { 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric' 
+    });
+  };
+
+  const getWeatherDescription = (hunt: any) => {
+    if (!hunt.weatherTemp && !hunt.weatherDescription) return null;
+    let weather = '';
+    if (hunt.weatherTemp) weather += `${hunt.weatherTemp}°C`;
+    if (hunt.weatherDescription) weather += ` med ${hunt.weatherDescription.toLowerCase()}`;
+    if (hunt.weatherWindSpeed) weather += ` och ${hunt.weatherWindSpeed} m/s vind`;
+    return weather;
+  };
+
+  const getPrimaryImage = (hunt: any) => {
+    return hunt.images.find((img: any) => img.isPrimary) || hunt.images[0];
+  };
+
+  const getArticleHeadline = () => {
+    if (hunts.length === 0) return `Naturupplevelser och Observationer vid ${invitation.property.name}`;
+    
+    const speciesCount = statistics.speciesBreakdown.filter(s => s.kills > 0).length;
+    const totalKills = statistics.totalKills;
+    
+    if (totalKills === 1) {
+      return `Framgångsrik Jakt vid ${invitation.property.name} - ${hunts[0].species} Fälld`;
+    } else if (speciesCount === 1) {
+      const species = statistics.speciesBreakdown.find(s => s.kills > 0)?.species;
+      return `${totalKills} ${species} Fällda vid Framgångsrik Jakt på ${invitation.property.name}`;
+    } else {
+      return `Framgångsrik Jakt vid ${invitation.property.name} - ${totalKills} Djur Fällda`;
+    }
+  };
+
+  const getLeadParagraph = () => {
+    const huntDates = invitation.huntEndDate ? 
+      `${formatDate(invitation.huntDate)} - ${formatDate(invitation.huntEndDate)}` : 
+      formatDate(invitation.huntDate);
+    
+    if (hunts.length === 0) {
+      return `Under ${huntDates} genomförde ${statistics.totalParticipants} jägare en minnesvärd jakt vid ${invitation.property.name}. Trots att inget vilt fälldes blev dagen rik på viltobservationer och naturupplevelser.`;
+    }
+
+    const primaryHunt = hunts[0];
+    const weather = getWeatherDescription(primaryHunt);
+    const weatherText = weather ? ` under ${weather}` : '';
+    
+    return `Under ${huntDates}${weatherText} lyckades ${statistics.totalParticipants} jägare fälla ${statistics.totalKills} djur vid ${invitation.property.name}. ${invitation.description || 'En framgångsrik jakt med goda förutsättningar och rik fauna.'}`;
+  };
+
   return (
     <div 
       className="min-h-screen relative"
@@ -225,423 +279,285 @@ export default function HuntJournal() {
       <div className="absolute inset-0 bg-sage/90"></div>
       <div className="relative z-10">
         <Navigation />
-        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="space-y-6">
-            {/* Header */}
-            <div className="mb-6">
-              <BackButton text="Tillbaka till Jaktinbjudningar" href="/hunt-invitations" />
-              <div className="flex items-center gap-4 mt-4">
+        <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Article Header */}
+          <div className="mb-8">
+            <BackButton text="Tillbaka till Jaktinbjudningar" href="/hunt-invitations" />
+            
+            <div className="mt-6 mb-8">
+              <div className="flex items-center gap-3 mb-4">
                 <BookOpen className="h-8 w-8 text-orange-500" />
-                <div>
-                  <h1 className="text-3xl font-bold text-gray-900">Jaktjournal</h1>
-                  <p className="text-gray-600 mt-1">{invitation.title}</p>
+                <div className="text-sm text-gray-600 font-medium">HuntAi Jaktjournal</div>
+              </div>
+              
+              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-4">
+                {getArticleHeadline()}
+              </h1>
+              
+              <div className="flex items-center gap-4 text-sm text-gray-600 mb-6">
+                <div className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4" />
+                  <span>
+                    {invitation.huntEndDate ? 
+                      `${formatDate(invitation.huntDate)} - ${formatDate(invitation.huntEndDate)}` : 
+                      formatDate(invitation.huntDate)
+                    }
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4" />
+                  <span>{invitation.property.name}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Users className="h-4 w-4" />
+                  <span>{statistics.totalParticipants} jägare</span>
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Hunt Overview */}
-            <Card className="bg-white/90">
+          {/* Article Content */}
+          <div className="space-y-8">
+            
+            {/* Lead Story */}
+            <Card className="bg-white/95 border-l-4 border-l-orange-500">
+              <CardContent className="p-8">
+                <p className="text-lg leading-relaxed text-gray-800 font-medium">
+                  {getLeadParagraph()}
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Main Hunt Stories */}
+            {hunts.map((hunt, index) => {
+              const primaryImage = getPrimaryImage(hunt);
+              const weather = getWeatherDescription(hunt);
+              
+              return (
+                <Card key={hunt.id} className="bg-white/95 overflow-hidden">
+                  <CardContent className="p-0">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-0">
+                      {/* Hunt Story Text */}
+                      <div className="lg:col-span-2 p-8">
+                        <div className="flex items-center gap-3 mb-4">
+                          <Target className="h-6 w-6 text-orange-500" />
+                          <Badge className="bg-green-100 text-green-800 font-semibold">
+                            Fällt Vilt #{index + 1}
+                          </Badge>
+                        </div>
+                        
+                        <h2 className="text-2xl font-bold text-gray-900 mb-4">
+                          {hunt.species} {hunt.animalType && `(${hunt.animalType})`} av {hunt.userName}
+                        </h2>
+                        
+                        <div className="prose prose-lg max-w-none text-gray-700 space-y-4">
+                          <p>
+                            {hunt.huntTime ? 
+                              `Klockan ${hunt.huntTime} den ${new Date(hunt.huntDate).toLocaleDateString('sv-SE')}` :
+                              `Den ${new Date(hunt.huntDate).toLocaleDateString('sv-SE')}`
+                            } lyckades {hunt.userName} fälla {hunt.animalType ? `en ${hunt.animalType}` : `en ${hunt.species}`} 
+                            {hunt.pass && ` från pass ${hunt.pass}`}
+                            {hunt.location && ` vid ${hunt.location}`}.
+                            {hunt.shootingDistance && ` Skjutavståndet var ${hunt.shootingDistance} meter`}
+                            {hunt.shotsFired && hunt.shotsFired > 1 && ` och det krävdes ${hunt.shotsFired} skott`}.
+                          </p>
+                          
+                          {weather && (
+                            <div className="flex items-center gap-3 p-4 bg-blue-50 rounded-lg text-blue-800">
+                              <Thermometer className="h-5 w-5" />
+                              <p className="m-0">Väderförhållandena var optimala med {weather}.</p>
+                            </div>
+                          )}
+                          
+                          {hunt.weapon && (
+                            <p>
+                              {hunt.userName} använde en {hunt.weapon}
+                              {hunt.ammunitionType && ` med ${hunt.ammunitionType} ammunition`}.
+                              {hunt.animalWeight && ` Djuret vägde ${hunt.animalWeight} kg`}
+                              {hunt.animalAge && ` och bedömdes vara ${hunt.animalAge} år gammalt`}.
+                            </p>
+                          )}
+                          
+                          {hunt.dogName && (
+                            <div className="flex items-start gap-3 p-4 bg-amber-50 rounded-lg text-amber-800">
+                              <PawPrint className="h-5 w-5 mt-1" />
+                              <p className="m-0">
+                                Hunden {hunt.dogName} ({hunt.dogBreed}) bidrog till framgången
+                                {hunt.dogOwner && ` under ledning av ${hunt.dogOwner}`}
+                                {hunt.dogRole && ` genom ${hunt.dogRole.toLowerCase()}`}.
+                              </p>
+                            </div>
+                          )}
+                          
+                          {hunt.notes && (
+                            <blockquote className="border-l-4 border-orange-500 pl-4 italic text-gray-600">
+                              "{hunt.notes}"
+                              <footer className="text-sm mt-2">— {hunt.userName}</footer>
+                            </blockquote>
+                          )}
+                        </div>
+                      </div>
+                      
+                      {/* Hunt Image */}
+                      {primaryImage && (
+                        <div className="lg:col-span-1">
+                          <img 
+                            src={primaryImage.imageUrl} 
+                            alt={primaryImage.caption || `${hunt.species} fälld av ${hunt.userName}`}
+                            className="w-full h-full object-cover min-h-[300px]"
+                          />
+                          {primaryImage.caption && (
+                            <div className="p-4 bg-gray-50">
+                              <p className="text-sm text-gray-600 italic">{primaryImage.caption}</p>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+
+            {/* Wildlife Observations Section */}
+            {wildlifeObservations.length > 0 && (
+              <Card className="bg-white/95">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3 text-2xl">
+                    <Eye className="h-6 w-6 text-blue-500" />
+                    Viltobservationer Under Jakten
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-8">
+                  <p className="text-lg text-gray-700 mb-6">
+                    Förutom de fällda djuren dokumenterade jägargruppen {statistics.totalObservations} andra 
+                    viltobservationer, vilket vittnar om områdets rika fauna och biologiska mångfald.
+                  </p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {wildlifeObservations.map((obs) => (
+                      <div key={obs.id} className="border rounded-lg p-4 bg-blue-50">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-semibold text-gray-900">
+                            {obs.count} {obs.species}
+                          </h4>
+                          <Badge variant="outline" className="text-blue-600 border-blue-600">
+                            {obs.action}
+                          </Badge>
+                        </div>
+                        <div className="text-sm text-gray-600 space-y-1">
+                          <div className="flex items-center gap-2">
+                            <MapPin className="h-3 w-3" />
+                            <span>{obs.location}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Clock className="h-3 w-3" />
+                            <span>{new Date(obs.timestamp).toLocaleString('sv-SE')}</span>
+                          </div>
+                          <p className="text-xs italic">av {obs.userName}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Participants & Summary */}
+            <Card className="bg-white/95">
               <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <Trophy className="h-6 w-6 text-orange-500" />
-                  Jaktsammanfattning
+                <CardTitle className="flex items-center gap-3 text-2xl">
+                  <Users className="h-6 w-6 text-orange-500" />
+                  Jaktgruppen
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-orange-500">{statistics.totalParticipants}</div>
-                    <div className="text-sm text-gray-600">Deltagare</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-green-600">{statistics.totalKills}</div>
-                    <div className="text-sm text-gray-600">Fällt vilt</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-blue-600">{statistics.totalObservations}</div>
-                    <div className="text-sm text-gray-600">Observationer</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-gray-600">{statistics.totalShots}</div>
-                    <div className="text-sm text-gray-600">Totalt skott</div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-                  <div>
-                    <div className="flex items-center gap-2 text-gray-600 mb-2">
-                      <Calendar className="h-4 w-4" />
-                      <span>
-                        {new Date(invitation.huntDate).toLocaleDateString('sv-SE')}
-                        {invitation.huntEndDate && 
-                          ` - ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}`
-                        }
-                        {invitation.huntTime && ` kl. ${invitation.huntTime}`}
-                      </span>
+              <CardContent className="p-8">
+                <p className="text-lg text-gray-700 mb-6">
+                  Jakten genomfördes av en erfaren grupp på {statistics.totalParticipants} jägare med 
+                  välplanerad organisation och tydliga ansvarsområden.
+                </p>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {invitation.recipients
+                    .filter(p => p.status === 'accepted' || p.status === 'yes')
+                    .map((participant) => (
+                    <div key={participant.id} className="border rounded-lg p-4 bg-white">
+                      <div className="flex items-center gap-3 mb-2">
+                        <User className="h-6 w-6 text-gray-400" />
+                        <div>
+                          <h4 className="font-semibold text-gray-900">{participant.name}</h4>
+                          <p className="text-sm text-gray-600">{participant.role}</p>
+                        </div>
+                      </div>
+                      
+                      {participant.assignedStands && participant.assignedStands.length > 0 && (
+                        <div className="mt-2">
+                          <p className="text-xs text-gray-500 mb-1">Pass:</p>
+                          <div className="flex flex-wrap gap-1">
+                            {participant.assignedStands.map((stand, index) => (
+                              <Badge key={index} variant="outline" className="text-xs">
+                                {stand}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                    <div className="flex items-center gap-2 text-gray-600">
-                      <MapPin className="h-4 w-4" />
-                      <span>{invitation.property.name}</span>
-                    </div>
-                  </div>
-                  <div>
-                    {invitation.description && (
-                      <p className="text-gray-700">{invitation.description}</p>
-                    )}
-                  </div>
+                  ))}
                 </div>
               </CardContent>
             </Card>
 
-            {/* Tabs for different sections */}
-            <Tabs defaultValue="participants" className="w-full">
-              <TabsList className="grid w-full grid-cols-5">
-                <TabsTrigger value="participants">Deltagare</TabsTrigger>
-                <TabsTrigger value="hunts">Jaktminnen</TabsTrigger>
-                <TabsTrigger value="observations">Observationer</TabsTrigger>
-                <TabsTrigger value="statistics">Statistik</TabsTrigger>
-                <TabsTrigger value="gallery">Bildgalleri</TabsTrigger>
-              </TabsList>
-
-              {/* Participants Tab */}
-              <TabsContent value="participants" className="space-y-4">
-                <Card className="bg-white/90">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-3">
-                      <Users className="h-6 w-6 text-blue-500" />
-                      Deltagare ({invitation.recipients.length})
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {invitation.recipients.map((participant) => (
-                        <div key={participant.id} className="border rounded-lg p-4 bg-white">
-                          <div className="flex items-center gap-3 mb-2">
-                            <User className="h-8 w-8 text-gray-400" />
-                            <div>
-                              <h4 className="font-semibold text-gray-900">{participant.name}</h4>
-                              <p className="text-sm text-gray-600">{participant.role}</p>
-                            </div>
+            {/* Photo Gallery */}
+            {hunts.some(h => h.images.length > 1) && (
+              <Card className="bg-white/95">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3 text-2xl">
+                    <Camera className="h-6 w-6 text-orange-500" />
+                    Bildgalleri från Jakten
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-8">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {hunts.flatMap(hunt => hunt.images).map((image) => (
+                      <div key={image.id} className="relative group">
+                        <img 
+                          src={image.imageUrl} 
+                          alt={image.caption || 'Jaktbild'}
+                          className="w-full h-32 object-cover rounded-lg group-hover:opacity-90 transition-opacity"
+                        />
+                        {image.caption && (
+                          <div className="absolute bottom-0 left-0 right-0 bg-black/70 text-white text-xs p-2 rounded-b-lg opacity-0 group-hover:opacity-100 transition-opacity">
+                            {image.caption}
                           </div>
-                          
-                          <div className="space-y-1 text-sm">
-                            <div className="flex items-center gap-2">
-                              <Badge 
-                                variant={participant.status === 'accepted' || participant.status === 'yes' ? 'default' : 'secondary'}
-                                className={participant.status === 'accepted' || participant.status === 'yes' ? 'bg-green-100 text-green-800' : ''}
-                              >
-                                {participant.status === 'accepted' || participant.status === 'yes' ? 'Accepterade' : 
-                                 participant.status === 'declined' || participant.status === 'no' ? 'Nekade' : 'Inget svar'}
-                              </Badge>
-                            </div>
-                            
-                            {participant.assignedStands && participant.assignedStands.length > 0 && (
-                              <div className="mt-2">
-                                <p className="text-xs text-gray-500 mb-1">Tilldelade pass:</p>
-                                <div className="flex flex-wrap gap-1">
-                                  {participant.assignedStands.map((stand, index) => (
-                                    <Badge key={index} variant="outline" className="text-xs">
-                                      {stand}
-                                    </Badge>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              {/* Hunts Tab */}
-              <TabsContent value="hunts" className="space-y-4">
-                <Card className="bg-white/90">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-3">
-                      <Target className="h-6 w-6 text-green-500" />
-                      Jaktminnen ({hunts.length})
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    {hunts.length > 0 ? (
-                      <div className="space-y-6">
-                        {hunts.map((hunt) => (
-                          <div key={hunt.id} className="border rounded-lg p-6 bg-white">
-                            <div className="flex items-start justify-between mb-4">
-                              <div>
-                                <h4 className="text-lg font-semibold text-gray-900">
-                                  {hunt.species} {hunt.animalType && `(${hunt.animalType})`}
-                                </h4>
-                                <p className="text-sm text-gray-600">av {hunt.userName}</p>
-                              </div>
-                              <Badge className="bg-green-100 text-green-800">
-                                Fällt
-                              </Badge>
-                            </div>
-                            
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                              <div className="space-y-2 text-sm">
-                                <div className="flex items-center gap-2 text-gray-600">
-                                  <Calendar className="h-4 w-4" />
-                                  <span>{new Date(hunt.huntDate).toLocaleDateString('sv-SE')}</span>
-                                  {hunt.huntTime && <span>kl. {hunt.huntTime}</span>}
-                                </div>
-                                <div className="flex items-center gap-2 text-gray-600">
-                                  <MapPin className="h-4 w-4" />
-                                  <span>{hunt.location}</span>
-                                  {hunt.pass && <span>({hunt.pass})</span>}
-                                </div>
-                                {hunt.shootingDistance && (
-                                  <div className="flex items-center gap-2 text-gray-600">
-                                    <Target className="h-4 w-4" />
-                                    <span>{hunt.shootingDistance}m skjutavstånd</span>
-                                  </div>
-                                )}
-                              </div>
-                              
-                              <div className="space-y-2 text-sm">
-                                {hunt.weapon && (
-                                  <div className="text-gray-600">
-                                    <strong>Vapen:</strong> {hunt.weapon}
-                                  </div>
-                                )}
-                                {hunt.animalWeight && (
-                                  <div className="text-gray-600">
-                                    <strong>Vikt:</strong> {hunt.animalWeight} kg
-                                  </div>
-                                )}
-                                {hunt.shotsFired && (
-                                  <div className="text-gray-600">
-                                    <strong>Skott:</strong> {hunt.shotsFired}
-                                  </div>
-                                )}
-                              </div>
-                            </div>
-
-                            {hunt.dogName && (
-                              <div className="flex items-center gap-2 text-sm text-gray-600 mb-4 p-3 bg-gray-50 rounded-lg">
-                                <PawPrint className="h-4 w-4" />
-                                <span>
-                                  <strong>Hund:</strong> {hunt.dogName} ({hunt.dogBreed})
-                                  {hunt.dogOwner && ` - ${hunt.dogOwner}`}
-                                  {hunt.dogRole && ` - ${hunt.dogRole}`}
-                                </span>
-                              </div>
-                            )}
-
-                            {(hunt.weatherTemp || hunt.weatherDescription) && (
-                              <div className="flex items-center gap-4 text-sm text-gray-600 mb-4 p-3 bg-blue-50 rounded-lg">
-                                <Thermometer className="h-4 w-4" />
-                                <span>
-                                  {hunt.weatherTemp && `${hunt.weatherTemp}°C`}
-                                  {hunt.weatherDescription && ` - ${hunt.weatherDescription}`}
-                                  {hunt.weatherWindSpeed && (
-                                    <span className="ml-2">
-                                      <Wind className="h-4 w-4 inline mr-1" />
-                                      {hunt.weatherWindSpeed} m/s
-                                    </span>
-                                  )}
-                                </span>
-                              </div>
-                            )}
-
-                            {hunt.notes && (
-                              <div className="mb-4">
-                                <h5 className="font-semibold text-gray-900 mb-2">Anteckningar</h5>
-                                <p className="text-gray-700 text-sm">{hunt.notes}</p>
-                              </div>
-                            )}
-
-                            {hunt.images.length > 0 && (
-                              <div className="mb-4">
-                                <h5 className="font-semibold text-gray-900 mb-2">Bilder</h5>
-                                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                                  {hunt.images.map((image) => (
-                                    <div key={image.id} className="relative">
-                                      <img 
-                                        src={image.imageUrl} 
-                                        alt={image.caption || 'Jaktbild'}
-                                        className="w-full h-24 object-cover rounded-lg"
-                                      />
-                                      {image.isPrimary && (
-                                        <Badge className="absolute top-1 left-1 text-xs">
-                                          Huvudbild
-                                        </Badge>
-                                      )}
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
-
-                            <div className="flex items-center gap-4 text-sm text-gray-600">
-                              <div className="flex items-center gap-1">
-                                <Heart className="h-4 w-4" />
-                                <span>{hunt.likes} gillningar</span>
-                              </div>
-                              <div className="flex items-center gap-1">
-                                <MessageSquare className="h-4 w-4" />
-                                <span>{hunt.comments.length} kommentarer</span>
-                              </div>
-                            </div>
-                          </div>
-                        ))}
+                        )}
                       </div>
-                    ) : (
-                      <div className="text-center py-8 text-gray-500">
-                        <Target className="h-16 w-16 mx-auto text-gray-300 mb-4" />
-                        <p>Inget vilt fälldes under denna jakt</p>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              </TabsContent>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
 
-              {/* Observations Tab */}
-              <TabsContent value="observations" className="space-y-4">
-                <Card className="bg-white/90">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-3">
-                      <Eye className="h-6 w-6 text-blue-500" />
-                      Viltobservationer ({wildlifeObservations.length})
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    {wildlifeObservations.length > 0 ? (
-                      <div className="space-y-4">
-                        {wildlifeObservations.map((observation) => (
-                          <div key={observation.id} className="border rounded-lg p-4 bg-white">
-                            <div className="flex items-start justify-between mb-2">
-                              <div>
-                                <h4 className="font-semibold text-gray-900">
-                                  {observation.count} {observation.species}
-                                </h4>
-                                <p className="text-sm text-gray-600">av {observation.userName}</p>
-                              </div>
-                              <Badge variant="outline" className="text-blue-600 border-blue-600">
-                                {observation.action}
-                              </Badge>
-                            </div>
-                            
-                            <div className="space-y-1 text-sm text-gray-600">
-                              <div className="flex items-center gap-2">
-                                <Clock className="h-4 w-4" />
-                                <span>{new Date(observation.timestamp).toLocaleString('sv-SE')}</span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <MapPin className="h-4 w-4" />
-                                <span>{observation.location}</span>
-                              </div>
-                            </div>
-
-                            {observation.notes && (
-                              <p className="text-sm text-gray-700 mt-2">{observation.notes}</p>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="text-center py-8 text-gray-500">
-                        <Eye className="h-16 w-16 mx-auto text-gray-300 mb-4" />
-                        <p>Inga viltobservationer registrerades under denna jakt</p>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              {/* Statistics Tab */}
-              <TabsContent value="statistics" className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <Card className="bg-white/90">
-                    <CardHeader>
-                      <CardTitle>Artfördelning</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      {statistics.speciesBreakdown.length > 0 ? (
-                        <div className="space-y-3">
-                          {statistics.speciesBreakdown.map((species) => (
-                            <div key={species.species} className="flex items-center justify-between">
-                              <span className="font-medium">{species.species}</span>
-                              <div className="flex gap-4 text-sm">
-                                <span className="text-green-600">{species.kills} fällt</span>
-                                <span className="text-blue-600">{species.observations} observerat</span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="text-gray-500 text-center py-4">Ingen aktivitet registrerad</p>
-                      )}
-                    </CardContent>
-                  </Card>
-
-                  <Card className="bg-white/90">
-                    <CardHeader>
-                      <CardTitle>Passaktivitet</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      {statistics.passActivity.length > 0 ? (
-                        <div className="space-y-3">
-                          {statistics.passActivity.map((pass) => (
-                            <div key={pass.passName} className="flex items-center justify-between">
-                              <div>
-                                <span className="font-medium">{pass.passName}</span>
-                                <p className="text-sm text-gray-600">{pass.hunterName}</p>
-                              </div>
-                              <div className="text-sm text-gray-600">
-                                {pass.activity} aktiviteter
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="text-gray-500 text-center py-4">Ingen passaktivitet registrerad</p>
-                      )}
-                    </CardContent>
-                  </Card>
+            {/* Article Footer */}
+            <Card className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200">
+              <CardContent className="p-8 text-center">
+                <div className="flex items-center justify-center gap-3 mb-4">
+                  <Trophy className="h-8 w-8 text-orange-500" />
+                  <h3 className="text-2xl font-bold text-gray-900">Framgångsrik Jakt Avslutad</h3>
                 </div>
-              </TabsContent>
-
-              {/* Gallery Tab */}
-              <TabsContent value="gallery" className="space-y-4">
-                <Card className="bg-white/90">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-3">
-                      <Camera className="h-6 w-6 text-purple-500" />
-                      Bildgalleri
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    {hunts.some(hunt => hunt.images.length > 0) ? (
-                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                        {hunts.flatMap(hunt => hunt.images).map((image) => (
-                          <div key={image.id} className="relative group cursor-pointer">
-                            <img 
-                              src={image.imageUrl} 
-                              alt={image.caption || 'Jaktbild'}
-                              className="w-full h-32 object-cover rounded-lg transition-transform group-hover:scale-105"
-                            />
-                            {image.caption && (
-                              <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-75 text-white text-xs p-2 rounded-b-lg">
-                                {image.caption}
-                              </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="text-center py-8 text-gray-500">
-                        <Camera className="h-16 w-16 mx-auto text-gray-300 mb-4" />
-                        <p>Inga bilder från denna jakt</p>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
+                
+                <p className="text-lg text-gray-700 mb-4">
+                  Jakten vid {invitation.property.name} blir en minnesvärd upplevelse med 
+                  {statistics.totalKills > 0 && ` ${statistics.totalKills} fällda djur,`}
+                  {statistics.totalObservations > 0 && ` ${statistics.totalObservations} viltobservationer,`}
+                  {` och ${statistics.totalParticipants} engagerade jägare`}.
+                </p>
+                
+                <div className="text-sm text-gray-600">
+                  Dokumenterat i HuntAi den {new Date().toLocaleDateString('sv-SE')}
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </main>
       </div>
