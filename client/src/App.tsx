@@ -128,6 +128,7 @@ function AuthenticatedRouter() {
         <Route path="/friends/:userId" component={FriendTrophies} />
         <Route path="/vanner/:userId" component={FriendTrophies} />
         <Route path="/inställningar" component={Settings} />
+        <Route path="/settings" component={Settings} />
         <Route path="/admin" component={Admin} />
         <Route path="/properties" component={Properties} />
         <Route path="/jaktmarker" component={Properties} />
