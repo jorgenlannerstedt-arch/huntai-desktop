@@ -25,6 +25,7 @@ import {
   hunterAssignments,
   hunterLocations,
   mapDownloadRequests,
+  wildlifeObservations,
   type User,
   type UpsertUser,
   type Hunt,
@@ -74,7 +75,7 @@ import {
   type InsertMapDownloadRequest,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, or, sql, count, ne, isNull, gte, getTableColumns } from "drizzle-orm";
+import { eq, desc, and, or, sql, count, ne, isNull, gte, lte, getTableColumns } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -326,7 +327,7 @@ export class DatabaseStorage implements IStorage {
         huntEndDate: huntInvitations.huntEndDate,
         huntTime: huntInvitations.huntTime,
         propertyName: huntingProperties.name,
-        propertyLocation: huntingProperties.location,
+        propertyLocation: huntingProperties.description,
       })
       .from(huntInvitations)
       .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
@@ -338,15 +339,7 @@ export class DatabaseStorage implements IStorage {
 
     // Get recipients/participants
     const recipients = await db
-      .select({
-        id: huntInvitationRecipients.id,
-        name: huntInvitationRecipients.recipientName,
-        email: huntInvitationRecipients.recipientEmail,
-        phone: huntInvitationRecipients.recipientPhone,
-        role: huntInvitationRecipients.recipientRole,
-        status: huntInvitationRecipients.status,
-        assignedStands: huntInvitationRecipients.assignedStands,
-      })
+      .select()
       .from(huntInvitationRecipients)
       .where(eq(huntInvitationRecipients.invitationId, invitationId));
 
@@ -355,7 +348,8 @@ export class DatabaseStorage implements IStorage {
       .select({
         huntId: hunts.id,
         userId: hunts.userId,
-        userName: sql<string>`CONCAT(${users.firstName}, ' ', ${users.lastName})`,
+        userFirstName: users.firstName,
+        userLastName: users.lastName,
         species: hunts.species,
         animalType: hunts.animalType,
         huntDate: hunts.huntDate,
@@ -408,7 +402,7 @@ export class DatabaseStorage implements IStorage {
         huntsMap.set(row.huntId, {
           id: row.huntId,
           userId: row.userId,
-          userName: row.userName,
+          userName: `${row.userFirstName || ''} ${row.userLastName || ''}`.trim() || 'Okänd jägare',
           species: row.species,
           animalType: row.animalType,
           huntDate: row.huntDate,
@@ -461,7 +455,8 @@ export class DatabaseStorage implements IStorage {
       .select({
         id: wildlifeObservations.id,
         userId: wildlifeObservations.userId,
-        userName: sql<string>`CONCAT(${users.firstName}, ' ', ${users.lastName})`,
+        userFirstName: users.firstName,
+        userLastName: users.lastName,
         parsedAnimals: wildlifeObservations.parsedAnimals,
         standName: wildlifeObservations.standName,
         latitude: wildlifeObservations.latitude,
@@ -486,7 +481,7 @@ export class DatabaseStorage implements IStorage {
         return animals.map((animal: any) => ({
           id: row.id,
           userId: row.userId,
-          userName: row.userName,
+          userName: `${row.userFirstName || ''} ${row.userLastName || ''}`.trim() || 'Okänd jägare',
           species: animal.species,
           count: animal.count,
           action: animal.action,
