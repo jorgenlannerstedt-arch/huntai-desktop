@@ -48,6 +48,15 @@ export default function MobileApp() {
     refetchInterval: 30000, // Check every 30 seconds
   });
 
+  // Add debugging for screen state
+  console.log('🔥 MOBILE APP STATE:', {
+    currentScreen,
+    isAuthenticated,
+    user: user?.email,
+    isLoading,
+    canAccessOffline
+  });
+
   useEffect(() => {
     // Temporarily disable mobile device check for development
     // if (!isMobileDevice()) {
