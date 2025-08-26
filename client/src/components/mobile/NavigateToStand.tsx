@@ -23,9 +23,10 @@ import DogTrackingOverlay from './DogTrackingOverlay';
 interface NavigateToStandProps {
   onMenuOpen?: () => void;
   hasActiveHunt?: boolean;
+  user?: any;
 }
 
-export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: NavigateToStandProps) {
+export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true, user: propUser }: NavigateToStandProps) {
   console.log('🔧 NavigateToStand component starting to render');
   
   // Type guard for user with required properties
@@ -36,10 +37,13 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true }: Na
            typeof (user as any).email === 'string';
   };
   
-  // Fetch user and hunt data
-  const { data: user } = useQuery({
+  // Use prop user if available, fallback to query
+  const { data: queryUser } = useQuery({
     queryKey: ["/api/auth/user"],
+    enabled: !propUser, // Only query if no prop user
   });
+  
+  const user = propUser || queryUser;
 
   // Check if user has any properties (jaktmark)
   const { data: userProperties, isLoading: propertiesLoading } = useQuery({

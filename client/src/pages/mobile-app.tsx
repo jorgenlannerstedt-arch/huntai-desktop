@@ -570,7 +570,7 @@ export default function MobileApp() {
     
     return (
       <div className="w-full h-screen overflow-hidden">
-        <NavigateToStand hasActiveHunt={hasActiveHunts || false} />
+        <NavigateToStand hasActiveHunt={hasActiveHunts || false} user={user} />
       </div>
     );
   }
