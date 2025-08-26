@@ -499,10 +499,9 @@ export default function Settings() {
               </div>
               
             </div>
-          </div>
-
-          {/* Support Feedback Section - Full Width */}
-          <div className="lg:col-span-2 mt-8 pt-8 border-t border-gray-200">
+            
+            {/* Support Feedback Section - Full Width */}
+            <div className="lg:col-span-2 mt-8 pt-8 border-t border-gray-200">
             <div>
               <h3 className="text-lg font-semibold text-charcoal mb-4">Kontakta HuntAi</h3>
               <div className="space-y-4">
@@ -639,18 +638,18 @@ export default function Settings() {
                 </div>
               </div>
             </div>
-          </div>
-          {/* Privacy Policy */}
-          <div className="lg:col-span-2 mt-8">
-            <Collapsible open={isPrivacyPolicyOpen} onOpenChange={setIsPrivacyPolicyOpen}>
-              <CollapsibleTrigger asChild>
-                <Button variant="outline" className="w-full justify-between text-gray-700 hover:text-gray-900">
-                  <span>Integritetspolicy</span>
-                  <ChevronDown className={`h-4 w-4 transition-transform ${isPrivacyPolicyOpen ? 'rotate-180' : ''}`} />
-                </Button>
-              </CollapsibleTrigger>
-              <CollapsibleContent className="mt-4">
-                <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 prose prose-sm max-w-none">
+            
+            {/* Privacy Policy */}
+            <div className="lg:col-span-2 mt-8">
+              <Collapsible open={isPrivacyPolicyOpen} onOpenChange={setIsPrivacyPolicyOpen}>
+                <CollapsibleTrigger asChild>
+                  <Button variant="outline" className="w-full justify-between text-gray-700 hover:text-gray-900">
+                    <span>Integritetspolicy</span>
+                    <ChevronDown className={`h-4 w-4 transition-transform ${isPrivacyPolicyOpen ? 'rotate-180' : ''}`} />
+                  </Button>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="mt-4">
+                  <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 prose prose-sm max-w-none">
                   <h2 className="text-lg font-semibold text-gray-900 mb-4">Integritetspolicy för HuntAi</h2>
                   <p className="text-sm text-gray-600 mb-4"><strong>Senast uppdaterad:</strong> 26 augusti 2025</p>
                   
@@ -717,9 +716,9 @@ export default function Settings() {
                       Org. 559243-4186
                     </p>
                   </div>
-                </div>
-              </CollapsibleContent>
-            </Collapsible>
+                </CollapsibleContent>
+              </Collapsible>
+            </div>
           </div>
         </div>
 
