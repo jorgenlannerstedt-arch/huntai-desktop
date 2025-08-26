@@ -25,6 +25,8 @@ export default function Settings() {
   const [selectedCountry, setSelectedCountry] = useState((user as any)?.country || "");
   const [email, setEmail] = useState((user as any)?.email || "");
   const [emailValid, setEmailValid] = useState<boolean>(true);
+  const [phone, setPhone] = useState((user as any)?.phone || "");
+  const [phoneValid, setPhoneValid] = useState<boolean>(true);
 
   // Update selectedCountry and email when user data changes
   useEffect(() => {
@@ -33,6 +35,9 @@ export default function Settings() {
     }
     if (user && (user as any).email) {
       setEmail((user as any).email);
+    }
+    if (user && (user as any).phone) {
+      setPhone((user as any).phone);
     }
   }, [user]);
 
@@ -56,7 +61,7 @@ export default function Settings() {
   };
 
   const updateProfileMutation = useMutation({
-    mutationFn: async (updates: { username?: string; country?: string; email?: string }) => {
+    mutationFn: async (updates: { username?: string; country?: string; email?: string; phone?: string }) => {
       return await apiRequest("/api/auth/profile/update", "POST", updates);
     },
     onSuccess: (data) => {
@@ -70,6 +75,7 @@ export default function Settings() {
       if (data.username) setUsername(data.username);
       if (data.country) setSelectedCountry(data.country);
       if (data.email) setEmail(data.email);
+      if (data.phone) setPhone(data.phone);
     },
     onError: (error: any) => {
       toast({
@@ -132,6 +138,22 @@ export default function Settings() {
   const handleSaveEmail = () => {
     if (!email || !emailValid) return;
     updateProfileMutation.mutate({ email });
+  };
+
+  const validatePhone = (phone: string) => {
+    // Swedish phone number validation - allows various formats
+    const phoneRegex = /^[\+]?[0-9\s\-\(\)]{7,15}$/;
+    return phoneRegex.test(phone.replace(/\s/g, ''));
+  };
+
+  const handlePhoneChange = (value: string) => {
+    setPhone(value);
+    setPhoneValid(validatePhone(value));
+  };
+
+  const handleSavePhone = () => {
+    if (!phone || !phoneValid) return;
+    updateProfileMutation.mutate({ phone });
   };
 
   // Redirect to home if not authenticated
@@ -232,6 +254,63 @@ export default function Settings() {
               {(user as any)?.email && (
                 <p className="text-sm text-gray-600 mt-2">
                   Nuvarande: <span className="font-medium">{(user as any).email}</span>
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Edit Phone Number */}
+        <div className="mb-8">
+          <h2 className="text-xl font-semibold text-charcoal mb-4">Telefonnummer</h2>
+          <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
+            <div>
+              <Label htmlFor="phone">Ditt telefonnummer</Label>
+              <div className="relative">
+                <Input
+                  id="phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => handlePhoneChange(e.target.value)}
+                  placeholder="073-123 45 67"
+                  className="pr-10"
+                />
+                <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                  {phone && phoneValid && (
+                    <Check className="h-4 w-4 text-green-500" />
+                  )}
+                  {phone && !phoneValid && (
+                    <X className="h-4 w-4 text-red-500" />
+                  )}
+                </div>
+              </div>
+              {phone && !phoneValid && (
+                <p className="text-sm text-red-500 mt-1">Ange ett giltigt telefonnummer</p>
+              )}
+              {phone && phoneValid && (
+                <p className="text-sm text-green-500 mt-1">Telefonnumret är giltigt</p>
+              )}
+              
+              {phone && phone.trim() && phone !== (user as any)?.phone && phoneValid && (
+                <Button 
+                  onClick={handleSavePhone} 
+                  disabled={updateProfileMutation.isPending || !phoneValid}
+                  variant="outline"
+                  className="mt-3 w-full"
+                  size="sm"
+                >
+                  {updateProfileMutation.isPending ? "Sparar..." : "Spara telefonnummer"}
+                </Button>
+              )}
+              
+              {(user as any)?.phone && (
+                <p className="text-sm text-gray-600 mt-2">
+                  Nuvarande: <span className="font-medium">{(user as any).phone}</span>
+                </p>
+              )}
+              {!(user as any)?.phone && (
+                <p className="text-sm text-gray-500 mt-2">
+                  Inget telefonnummer registrerat
                 </p>
               )}
             </div>
