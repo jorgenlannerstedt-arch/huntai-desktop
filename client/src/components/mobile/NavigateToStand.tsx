@@ -82,7 +82,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           method: 'GET',
           credentials: 'include', // Include session cookies
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'x-mobile-auth-id': user.id // Add mobile authentication header
           }
         });
         console.log('🚀 DIRECT FETCH response status:', response.status, response.statusText);

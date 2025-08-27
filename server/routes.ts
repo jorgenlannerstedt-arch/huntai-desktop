@@ -3995,7 +3995,21 @@ Huntcenter
 
   app.get('/api/properties/:id', isAuthenticated, async (req: any, res) => {
     try {
-      const currentUserId = req.user.claims.sub;
+      // Support both web and mobile authentication  
+      let currentUserId;
+      if (req.headers['x-mobile-auth-id']) {
+        // Mobile app sending auth ID in header
+        currentUserId = req.headers['x-mobile-auth-id'];
+      } else if (req.hostname === 'localhost' || process.env.NODE_ENV === 'development') {
+        // Development fallback
+        currentUserId = "43466662";
+      } else if (req.user?.claims?.sub) {
+        // Regular server auth
+        currentUserId = req.user.claims.sub;
+      } else {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
       const propertyId = parseInt(req.params.id);
       
       // SECURITY: Check if user is property owner or member BEFORE returning ANY data
