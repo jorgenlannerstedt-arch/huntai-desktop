@@ -83,14 +83,26 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       try {
         const url = `/api/properties/${selectedProperty.id}`;
         console.log('🔗 PROPERTY FETCH: Calling', url);
+        console.log('🔗 PROPERTY FETCH: apiRequest function exists:', !!apiRequest);
+        console.log('🔗 PROPERTY FETCH: Headers being sent:', {
+          'x-mobile-auth-id': user.id,
+          method: 'GET'
+        });
         
-        const response = await apiRequest(url, {
+        // Add timeout to apiRequest
+        const requestPromise = apiRequest(url, {
           method: 'GET',
           headers: {
             'x-mobile-auth-id': user.id
           }
         });
         
+        const timeoutPromise = new Promise((_, reject) => {
+          setTimeout(() => reject(new Error('apiRequest timeout after 15 seconds')), 15000);
+        });
+        
+        console.log('🔗 PROPERTY FETCH: Starting request with timeout...');
+        const response = await Promise.race([requestPromise, timeoutPromise]);
         console.log('✅ PROPERTY FETCH SUCCESS:', {
           propertyId: response.id,
           name: response.name,
@@ -104,6 +116,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         
       } catch (error) {
         console.error('❌ PROPERTY FETCH ERROR:', error);
+        console.error('❌ PROPERTY FETCH ERROR TYPE:', typeof error);
+        console.error('❌ PROPERTY FETCH ERROR MESSAGE:', error.message);
       } finally {
         setCompletePropertyLoading(false);
       }
