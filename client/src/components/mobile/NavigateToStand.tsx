@@ -63,12 +63,14 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     finalEnabled: !!user && !!selectedProperty?.id && needsCompletPropertyData
   });
   
-  const { data: completePropertyData, isLoading: completePropertyLoading } = useQuery({
-    queryKey: [`/api/properties/${selectedProperty?.id}`],
+  const { data: completePropertyData, isLoading: completePropertyLoading, refetch: refetchProperty } = useQuery({
+    queryKey: [`/api/properties/${selectedProperty?.id}`, Date.now()], // Force unique cache key
     enabled: !!user && !!selectedProperty?.id && needsCompletPropertyData,
-    staleTime: 30000,
+    staleTime: 0, // Disable cache to force fresh fetch
     retry: 3,
-    retryDelay: 1000
+    retryDelay: 1000,
+    refetchOnMount: true, // Force refetch
+    refetchOnWindowFocus: false
   });
 
   // Properties data management - use complete data if available, otherwise startup data or fetched properties
@@ -944,11 +946,12 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         
         console.log('🔧 Loading hunting stands from:', apiUrl);
         const response = await fetch(apiUrl);
+        console.log('🔧 API response status:', response.status, response.statusText);
         if (response.ok) {
           allPropertyStands = await response.json();
           console.log('✅ Loaded ALL hunting stands from API:', allPropertyStands.length);
         } else {
-          console.log('❌ API failed, using corrected coordinates - "2" and "S2" are different locations');
+          console.log('❌ API failed with status:', response.status, '- using corrected coordinates - "2" and "S2" are different locations');
           // CORRECTED: "2" and "S2" are at different locations
           allPropertyStands = [
             { id: 1, name: 'S1', latitude: 59.285876, longitude: 18.395489, propertyId: 47 },
