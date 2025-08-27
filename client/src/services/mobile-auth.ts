@@ -301,13 +301,20 @@ export const useMobileAuth = (): MobileAuthState => {
                       !!localStorage.getItem('mobile_auth_timestamp') && 
                       isAuthenticated;
   
-  console.log('🔍 MOBILE AUTH DEBUG:', {
-    isAuthenticated,
-    hasValidAuth,
-    mobileUser,
-    hasStoredData: !!localStorage.getItem('mobile_auth_data'),
-    timestamp: localStorage.getItem('mobile_auth_timestamp')
-  });
+  // Prevent infinite loops on iPhone by limiting debug logging frequency
+  const now = Date.now();
+  const lastLog = parseInt(localStorage.getItem('last_auth_debug_log') || '0');
+  if (now - lastLog > 1000) { // Only log once per second max
+    localStorage.setItem('last_auth_debug_log', now.toString());
+    console.log('🔍 MOBILE AUTH DEBUG:', {
+      isAuthenticated,
+      hasValidAuth,
+      mobileUser: mobileUser ? { id: mobileUser.id, email: mobileUser.email } : null,
+      hasStoredData: !!localStorage.getItem('mobile_auth_data'),
+      timestamp: localStorage.getItem('mobile_auth_timestamp'),
+      userAgent: navigator.userAgent.includes('iPhone') ? 'iPhone' : 'Other'
+    });
+  }
   
   return {
     isAuthenticated: hasValidAuth,

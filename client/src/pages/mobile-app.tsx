@@ -190,9 +190,14 @@ export default function MobileApp() {
           timestamp: localStorage.getItem('mobile_auth_timestamp')
         });
         
-        // Trigger re-render by setting loading state briefly, then let startup effect handle navigation
-        setIsLoggingIn(false);
-        refetchStartup();
+        // Clear any existing auth error
+        setAuthError('');
+        
+        // Force the component to re-render and redirect after a brief moment to ensure localStorage is properly read
+        setTimeout(() => {
+          setIsLoggingIn(false);
+          refetchStartup();
+        }, 50);
       } else {
         setAuthError(result.error || 'Inloggning misslyckades');
       }
