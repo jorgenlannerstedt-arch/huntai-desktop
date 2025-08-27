@@ -52,24 +52,53 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     retryDelay: 1000
   });
 
-  // BOUNDARY FIX: Fetch complete property data when selectedProperty exists but lacks boundary data
+  // BOUNDARY FIX: Direct fetch complete property data - bypassing broken React Query
   const needsCompletPropertyData = selectedProperty && !selectedProperty.boundaryCoordinates;
-  console.log('🔍 COMPLETE PROPERTY QUERY ENABLED CHECK:', {
+  const [completePropertyData, setCompletePropertyData] = useState<any>(null);
+  const [completePropertyLoading, setCompletePropertyLoading] = useState(false);
+  
+  console.log('🔍 COMPLETE PROPERTY DIRECT FETCH CHECK:', {
     user: !!user,
     selectedProperty: !!selectedProperty,
     selectedPropertyId: selectedProperty?.id,
     needsCompleteData: needsCompletPropertyData,
     hasNoBoundaries: !selectedProperty?.boundaryCoordinates,
-    finalEnabled: !!user && !!selectedProperty?.id && needsCompletPropertyData
+    shouldFetch: !!user && !!selectedProperty?.id && needsCompletPropertyData
   });
   
-  const { data: completePropertyData, isLoading: completePropertyLoading, refetch: refetchProperty } = useQuery({
-    queryKey: [`/api/properties/${selectedProperty?.id}`], // Fixed cache key
-    enabled: !!user && !!selectedProperty?.id && needsCompletPropertyData,
-    staleTime: 5000, // 5 second cache
-    retry: 3,
-    retryDelay: 1000
-  });
+  // Direct fetch for complete property data - bypassing React Query
+  useEffect(() => {
+    const fetchCompleteProperty = async () => {
+      if (!user || !selectedProperty?.id || !needsCompletPropertyData) return;
+      
+      setCompletePropertyLoading(true);
+      try {
+        console.log('🚀 DIRECT FETCH: Loading complete property data from /api/properties/' + selectedProperty.id);
+        const response = await fetch(`/api/properties/${selectedProperty.id}`);
+        console.log('🚀 DIRECT FETCH response status:', response.status);
+        
+        if (response.ok) {
+          const data = await response.json();
+          console.log('✅ DIRECT FETCH SUCCESS - Complete property data loaded:', {
+            propertyId: data.id,
+            name: data.name,
+            hasBoundaries: !!data.boundaryCoordinates,
+            boundariesCount: data.boundaryCoordinates?.length || 0,
+            allKeys: Object.keys(data)
+          });
+          setCompletePropertyData(data);
+        } else {
+          console.error('❌ DIRECT FETCH FAILED:', response.status, response.statusText);
+        }
+      } catch (error) {
+        console.error('❌ DIRECT FETCH ERROR:', error);
+      } finally {
+        setCompletePropertyLoading(false);
+      }
+    };
+    
+    fetchCompleteProperty();
+  }, [user?.id, selectedProperty?.id, needsCompletPropertyData]);
 
   // Properties data management - CRITICAL FIX: Always prioritize complete data when available
   const effectiveProperties = completePropertyData && !completePropertyLoading ? [completePropertyData] : 
