@@ -825,12 +825,37 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     console.log('🎯 Has assignedStands property:', huntAssignments && 'assignedStands' in huntAssignments);
   }, [huntAssignments, assignmentsLoading]);
 
-  // Load hunt data with hunt day configurations for meeting points
-  const { data: apiHuntData, isLoading: huntDataLoading, error: huntDataError } = useQuery({
-    queryKey: [`/api/mobile-hunt/${activeHuntId}`],
-    staleTime: 30000,
-    enabled: Boolean(activeHuntId && hasProperties) // Only load when we have an active hunt and properties
-  });
+  // FORCE DIRECT API CALL FOR HUNT DATA - Bypass TanStack Query
+  const [apiHuntData, setApiHuntData] = useState<any>(undefined);
+  const [huntDataLoading, setHuntDataLoading] = useState(true);
+  const [huntDataError, setHuntDataError] = useState<any>(null);
+
+  useEffect(() => {
+    if (activeHuntId && hasProperties && apiHuntData === undefined) {
+      console.log('🚀 FORCING DIRECT API CALL FOR HUNT DATA:', activeHuntId);
+      setHuntDataLoading(true);
+      
+      fetch(`/api/mobile-hunt/${activeHuntId}`)
+        .then(response => {
+          console.log('🎯 HUNT DATA RESPONSE STATUS:', response.status);
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          return response.json();
+        })
+        .then(data => {
+          console.log('🎯 HUNT DATA DIRECT FETCH SUCCESS:', data);
+          setApiHuntData(data);
+          setHuntDataError(null);
+          setHuntDataLoading(false);
+        })
+        .catch(error => {
+          console.error('🚨 HUNT DATA DIRECT FETCH ERROR:', error);
+          setHuntDataError(error);
+          setHuntDataLoading(false);
+        });
+    }
+  }, [activeHuntId, hasProperties, apiHuntData]);
 
   // Query for hunting day status
   const { data: huntingDayStatus } = useQuery({
@@ -844,10 +869,39 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     enabled: Boolean(activeHuntId && hasProperties), // Only load when we have an active hunt and properties
   });
 
-  // TEMPORARY WORKAROUND: Use known S2 coordinates while debugging network issue
+  // FORCE DIRECT API CALL FOR HUNTING STANDS - Bypass TanStack Query
   const [huntingStands, setHuntingStands] = useState<any[]>([]);
   const [standsLoading, setStandsLoading] = useState(true);
   const [standsError, setStandsError] = useState<Error | null>(null);
+
+  useEffect(() => {
+    if (hasProperties && huntingStands.length === 0) {
+      console.log('🚀 FORCING DIRECT API CALL FOR HUNTING STANDS');
+      setStandsLoading(true);
+      
+      fetch('/api/properties')
+        .then(response => {
+          console.log('🎯 PROPERTIES RESPONSE STATUS:', response.status);
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          return response.json();
+        })
+        .then(properties => {
+          console.log('🎯 PROPERTIES DIRECT FETCH SUCCESS:', properties);
+          // Extract stands from first property
+          const stands = properties[0]?.stands || [];
+          setHuntingStands(stands);
+          setStandsError(null);
+          setStandsLoading(false);
+        })
+        .catch(error => {
+          console.error('🚨 PROPERTIES DIRECT FETCH ERROR:', error);
+          setStandsError(error);
+          setStandsLoading(false);
+        });
+    }
+  }, [hasProperties, huntingStands.length]);
 
   useEffect(() => {
     console.log('🔧 STARTUP: Checking if user has properties AND active hunt before loading hunting stands');
