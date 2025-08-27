@@ -44,7 +44,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   const user = propUser;
 
   // Fetch properties data directly when user is available
-  const { data: userProperties, isLoading: propertiesLoading } = useQuery({
+  const { data: userProperties, isLoading: propertiesLoading, error: propertiesError } = useQuery({
     queryKey: ["/api/properties"],
     enabled: !!user,
     staleTime: 30000,
@@ -53,6 +53,13 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   });
 
   // Properties data management
+  console.log('🏠 PROPERTIES QUERY DEBUG:', { 
+    user: !!user, 
+    userProperties: userProperties, 
+    propertiesLoading, 
+    propertiesError,
+    enabled: !!user 
+  });
 
   // Determine if user has hunting properties
   const hasProperties = userProperties && Array.isArray(userProperties) && userProperties.length > 0;
