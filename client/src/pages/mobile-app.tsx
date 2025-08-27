@@ -391,7 +391,7 @@ export default function MobileApp() {
       console.log('🎯 User logged out, returning to welcome screen');
       setCurrentScreen('welcome');
     }
-  }, [isAuthenticated, user, isLoading, startupCheck, startupLoading, currentScreen]);
+  }, [isAuthenticated, user, isLoading, startupCheck, startupLoading, currentScreen, hasConnectedToHunt]);
 
   // Loading screen
   if (currentScreen === 'loading') {
