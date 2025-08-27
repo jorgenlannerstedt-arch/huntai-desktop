@@ -783,7 +783,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   const [assignmentsError, setAssignmentsError] = useState<any>(null);
 
   useEffect(() => {
-    if (activeHuntId && huntAssignments === undefined) { // Only call if not already loaded
+    if (activeHuntId && huntAssignments === undefined && !assignmentsLoading) { // Only call if not already loaded and not currently loading
       console.log('🚀 FORCING DIRECT API CALL FOR ASSIGNMENTS:', activeHuntId);
       setAssignmentsLoading(true);
       
@@ -831,7 +831,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   const [huntDataError, setHuntDataError] = useState<any>(null);
 
   useEffect(() => {
-    if (activeHuntId && hasProperties && apiHuntData === undefined) {
+    if (activeHuntId && hasProperties && apiHuntData === undefined && !huntDataLoading) { // Only call if not already loading
       console.log('🚀 FORCING DIRECT API CALL FOR HUNT DATA:', activeHuntId);
       setHuntDataLoading(true);
       
@@ -875,7 +875,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   const [standsError, setStandsError] = useState<Error | null>(null);
 
   useEffect(() => {
-    if (hasProperties && huntingStands.length === 0) {
+    if (hasProperties && huntingStands.length === 0 && !standsLoading) { // Only call if not already loading
       console.log('🚀 FORCING DIRECT API CALL FOR HUNTING STANDS');
       setStandsLoading(true);
       
