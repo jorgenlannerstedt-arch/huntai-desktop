@@ -1,0 +1,640 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=4EAkL_vrNGj9' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=4EAkL_vrNGj9
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 466)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 467)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 468)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 469)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Error] Failed to load resource: the server responded with a status of 403 () (css2, line 0)
+[Log] App component rendered (App.tsx, line 352)
+[Log] Router component rendered (App.tsx, line 66)
+[Log] Mobile service worker registered: – ServiceWorkerRegistration {installing: null, waiting: null, active: ServiceWorker, …} (mobile-auth.ts, line 151)
+ServiceWorkerRegistration {installing: null, waiting: null, active: ServiceWorker, navigationPreload: NavigationPreloadManager, scope: "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/", …}ServiceWorkerRegistration
+[Log] 🎯 NavigateToStand - hasActiveHunt: – false – "selectedProperty:" – undefined (mobile-app.tsx, line 873)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: undefined, propertiesLoading: true, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: undefined, propertiesLoading: true, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, …} (NavigateToStand.tsx, line 63)
+{hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 79)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – undefined – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – undefined – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – true (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – false – "userProperties:" – 0 – "firstProperty:" – undefined (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Loading..." – "boundaries:" – 0 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Error] Warning: validateDOMNesting(...): <div> cannot appear as a descendant of <p>.
+div
+p
+div
+div
+div
+div
+TheBox@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/mobile/TheBox.tsx:23:11
+div
+NavigateToStand@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/mobile/NavigateToStand.tsx:33:53
+div
+MobileApp@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/mobile-app.tsx:39:53
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:20
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:379:25
+Router
+div
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+	printWarning (chunk-RPCDYKBN.js:521)
+	error (chunk-RPCDYKBN.js:505)
+	validateDOMNesting (chunk-RPCDYKBN.js:8256)
+	createInstance (chunk-RPCDYKBN.js:8328)
+	completeWork (chunk-RPCDYKBN.js:16290)
+	completeUnitOfWork (chunk-RPCDYKBN.js:19224)
+	performUnitOfWork (chunk-RPCDYKBN.js:19206)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performConcurrentWorkOnRoot (chunk-RPCDYKBN.js:18678:98)
+	workLoop (chunk-RPCDYKBN.js:197)
+	flushWork (chunk-RPCDYKBN.js:176)
+	performWorkUntilDeadline (chunk-RPCDYKBN.js:384)
+[Log] 🔧 MapboxHuntingMap setting token, length: – 89 (MapboxHuntingMap.tsx, line 731)
+[Log] 🔧 MapboxHuntingMap updating with – 0 – "stands" (MapboxHuntingMap.tsx, line 1180)
+[Log] 🎤 Voice recognition support check: (TheBox.tsx, line 105)
+[Log] 🎤 SpeechRecognition available: – true (TheBox.tsx, line 106)
+[Log] 🎤 Is HTTPS or localhost: – true (TheBox.tsx, line 107)
+[Log] 🎤 User agent: – "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15" (TheBox.tsx, line 108)
+[Log] 🎤 Final support status: – true (TheBox.tsx, line 109)
+[Log] 🎯 HUNT ASSIGNMENTS CHANGED: – undefined (NavigateToStand.tsx, line 575)
+[Log] 🎯 Assignment loading state: – false (NavigateToStand.tsx, line 576)
+[Log] 🔧 STARTUP: Checking if user has properties AND active hunt before loading hunting stands (NavigateToStand.tsx, line 598)
+[Log] ⏳ Still loading properties data - waiting... (NavigateToStand.tsx, line 602)
+[Log] 🔧 Setting userName from user data: – {} (NavigateToStand.tsx, line 697)
+[Log] 🔧 Final displayName: – "Användare" (NavigateToStand.tsx, line 699)
+[Log] 🎯 STARTUP: Checking localStorage for selectedPass: – null (NavigateToStand.tsx, line 735)
+[Log] 🎯 CRITICAL DEBUG: Hunt assignments effect triggered (NavigateToStand.tsx, line 801)
+[Log] 🎯 huntAssignments: – undefined (NavigateToStand.tsx, line 802)
+[Log] 🎯 huntAssignments type: – "undefined" (NavigateToStand.tsx, line 803)
+[Log] 🎯 assignedStands: – undefined (NavigateToStand.tsx, line 804)
+[Log] 🎯 CRITICAL: Hunt assignments NOT loaded - missing or invalid data (NavigateToStand.tsx, line 833)
+[Log] 🎯 Has huntAssignments: – false (NavigateToStand.tsx, line 834)
+[Log] 🎯 Has assignedStands: – false (NavigateToStand.tsx, line 835)
+[Log] 🎯 Is array: – false (NavigateToStand.tsx, line 836)
+[Log] 🎯 Array length: – undefined (NavigateToStand.tsx, line 837)
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 841)
+[Log] 🔧 huntingStands state: – 0 – "stands" (NavigateToStand.tsx, line 842)
+[Log] 🔧 standsLoading: – true (NavigateToStand.tsx, line 843)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 0 – "stands" (NavigateToStand.tsx, line 844)
+[Log] ❌ No hunting stands data available (NavigateToStand.tsx, line 880)
+[Log] ✅ FINAL passLocations object: – {} (NavigateToStand.tsx, line 883)
+[Log] ✅ Available pass names: – [] (0) (NavigateToStand.tsx, line 884)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: undefined, propertiesLoading: true, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: undefined, propertiesLoading: true, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, …} (NavigateToStand.tsx, line 63)
+{hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 79)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – undefined – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, laddar...", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, laddar...", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – undefined – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – true (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – false – "userProperties:" – 0 – "firstProperty:" – undefined (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Loading..." – "boundaries:" – 0 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🗺️ addPropertyToMap called - SKIPPING hunting stands creation to prevent duplicates with updateAllPassMarkers (MapboxHuntingMap.tsx, line 1188)
+[Log] 🎯 Pass marker creation in addPropertyToMap - DISABLED (using assigned passes system) (MapboxHuntingMap.tsx, line 1235)
+[Log] 🎯 Legacy hunting stands section - SKIPPED (assigned passes system active) (MapboxHuntingMap.tsx, line 1236)
+[Log] 🎯 Starting zoom sequence: showing entire hunting area first (MapboxHuntingMap.tsx, line 787)
+[Log] 🎯 ZOOM SAFETY CHECK - huntMode: – "waiting" – "passLocation:" – undefined (MapboxHuntingMap.tsx, line 788)
+[Log] 🎯 ZOOM SAFETY CHECK - bergvikProperty.boundaries: – [] (0) (MapboxHuntingMap.tsx, line 789)
+[Log] 🎯 No boundary coordinates - using S2 center point for mobile (MapboxHuntingMap.tsx, line 792)
+[Log] 🎯 Centered on default Bergvik location for mobile (MapboxHuntingMap.tsx, line 805)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: undefined, propertiesLoading: true, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: undefined, propertiesLoading: true, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, …} (NavigateToStand.tsx, line 63)
+{hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 79)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – undefined – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, laddar...", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, laddar...", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – undefined – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – true (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – false – "userProperties:" – 0 – "firstProperty:" – undefined (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Loading..." – "boundaries:" – 0 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🗺️ addPropertyToMap called - SKIPPING hunting stands creation to prevent duplicates with updateAllPassMarkers (MapboxHuntingMap.tsx, line 1188)
+[Log] 🎯 Pass marker creation in addPropertyToMap - DISABLED (using assigned passes system) (MapboxHuntingMap.tsx, line 1235)
+[Log] 🎯 Legacy hunting stands section - SKIPPED (assigned passes system active) (MapboxHuntingMap.tsx, line 1236)
+[Log] 🔧 MapboxHuntingMap updating with – 0 – "stands" (MapboxHuntingMap.tsx, line 1180)
+[Log] 🎯 BRIEFING/WAITING MODE: Showing other passes but hiding user assigned pass: – "" – "huntMode:" – "waiting" (MapboxHuntingMap.tsx, line 940)
+[Log] 🧹 Cleaning up all existing markers: – 0 (MapboxHuntingMap.tsx, line 943)
+[Log] ❌ No hunting stands data available - allHuntingStands: – [] (0) (MapboxHuntingMap.tsx, line 1176)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: undefined, propertiesLoading: true, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: undefined, propertiesLoading: true, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, …} (NavigateToStand.tsx, line 63)
+{hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 79)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – undefined – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, laddar...", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, laddar...", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – undefined – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – true (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – false – "userProperties:" – 0 – "firstProperty:" – undefined (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Loading..." – "boundaries:" – 0 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 79)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, laddar...", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, laddar...", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – true (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🔧 STARTUP: Checking if user has properties AND active hunt before loading hunting stands (NavigateToStand.tsx, line 598)
+[Log] 🚫 User is not property owner/member and has no active hunt - skipping hunting stands load (NavigateToStand.tsx, line 613)
+[Log]   hasPropertyAccess: – undefined – "activeHuntId:" – null (NavigateToStand.tsx, line 614)
+[Log] 🔧 Setting userName from user data: – {} (NavigateToStand.tsx, line 697)
+[Log] 🔧 Final displayName: – "Användare" (NavigateToStand.tsx, line 699)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 79)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🔧 MapboxHuntingMap updating with – 0 – "stands" (MapboxHuntingMap.tsx, line 1180)
+[Log] 🎯 BRIEFING/WAITING MODE: Showing other passes but hiding user assigned pass: – "" – "huntMode:" – "waiting" (MapboxHuntingMap.tsx, line 940)
+[Log] 🧹 Cleaning up all existing markers: – 0 (MapboxHuntingMap.tsx, line 943)
+[Log] ❌ No hunting stands data available - allHuntingStands: – [] (0) (MapboxHuntingMap.tsx, line 1176)
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 841)
+[Log] 🔧 huntingStands state: – 0 – "stands" (NavigateToStand.tsx, line 842)
+[Log] 🔧 standsLoading: – false (NavigateToStand.tsx, line 843)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 0 – "stands" (NavigateToStand.tsx, line 844)
+[Log] ❌ No hunting stands data available (NavigateToStand.tsx, line 880)
+[Log] ✅ FINAL passLocations object: – {} (NavigateToStand.tsx, line 883)
+[Log] ✅ Available pass names: – [] (0) (NavigateToStand.tsx, line 884)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – null – "hasActiveHuntData:" – false (NavigateToStand.tsx, line 79)
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🎯 BRIEFING/WAITING MODE: Showing other passes but hiding user assigned pass: – "" – "huntMode:" – "waiting" (MapboxHuntingMap.tsx, line 940)
+[Log] 🧹 Cleaning up all existing markers: – 0 (MapboxHuntingMap.tsx, line 943)
+[Log] ❌ No hunting stands data available - allHuntingStands: – [] (0) (MapboxHuntingMap.tsx, line 1176)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 79)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🎯 NavigateToStand - hasActiveHunt: – false – "selectedProperty:" – undefined (mobile-app.tsx, line 873)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 79)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🔧 Setting userName from user data: – {} (NavigateToStand.tsx, line 697)
+[Log] 🔧 Final displayName: – "Användare" (NavigateToStand.tsx, line 699)
+[Log] 🎯 STARTUP: Processing scenarios with data: – {hasTodayHunts: false, todayHunts: [], hasProperties: true, …} (mobile-app.tsx, line 269)
+{hasTodayHunts: false, todayHunts: [], hasProperties: true, properties: [{id: 54, name: "Bergvik", ownerId: "43466662"}], multipleProperties: false}Object
+[Log] 🎯 SCENARIO C: User has single property, no active hunt (mobile-app.tsx, line 281)
+[Log] 🎯 NavigateToStand - hasActiveHunt: – false – "selectedProperty:" – "Bergvik" (mobile-app.tsx, line 873)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 79)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🔧 Setting userName from user data: – {} (NavigateToStand.tsx, line 697)
+[Log] 🔧 Final displayName: – "Användare" (NavigateToStand.tsx, line 699)
+[Log] 🎯 STARTUP: Processing scenarios with data: – {hasTodayHunts: false, todayHunts: [], hasProperties: true, …} (mobile-app.tsx, line 269)
+{hasTodayHunts: false, todayHunts: [], hasProperties: true, properties: [{id: 54, name: "Bergvik", ownerId: "43466662"}], multipleProperties: false}Object
+[Log] 🎯 SCENARIO C: User has single property, no active hunt (mobile-app.tsx, line 281)
+[Log] 🎯 NavigateToStand - hasActiveHunt: – false – "selectedProperty:" – "Bergvik" (mobile-app.tsx, line 873)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 79)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: false, hasPropertyAccess: false, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 79)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🔧 STARTUP: Checking if user has properties AND active hunt before loading hunting stands (NavigateToStand.tsx, line 598)
+[Log] 🚫 User is not property owner/member and has no active hunt - skipping hunting stands load (NavigateToStand.tsx, line 613)
+[Log]   hasPropertyAccess: – false – "activeHuntId:" – null (NavigateToStand.tsx, line 614)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: false, hasPropertyAccess: false, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 79)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🔧 MapboxHuntingMap updating with – 0 – "stands" (MapboxHuntingMap.tsx, line 1180)
+[Log] 🎯 BRIEFING/WAITING MODE: Showing other passes but hiding user assigned pass: – "" – "huntMode:" – "waiting" (MapboxHuntingMap.tsx, line 940)
+[Log] 🧹 Cleaning up all existing markers: – 0 (MapboxHuntingMap.tsx, line 943)
+[Log] ❌ No hunting stands data available - allHuntingStands: – [] (0) (MapboxHuntingMap.tsx, line 1176)
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 841)
+[Log] 🔧 huntingStands state: – 0 – "stands" (NavigateToStand.tsx, line 842)
+[Log] 🔧 standsLoading: – false (NavigateToStand.tsx, line 843)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 0 – "stands" (NavigateToStand.tsx, line 844)
+[Log] ❌ No hunting stands data available (NavigateToStand.tsx, line 880)
+[Log] ✅ FINAL passLocations object: – {} (NavigateToStand.tsx, line 883)
+[Log] ✅ Available pass names: – [] (0) (NavigateToStand.tsx, line 884)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: false, hasPropertyAccess: false, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 79)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🎯 BRIEFING/WAITING MODE: Showing other passes but hiding user assigned pass: – "" – "huntMode:" – "waiting" (MapboxHuntingMap.tsx, line 940)
+[Log] 🧹 Cleaning up all existing markers: – 0 (MapboxHuntingMap.tsx, line 943)
+[Log] ❌ No hunting stands data available - allHuntingStands: – [] (0) (MapboxHuntingMap.tsx, line 1176)
+[Error] GPS error on – "laptop/desktop" – ":" – GeolocationPositionError {code: 3, message: "Timeout expired", PERMISSION_DENIED: 1, …}
+GeolocationPositionError {code: 3, message: "Timeout expired", PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3}GeolocationPositionError
+	(anonym funktion) (NavigateToStand.tsx:1079)
+[Log] 🎯 getCurrentPassLocation called for: – "" (NavigateToStand.tsx, line 952)
+[Log] 🎯 Available passLocations: – [] (0) (NavigateToStand.tsx, line 953)
+[Log] 🎯 Current passLocations object: – {} (NavigateToStand.tsx, line 954)
+[Log] 🎯 getCurrentPassLocation for – "\"\"" – "→" – undefined (NavigateToStand.tsx, line 956)
+[Log] 🎯 Available passes in passLocations: – [] (0) (NavigateToStand.tsx, line 957)
+[Log] 🎯 passLocations object has – 0 – "entries" (NavigateToStand.tsx, line 958)
+[Log] ❌ CRITICAL: Pass location not found for – "" (NavigateToStand.tsx, line 960)
+[Log] ❌ Not found in hunting stands either for – "" – "or" – "" (NavigateToStand.tsx, line 985)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: false, hasPropertyAccess: false, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 79)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🎯 getCurrentPassLocation called for: – "" (NavigateToStand.tsx, line 952)
+[Log] 🎯 Available passLocations: – [] (0) (NavigateToStand.tsx, line 953)
+[Log] 🎯 Current passLocations object: – {} (NavigateToStand.tsx, line 954)
+[Log] 🎯 getCurrentPassLocation for – "\"\"" – "→" – undefined (NavigateToStand.tsx, line 956)
+[Log] 🎯 Available passes in passLocations: – [] (0) (NavigateToStand.tsx, line 957)
+[Log] 🎯 passLocations object has – 0 – "entries" (NavigateToStand.tsx, line 958)
+[Log] ❌ CRITICAL: Pass location not found for – "" (NavigateToStand.tsx, line 960)
+[Log] ❌ Not found in hunting stands either for – "" – "or" – "" (NavigateToStand.tsx, line 985)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 841)
+[Log] 🔧 huntingStands state: – 0 – "stands" (NavigateToStand.tsx, line 842)
+[Log] 🔧 standsLoading: – false (NavigateToStand.tsx, line 843)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 0 – "stands" (NavigateToStand.tsx, line 844)
+[Log] ❌ No hunting stands data available (NavigateToStand.tsx, line 880)
+[Log] ✅ FINAL passLocations object: – {} (NavigateToStand.tsx, line 883)
+[Log] ✅ Available pass names: – [] (0) (NavigateToStand.tsx, line 884)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: false, hasPropertyAccess: false, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 79)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🎯 getCurrentPassLocation called for: – "" (NavigateToStand.tsx, line 952)
+[Log] 🎯 Available passLocations: – [] (0) (NavigateToStand.tsx, line 953)
+[Log] 🎯 Current passLocations object: – {} (NavigateToStand.tsx, line 954)
+[Log] 🎯 getCurrentPassLocation for – "\"\"" – "→" – undefined (NavigateToStand.tsx, line 956)
+[Log] 🎯 Available passes in passLocations: – [] (0) (NavigateToStand.tsx, line 957)
+[Log] 🎯 passLocations object has – 0 – "entries" (NavigateToStand.tsx, line 958)
+[Log] ❌ CRITICAL: Pass location not found for – "" (NavigateToStand.tsx, line 960)
+[Log] ❌ Not found in hunting stands either for – "" – "or" – "" (NavigateToStand.tsx, line 985)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🎯 BRIEFING/WAITING MODE: Showing other passes but hiding user assigned pass: – "" – "huntMode:" – "waiting" (MapboxHuntingMap.tsx, line 940)
+[Log] 🧹 Cleaning up all existing markers: – 0 (MapboxHuntingMap.tsx, line 943)
+[Log] ❌ No hunting stands data available - allHuntingStands: – [] (0) (MapboxHuntingMap.tsx, line 1176)
+[Warning] GPS watch error on – "laptop/desktop" – ":" – GeolocationPositionError {code: 3, message: "Timeout expired", PERMISSION_DENIED: 1, …} (NavigateToStand.tsx, line 1215)
+GeolocationPositionError {code: 3, message: "Timeout expired", PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3}GeolocationPositionError
+[Log] 🎯 getCurrentPassLocation called for: – "" (NavigateToStand.tsx, line 952)
+[Log] 🎯 Available passLocations: – [] (0) (NavigateToStand.tsx, line 953)
+[Log] 🎯 Current passLocations object: – {} (NavigateToStand.tsx, line 954)
+[Log] 🎯 getCurrentPassLocation for – "\"\"" – "→" – undefined (NavigateToStand.tsx, line 956)
+[Log] 🎯 Available passes in passLocations: – [] (0) (NavigateToStand.tsx, line 957)
+[Log] 🎯 passLocations object has – 0 – "entries" (NavigateToStand.tsx, line 958)
+[Log] ❌ CRITICAL: Pass location not found for – "" (NavigateToStand.tsx, line 960)
+[Log] ❌ Not found in hunting stands either for – "" – "or" – "" (NavigateToStand.tsx, line 985)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: false, hasPropertyAccess: false, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 79)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🎯 getCurrentPassLocation called for: – "" (NavigateToStand.tsx, line 952)
+[Log] 🎯 Available passLocations: – [] (0) (NavigateToStand.tsx, line 953)
+[Log] 🎯 Current passLocations object: – {} (NavigateToStand.tsx, line 954)
+[Log] 🎯 getCurrentPassLocation for – "\"\"" – "→" – undefined (NavigateToStand.tsx, line 956)
+[Log] 🎯 Available passes in passLocations: – [] (0) (NavigateToStand.tsx, line 957)
+[Log] 🎯 passLocations object has – 0 – "entries" (NavigateToStand.tsx, line 958)
+[Log] ❌ CRITICAL: Pass location not found for – "" (NavigateToStand.tsx, line 960)
+[Log] ❌ Not found in hunting stands either for – "" – "or" – "" (NavigateToStand.tsx, line 985)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 841)
+[Log] 🔧 huntingStands state: – 0 – "stands" (NavigateToStand.tsx, line 842)
+[Log] 🔧 standsLoading: – false (NavigateToStand.tsx, line 843)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 0 – "stands" (NavigateToStand.tsx, line 844)
+[Log] ❌ No hunting stands data available (NavigateToStand.tsx, line 880)
+[Log] ✅ FINAL passLocations object: – {} (NavigateToStand.tsx, line 883)
+[Log] ✅ Available pass names: – [] (0) (NavigateToStand.tsx, line 884)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: Array, propertiesLoading: false, …} (NavigateToStand.tsx, line 46)
+{user: true, userProperties: Array, propertiesLoading: false, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, …} (NavigateToStand.tsx, line 63)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: false, isPropertyMember: false, hasPropertyAccess: false, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: (5) (NavigateToStand.tsx, line 79)
+{hasActiveHunts: false, hunts: [], count: 0}
+"activeHuntId:"
+null
+"hasActiveHuntData:"
+false
+[Log] 🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId: – null – "hasProperties:" – true – "enabled:" – false (NavigateToStand.tsx, line 566)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1680)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, …} (NavigateToStand.tsx, line 1681)
+{name: "HuntAi", userName: "Användare, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1682)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – false (NavigateToStand.tsx, line 1686)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1687)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1688)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1746)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – null (NavigateToStand.tsx, line 1766)
+[Log] 🎯 getCurrentPassLocation called for: – "" (NavigateToStand.tsx, line 952)
+[Log] 🎯 Available passLocations: – [] (0) (NavigateToStand.tsx, line 953)
+[Log] 🎯 Current passLocations object: – {} (NavigateToStand.tsx, line 954)
+[Log] 🎯 getCurrentPassLocation for – "\"\"" – "→" – undefined (NavigateToStand.tsx, line 956)
+[Log] 🎯 Available passes in passLocations: – [] (0) (NavigateToStand.tsx, line 957)
+[Log] 🎯 passLocations object has – 0 – "entries" (NavigateToStand.tsx, line 958)
+[Log] ❌ CRITICAL: Pass location not found for – "" (NavigateToStand.tsx, line 960)
+[Log] ❌ Not found in hunting stands either for – "" – "or" – "" (NavigateToStand.tsx, line 985)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2704)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 0 (MapboxHuntingMap.tsx, line 723)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Log] 🎯 BRIEFING/WAITING MODE: Showing other passes but hiding user assigned pass: – "" – "huntMode:" – "waiting" (MapboxHuntingMap.tsx, line 940)
+[Log] 🧹 Cleaning up all existing markers: – 0 (MapboxHuntingMap.tsx, line 943)
+[Log] ❌ No hunting stands data available - allHuntingStands: – [] (0) (MapboxHuntingMap.tsx, line 1176)

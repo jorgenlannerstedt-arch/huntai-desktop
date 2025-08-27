@@ -285,14 +285,15 @@ export const getOfflineData = (): { user?: any; huntData?: any; isValid: boolean
 
 // Mobile authentication hook - simplified for iPhone Safari compatibility
 export const useMobileAuth = (): MobileAuthState => {
-  const { data: user, isLoading } = useQuery({
+  // CRITICAL FIX: Enable server auth check for mobile app to get proper user data
+  const { data: serverUser, isLoading } = useQuery({
     queryKey: ['/api/auth/user'],
     retry: false,
     staleTime: 5 * 60 * 1000, // 5 minutes
-    enabled: false, // Disable server auth check for mobile app - we use offline auth
+    enabled: true, // Enable server auth check to get user data
   });
   
-  // Simplified authentication check for iPhone Safari compatibility
+  // Simplified authentication check for iPhone Safari compatibility  
   const authData = localStorage.getItem('mobile_auth_data');
   const authTimestamp = localStorage.getItem('mobile_auth_timestamp');
   const isAuthenticated = !!(authData && authTimestamp);
@@ -304,20 +305,26 @@ export const useMobileAuth = (): MobileAuthState => {
     }
   })() : null;
   
+  // CRITICAL FIX: Use server user data when available, fallback to mobile cache
+  const user = serverUser || mobileUser;
+  
   // Very limited debug logging to prevent iPhone performance issues
   const shouldLog = Date.now() % 5000 < 100; // Log roughly every 5 seconds
   if (shouldLog) {
-    console.log('🔍 MOBILE AUTH:', {
+    console.log('🔍 MOBILE AUTH DEBUG:', {
       hasAuth: !!authData,
-      hasUser: !!mobileUser,
-      userEmail: mobileUser?.email || 'none'
+      hasServerUser: !!serverUser,
+      hasMobileUser: !!mobileUser,
+      finalUser: !!user,
+      userEmail: user?.email || 'none',
+      isAuthenticated
     });
   }
   
   return {
     isAuthenticated,
-    user: mobileUser,
-    isLoading: false,
+    user: user, // CRITICAL FIX: Return the combined user data
+    isLoading: isLoading,
     canAccessOffline: isAuthenticated,
     guestAccessToken: localStorage.getItem('guest_invitation_token') || undefined
   };
