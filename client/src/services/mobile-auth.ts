@@ -144,9 +144,29 @@ export const isUserAuthenticated = (): boolean => {
 export const getCachedUserData = (): any => {
   const cachedAuth = localStorage.getItem('mobile_auth_data');
   if (cachedAuth) {
-    return JSON.parse(cachedAuth);
+    try {
+      return JSON.parse(cachedAuth);
+    } catch (e) {
+      console.error('Failed to parse cached auth data:', e);
+      return null;
+    }
   }
   return null;
+};
+
+// Mobile logout function
+export const mobileLogout = (): void => {
+  // Clear all mobile auth data
+  localStorage.removeItem('mobile_auth_data');
+  localStorage.removeItem('mobile_auth_timestamp');
+  localStorage.removeItem('mobile_auth_method');
+  localStorage.removeItem('guest_hunt_data');
+  localStorage.removeItem('guest_access_token');
+  localStorage.removeItem('guest_invitation_token');
+  localStorage.removeItem('selectedPass');
+  
+  // Redirect to mobile welcome screen instead of main website
+  window.location.href = '/mobile-app';
 };
 
 // Guest access for invited users at hunt location
@@ -272,13 +292,21 @@ export const useMobileAuth = (): MobileAuthState => {
     enabled: false, // Disable server auth check for mobile app - we use offline auth
   });
   
-  const offlineData = getOfflineData();
+  // Use mobile auth data instead of separate cached data
+  const isAuthenticated = isUserAuthenticated();
+  const mobileUser = getCachedUserData();
+  
+  console.log('🔍 MOBILE AUTH DEBUG:', {
+    isAuthenticated,
+    mobileUser,
+    hasStoredData: !!localStorage.getItem('mobile_auth_data')
+  });
   
   return {
-    isAuthenticated: !!user || offlineData.isValid,
-    user: user || offlineData.user,
+    isAuthenticated: !!user || isAuthenticated,
+    user: user || mobileUser,
     isLoading: false, // Never loading since we don't fetch from server
-    canAccessOffline: offlineData.isValid,
+    canAccessOffline: isAuthenticated,
     guestAccessToken: localStorage.getItem('guest_invitation_token') || undefined
   };
 };

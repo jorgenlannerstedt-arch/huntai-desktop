@@ -62,11 +62,18 @@ export default function MobileApp() {
     // Enable offline functionality
     enableOfflineMode();
 
-    // Clear any stale mobile auth data if we're not actually authenticated
-    if (!isAuthenticated) {
-      localStorage.removeItem('mobile_auth_data');
-      localStorage.removeItem('mobile_auth_timestamp');
-      localStorage.removeItem('mobile_auth_method');
+    // Only clear stale mobile auth data if loading is complete and we're definitely not authenticated
+    // This prevents clearing data during app startup before auth check completes
+    if (!isLoading && !isAuthenticated) {
+      const authTimestamp = localStorage.getItem('mobile_auth_timestamp');
+      const oneWeekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+      
+      // Only clear if auth data is actually expired (older than 1 week)
+      if (authTimestamp && parseInt(authTimestamp) < oneWeekAgo) {
+        localStorage.removeItem('mobile_auth_data');
+        localStorage.removeItem('mobile_auth_timestamp');
+        localStorage.removeItem('mobile_auth_method');
+      }
     }
 
     // Check URL for direct access to NavigateToStand for iPhone testing - ONLY for development

@@ -1,8 +1,9 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear, Headphones, Radio, Zap, WifiOff, Search, Mic, MicOff } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear, Headphones, Radio, Zap, WifiOff, Search, Mic, MicOff, LogOut } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
 import { apiRequest } from '@/lib/queryClient';
+import { mobileLogout } from '@/services/mobile-auth';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import TheBox from './TheBox';
@@ -3700,6 +3701,28 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
                   {/* No chevron as requested */}
                 </button>
               )}
+
+              {/* 10. Logga ut */}
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  mobileLogout();
+                }}
+                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
+              >
+                <div className="flex items-center space-x-3">
+                  <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
+                    <LogOut className="w-5 h-5 text-white" />
+                  </div>
+                  <span 
+                    className="text-base text-white"
+                    style={{ fontFamily: 'Rockwell, serif' }}
+                  >
+                    Logga ut
+                  </span>
+                </div>
+                <ChevronRight className="w-5 h-5 text-gray-300" />
+              </button>
 
 
             </div>
