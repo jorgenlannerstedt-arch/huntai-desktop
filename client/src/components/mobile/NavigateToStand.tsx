@@ -777,21 +777,37 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     }
   }, [huntTerminated]);
 
-  // Load hunt assignment data from actual hunt invitation system
-  console.log('🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId:', activeHuntId, 'hasProperties:', hasProperties, 'enabled (old):', !!activeHuntId && hasProperties, 'enabled (new):', !!activeHuntId);
-  const { data: huntAssignments, isLoading: assignmentsLoading, error: assignmentsError } = useQuery({
-    queryKey: [`/api/mobile-hunt/${activeHuntId}/my-assignments`],
-    enabled: !!activeHuntId, // SIMPLIFIED: Just check for activeHuntId - force the call
-    retry: false // Don't retry if user has no access
-  });
+  // FORCE DIRECT API CALL - Bypass TanStack Query that's not working
+  const [huntAssignments, setHuntAssignments] = useState<any>(undefined);
+  const [assignmentsLoading, setAssignmentsLoading] = useState(true);
+  const [assignmentsError, setAssignmentsError] = useState<any>(null);
 
-  // Log query results separately (TanStack Query v5 compatible)
-  if (assignmentsError) {
-    console.error('🚨 ASSIGNMENTS QUERY ERROR:', assignmentsError);
-  }
-  if (huntAssignments) {
-    console.log('🎯 ASSIGNMENTS QUERY SUCCESS:', huntAssignments);
-  }
+  useEffect(() => {
+    if (activeHuntId) {
+      console.log('🚀 FORCING DIRECT API CALL FOR ASSIGNMENTS:', activeHuntId);
+      setAssignmentsLoading(true);
+      
+      fetch(`/api/mobile-hunt/${activeHuntId}/my-assignments`)
+        .then(response => {
+          console.log('🎯 ASSIGNMENTS RESPONSE STATUS:', response.status);
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          return response.json();
+        })
+        .then(data => {
+          console.log('🎯 ASSIGNMENTS DIRECT FETCH SUCCESS:', data);
+          setHuntAssignments(data);
+          setAssignmentsError(null);
+          setAssignmentsLoading(false);
+        })
+        .catch(error => {
+          console.error('🚨 ASSIGNMENTS DIRECT FETCH ERROR:', error);
+          setAssignmentsError(error);
+          setAssignmentsLoading(false);
+        });
+    }
+  }, [activeHuntId]);
 
   // Log assignment query status
   console.log('🎯 ASSIGNMENT QUERY STATUS:', {
