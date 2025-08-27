@@ -1141,70 +1141,45 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     assignedStands: [] as any[] // Empty - only populate from real hunt data
   });
 
-  // CRITICAL HUNT STATE FIX - Force update hunt data immediately when available  
+  // FORCE HUNT NAME UPDATE - Run on every render to ensure correct data
   useEffect(() => {
-    console.log('🚨 CRITICAL HUNT UPDATE EFFECT TRIGGERED');
-    console.log('🚨 Dependencies check:', {
-      hasUser: !!user,
-      hasActiveHuntId: !!activeHuntId,
-      hasEffectiveHuntData: !!effectiveHuntData,
-      effectiveHuntDataType: typeof effectiveHuntData,
-      activeHuntId,
-      hasProperties
-    });
+    console.log('🔥 HUNT NAME FORCE UPDATE - ALWAYS RUNS');
     
     if (!user) {
-      console.log('🚨 No user - setting loading state');
-      setCurrentHunt(prev => ({ ...prev, userName: "laddar..." }));
+      console.log('🔥 No user - skipping');
       return;
     }
-    
+
     const displayName = user.firstName && user.lastName 
       ? `${user.firstName} ${user.lastName}`
       : user.email ? user.email.split('@')[0] : "Användare";
     
-    console.log('🚨 Display name calculated:', displayName);
+    console.log('🔥 Display name:', displayName);
+    console.log('🔥 activeHuntId:', activeHuntId);
+    console.log('🔥 propHuntData:', propHuntData ? 'EXISTS' : 'NULL');
     
-    // FORCE hunt name update when in active hunt session
-    let huntName = "HuntAi";
-    let userName = "";
-    
-    // Check multiple data sources for hunt information
-    const huntDataSources = {
-      effectiveHuntData: effectiveHuntData,
-      propHuntData: propHuntData,
-      selectedProperty: selectedProperty
-    };
-    
-    console.log('🚨 Available hunt data sources:', huntDataSources);
-    
-    if (activeHuntId && (effectiveHuntData || propHuntData)) {
-      const huntData = effectiveHuntData || propHuntData;
-      huntName = (huntData as any)?.title || `Jakt på ${selectedProperty?.name}` || "Aktiv jakt";
-      userName = `Välkommen till ${huntName}, ${displayName}`;
+    if (activeHuntId && propHuntData) {
+      const huntTitle = (propHuntData as any)?.title || "Aktiv jakt";
+      const huntName = huntTitle;
+      const userName = `Välkommen till ${huntTitle}, ${displayName}`;
       
-      console.log('🚨 ACTIVE HUNT DETECTED!!!');
-      console.log('🚨 Setting hunt name to:', huntName);
-      console.log('🚨 Setting user name to:', userName);
+      console.log('🔥 SETTING CORRECT HUNT DATA NOW!');
+      console.log('🔥 huntName:', huntName);
+      console.log('🔥 userName:', userName);
+      
+      setCurrentHunt(prev => ({
+        ...prev,
+        name: huntName,
+        userName: userName
+      }));
     } else {
-      console.log('🚨 No active hunt - using standard welcome');
-      if (hasProperties === false) {
-        userName = `${displayName}, gå med i en jakt eller skapa din jaktmark för att komma igång.`;
-      } else if (hasProperties === true || hasPropertyAccess === true) {
-        userName = `Välkommen ${displayName}`;
-      } else {
-        userName = `${displayName}, laddar...`;
-      }
+      console.log('🔥 No active hunt - standard welcome');
+      setCurrentHunt(prev => ({
+        ...prev,
+        userName: `Välkommen ${displayName}`
+      }));
     }
-    
-    console.log('🚨 FORCING STATE UPDATE NOW!');
-    setCurrentHunt(prev => {
-      const newState = { ...prev, name: huntName, userName: userName };
-      console.log('🚨 New hunt state being set:', newState);
-      return newState;
-    });
-    
-  }, [user, hasProperties, activeHuntId, effectiveHuntData, propHuntData, selectedProperty, hasPropertyAccess]);
+  }); // NO DEPENDENCIES - runs on every render
 
   // Update hunt data when hunt invitation data loads (only if hasActiveHunt)
   useEffect(() => {
