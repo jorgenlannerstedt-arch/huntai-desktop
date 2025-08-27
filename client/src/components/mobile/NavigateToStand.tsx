@@ -114,14 +114,15 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
             id: data.id,
             name: data.name,
             boundaries: data.boundaryCoordinates?.length || 0,
-            keys: Object.keys(data)
+            keys: Object.keys(data),
+            sampleBoundary: data.boundaryCoordinates?.[0]
           });
           
-          if (data.boundaryCoordinates?.length > 0) {
-            setCompletePropertyData(data);
-            console.log('🗺️ BOUNDARIES: State updated successfully!');
-            return;
-          }
+          // CRITICAL: Accept data even if no boundaries - let MapboxHuntingMap handle it
+          setCompletePropertyData(data);
+          console.log('🗺️ BOUNDARIES: Property data updated in state!');
+          console.log('🗺️ BOUNDARIES: Boundary count sent to map:', data.boundaryCoordinates?.length || 0);
+          return;
         }
         
         throw new Error(`Failed: ${response.status}`);
@@ -1130,33 +1131,46 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     assignedStands: [] as any[] // Empty - only populate from real hunt data
   });
 
-  // Update userName when user data loads - CRITICAL: Fix user name display
+  // Update hunt data when user data loads - CRITICAL: Fix hunt welcome message AND user name
   useEffect(() => {
     if (user) {
-      console.log('🔧 Setting userName from user data:', user);
+      console.log('🎯 HUNT WELCOME: Setting complete hunt data for user:', user);
+      console.log('🎯 HUNT WELCOME: Active hunt ID:', activeHuntId);
+      console.log('🎯 HUNT WELCOME: huntToConnect:', huntToConnect);
+      
       const displayName = user.firstName && user.lastName 
         ? `${user.firstName} ${user.lastName}`
         : user.email 
           ? user.email.split('@')[0]
           : "Användare";
       
-      console.log('🔧 Final displayName:', displayName);
+      console.log('🎯 HUNT WELCOME: Display name:', displayName);
       
-      // Different message based on whether user has properties
-      let message;
-      if (hasProperties === false) {
-        message = `${displayName}, gå med i en jakt eller skapa din jaktmark för att komma igång.`;
-      } else if (hasProperties === true || hasPropertyAccess === true) {
-        // CRITICAL FIX: Property owners and members should always see their passes for admin purposes
-        message = `Välkommen ${displayName}`;  // Welcome message for property owners
+      // CRITICAL: Set hunt name when in active hunt session
+      let huntName = "HuntAi"; // Default app name
+      let userName = "";
+      
+      if (activeHuntId && huntToConnect) {
+        huntName = huntToConnect.title || `Jakt på ${selectedProperty?.name}` || "Aktiv jakt";
+        userName = `Välkommen till ${huntName}, ${displayName}`;
+        console.log('🎯 HUNT WELCOME: Active hunt detected!');
+        console.log('🎯 HUNT WELCOME: Hunt name set to:', huntName);
+        console.log('🎯 HUNT WELCOME: Welcome message set to:', userName);
       } else {
-        // Still loading properties
-        message = `${displayName}, laddar...`;
+        // No active hunt - standard property owner welcome
+        if (hasProperties === false) {
+          userName = `${displayName}, gå med i en jakt eller skapa din jaktmark för att komma igång.`;
+        } else if (hasProperties === true || hasPropertyAccess === true) {
+          userName = `Välkommen ${displayName}`;
+        } else {
+          userName = `${displayName}, laddar...`;
+        }
       }
       
       setCurrentHunt(prev => ({
         ...prev,
-        userName: message
+        name: huntName,
+        userName: userName
       }));
     } else {
       // Set default message when no user
@@ -1165,7 +1179,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         userName: "laddar..."
       }));
     }
-  }, [user, hasProperties]);
+  }, [user, hasProperties, activeHuntId, huntToConnect, selectedProperty]);
 
   // Update hunt data when hunt invitation data loads (only if hasActiveHunt)
   useEffect(() => {
