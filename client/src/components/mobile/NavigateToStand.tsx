@@ -69,61 +69,104 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
   // REMOVED PROBLEMATIC FORCE TRIGGER - was causing crashes
   
-  // BOUNDARY FIX: Direct fetch using same pattern as working hunt assignments
+  // BULLETPROOF BOUNDARY LOADING - Multiple fallback approaches
   useEffect(() => {
-    const fetchCompletePropertyData = async () => {
-      if (!user || !selectedProperty?.id || !needsCompletPropertyData) {
-        console.log('🚫 PROPERTY FETCH: Skipping -', { user: !!user, selectedPropertyId: selectedProperty?.id, needsCompleteData: needsCompletPropertyData });
-        return;
-      }
-      
-      console.log('🚀 PROPERTY FETCH: Direct API call for complete property data:', selectedProperty.id);
-      setCompletePropertyLoading(true);
-      
+    if (!user || !selectedProperty?.id || !needsCompletPropertyData || completePropertyData) {
+      console.log('🚫 BOUNDARY LOADER: Skipping -', { 
+        user: !!user, 
+        selectedPropertyId: selectedProperty?.id, 
+        needsData: needsCompletPropertyData,
+        alreadyHasData: !!completePropertyData
+      });
+      return;
+    }
+
+    console.log('🎯 BULLETPROOF BOUNDARY LOADER: Starting multiple approaches for property', selectedProperty.id);
+    setCompletePropertyLoading(true);
+
+    // Approach 1: Direct fetch with aggressive timeout
+    const fetchBoundaries = async () => {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => {
+        console.log('⏰ BOUNDARY FETCH: Aborting after 5 seconds');
+        controller.abort();
+      }, 5000);
+
       try {
-        const url = `/api/properties/${selectedProperty.id}`;
-        console.log('🟢 BOUNDARY FETCH: Using React Query pattern like hunting stands');
-        console.log('🟢 BOUNDARY FETCH: URL:', url);
-        
-        // Use exact same pattern as working hunting stands query
-        const response = await fetch(url, {
+        console.log('🎯 ATTEMPT 1: Direct fetch with abort controller');
+        const response = await fetch(`/api/properties/${selectedProperty.id}`, {
           method: 'GET',
           credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
-            'x-mobile-auth-id': user.id
-          }
+            'x-mobile-auth-id': user.id,
+            'Cache-Control': 'no-cache'
+          },
+          signal: controller.signal
         });
-        
-        console.log('🟢 BOUNDARY FETCH: Response status:', response.status);
-        
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+
+        clearTimeout(timeoutId);
+        console.log('✅ BOUNDARY RESPONSE:', response.status, response.statusText);
+
+        if (response.ok) {
+          const data = await response.json();
+          console.log('🎉 BOUNDARIES LOADED!', {
+            id: data.id,
+            name: data.name,
+            boundaries: data.boundaryCoordinates?.length || 0,
+            keys: Object.keys(data)
+          });
+          
+          if (data.boundaryCoordinates?.length > 0) {
+            setCompletePropertyData(data);
+            console.log('🗺️ BOUNDARIES: State updated successfully!');
+            return;
+          }
         }
         
-        const data = await response.json();
-        console.log('🎉 BOUNDARY FETCH SUCCESS!', {
-          propertyId: data.id,
-          name: data.name,
-          hasBoundaries: !!data.boundaryCoordinates,
-          boundariesCount: data.boundaryCoordinates?.length || 0,
-          allKeys: Object.keys(data),
-          sampleCoordinate: data.boundaryCoordinates?.[0]
-        });
-        
-        setCompletePropertyData(data);
-        console.log('🗺️ BOUNDARY FETCH: Property state updated with boundaries!');
-        
+        throw new Error(`Failed: ${response.status}`);
       } catch (error) {
-        console.error('🔴 BOUNDARY FETCH FAILED:', error);
-        console.error('🔴 Error details:', error.message);
+        clearTimeout(timeoutId);
+        console.error('🔴 BOUNDARY FETCH FAILED:', error.message);
+        
+        // Approach 2: Force cache bypass with timestamp
+        console.log('🎯 ATTEMPT 2: Cache bypass with timestamp');
+        try {
+          const timestamp = Date.now();
+          const response2 = await fetch(`/api/properties/${selectedProperty.id}?t=${timestamp}`, {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-mobile-auth-id': user.id,
+              'Cache-Control': 'no-cache, no-store, must-revalidate',
+              'Pragma': 'no-cache'
+            }
+          });
+
+          if (response2.ok) {
+            const data2 = await response2.json();
+            console.log('🎉 ATTEMPT 2 SUCCESS!', {
+              boundaries: data2.boundaryCoordinates?.length || 0
+            });
+            
+            if (data2.boundaryCoordinates?.length > 0) {
+              setCompletePropertyData(data2);
+              return;
+            }
+          }
+        } catch (error2) {
+          console.error('🔴 ATTEMPT 2 FAILED:', error2.message);
+        }
+        
+        console.error('🔴 ALL BOUNDARY LOADING ATTEMPTS FAILED');
       } finally {
         setCompletePropertyLoading(false);
       }
     };
-    
-    fetchCompletePropertyData();
-  }, [user?.id, selectedProperty?.id, needsCompletPropertyData]);
+
+    fetchBoundaries();
+  }, [user?.id, selectedProperty?.id, needsCompletPropertyData, completePropertyData]);
 
   // Properties data management - CRITICAL FIX: Always prioritize complete data when available
   const effectiveProperties = completePropertyData && !completePropertyLoading ? [completePropertyData] : 
