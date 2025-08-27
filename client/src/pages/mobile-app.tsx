@@ -84,11 +84,9 @@ export default function MobileApp() {
       return;
     }
 
-    // Check if user is already authenticated offline - but only if we have real auth data
-    if (isUserAuthenticated() && isAuthenticated) {
-      setCurrentScreen('authenticated');
-      return;
-    }
+    // REMOVED: Don't immediately set screen to 'authenticated' 
+    // Let the startup logic useEffect handle all screen transitions
+    // This prevents bypassing the 5-scenario system
 
     initializeApp();
   }, []);
@@ -737,13 +735,8 @@ export default function MobileApp() {
   }
 
 
-  // Authenticated user screen - redirect to hunting interface
-  if (currentScreen === 'authenticated') {
-    // This should not happen anymore as we go directly to navigate-to-stand
-    // But keeping as fallback
-    setCurrentScreen('navigate-to-stand');
-    return null;
-  }
+  // REMOVED: No more 'authenticated' screen redirect
+  // The startup logic useEffect is now the single source of truth for screen transitions
 
   return null;
 }
