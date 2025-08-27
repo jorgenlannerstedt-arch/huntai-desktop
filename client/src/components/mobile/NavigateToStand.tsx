@@ -66,13 +66,14 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   const effectiveProperties = completePropertyData ? [completePropertyData] : 
                               selectedProperty ? [selectedProperty] : 
                               userProperties;
-  const effectivePropertiesLoading = selectedProperty ? 
-                                    (needsCompletPropertyData ? completePropertyLoading : false) : 
-                                    propertiesLoading;
+  // CRITICAL FIX: Never show loading when we have selectedProperty - use it immediately while fetching complete data in background
+  const effectivePropertiesLoading = selectedProperty ? false : propertiesLoading;
   
   console.log('🏠 PROPERTIES QUERY DEBUG:', { 
     user: !!user, 
     selectedProperty: !!selectedProperty,
+    needsCompletPropertyData,
+    completePropertyLoading,
     userProperties: userProperties, 
     effectiveProperties: effectiveProperties,
     propertiesLoading: effectivePropertiesLoading, 
