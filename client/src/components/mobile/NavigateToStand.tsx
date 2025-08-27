@@ -57,65 +57,38 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   const [completePropertyData, setCompletePropertyData] = useState<any>(null);
   const [completePropertyLoading, setCompletePropertyLoading] = useState(false);
   
-  console.log('🔍 COMPLETE PROPERTY DIRECT FETCH CHECK:', {
-    user: !!user,
-    userId: user?.id,
-    selectedProperty: !!selectedProperty,
-    selectedPropertyId: selectedProperty?.id,
-    needsCompleteData: needsCompletPropertyData,
-    hasNoBoundaries: !selectedProperty?.boundaryCoordinates,
-    shouldFetch: !!user && !!selectedProperty?.id && needsCompletPropertyData,
-    effect_will_run: !!user && !!selectedProperty?.id && needsCompletPropertyData,
-    DEPENDENCY_DEBUG: {
-      userIdExists: !!user?.id,
-      propertyIdExists: !!selectedProperty?.id,
-      userIdValue: user?.id,
-      propertyIdValue: selectedProperty?.id
-    }
-  });
 
   // REMOVED PROBLEMATIC FORCE TRIGGER - was causing crashes
   
-  // NUCLEAR OPTION - No conditions, no dependencies, force execution
+  // FIXED: Single boundary fetch using flag to prevent infinite loop
+  const [boundariesLoaded, setBoundariesLoaded] = useState(false);
+  
   useEffect(() => {
-    console.log('🚨 NUCLEAR USEEFFECT RUNS UNCONDITIONALLY');
-    
-    if (user?.id && selectedProperty?.id) {
-      console.log('🎯 FORCING BOUNDARY FETCH - Nuclear option');
+    if (user?.id && selectedProperty?.id && !selectedProperty.boundaryCoordinates && 
+        !completePropertyData && !completePropertyLoading && !boundariesLoaded) {
+      
+      setBoundariesLoaded(true); // Set flag IMMEDIATELY to prevent multiple calls
       setCompletePropertyLoading(true);
       
-      // Direct fetch with zero complexity
       fetch(`/api/properties/${selectedProperty.id}`)
-        .then(response => {
-          console.log('🎉 NUCLEAR FETCH RESPONSE:', response.status);
-          return response.json();
-        })
+        .then(response => response.json())
         .then(data => {
-          console.log('🎉 NUCLEAR SUCCESS:', data.boundaryCoordinates?.length || 0, 'coordinates');
+          console.log('✅ BOUNDARIES LOADED:', data.boundaryCoordinates?.length || 0);
           setCompletePropertyData(data);
           setCompletePropertyLoading(false);
         })
-        .catch(error => {
-          console.error('🔴 NUCLEAR FETCH ERROR:', error);
+        .catch(() => {
           setCompletePropertyLoading(false);
+          setBoundariesLoaded(false); // Reset flag on error to allow retry
         });
     }
-  }); // No dependency array = runs every render
+  }, [user?.id, selectedProperty?.id]);
 
   // Properties data management - CRITICAL FIX: Always prioritize complete data when available
   const effectiveProperties = completePropertyData && !completePropertyLoading ? [completePropertyData] : 
                               selectedProperty ? [selectedProperty] : 
                               userProperties;
   
-  console.log('🔧 EFFECTIVE PROPERTIES SELECTION DEBUG:', {
-    completePropertyExists: !!completePropertyData,
-    completePropertyLoading,
-    selectedPropertyExists: !!selectedProperty, 
-    usingCompleteData: !!completePropertyData && !completePropertyLoading,
-    usingSelectedProperty: !completePropertyData || completePropertyLoading,
-    finalChoice: effectiveProperties === (completePropertyData && !completePropertyLoading ? [completePropertyData] : null) ? 'complete' : 
-                 effectiveProperties === (selectedProperty ? [selectedProperty] : null) ? 'selected' : 'userProperties'
-  });
   // CRITICAL FIX: Never show loading when we have selectedProperty - use it immediately while fetching complete data in background
   const effectivePropertiesLoading = selectedProperty ? false : propertiesLoading;
   

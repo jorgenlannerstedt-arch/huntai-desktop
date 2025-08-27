@@ -4037,12 +4037,6 @@ Huntcenter
         }))
       };
       
-      console.log('🗺️ DEBUG SERVER: Sending property data:', {
-        propertyId,
-        hasBoundaryCoordinates: !!formattedProperty.boundaryCoordinates,
-        boundaryCoordinatesLength: formattedProperty.boundaryCoordinates?.length,
-        keys: Object.keys(formattedProperty)
-      });
       
       res.json(formattedProperty);
     } catch (error) {
