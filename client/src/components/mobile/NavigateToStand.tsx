@@ -160,7 +160,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     };
 
     fetchBoundaries();
-  }, [user?.id, selectedProperty?.id, needsCompletPropertyData, completePropertyData]);
+  }, [user?.id, selectedProperty?.id]);
 
   // Properties data management - CRITICAL FIX: Always prioritize complete data when available
   const effectiveProperties = completePropertyData && !completePropertyLoading ? [completePropertyData] : 
