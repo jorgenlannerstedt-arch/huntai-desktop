@@ -190,10 +190,9 @@ export default function MobileApp() {
           timestamp: localStorage.getItem('mobile_auth_timestamp')
         });
         
-        // Force page refresh to ensure authentication state is properly detected
-        setTimeout(() => {
-          window.location.reload();
-        }, 100);
+        // Trigger re-render by setting loading state briefly, then let startup effect handle navigation
+        setIsLoggingIn(false);
+        refetchStartup();
       } else {
         setAuthError(result.error || 'Inloggning misslyckades');
       }

@@ -296,17 +296,24 @@ export const useMobileAuth = (): MobileAuthState => {
   const isAuthenticated = isUserAuthenticated();
   const mobileUser = getCachedUserData();
   
+  // Force recheck of localStorage data on every render to catch changes after login
+  const hasValidAuth = !!localStorage.getItem('mobile_auth_data') && 
+                      !!localStorage.getItem('mobile_auth_timestamp') && 
+                      isAuthenticated;
+  
   console.log('🔍 MOBILE AUTH DEBUG:', {
     isAuthenticated,
+    hasValidAuth,
     mobileUser,
-    hasStoredData: !!localStorage.getItem('mobile_auth_data')
+    hasStoredData: !!localStorage.getItem('mobile_auth_data'),
+    timestamp: localStorage.getItem('mobile_auth_timestamp')
   });
   
   return {
-    isAuthenticated: !!user || isAuthenticated,
-    user: user || mobileUser,
+    isAuthenticated: hasValidAuth,
+    user: mobileUser,
     isLoading: false, // Never loading since we don't fetch from server
-    canAccessOffline: isAuthenticated,
+    canAccessOffline: hasValidAuth,
     guestAccessToken: localStorage.getItem('guest_invitation_token') || undefined
   };
 };
