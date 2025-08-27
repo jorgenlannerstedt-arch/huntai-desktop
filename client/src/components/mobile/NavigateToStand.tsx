@@ -101,10 +101,10 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   });
 
   // CRITICAL FIX: Use hunt data from mobile app connection if available
-  const activeHuntId = hasActiveHunt && huntData ? (huntData as any).id : (activeHunts && Array.isArray(activeHunts) && activeHunts.length > 0 ? activeHunts[0]?.id : null);
+  const activeHuntId = hasActiveHunt && propHuntData ? (propHuntData as any).id : (activeHunts && Array.isArray(activeHunts) && activeHunts.length > 0 ? activeHunts[0]?.id : null);
   const hasActiveHuntData = !!activeHuntId;
   
-  console.log('🔧 ACTIVE HUNT DEBUG - activeHunts:', activeHunts, 'activeHuntId:', activeHuntId, 'hasActiveHuntData:', hasActiveHuntData, 'mobileAppHuntData:', hasActiveHunt ? (huntData as any)?.id : 'none');
+  console.log('🔧 ACTIVE HUNT DEBUG - activeHunts:', activeHunts, 'activeHuntId:', activeHuntId, 'hasActiveHuntData:', hasActiveHuntData, 'mobileAppHuntData:', hasActiveHunt ? (propHuntData as any)?.id : 'none');
 
   const { data: huntInvitationData } = useQuery({
     queryKey: [`/api/mobile-hunt/${activeHuntId}`],
@@ -113,7 +113,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   });
 
   // CRITICAL FIX: Use hunt data from mobile app if available, otherwise use API data
-  const effectiveHuntData = hasActiveHunt && huntData ? huntData : huntInvitationData;
+  const effectiveHuntData = hasActiveHunt && propHuntData ? propHuntData : huntInvitationData;
   
   // State management
   const [, setLocation] = useLocation();
@@ -787,7 +787,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   }, [huntAssignments, assignmentsLoading]);
 
   // Load hunt data with hunt day configurations for meeting points
-  const { data: huntData, isLoading: huntDataLoading, error: huntDataError } = useQuery({
+  const { data: apiHuntData, isLoading: huntDataLoading, error: huntDataError } = useQuery({
     queryKey: [`/api/mobile-hunt/${activeHuntId}`],
     staleTime: 30000,
     enabled: Boolean(activeHuntId && hasProperties) // Only load when we have an active hunt and properties
@@ -2279,8 +2279,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
   // Show loading state if hunt data is empty/incomplete - but only if we ACTUALLY have an active hunt
   // Don't get stuck loading if there's no active hunt ID (prevents infinite loading when navigating back from submenus)
-  if (hasActiveHunt && hasProperties && activeHuntId && (!huntData || !(huntData as any)?.currentDayMeetingPoint)) {
-    console.log('🔧 Hunt data incomplete, showing loading state. huntData:', huntData);
+  if (hasActiveHunt && hasProperties && activeHuntId && (!effectiveHuntData || !(effectiveHuntData as any)?.currentDayMeetingPoint)) {
+    console.log('🔧 Hunt data incomplete, showing loading state. effectiveHuntData:', effectiveHuntData);
     return (
       <div className="relative w-full h-screen bg-gray-900 flex items-center justify-center">
         <div className="text-white text-xl">Laddar jaktdata...</div>
@@ -2493,7 +2493,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           currentDayStatus={currentHunt.currentDayStatus}
           currentDayMeetingPoint={(() => {
             // Extract meeting point from hunt day configs for current hunt day
-            const huntDayConfigs = (huntData as any)?.huntDayConfigs;
+            const huntDayConfigs = (apiHuntData as any)?.huntDayConfigs;
             if (huntDayConfigs && Array.isArray(huntDayConfigs)) {
               // For briefing mode, we want the hunt day (not arrival day) meeting point
               const huntDayConfig = huntDayConfigs.find((config: any) => config.isHuntDay === true);
@@ -2503,7 +2503,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           })()}
           currentDayNavigationUrl={(() => {
             // Extract navigation URL from hunt day configs for current hunt day
-            const huntDayConfigs = (huntData as any)?.huntDayConfigs;
+            const huntDayConfigs = (apiHuntData as any)?.huntDayConfigs;
             if (huntDayConfigs && Array.isArray(huntDayConfigs)) {
               // For briefing mode, we want the hunt day (not arrival day) navigation URL
               const huntDayConfig = huntDayConfigs.find((config: any) => config.isHuntDay === true);
@@ -2513,7 +2513,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           })()}
           firstEventMeetingPoint={(() => {
             // Extract meeting point from first event (arrival day or first chronological event)
-            const huntDayConfigs = (huntData as any)?.huntDayConfigs;
+            const huntDayConfigs = (apiHuntData as any)?.huntDayConfigs;
             if (huntDayConfigs && Array.isArray(huntDayConfigs)) {
               // Sort configs by date to find the first event
               const sortedConfigs = [...huntDayConfigs].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
@@ -2524,7 +2524,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           })()}
           firstEventNavigationUrl={(() => {
             // Extract navigation URL from first event
-            const huntDayConfigs = (huntData as any)?.huntDayConfigs;
+            const huntDayConfigs = (apiHuntData as any)?.huntDayConfigs;
             if (huntDayConfigs && Array.isArray(huntDayConfigs)) {
               // Sort configs by date to find the first event
               const sortedConfigs = [...huntDayConfigs].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
@@ -2535,7 +2535,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           })()}
           currentDayTime={(() => {
             // Get current day's hunt time from huntDayConfigs
-            const huntDayConfigs = (huntData as any)?.huntDayConfigs;
+            const huntDayConfigs = (apiHuntData as any)?.huntDayConfigs;
             if (huntDayConfigs && Array.isArray(huntDayConfigs)) {
               const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
               const currentDayConfig = huntDayConfigs.find((config: any) => config.date === today);
