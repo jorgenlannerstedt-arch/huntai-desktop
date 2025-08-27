@@ -1045,7 +1045,7 @@ export class DatabaseStorage implements IStorage {
         .where(
           and(
             eq(huntInvitations.creatorId, userId),
-            eq(huntInvitations.status, "sent"),
+            or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad")),
             gte(huntInvitations.huntDate, new Date().toISOString().split('T')[0])
           )
         )
@@ -1106,7 +1106,7 @@ export class DatabaseStorage implements IStorage {
         .where(
           and(
             eq(huntInvitationRecipients.recipientEmail, user.email),
-            eq(huntInvitations.status, "sent"),
+            or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad")),
             gte(huntInvitations.huntDate, new Date())
           )
         );
@@ -1145,7 +1145,7 @@ export class DatabaseStorage implements IStorage {
         .where(
           and(
             eq(huntInvitations.creatorId, userId),
-            eq(huntInvitations.status, "sent"),
+            or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad")),
             gte(huntInvitations.huntDate, new Date())
           )
         );
@@ -1169,7 +1169,7 @@ export class DatabaseStorage implements IStorage {
         .where(
           and(
             eq(huntInvitationRecipients.recipientEmail, user.email),
-            eq(huntInvitations.status, "sent"),
+            or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad")),
             gte(huntInvitations.huntDate, new Date())
           )
         );
