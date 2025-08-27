@@ -18,6 +18,7 @@ import RestBackground from '@assets/Figma/rest.jpg';
 import EndBackground from '@assets/Figma/end.jpg';
 
 import DogTrackingOverlay from './DogTrackingOverlay';
+import QRCodeScanner from './qr-code-scanner';
 
 
 interface NavigateToStandProps {
@@ -28,7 +29,7 @@ interface NavigateToStandProps {
   huntData?: any;
 }
 
-export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, selectedProperty, huntData }: NavigateToStandProps) {
+export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, selectedProperty, huntData: propHuntData }: NavigateToStandProps) {
   
   // Type guard for user with required properties
   const hasUserData = (user: any): user is { firstName: string; lastName: string; email: string } => {
@@ -108,6 +109,43 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   const [showTextLabels, setShowTextLabels] = useState(true); // Eye button controls pass visibility
   const [isOffline, setIsOffline] = useState(!navigator.onLine); // Track offline status
   const lastOrientationUpdate = useRef<number>(0);
+  
+  // QR Code scanning state for guest access
+  const [showQRScanner, setShowQRScanner] = useState(false);
+  const [guestAccessLoading, setGuestAccessLoading] = useState(false);
+  const [guestHuntData, setGuestHuntData] = useState<any>(null);
+
+  // Handle QR code scan for guest access
+  const handleQRScan = async (qrValue: string) => {
+    setGuestAccessLoading(true);
+    try {
+      console.log('🎯 QR SCAN: Processing guest access token:', qrValue);
+      
+      // Call guest access API
+      const response = await apiRequest('/api/guest-access/validate', {
+        method: 'POST',
+        body: JSON.stringify({
+          token: qrValue,
+          userLocation: userLocation
+        })
+      });
+
+      if (response && response.success) {
+        console.log('🎯 QR SCAN: Guest access granted to hunt:', response.huntData?.title);
+        setGuestHuntData(response.huntData);
+        setShowQRScanner(false);
+        // Trigger re-render with guest hunt access
+      } else {
+        console.error('QR SCAN: Invalid hunt token');
+        // Show error message
+      }
+    } catch (error) {
+      console.error('QR SCAN: Error validating hunt token:', error);
+      // Show error message
+    } finally {
+      setGuestAccessLoading(false);
+    }
+  };
   
   // Remove debug logging to reduce console spam
   const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
@@ -2416,11 +2454,35 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         </div>
       )}
 
+      {/* QR Scanner for guest access - only show for users with no property access and no guest hunt */}
+      {!activeMode && hasProperties === false && !guestHuntData && (
+        <div className="fixed bottom-32 left-4 right-4 z-[1000]">
+          <div className="bg-green-600 rounded-lg p-4 shadow-lg">
+            <div className="text-center mb-3">
+              <QrCode className="w-8 h-8 mx-auto mb-2 text-white" />
+              <h3 className="text-white font-bold text-lg" style={{ fontFamily: 'Rockwell, serif' }}>
+                Anslut till jakt
+              </h3>
+              <p className="text-green-100 text-sm">
+                Skanna en QR-kod från en jaktledare för att gå med i jakten som gäst
+              </p>
+            </div>
+            <button
+              onClick={() => setShowQRScanner(true)}
+              disabled={guestAccessLoading}
+              className="w-full bg-white text-green-700 py-3 px-4 rounded-lg font-bold hover:bg-gray-100 transition-colors disabled:opacity-50"
+            >
+              {guestAccessLoading ? 'Ansluter...' : 'Skanna QR-kod'}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* TheBox - only show when not in active mode */}
       {/* DEBUG INFO: activeMode=${activeMode}, selectedMode=${selectedMode}, huntMode=${huntMode} */}
       {!activeMode && (
         <TheBox 
-          huntName={currentHunt.name}
+          huntName={guestHuntData ? guestHuntData.title : currentHunt.name}
           passName={huntMode === 'briefing' ? '' : currentHunt.passName}
           userName={currentHunt.userName}
           currentDay={(huntingDayStatus as any)?.currentDay || currentHunt.currentDay}
@@ -2521,7 +2583,13 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         />
       )}
 
-
+      {/* QR Code Scanner Modal */}
+      {showQRScanner && (
+        <QRCodeScanner
+          onScanSuccess={handleQRScan}
+          onClose={() => setShowQRScanner(false)}
+        />
+      )}
 
       {/* Separate Safety Warning Box */}
       {showSafetyWarning && nearbyHundforare.length > 0 && (

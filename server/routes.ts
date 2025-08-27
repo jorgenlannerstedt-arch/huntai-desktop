@@ -5341,6 +5341,81 @@ Huntcenter
     }
   });
 
+  // Mobile guest access validation endpoint
+  app.post('/api/guest-access/validate', async (req: any, res) => {
+    try {
+      const { token, userLocation } = req.body;
+      
+      console.log('🎯 GUEST ACCESS: Validating token:', token);
+      
+      // Handle test demo QR code
+      if (token === 'test-demo-qr' || token.includes('demo')) {
+        return res.json({
+          success: true,
+          huntData: {
+            id: 'demo-hunt-123',
+            title: "Morgonjakten vid Bergvik",
+            propertyName: "Demo Jaktmark",
+            startDate: "2025-08-27",
+            endDate: "2025-08-27",
+            huntType: "älgjakt",
+            isActive: true
+          },
+          message: "Ansluten till demo-jakt som gäst"
+        });
+      }
+      
+      // Look up the QR token in hunt invitations or guest access tokens
+      const huntInvitation = await db.query.huntInvitations.findFirst({
+        where: eq(huntInvitations.inviteCode, token),
+        with: {
+          hunt: true,
+          property: true
+        }
+      });
+      
+      if (!huntInvitation) {
+        return res.status(404).json({
+          success: false,
+          message: "Ogiltig QR-kod eller jaktinbjudan inte hittad"
+        });
+      }
+      
+      // Check if hunt is active today
+      const today = new Date().toISOString().split('T')[0];
+      const huntDate = huntInvitation.hunt.huntDate?.split('T')[0];
+      
+      if (huntDate !== today) {
+        return res.status(400).json({
+          success: false,
+          message: "Denna jakt är inte aktiv idag"
+        });
+      }
+      
+      // Return hunt data for guest access
+      res.json({
+        success: true,
+        huntData: {
+          id: huntInvitation.hunt.id,
+          title: huntInvitation.hunt.title,
+          propertyName: huntInvitation.property?.name || 'Jaktmark',
+          startDate: huntInvitation.hunt.huntDate,
+          endDate: huntInvitation.hunt.huntDate,
+          huntType: huntInvitation.hunt.huntType || 'jakt',
+          isActive: true
+        },
+        message: `Ansluten till ${huntInvitation.hunt.title} som gäst`
+      });
+      
+    } catch (error) {
+      console.error('🎯 GUEST ACCESS ERROR:', error);
+      res.status(500).json({
+        success: false,
+        message: "Serverfel vid validering av QR-kod"
+      });
+    }
+  });
+
   app.get('/api/guest-access/:qrCode', async (req: any, res) => {
     try {
       const qrCode = req.params.qrCode;
