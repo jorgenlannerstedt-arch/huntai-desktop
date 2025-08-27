@@ -88,10 +88,16 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     completePropertyBoundaries: completePropertyData?.boundaryCoordinates?.length || 0,
     userProperties: userProperties, 
     effectiveProperties: effectiveProperties,
+    effectivePropertiesKeys: effectiveProperties?.[0] ? Object.keys(effectiveProperties[0]) : null,
     effectivePropertiesBoundaries: effectiveProperties?.[0]?.boundaryCoordinates?.length || 0,
     propertiesLoading: effectivePropertiesLoading, 
     propertiesError,
-    enabled: !!user && !selectedProperty 
+    enabled: !!user && !selectedProperty,
+    dataFlowCheck: {
+      completeDataExists: !!completePropertyData,
+      usingCompleteData: effectiveProperties === (completePropertyData ? [completePropertyData] : null),
+      fallbackToSelected: effectiveProperties === (selectedProperty ? [selectedProperty] : null)
+    }
   });
 
   // Determine if user has hunting properties - use startup data if available
@@ -1035,7 +1041,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         message = `${displayName}, gå med i en jakt eller skapa din jaktmark för att komma igång.`;
       } else if (hasProperties === true || hasPropertyAccess === true) {
         // CRITICAL FIX: Property owners and members should always see their passes for admin purposes
-        message = `tillbaka ${displayName}`;
+        message = `Välkommen ${displayName}`;  // Welcome message for property owners
       } else {
         // Still loading properties
         message = `${displayName}, laddar...`;
