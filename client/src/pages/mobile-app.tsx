@@ -46,7 +46,7 @@ export default function MobileApp() {
   const { data: startupCheck, isLoading: startupLoading, refetch: refetchStartup } = useQuery({
     queryKey: ['/api/mobile-startup-check'],
     enabled: isAuthenticated && !isLoading && !!user, // CRITICAL FIX: Wait for actual server user data
-    staleTime: 30000, // Cache for 30 seconds
+    staleTime: 0, // CRITICAL FIX: Don't cache startup check - always fetch fresh
     refetchOnWindowFocus: false,
   });
 
@@ -342,6 +342,9 @@ export default function MobileApp() {
     // Handle authentication state changes and startup scenarios
     if (isAuthenticated && user && startupCheck) {
       console.log('🎯 STARTUP: Processing scenarios with data:', startupCheck);
+      console.log('🎯 STARTUP DEBUG: hasTodayHunts =', startupCheck.hasTodayHunts);
+      console.log('🎯 STARTUP DEBUG: todayHunts =', startupCheck.todayHunts);
+      console.log('🎯 STARTUP DEBUG: hasProperties =', startupCheck.hasProperties);
       cacheEssentialData(user);
       setStartupData(startupCheck);
       
