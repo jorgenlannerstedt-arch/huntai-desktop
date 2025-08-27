@@ -922,7 +922,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       if (hasProperties === false) {
         message = `${displayName}, gå med i en jakt eller skapa din jaktmark för att komma igång.`;
       } else if (hasProperties === true) {
-        message = `${displayName}, vid jakt visas information om pass med mera här.`;
+        // Property owners should always see their passes for admin purposes
+        message = `${displayName}, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.`;
       } else {
         // Still loading properties
         message = `${displayName}, laddar...`;
