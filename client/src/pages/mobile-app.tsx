@@ -108,7 +108,30 @@ export default function MobileApp() {
     // Check if user is already authenticated
     if (isAuthenticated && user) {
       await cacheEssentialData(user);
-      // FIXED: Go directly to NavigateToStand since we disabled startup check
+      
+      // FIXED: Load active hunts to provide proper context
+      try {
+        const activeHuntsResponse = await fetch('/api/my-active-hunts');
+        if (activeHuntsResponse.ok) {
+          const activeHuntsData = await activeHuntsResponse.json();
+          if (activeHuntsData && activeHuntsData.hasActiveHunts && activeHuntsData.hunts?.length > 0) {
+            const activeHunt = activeHuntsData.hunts[0];
+            console.log('🎯 ACTIVE HUNT DETECTED:', activeHunt.title, 'Property ID:', activeHunt.propertyId);
+            
+            // Load property data for the active hunt
+            const propertyResponse = await fetch(`/api/properties/${activeHunt.propertyId}`);
+            if (propertyResponse.ok) {
+              const propertyData = await propertyResponse.json();
+              console.log('🏠 PROPERTY LOADED:', propertyData.name, 'Boundaries:', propertyData.boundaryCoordinates?.length);
+              setSelectedProperty(propertyData);
+              setHuntToConnect(activeHunt);
+            }
+          }
+        }
+      } catch (error) {
+        console.log('🔴 Error loading active hunt context:', error);
+      }
+      
       setCurrentScreen('navigate-to-stand');
       return;
     }

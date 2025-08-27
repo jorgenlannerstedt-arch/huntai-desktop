@@ -43,10 +43,14 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   // Use prop user directly - no redundant queries
   const user = propUser;
 
-  // DISABLED: All property queries to stop infinite loop
-  const userProperties = null;
-  const propertiesLoading = false;
-  const propertiesError = null;
+  // Re-enable property queries with proper caching to avoid infinite loops
+  const { data: userProperties, isLoading: propertiesLoading, error: propertiesError } = useQuery({
+    queryKey: ['/api/properties'],
+    enabled: !!user && !selectedProperty, // Only fetch if no selectedProperty
+    staleTime: 60000, // Cache for 1 minute to prevent excessive calls
+    refetchOnWindowFocus: false,
+    retry: 1
+  });
 
   // BOUNDARY FIX: Direct fetch complete property data - bypassing broken React Query
   const needsCompletPropertyData = selectedProperty && !selectedProperty.boundaryCoordinates;
