@@ -779,10 +779,24 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
   // Load hunt assignment data from actual hunt invitation system
   console.log('🎯 ASSIGNMENT QUERY CONDITIONS - activeHuntId:', activeHuntId, 'hasProperties:', hasProperties, 'enabled:', !!activeHuntId && hasProperties);
-  const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
+  const { data: huntAssignments, isLoading: assignmentsLoading, error: assignmentsError } = useQuery({
     queryKey: [`/api/mobile-hunt/${activeHuntId}/my-assignments`],
     enabled: Boolean(activeHuntId && hasProperties), // Only load when we have an active hunt and properties
-    retry: false // Don't retry if user has no access
+    retry: false, // Don't retry if user has no access
+    onError: (error) => {
+      console.error('🚨 ASSIGNMENTS QUERY ERROR:', error);
+    },
+    onSuccess: (data) => {
+      console.log('🎯 ASSIGNMENTS QUERY SUCCESS:', data);
+    }
+  });
+
+  // Log assignment query status
+  console.log('🎯 ASSIGNMENT QUERY STATUS:', {
+    huntAssignments,
+    assignmentsLoading,
+    assignmentsError,
+    queryKey: `/api/mobile-hunt/${activeHuntId}/my-assignments`
   });
 
   // DEBUG: Log hunt assignments when they change
