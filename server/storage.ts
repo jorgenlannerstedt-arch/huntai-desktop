@@ -1046,7 +1046,7 @@ export class DatabaseStorage implements IStorage {
           and(
             eq(huntInvitations.creatorId, userId),
             or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad"), eq(huntInvitations.status, "aktiv")),
-            gte(huntInvitations.huntDate, new Date().toISOString().split('T')[0])
+            gte(huntInvitations.huntDate, sql`CURRENT_DATE`)
           )
         )
         .orderBy(desc(huntInvitations.createdAt))
@@ -1107,7 +1107,7 @@ export class DatabaseStorage implements IStorage {
           and(
             eq(huntInvitationRecipients.recipientEmail, user.email),
             or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad"), eq(huntInvitations.status, "aktiv")),
-            gte(huntInvitations.huntDate, new Date())
+            gte(huntInvitations.huntDate, sql`CURRENT_DATE`)
           )
         );
 
@@ -1146,7 +1146,7 @@ export class DatabaseStorage implements IStorage {
           and(
             eq(huntInvitations.creatorId, userId),
             or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad"), eq(huntInvitations.status, "aktiv")),
-            gte(huntInvitations.huntDate, new Date())
+            gte(huntInvitations.huntDate, sql`CURRENT_DATE`)
           )
         );
 
@@ -1170,7 +1170,7 @@ export class DatabaseStorage implements IStorage {
           and(
             eq(huntInvitationRecipients.recipientEmail, user.email),
             or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad"), eq(huntInvitations.status, "aktiv")),
-            gte(huntInvitations.huntDate, new Date())
+            gte(huntInvitations.huntDate, sql`CURRENT_DATE`)
           )
         );
 
