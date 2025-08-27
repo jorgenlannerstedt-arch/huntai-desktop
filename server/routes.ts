@@ -3995,14 +3995,23 @@ Huntcenter
 
   app.get('/api/properties/:id', isAuthenticated, async (req: any, res) => {
     try {
+      const currentUserId = req.user.claims.sub;
       const propertyId = parseInt(req.params.id);
-      const property = await storage.getProperty(propertyId);
       
+      // SECURITY: Check if user is property owner or member BEFORE returning ANY data
+      const property = await storage.getProperty(propertyId);
       if (!property) {
         return res.status(404).json({ message: "Fastighet hittades inte" });
       }
       
-      // Get hunting areas for this property
+      const isOwner = property.ownerId === currentUserId;
+      const isMember = await storage.isPropertyMember(propertyId, currentUserId);
+      
+      if (!isOwner && !isMember) {
+        return res.status(403).json({ message: "Ingen behörighet att visa denna fastighet" });
+      }
+      
+      // Only return property data (including boundaries) if user is authorized
       const huntingAreas = await storage.getPropertyAreas(propertyId);
       
       // Format response with correct field names for the frontend
@@ -5614,7 +5623,22 @@ Huntcenter
 
   app.get('/api/properties/:id/areas', isAuthenticated, async (req: any, res) => {
     try {
+      const currentUserId = req.user.claims.sub;
       const propertyId = parseInt(req.params.id);
+      
+      // SECURITY: Check if user is property owner or member BEFORE returning area data
+      const property = await storage.getProperty(propertyId);
+      if (!property) {
+        return res.status(404).json({ message: "Fastighet hittades inte" });
+      }
+      
+      const isOwner = property.ownerId === currentUserId;
+      const isMember = await storage.isPropertyMember(propertyId, currentUserId);
+      
+      if (!isOwner && !isMember) {
+        return res.status(403).json({ message: "Ingen behörighet att visa denna fastighets områden" });
+      }
+      
       const areas = await storage.getPropertyAreas(propertyId);
       res.json(areas);
     } catch (error) {
