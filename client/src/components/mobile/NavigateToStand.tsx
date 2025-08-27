@@ -883,7 +883,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       let allPropertyStands = [];
       
       // Wait for properties query to finish loading before making decisions
-      if (propertiesLoading || (userProperties === undefined)) {
+      if (effectivePropertiesLoading || !effectiveProperties || effectiveProperties.length === 0) {
         console.log('⏳ Still loading properties data - waiting...');
         return;
       }
@@ -2387,7 +2387,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           targetPassName={targetPassName}
           huntMode={huntMode as 'briefing' | 'waiting' | 'started' | undefined}
           hasProperties={Boolean(hasProperties)}
-          userProperties={userProperties || []} // CRITICAL: Pass user properties for map boundaries
+          userProperties={effectiveProperties || []} // CRITICAL: Pass effective properties for map boundaries
           user={user} // CRITICAL: Pass user data for property access checks
           passLocation={(() => {
             // Don't pass pass location during briefing mode, waiting mode, or waiting-for-leader to prevent auto-zoom
