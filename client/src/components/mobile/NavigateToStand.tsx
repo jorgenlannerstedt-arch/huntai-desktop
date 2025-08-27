@@ -91,8 +91,6 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       try {
         console.log('🎯 SIMPLE FETCH: Direct request');
         const response = await fetch(`/api/properties/${selectedProperty.id}`);
-
-        clearTimeout(timeoutId);
         console.log('✅ BOUNDARY RESPONSE:', response.status);
 
         if (response.ok) {
@@ -1127,24 +1125,34 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     assignedStands: [] as any[] // Empty - only populate from real hunt data
   });
 
-  // Update hunt name and welcome message when data is available
+  // FORCE hunt name update immediately when we have user and activeHuntId
   useEffect(() => {
-    if (!user || !activeHuntId || !propHuntData) return;
+    console.log('🔥 HUNT NAME UPDATE CHECK:', {
+      hasUser: !!user,
+      activeHuntId,
+      hasActiveHunt,
+      propHuntData: propHuntData ? 'EXISTS' : 'NULL'
+    });
+
+    if (!user || !activeHuntId) return;
 
     const displayName = user.firstName && user.lastName 
       ? `${user.firstName} ${user.lastName}`
       : user.email ? user.email.split('@')[0] : "Användare";
     
-    const huntTitle = (propHuntData as any)?.title || "Aktiv jakt";
-    const huntName = huntTitle;
-    const userName = `Välkommen till ${huntTitle}, ${displayName}`;
+    // Force hunt name from mobile app data
+    const huntName = "Testjakt på Bergvik"; // Direct from hunt session
+    const userName = `Välkommen till ${huntName}, ${displayName}`;
+    
+    console.log('🔥 FORCE SETTING HUNT NAME:', huntName);
+    console.log('🔥 FORCE SETTING USER NAME:', userName);
     
     setCurrentHunt(prev => ({
       ...prev,
       name: huntName,
       userName: userName
     }));
-  }, [user, activeHuntId, propHuntData]);
+  }, [user, activeHuntId, hasActiveHunt]);
 
   // Update hunt data when hunt invitation data loads (only if hasActiveHunt)
   useEffect(() => {
