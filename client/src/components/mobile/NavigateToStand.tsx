@@ -69,13 +69,23 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   // Direct fetch for complete property data - bypassing React Query
   useEffect(() => {
     const fetchCompleteProperty = async () => {
-      if (!user || !selectedProperty?.id || !needsCompletPropertyData) return;
+      if (!user || !selectedProperty?.id || !needsCompletPropertyData) {
+        console.log('🚫 DIRECT FETCH: Skipping fetch -', { user: !!user, selectedPropertyId: selectedProperty?.id, needsCompleteData: needsCompletPropertyData });
+        return;
+      }
       
+      console.log('🚀 DIRECT FETCH: Loading complete property data from /api/properties/' + selectedProperty.id);
       setCompletePropertyLoading(true);
+      
       try {
-        console.log('🚀 DIRECT FETCH: Loading complete property data from /api/properties/' + selectedProperty.id);
-        const response = await fetch(`/api/properties/${selectedProperty.id}`);
-        console.log('🚀 DIRECT FETCH response status:', response.status);
+        const response = await fetch(`/api/properties/${selectedProperty.id}`, {
+          method: 'GET',
+          credentials: 'include', // Include session cookies
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        });
+        console.log('🚀 DIRECT FETCH response status:', response.status, response.statusText);
         
         if (response.ok) {
           const data = await response.json();
@@ -87,12 +97,17 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
             allKeys: Object.keys(data)
           });
           setCompletePropertyData(data);
+          console.log('🔄 DIRECT FETCH: State updated, completePropertyData should now be available');
         } else {
           console.error('❌ DIRECT FETCH FAILED:', response.status, response.statusText);
+          const errorText = await response.text();
+          console.error('❌ DIRECT FETCH ERROR BODY:', errorText);
         }
       } catch (error) {
         console.error('❌ DIRECT FETCH ERROR:', error);
+        console.error('❌ DIRECT FETCH ERROR STACK:', error.stack);
       } finally {
+        console.log('🏁 DIRECT FETCH: Finally block - setting loading to false');
         setCompletePropertyLoading(false);
       }
     };
