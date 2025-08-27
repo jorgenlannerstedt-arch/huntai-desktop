@@ -61,20 +61,20 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     enabled: !!user 
   });
 
-  // Determine if user has hunting properties
-  const hasProperties = userProperties && Array.isArray(userProperties) && userProperties.length > 0;
+  // Determine if user has hunting properties - with loading safety check
+  const hasProperties = !propertiesLoading && userProperties && Array.isArray(userProperties) && userProperties.length > 0;
   
-  // Get the first property ID for membership check
-  const firstPropertyId = hasProperties ? userProperties[0].id : null;
+  // Get the first property ID for membership check - with safety check
+  const firstPropertyId = hasProperties && userProperties && userProperties[0] ? userProperties[0].id : null;
   
   // Check if user is a member of the first property
   const { data: propertyMembers } = useQuery({
     queryKey: [`/api/properties/${firstPropertyId}/members`],
-    enabled: !!firstPropertyId,
+    enabled: !!firstPropertyId && !propertiesLoading,
     staleTime: 30000
   });
   
-  // CRITICAL FIX: Proper property ownership check
+  // CRITICAL FIX: Proper property ownership check with safety guards
   const isPropertyOwner = hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] && userProperties[0].ownerId === user?.id;
   const isPropertyMember = propertyMembers && Array.isArray(propertyMembers) && 
                           propertyMembers.some((member: any) => member && typeof member === 'object' && member.userId === user?.id);

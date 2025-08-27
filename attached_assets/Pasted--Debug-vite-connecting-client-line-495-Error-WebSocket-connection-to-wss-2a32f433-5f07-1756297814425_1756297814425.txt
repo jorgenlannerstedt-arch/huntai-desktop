@@ -1,0 +1,145 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=Pnk6M3r7eCpr' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=Pnk6M3r7eCpr
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 466)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 467)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 468)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 469)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 352)
+[Log] Router component rendered (App.tsx, line 66)
+[Log] 🔍 STARTUP USEEFFECT DEBUG: – {isDevelopmentMode: false, isLoading: false, startupLoading: true, …} (mobile-app.tsx, line 254)
+{isDevelopmentMode: false, isLoading: false, startupLoading: true, isAuthenticated: true, hasUser: true, …}Object
+[Log] 🔍 STARTUP: Skipping due to loading state – {isLoading: false, startupLoading: true} (mobile-app.tsx, line 268)
+[Error] Failed to load resource: the server responded with a status of 403 () (css2, line 0)
+[Log] Mobile service worker registered: – ServiceWorkerRegistration {installing: null, waiting: null, active: ServiceWorker, …} (mobile-auth.ts, line 151)
+ServiceWorkerRegistration {installing: null, waiting: null, active: ServiceWorker, navigationPreload: NavigationPreloadManager, scope: "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/", …}ServiceWorkerRegistration
+[Log] 🔍 STARTUP USEEFFECT DEBUG: – {isDevelopmentMode: false, isLoading: false, startupLoading: true, …} (mobile-app.tsx, line 254)
+{isDevelopmentMode: false, isLoading: false, startupLoading: true, isAuthenticated: true, hasUser: true, …}Object
+[Log] 🔍 STARTUP: Skipping due to loading state – {isLoading: false, startupLoading: true} (mobile-app.tsx, line 268)
+[Log] 🔍 STARTUP USEEFFECT DEBUG: – {isDevelopmentMode: false, isLoading: false, startupLoading: true, …} (mobile-app.tsx, line 254)
+{isDevelopmentMode: false, isLoading: false, startupLoading: true, isAuthenticated: true, hasUser: true, …}Object
+[Log] 🔍 STARTUP: Skipping due to loading state – {isLoading: false, startupLoading: true} (mobile-app.tsx, line 268)
+[Log] 🔍 STARTUP USEEFFECT DEBUG: – {isDevelopmentMode: false, isLoading: false, startupLoading: false, …} (mobile-app.tsx, line 254)
+{isDevelopmentMode: false, isLoading: false, startupLoading: false, isAuthenticated: true, hasUser: true, …}Object
+[Log] 🎯 STARTUP: Processing scenarios with data: – {hasTodayHunts: true, todayHunts: Array, hasProperties: true, …} (mobile-app.tsx, line 281)
+{hasTodayHunts: true, todayHunts: Array, hasProperties: true, properties: [{id: 54, name: "Bergvik", ownerId: "43466662"}], multipleProperties: false}Object
+[Log] 🎯 STARTUP DEBUG: hasTodayHunts = – true (mobile-app.tsx, line 282)
+[Log] 🎯 STARTUP DEBUG: todayHunts = – [Object] (1) (mobile-app.tsx, line 283)
+[Object]Array (1)
+[Log] 🎯 STARTUP DEBUG: hasProperties = – true (mobile-app.tsx, line 284)
+[Log] 🎯 SCENARIO A: User has today hunt invitation (mobile-app.tsx, line 288)
+[Log] 🔍 STARTUP USEEFFECT DEBUG: – {isDevelopmentMode: false, isLoading: false, startupLoading: false, …} (mobile-app.tsx, line 254)
+{isDevelopmentMode: false, isLoading: false, startupLoading: false, isAuthenticated: true, hasUser: true, …}Object
+[Log] 🎯 STARTUP: Processing scenarios with data: – {hasTodayHunts: true, todayHunts: Array, hasProperties: true, …} (mobile-app.tsx, line 281)
+{hasTodayHunts: true, todayHunts: Array, hasProperties: true, properties: [{id: 54, name: "Bergvik", ownerId: "43466662"}], multipleProperties: false}Object
+[Log] 🎯 STARTUP DEBUG: hasTodayHunts = – true (mobile-app.tsx, line 282)
+[Log] 🎯 STARTUP DEBUG: todayHunts = – [Object] (1) (mobile-app.tsx, line 283)
+[Object]Array (1)
+[Log] 🎯 STARTUP DEBUG: hasProperties = – true (mobile-app.tsx, line 284)
+[Log] 🎯 SCENARIO A: User has today hunt invitation (mobile-app.tsx, line 288)
+[Log] 🎯 User connecting to hunt: – 34 (mobile-app.tsx, line 774)
+[Log] 🎯 NavigateToStand - hasActiveHunt: – true – "selectedProperty:" – "Bergvik" (mobile-app.tsx, line 888)
+[Log] 🏠 PROPERTIES QUERY DEBUG: (NavigateToStand.tsx, line 45)
+Object
+
+enabled: true
+
+propertiesError: null
+
+propertiesLoading: true
+
+user: true
+
+userProperties: undefined
+
+Object-prototyp
+[Log] 🏠 PROPERTY ACCESS DEBUG - AUTHENTICATION CHECK: – {hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, …} (NavigateToStand.tsx, line 62)
+{hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: undefined, propertiesLoading: true, …} (NavigateToStand.tsx, line 45)
+{user: true, userProperties: undefined, propertiesLoading: true, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG - AUTHENTICATION CHECK: – {hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, …} (NavigateToStand.tsx, line 62)
+{hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Error] ReferenceError: Cannot access uninitialized variable.
+	NavigateToStand (NavigateToStand.tsx:80)
+	renderWithHooks (chunk-RPCDYKBN.js:11548)
+	mountIndeterminateComponent (chunk-RPCDYKBN.js:14926)
+	callCallback2 (chunk-RPCDYKBN.js:3674)
+	dispatchEvent
+	invokeGuardedCallbackDev (chunk-RPCDYKBN.js:3699)
+	invokeGuardedCallback (chunk-RPCDYKBN.js:3733)
+	beginWork$1 (chunk-RPCDYKBN.js:19765)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18874)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Log] 🎯 NavigateToStand - hasActiveHunt: – true – "selectedProperty:" – "Bergvik" (mobile-app.tsx, line 888)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: undefined, propertiesLoading: true, …} (NavigateToStand.tsx, line 45)
+{user: true, userProperties: undefined, propertiesLoading: true, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG - AUTHENTICATION CHECK: – {hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, …} (NavigateToStand.tsx, line 62)
+{hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, userProperties: undefined, propertiesLoading: true, …} (NavigateToStand.tsx, line 45)
+{user: true, userProperties: undefined, propertiesLoading: true, propertiesError: null, enabled: true}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG - AUTHENTICATION CHECK: – {hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, …} (NavigateToStand.tsx, line 62)
+{hasProperties: undefined, firstPropertyId: null, isPropertyOwner: undefined, isPropertyMember: undefined, hasPropertyAccess: undefined, …}Object
+[Error] ReferenceError: Cannot access uninitialized variable.
+	NavigateToStand (NavigateToStand.tsx:80)
+	renderWithHooks (chunk-RPCDYKBN.js:11548)
+	mountIndeterminateComponent (chunk-RPCDYKBN.js:14926)
+	callCallback2 (chunk-RPCDYKBN.js:3674)
+	dispatchEvent
+	invokeGuardedCallbackDev (chunk-RPCDYKBN.js:3699)
+	invokeGuardedCallback (chunk-RPCDYKBN.js:3733)
+	beginWork$1 (chunk-RPCDYKBN.js:19765)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	recoverFromConcurrentError (chunk-RPCDYKBN.js:18736)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18879)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Error] The above error occurred in the <NavigateToStand> component:
+
+NavigateToStand@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/mobile/NavigateToStand.tsx:32:53
+div
+MobileApp@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/mobile-app.tsx:38:53
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:20
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:379:25
+Router
+div
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+	logCapturedError (chunk-RPCDYKBN.js:14032)
+	(anonym funktion) (chunk-RPCDYKBN.js:14052)
+	callCallback (chunk-RPCDYKBN.js:11248)
+	commitUpdateQueue (chunk-RPCDYKBN.js:11265)
+	commitLayoutEffectOnFiber (chunk-RPCDYKBN.js:17093)
+	commitLayoutMountEffects_complete (chunk-RPCDYKBN.js:17980)
+	commitLayoutEffects_begin (chunk-RPCDYKBN.js:17969)
+	commitLayoutEffects (chunk-RPCDYKBN.js:17920)
+	commitRootImpl (chunk-RPCDYKBN.js:19353)
+	commitRoot (chunk-RPCDYKBN.js:19277)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18895)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Error] ReferenceError: Cannot access uninitialized variable.
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9129)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
