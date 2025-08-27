@@ -355,6 +355,8 @@ interface MapboxHuntingMapProps {
   selectedAreaName?: string | null;
   huntMode?: 'briefing' | 'waiting' | 'started';
   hasProperties?: boolean;
+  userProperties?: any[]; // CRITICAL: Add userProperties prop
+  user?: any; // CRITICAL: Add user prop
 }
 
 export default function MapboxHuntingMap({ 
@@ -381,7 +383,9 @@ export default function MapboxHuntingMap({
   selectedPassName = "",
   selectedAreaName = null,
   huntMode = 'waiting',
-  hasProperties = true
+  hasProperties = true,
+  userProperties = [], // CRITICAL: Add userProperties with default
+  user = null // CRITICAL: Add user with default
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
