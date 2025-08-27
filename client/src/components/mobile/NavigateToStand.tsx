@@ -827,7 +827,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
   // FORCE DIRECT API CALL FOR HUNT DATA - Bypass TanStack Query
   const [apiHuntData, setApiHuntData] = useState<any>(undefined);
-  const [huntDataLoading, setHuntDataLoading] = useState(!!activeHuntId && hasProperties); // Only load if needed
+  const [huntDataLoading, setHuntDataLoading] = useState(false); // Start false, set true only when needed
   const [huntDataError, setHuntDataError] = useState<any>(null);
 
   useEffect(() => {
@@ -871,7 +871,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
   // FORCE DIRECT API CALL FOR HUNTING STANDS - Bypass TanStack Query  
   const [huntingStands, setHuntingStands] = useState<any[]>([]);
-  const [standsLoading, setStandsLoading] = useState(hasProperties); // Only load if needed
+  const [standsLoading, setStandsLoading] = useState(false); // Start false, set true only when needed
   const [standsError, setStandsError] = useState<Error | null>(null);
 
   useEffect(() => {
