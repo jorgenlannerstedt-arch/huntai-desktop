@@ -43,14 +43,10 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   // Use prop user directly - no redundant queries
   const user = propUser;
 
-  // CRITICAL FIX: Use startup data if available, otherwise fetch properties
-  const { data: userProperties, isLoading: propertiesLoading, error: propertiesError } = useQuery({
-    queryKey: ["/api/properties"],
-    enabled: !!user && !selectedProperty, // Only fetch if no startup data provided
-    staleTime: 30000,
-    retry: 3,
-    retryDelay: 1000
-  });
+  // DISABLED: All property queries to stop infinite loop
+  const userProperties = null;
+  const propertiesLoading = false;
+  const propertiesError = null;
 
   // BOUNDARY FIX: Direct fetch complete property data - bypassing broken React Query
   const needsCompletPropertyData = selectedProperty && !selectedProperty.boundaryCoordinates;
@@ -61,28 +57,10 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   // REMOVED PROBLEMATIC FORCE TRIGGER - was causing crashes
   
   // FIXED: Single boundary fetch using flag to prevent infinite loop
-  const [boundariesLoaded, setBoundariesLoaded] = useState(false);
+  // DISABLED: Boundary loading state
   
-  useEffect(() => {
-    if (user?.id && selectedProperty?.id && !selectedProperty.boundaryCoordinates && 
-        !completePropertyData && !completePropertyLoading && !boundariesLoaded) {
-      
-      setBoundariesLoaded(true); // Set flag IMMEDIATELY to prevent multiple calls
-      setCompletePropertyLoading(true);
-      
-      fetch(`/api/properties/${selectedProperty.id}`)
-        .then(response => response.json())
-        .then(data => {
-          console.log('✅ BOUNDARIES LOADED:', data.boundaryCoordinates?.length || 0);
-          setCompletePropertyData(data);
-          setCompletePropertyLoading(false);
-        })
-        .catch(() => {
-          setCompletePropertyLoading(false);
-          setBoundariesLoaded(false); // Reset flag on error to allow retry
-        });
-    }
-  }, [user?.id, selectedProperty?.id]);
+  // DISABLED: Boundary loading to stop infinite loop
+  // useEffect(() => { ... }) - DISABLED
 
   // Properties data management - CRITICAL FIX: Always prioritize complete data when available
   const effectiveProperties = completePropertyData && !completePropertyLoading ? [completePropertyData] : 
@@ -189,17 +167,19 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       console.log('🎯 QR SCAN: Processing guest access token:', qrValue);
       
       // Call guest access API
-      const response = await apiRequest('/api/guest-access/validate', {
+      const response = await fetch('/api/guest-access/validate', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           token: qrValue,
           userLocation: userLocation
         })
       });
+      const data = await response.json();
 
-      if (response && response.success) {
-        console.log('🎯 QR SCAN: Guest access granted to hunt:', response.huntData?.title);
-        setGuestHuntData(response.huntData);
+      if (data && data.success) {
+        console.log('🎯 QR SCAN: Guest access granted to hunt:', data.huntData?.title);
+        setGuestHuntData(data.huntData);
         setShowQRScanner(false);
         // Trigger re-render with guest hunt access
       } else {
@@ -2586,16 +2566,6 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
       {/* TheBox - only show when not in active mode */}
       {/* DEBUG INFO: activeMode=${activeMode}, selectedMode=${selectedMode}, huntMode=${huntMode} */}
-      {(() => {
-        console.log('🎯 THEBOX DATA DEBUG:', {
-          guestHuntData: guestHuntData ? { title: guestHuntData.title } : 'null',
-          currentHuntName: currentHunt.name,
-          currentHuntUserName: currentHunt.userName,
-          finalHuntName: guestHuntData ? guestHuntData.title : currentHunt.name,
-          finalUserName: currentHunt.userName
-        });
-        return null;
-      })()}
       {!activeMode && (
         <TheBox 
           huntName={currentHunt.name}
