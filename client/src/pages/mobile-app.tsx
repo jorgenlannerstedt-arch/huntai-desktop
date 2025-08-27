@@ -31,6 +31,7 @@ export default function MobileApp() {
   const [startupData, setStartupData] = useState<any>(null);
   const [selectedProperty, setSelectedProperty] = useState<any>(null);
   const [huntToConnect, setHuntToConnect] = useState<any>(null);
+  const [hasConnectedToHunt, setHasConnectedToHunt] = useState(false); // Track if user connected
   
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
   const [authError, setAuthError] = useState<string>('');
@@ -364,8 +365,8 @@ export default function MobileApp() {
       setStartupData(startupCheck);
       
       // Implement the 5 scenarios
-      if (startupCheck.hasTodayHunts) {
-        // Scenario A: User has hunt invitation for TODAY
+      if (startupCheck.hasTodayHunts && !hasConnectedToHunt) {
+        // Scenario A: User has hunt invitation for TODAY (only if not already connected)
         console.log('🎯 SCENARIO A: User has today hunt invitation');
         setHuntToConnect(startupCheck.todayHunts[0]); // Take first hunt for today
         setCurrentScreen('hunt-connect-prompt');
@@ -652,6 +653,7 @@ export default function MobileApp() {
               onClick={() => {
                 // Connect to hunt - go to hunt interface with active hunt
                 console.log('🎯 User connecting to hunt:', huntToConnect?.id);
+                setHasConnectedToHunt(true); // Mark as connected
                 setCurrentScreen('navigate-to-stand');
               }}
               className="flex-1 bg-green-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-green-700"
