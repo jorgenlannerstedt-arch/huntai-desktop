@@ -131,7 +131,10 @@ export async function setupAuth(app: Express) {
 
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
   // Development bypass: allow access on localhost with database user ID
-  if (req.hostname === 'localhost' || process.env.NODE_ENV === 'development') {
+  // BUT exclude mobile user agents to allow proper mobile testing
+  const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(req.headers['user-agent'] || '');
+  
+  if ((req.hostname === 'localhost' || process.env.NODE_ENV === 'development') && !isMobileDevice) {
     // Use database user ID for development, remove hardcoded names
     req.user = {
       claims: {
