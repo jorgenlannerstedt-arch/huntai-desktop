@@ -71,6 +71,13 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   
   // BULLETPROOF BOUNDARY LOADING - Multiple fallback approaches
   useEffect(() => {
+    console.log('🔥 BOUNDARY USEEFFECT TRIGGERED:', {
+      user: !!user,
+      selectedPropertyId: selectedProperty?.id,
+      needsData: needsCompletPropertyData,
+      hasData: !!completePropertyData
+    });
+
     if (!user || !selectedProperty?.id || !needsCompletPropertyData || completePropertyData) {
       console.log('🚫 BOUNDARY LOADER: Skipping -', { 
         user: !!user, 
