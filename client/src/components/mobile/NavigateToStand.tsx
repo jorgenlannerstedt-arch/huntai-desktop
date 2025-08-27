@@ -82,42 +82,41 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       
       try {
         const url = `/api/properties/${selectedProperty.id}`;
-        console.log('🔗 PROPERTY FETCH: Calling', url);
-        console.log('🔗 PROPERTY FETCH: apiRequest function exists:', !!apiRequest);
-        console.log('🔗 PROPERTY FETCH: Headers being sent:', {
-          'x-mobile-auth-id': user.id,
-          method: 'GET'
-        });
+        console.log('🟢 BOUNDARY FETCH: Using React Query pattern like hunting stands');
+        console.log('🟢 BOUNDARY FETCH: URL:', url);
         
-        // Add timeout to apiRequest
-        const requestPromise = apiRequest(url, {
+        // Use exact same pattern as working hunting stands query
+        const response = await fetch(url, {
           method: 'GET',
+          credentials: 'include',
           headers: {
+            'Content-Type': 'application/json',
             'x-mobile-auth-id': user.id
           }
         });
         
-        const timeoutPromise = new Promise((_, reject) => {
-          setTimeout(() => reject(new Error('apiRequest timeout after 15 seconds')), 15000);
+        console.log('🟢 BOUNDARY FETCH: Response status:', response.status);
+        
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        const data = await response.json();
+        console.log('🎉 BOUNDARY FETCH SUCCESS!', {
+          propertyId: data.id,
+          name: data.name,
+          hasBoundaries: !!data.boundaryCoordinates,
+          boundariesCount: data.boundaryCoordinates?.length || 0,
+          allKeys: Object.keys(data),
+          sampleCoordinate: data.boundaryCoordinates?.[0]
         });
         
-        console.log('🔗 PROPERTY FETCH: Starting request with timeout...');
-        const response = await Promise.race([requestPromise, timeoutPromise]);
-        console.log('✅ PROPERTY FETCH SUCCESS:', {
-          propertyId: response.id,
-          name: response.name,
-          hasBoundaries: !!response.boundaryCoordinates,
-          boundariesCount: response.boundaryCoordinates?.length || 0,
-          allKeys: Object.keys(response)
-        });
-        
-        setCompletePropertyData(response);
-        console.log('🔄 PROPERTY FETCH: Complete property state updated');
+        setCompletePropertyData(data);
+        console.log('🗺️ BOUNDARY FETCH: Property state updated with boundaries!');
         
       } catch (error) {
-        console.error('❌ PROPERTY FETCH ERROR:', error);
-        console.error('❌ PROPERTY FETCH ERROR TYPE:', typeof error);
-        console.error('❌ PROPERTY FETCH ERROR MESSAGE:', error.message);
+        console.error('🔴 BOUNDARY FETCH FAILED:', error);
+        console.error('🔴 Error details:', error.message);
       } finally {
         setCompletePropertyLoading(false);
       }
