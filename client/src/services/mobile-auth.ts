@@ -286,7 +286,7 @@ export const getOfflineData = (): { user?: any; huntData?: any; isValid: boolean
 // Mobile authentication hook - simplified for iPhone Safari compatibility
 export const useMobileAuth = (): MobileAuthState => {
   // CRITICAL FIX: Enable server auth check for mobile app to get proper user data
-  const { data: serverUser, isLoading } = useQuery({
+  const { data: serverUser, isLoading: serverUserLoading } = useQuery({
     queryKey: ['/api/auth/user'],
     retry: false,
     staleTime: 5 * 60 * 1000, // 5 minutes
@@ -308,6 +308,9 @@ export const useMobileAuth = (): MobileAuthState => {
   // CRITICAL FIX: Use server user data when available, fallback to mobile cache
   const user = serverUser || mobileUser;
   
+  // CRITICAL FIX: Smart loading logic - only loading if we have no user data at all
+  const isLoading = serverUserLoading && !user;
+  
   // Very limited debug logging to prevent iPhone performance issues
   const shouldLog = Date.now() % 3000 < 100; // Log roughly every 3 seconds
   if (shouldLog) {
@@ -318,14 +321,15 @@ export const useMobileAuth = (): MobileAuthState => {
       finalUser: !!user,
       userEmail: user?.email || 'none',
       isAuthenticated,
-      isLoading
+      serverUserLoading,
+      finalIsLoading: isLoading
     });
   }
   
   return {
     isAuthenticated,
     user: user, // CRITICAL FIX: Return the combined user data
-    isLoading: isLoading,
+    isLoading: isLoading, // CRITICAL FIX: Smart loading - only if no user data
     canAccessOffline: isAuthenticated,
     guestAccessToken: localStorage.getItem('guest_invitation_token') || undefined
   };
