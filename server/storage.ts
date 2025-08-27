@@ -1122,7 +1122,12 @@ export class DatabaseStorage implements IStorage {
   async getAllActiveHuntsForUser(userId: string): Promise<any[]> {
     try {
       const user = await this.getUser(userId);
-      if (!user?.email) return [];
+      if (!user?.email) {
+        console.log("🔧 DEBUG: No user or email found for userId:", userId);
+        return [];
+      }
+
+      console.log("🔧 DEBUG: Looking for hunts for user:", userId, "email:", user.email);
 
       // Get hunts where user is the creator
       const createdHunts = await db
@@ -1133,6 +1138,7 @@ export class DatabaseStorage implements IStorage {
           huntDate: huntInvitations.huntDate,
           huntEndDate: huntInvitations.huntEndDate,
           status: huntInvitations.status,
+          creatorId: huntInvitations.creatorId,
           userRole: sql<string>`'creator'`
         })
         .from(huntInvitations)
@@ -1144,6 +1150,8 @@ export class DatabaseStorage implements IStorage {
           )
         );
 
+      console.log("🔧 DEBUG: Created hunts found:", createdHunts.length, createdHunts);
+
       // Get hunts where user is a recipient
       const invitedHunts = await db
         .select({
@@ -1153,6 +1161,7 @@ export class DatabaseStorage implements IStorage {
           huntDate: huntInvitations.huntDate,
           huntEndDate: huntInvitations.huntEndDate,
           status: huntInvitations.status,
+          creatorId: huntInvitations.creatorId,
           userRole: sql<string>`'recipient'`
         })
         .from(huntInvitations)
@@ -1165,12 +1174,15 @@ export class DatabaseStorage implements IStorage {
           )
         );
 
+      console.log("🔧 DEBUG: Invited hunts found:", invitedHunts.length, invitedHunts);
+
       // Combine and deduplicate (in case user is both creator and recipient)
       const allHunts = [...createdHunts, ...invitedHunts];
       const uniqueHunts = allHunts.filter((hunt, index, self) => 
         index === self.findIndex(h => h.id === hunt.id)
       );
 
+      console.log("🔧 DEBUG: Final unique hunts:", uniqueHunts.length, uniqueHunts);
       return uniqueHunts;
     } catch (error) {
       console.error("Error getting all active hunts for user:", error);
