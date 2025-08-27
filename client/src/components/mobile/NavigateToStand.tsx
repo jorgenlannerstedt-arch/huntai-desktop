@@ -86,28 +86,14 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
     // Approach 1: Direct fetch with aggressive timeout
     const fetchBoundaries = async () => {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => {
-        console.log('⏰ BOUNDARY FETCH: Aborting after 5 seconds');
-        controller.abort();
-      }, 5000);
+      console.log('🎯 SIMPLIFIED: Removing complex timeouts and controllers');
 
       try {
-        console.log('🎯 ATTEMPT 1: Direct fetch with abort controller');
-        const response = await fetch(`/api/properties/${selectedProperty.id}`, {
-          method: 'GET',
-          credentials: 'include',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-mobile-auth-id': user.id,
-            'Cache-Control': 'no-cache'
-          },
-          signal: controller.signal
-        });
+        console.log('🎯 SIMPLE FETCH: Direct request');
+        const response = await fetch(`/api/properties/${selectedProperty.id}`);
 
         clearTimeout(timeoutId);
-        console.log('✅ BOUNDARY RESPONSE:', response.status, response.statusText);
-        console.log('🔍 BOUNDARY RESPONSE: Headers:', Array.from(response.headers.entries()));
+        console.log('✅ BOUNDARY RESPONSE:', response.status);
 
         if (response.ok) {
           console.log('🎯 BOUNDARY RESPONSE: Starting JSON parsing...');
@@ -1141,45 +1127,24 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     assignedStands: [] as any[] // Empty - only populate from real hunt data
   });
 
-  // FORCE HUNT NAME UPDATE - Run on every render to ensure correct data
+  // Update hunt name and welcome message when data is available
   useEffect(() => {
-    console.log('🔥 HUNT NAME FORCE UPDATE - ALWAYS RUNS');
-    
-    if (!user) {
-      console.log('🔥 No user - skipping');
-      return;
-    }
+    if (!user || !activeHuntId || !propHuntData) return;
 
     const displayName = user.firstName && user.lastName 
       ? `${user.firstName} ${user.lastName}`
       : user.email ? user.email.split('@')[0] : "Användare";
     
-    console.log('🔥 Display name:', displayName);
-    console.log('🔥 activeHuntId:', activeHuntId);
-    console.log('🔥 propHuntData:', propHuntData ? 'EXISTS' : 'NULL');
+    const huntTitle = (propHuntData as any)?.title || "Aktiv jakt";
+    const huntName = huntTitle;
+    const userName = `Välkommen till ${huntTitle}, ${displayName}`;
     
-    if (activeHuntId && propHuntData) {
-      const huntTitle = (propHuntData as any)?.title || "Aktiv jakt";
-      const huntName = huntTitle;
-      const userName = `Välkommen till ${huntTitle}, ${displayName}`;
-      
-      console.log('🔥 SETTING CORRECT HUNT DATA NOW!');
-      console.log('🔥 huntName:', huntName);
-      console.log('🔥 userName:', userName);
-      
-      setCurrentHunt(prev => ({
-        ...prev,
-        name: huntName,
-        userName: userName
-      }));
-    } else {
-      console.log('🔥 No active hunt - standard welcome');
-      setCurrentHunt(prev => ({
-        ...prev,
-        userName: `Välkommen ${displayName}`
-      }));
-    }
-  }); // NO DEPENDENCIES - runs on every render
+    setCurrentHunt(prev => ({
+      ...prev,
+      name: huntName,
+      userName: userName
+    }));
+  }, [user, activeHuntId, propHuntData]);
 
   // Update hunt data when hunt invitation data loads (only if hasActiveHunt)
   useEffect(() => {
