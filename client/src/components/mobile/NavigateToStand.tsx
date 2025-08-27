@@ -2712,9 +2712,19 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
       {/* TheBox - only show when not in active mode */}
       {/* DEBUG INFO: activeMode=${activeMode}, selectedMode=${selectedMode}, huntMode=${huntMode} */}
+      {(() => {
+        console.log('🎯 THEBOX DATA DEBUG:', {
+          guestHuntData: guestHuntData ? { title: guestHuntData.title } : 'null',
+          currentHuntName: currentHunt.name,
+          currentHuntUserName: currentHunt.userName,
+          finalHuntName: guestHuntData ? guestHuntData.title : currentHunt.name,
+          finalUserName: currentHunt.userName
+        });
+        return null;
+      })()}
       {!activeMode && (
         <TheBox 
-          huntName={guestHuntData ? guestHuntData.title : currentHunt.name}
+          huntName={currentHunt.name}
           passName={huntMode === 'briefing' ? '' : currentHunt.passName}
           userName={currentHunt.userName}
           currentDay={(huntingDayStatus as any)?.currentDay || currentHunt.currentDay}
