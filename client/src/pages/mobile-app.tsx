@@ -178,14 +178,22 @@ export default function MobileApp() {
       const result = await initiateOfflineAuthentication(emailOrPhone, password);
       if (result.success) {
         console.log('🎯 SCENARIO B: Login successful - will trigger startup check');
-        // Don't set screen here - let the startup effect handle it after authentication
         // Cache user data for offline use
         const userData = getCachedUserData();
         if (userData) {
           await cacheEssentialData(userData);
         }
-        // Trigger startup check for newly logged in user
-        refetchStartup();
+        
+        console.log('🔍 LOGIN DEBUG: Stored auth data:', {
+          hasAuthData: !!localStorage.getItem('mobile_auth_data'),
+          userData: userData,
+          timestamp: localStorage.getItem('mobile_auth_timestamp')
+        });
+        
+        // Force page refresh to ensure authentication state is properly detected
+        setTimeout(() => {
+          window.location.reload();
+        }, 100);
       } else {
         setAuthError(result.error || 'Inloggning misslyckades');
       }
