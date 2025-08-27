@@ -783,7 +783,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   const [assignmentsError, setAssignmentsError] = useState<any>(null);
 
   useEffect(() => {
-    if (activeHuntId) {
+    if (activeHuntId && huntAssignments === undefined) { // Only call if not already loaded
       console.log('🚀 FORCING DIRECT API CALL FOR ASSIGNMENTS:', activeHuntId);
       setAssignmentsLoading(true);
       
@@ -807,7 +807,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           setAssignmentsLoading(false);
         });
     }
-  }, [activeHuntId]);
+  }, [activeHuntId, huntAssignments]); // Added huntAssignments to dependencies
 
   // Log assignment query status
   console.log('🎯 ASSIGNMENT QUERY STATUS:', {
