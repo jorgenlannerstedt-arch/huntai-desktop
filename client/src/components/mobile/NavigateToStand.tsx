@@ -24,9 +24,11 @@ interface NavigateToStandProps {
   onMenuOpen?: () => void;
   hasActiveHunt?: boolean;
   user?: any;
+  selectedProperty?: any;
+  huntData?: any;
 }
 
-export default function NavigateToStand({ onMenuOpen, hasActiveHunt = true, user: propUser }: NavigateToStandProps) {
+export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, selectedProperty, huntData }: NavigateToStandProps) {
   
   // Type guard for user with required properties
   const hasUserData = (user: any): user is { firstName: string; lastName: string; email: string } => {

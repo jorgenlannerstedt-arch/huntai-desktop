@@ -25,9 +25,13 @@ import { apiRequest } from '@/lib/queryClient';
 import { useQuery } from '@tanstack/react-query';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'loading' | 'hunt-connect-prompt' | 'property-selection' | 'navigate-to-stand'>('loading');
   
-
+  // State for startup logic scenarios
+  const [startupData, setStartupData] = useState<any>(null);
+  const [selectedProperty, setSelectedProperty] = useState<any>(null);
+  const [huntToConnect, setHuntToConnect] = useState<any>(null);
+  
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
   const [authError, setAuthError] = useState<string>('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
@@ -38,12 +42,12 @@ export default function MobileApp() {
   const [passwordRecoverySuccess, setPasswordRecoverySuccess] = useState(false);
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
 
-  // Check for active hunts when authenticated - only when needed for navigation screen
-  const { data: activeHunts, isLoading: activeHuntsLoading } = useQuery({
-    queryKey: ['/api/my-active-hunts'],
-    enabled: isAuthenticated && !!user && currentScreen === 'navigate-to-stand',
-    staleTime: 60000, // Cache for 1 minute
-    refetchOnWindowFocus: false, // Don't refetch on window focus
+  // Startup check query - runs when authenticated to determine scenario
+  const { data: startupCheck, isLoading: startupLoading, refetch: refetchStartup } = useQuery({
+    queryKey: ['/api/mobile-startup-check'],
+    enabled: isAuthenticated && !!user,
+    staleTime: 30000, // Cache for 30 seconds
+    refetchOnWindowFocus: false,
   });
 
   // Mobile app state management
@@ -159,12 +163,15 @@ export default function MobileApp() {
     try {
       const result = await initiateOfflineAuthentication(emailOrPhone, password);
       if (result.success) {
-        setCurrentScreen('authenticated');
+        console.log('🎯 SCENARIO B: Login successful - will trigger startup check');
+        // Don't set screen here - let the startup effect handle it after authentication
         // Cache user data for offline use
         const userData = getCachedUserData();
         if (userData) {
           await cacheEssentialData(userData);
         }
+        // Trigger startup check for newly logged in user
+        refetchStartup();
       } else {
         setAuthError(result.error || 'Inloggning misslyckades');
       }
@@ -285,30 +292,49 @@ export default function MobileApp() {
     setCurrentScreen('navigate-to-stand');
   };
 
-  // Second useEffect to handle authentication state changes after initial load
+  // Main startup logic - determine which scenario applies
   useEffect(() => {
-    // Skip if we're still loading or in development mode
     const urlParams = new URLSearchParams(window.location.search);
     const isDevelopmentMode = urlParams.get('dev') === 'true';
     
-    if (isDevelopmentMode || isLoading) {
+    if (isDevelopmentMode || isLoading || startupLoading) {
       return;
     }
 
-    // Handle authentication state changes
-    if (isAuthenticated && user) {
-      console.log('User authenticated via auth service, caching data');
+    // Handle authentication state changes and startup scenarios
+    if (isAuthenticated && user && startupCheck) {
+      console.log('🎯 STARTUP: Processing scenarios with data:', startupCheck);
       cacheEssentialData(user);
+      setStartupData(startupCheck);
       
-      // Go directly to the hunting interface - no demo selection
-      console.log('User authenticated, showing hunting interface directly');
-      setCurrentScreen('navigate-to-stand');
-    } else if (!isAuthenticated && (currentScreen === 'authenticated' || currentScreen === 'navigate-to-stand')) {
+      // Implement the 5 scenarios
+      if (startupCheck.hasTodayHunts) {
+        // Scenario A: User has hunt invitation for TODAY
+        console.log('🎯 SCENARIO A: User has today hunt invitation');
+        setHuntToConnect(startupCheck.todayHunts[0]); // Take first hunt for today
+        setCurrentScreen('hunt-connect-prompt');
+      } else if (startupCheck.hasProperties) {
+        if (startupCheck.multipleProperties) {
+          // Scenario E: Multiple properties - show selection dialog
+          console.log('🎯 SCENARIO E: User has multiple properties');
+          setCurrentScreen('property-selection');
+        } else {
+          // Scenario C: Single property - show jaktmark without hunt menu
+          console.log('🎯 SCENARIO C: User has single property, no active hunt');
+          setSelectedProperty(startupCheck.properties[0]);
+          setCurrentScreen('navigate-to-stand');
+        }
+      } else {
+        // Scenario D: No properties - show map at user location
+        console.log('🎯 SCENARIO D: User has no properties');
+        setCurrentScreen('navigate-to-stand');
+      }
+    } else if (!isAuthenticated && (currentScreen === 'navigate-to-stand' || currentScreen === 'hunt-connect-prompt' || currentScreen === 'property-selection')) {
       // User was logged out, return to welcome screen
-      console.log('User logged out, returning to welcome screen');
+      console.log('🎯 User logged out, returning to welcome screen');
       setCurrentScreen('welcome');
     }
-  }, [isAuthenticated, user, isLoading, currentScreen]);
+  }, [isAuthenticated, user, isLoading, startupCheck, startupLoading, currentScreen]);
 
   // Loading screen
   if (currentScreen === 'loading') {
@@ -553,16 +579,101 @@ export default function MobileApp() {
     }
   }
 
-  // Navigate to Stand screen (Navigera till S1)
+  // Hunt Connection Prompt - Scenario A & B
+  if (currentScreen === 'hunt-connect-prompt') {
+    return (
+      <div className="w-full h-screen overflow-hidden bg-gray-900 flex items-center justify-center">
+        <div className="bg-white rounded-lg p-6 m-4 max-w-sm">
+          <h2 className="text-xl font-bold mb-4 text-center">Jaktkallelse idag!</h2>
+          <p className="text-gray-700 mb-4 text-center">
+            Du har en jaktkallelse för <strong>{huntToConnect?.title}</strong> idag.
+          </p>
+          <p className="text-gray-600 mb-6 text-center text-sm">
+            Vill du ansluta till jakten?
+          </p>
+          <div className="flex gap-3">
+            <button
+              onClick={() => {
+                // Connect to hunt - go to hunt interface with active hunt
+                console.log('🎯 User connecting to hunt:', huntToConnect?.id);
+                setCurrentScreen('navigate-to-stand');
+              }}
+              className="flex-1 bg-green-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-green-700"
+            >
+              Anslut
+            </button>
+            <button
+              onClick={() => {
+                // Decline - proceed with normal scenarios (C, D, or E)
+                console.log('🎯 User declined hunt connection, checking property scenarios');
+                setHuntToConnect(null);
+                
+                if (startupData?.hasProperties) {
+                  if (startupData.multipleProperties) {
+                    setCurrentScreen('property-selection');
+                  } else {
+                    setSelectedProperty(startupData.properties[0]);
+                    setCurrentScreen('navigate-to-stand');
+                  }
+                } else {
+                  setCurrentScreen('navigate-to-stand');
+                }
+              }}
+              className="flex-1 bg-gray-300 text-gray-700 py-3 px-4 rounded-lg font-medium hover:bg-gray-400"
+            >
+              Hoppa över
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Property Selection - Scenario E
+  if (currentScreen === 'property-selection') {
+    return (
+      <div className="w-full h-screen overflow-hidden bg-gray-900 flex items-center justify-center">
+        <div className="bg-white rounded-lg p-6 m-4 max-w-sm">
+          <h2 className="text-xl font-bold mb-4 text-center">Välj Jaktmark</h2>
+          <p className="text-gray-600 mb-6 text-center text-sm">
+            Du har tillgång till flera jaktmarker. Vilken vill du visa?
+          </p>
+          <div className="space-y-3">
+            {startupData?.properties?.map((property: any) => (
+              <button
+                key={property.id}
+                onClick={() => {
+                  console.log('🎯 User selected property:', property.name);
+                  setSelectedProperty(property);
+                  setCurrentScreen('navigate-to-stand');
+                }}
+                className="w-full bg-green-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-green-700 text-left"
+              >
+                {property.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Navigate to Stand screen - All scenarios end here
   if (currentScreen === 'navigate-to-stand') {
-    // Check if user has any active hunts (API returns object with hasActiveHunts boolean)
-    // Only show loading if we're actively loading, otherwise default to false
-    const hasActiveHunts = activeHunts ? (activeHunts as any)?.hasActiveHunts === true : false;
-    console.log('🔧 MobileApp: activeHunts =', activeHunts, 'hasActiveHunts =', hasActiveHunts, 'loading =', activeHuntsLoading);
+    // Determine if we have an active hunt (user connected to today's hunt)
+    const hasActiveHunt = !!huntToConnect;
+    const selectedPropertyData = selectedProperty || (startupData?.properties?.[0]);
+    
+    console.log('🎯 NavigateToStand - hasActiveHunt:', hasActiveHunt, 'selectedProperty:', selectedPropertyData?.name);
     
     return (
       <div className="w-full h-screen overflow-hidden">
-        <NavigateToStand hasActiveHunt={hasActiveHunts} user={user} />
+        <NavigateToStand 
+          hasActiveHunt={hasActiveHunt} 
+          user={user}
+          selectedProperty={selectedPropertyData}
+          huntData={huntToConnect}
+        />
       </div>
     );
   }

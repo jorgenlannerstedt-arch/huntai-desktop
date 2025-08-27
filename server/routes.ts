@@ -1111,6 +1111,48 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  // Check for hunt invitations specifically for TODAY (mobile app startup logic)
+  app.get("/api/mobile-startup-check", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      // Get today's date in YYYY-MM-DD format
+      const today = new Date().toISOString().split('T')[0];
+      
+      // Get all hunt invitations for the user
+      const allInvitations = await storage.getActiveHuntInvitationsForUser(userId);
+      
+      // Filter for invitations that are happening TODAY
+      const todayInvitations = allInvitations.filter(invitation => {
+        const huntDate = new Date(invitation.huntDate).toISOString().split('T')[0];
+        return huntDate === today;
+      });
+      
+      // Get user's properties
+      const userProperties = await storage.getUserProperties(userId);
+      
+      res.json({
+        hasTodayHunts: todayInvitations.length > 0,
+        todayHunts: todayInvitations.map(inv => ({
+          id: inv.id,
+          title: inv.title,
+          huntDate: inv.huntDate,
+          propertyId: inv.propertyId
+        })),
+        hasProperties: userProperties.length > 0,
+        properties: userProperties.map(prop => ({
+          id: prop.id,
+          name: prop.name,
+          ownerId: prop.ownerId
+        })),
+        multipleProperties: userProperties.length > 1
+      });
+    } catch (error) {
+      console.error("Error checking mobile startup:", error);
+      res.status(500).json({ message: "Failed to check startup state" });
+    }
+  });
+
   // Hunt images endpoints
   app.get("/api/hunts/:id/images", isAuthenticated, async (req: any, res) => {
     try {
