@@ -301,6 +301,13 @@ export default function MobileApp() {
       return;
     }
 
+    // If not authenticated, ensure we're on welcome screen
+    if (!isAuthenticated && currentScreen !== 'welcome' && currentScreen !== 'create-account' && currentScreen !== 'login' && currentScreen !== 'password-recovery') {
+      console.log('🎯 Not authenticated - redirecting to welcome screen');
+      setCurrentScreen('welcome');
+      return;
+    }
+
     // Handle authentication state changes and startup scenarios
     if (isAuthenticated && user && startupCheck) {
       console.log('🎯 STARTUP: Processing scenarios with data:', startupCheck);
