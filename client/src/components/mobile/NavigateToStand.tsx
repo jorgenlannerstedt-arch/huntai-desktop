@@ -779,7 +779,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
   // FORCE DIRECT API CALL - Bypass TanStack Query that's not working
   const [huntAssignments, setHuntAssignments] = useState<any>(undefined);
-  const [assignmentsLoading, setAssignmentsLoading] = useState(true);
+  const [assignmentsLoading, setAssignmentsLoading] = useState(!activeHuntId); // Only load if needed
   const [assignmentsError, setAssignmentsError] = useState<any>(null);
 
   useEffect(() => {
@@ -827,7 +827,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
   // FORCE DIRECT API CALL FOR HUNT DATA - Bypass TanStack Query
   const [apiHuntData, setApiHuntData] = useState<any>(undefined);
-  const [huntDataLoading, setHuntDataLoading] = useState(true);
+  const [huntDataLoading, setHuntDataLoading] = useState(!!activeHuntId && hasProperties); // Only load if needed
   const [huntDataError, setHuntDataError] = useState<any>(null);
 
   useEffect(() => {
@@ -869,9 +869,9 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     enabled: Boolean(activeHuntId && hasProperties), // Only load when we have an active hunt and properties
   });
 
-  // FORCE DIRECT API CALL FOR HUNTING STANDS - Bypass TanStack Query
+  // FORCE DIRECT API CALL FOR HUNTING STANDS - Bypass TanStack Query  
   const [huntingStands, setHuntingStands] = useState<any[]>([]);
-  const [standsLoading, setStandsLoading] = useState(true);
+  const [standsLoading, setStandsLoading] = useState(hasProperties); // Only load if needed
   const [standsError, setStandsError] = useState<Error | null>(null);
 
   useEffect(() => {
