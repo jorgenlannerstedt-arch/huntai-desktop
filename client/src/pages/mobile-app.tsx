@@ -45,9 +45,10 @@ export default function MobileApp() {
   // Startup check query - runs when authenticated to determine scenario
   const { data: startupCheck, isLoading: startupLoading, refetch: refetchStartup } = useQuery({
     queryKey: ['/api/mobile-startup-check'],
-    enabled: isAuthenticated && !isLoading && !!user, // CRITICAL FIX: Wait for actual server user data
+    enabled: isAuthenticated && !!user, // CRITICAL FIX: Remove isLoading dependency
     staleTime: 0, // CRITICAL FIX: Don't cache startup check - always fetch fresh
     refetchOnWindowFocus: false,
+    retry: false, // CRITICAL FIX: Don't retry on mobile to prevent loading loops
   });
 
   // Mobile app state management
@@ -332,8 +333,13 @@ export default function MobileApp() {
       startupCheckData: startupCheck
     });
     
-    if (isDevelopmentMode || isLoading || startupLoading) {
-      console.log('🔍 STARTUP: Skipping due to loading/dev mode');
+    if (isDevelopmentMode) {
+      console.log('🔍 STARTUP: Skipping due to dev mode');
+      return;
+    }
+    
+    if (isLoading || startupLoading) {
+      console.log('🔍 STARTUP: Skipping due to loading state', { isLoading, startupLoading });
       return;
     }
 
