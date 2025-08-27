@@ -194,11 +194,9 @@ export default function MobileApp() {
         setAuthError('');
         setIsLoggingIn(false);
         
-        // For iPhone Safari, add a longer delay to ensure localStorage is properly written
-        setTimeout(() => {
-          refetchStartup();
-          console.log('🔍 LOGIN SUCCESS: Triggering startup check after delay');
-        }, 200);
+        // For iPhone Safari, just refresh the page to ensure clean state
+        console.log('🔍 LOGIN SUCCESS: Refreshing page for clean auth state');
+        window.location.href = '/mobile-app';
       } else {
         setAuthError(result.error || 'Inloggning misslyckades');
       }

@@ -283,7 +283,7 @@ export const getOfflineData = (): { user?: any; huntData?: any; isValid: boolean
   }
 };
 
-// Mobile authentication hook
+// Mobile authentication hook - simplified for iPhone Safari compatibility
 export const useMobileAuth = (): MobileAuthState => {
   const { data: user, isLoading } = useQuery({
     queryKey: ['/api/auth/user'],
@@ -292,35 +292,33 @@ export const useMobileAuth = (): MobileAuthState => {
     enabled: false, // Disable server auth check for mobile app - we use offline auth
   });
   
-  // Use mobile auth data instead of separate cached data
-  const isAuthenticated = isUserAuthenticated();
-  const mobileUser = getCachedUserData();
+  // Simplified authentication check for iPhone Safari compatibility
+  const authData = localStorage.getItem('mobile_auth_data');
+  const authTimestamp = localStorage.getItem('mobile_auth_timestamp');
+  const isAuthenticated = !!(authData && authTimestamp);
+  const mobileUser = authData ? (() => {
+    try {
+      return JSON.parse(authData);
+    } catch (e) {
+      return null;
+    }
+  })() : null;
   
-  // Force recheck of localStorage data on every render to catch changes after login
-  const hasValidAuth = !!localStorage.getItem('mobile_auth_data') && 
-                      !!localStorage.getItem('mobile_auth_timestamp') && 
-                      isAuthenticated;
-  
-  // Prevent infinite loops on iPhone by limiting debug logging frequency
-  const now = Date.now();
-  const lastLog = parseInt(localStorage.getItem('last_auth_debug_log') || '0');
-  if (now - lastLog > 1000) { // Only log once per second max
-    localStorage.setItem('last_auth_debug_log', now.toString());
-    console.log('🔍 MOBILE AUTH DEBUG:', {
-      isAuthenticated,
-      hasValidAuth,
-      mobileUser: mobileUser ? { id: mobileUser.id, email: mobileUser.email } : null,
-      hasStoredData: !!localStorage.getItem('mobile_auth_data'),
-      timestamp: localStorage.getItem('mobile_auth_timestamp'),
-      userAgent: navigator.userAgent.includes('iPhone') ? 'iPhone' : 'Other'
+  // Very limited debug logging to prevent iPhone performance issues
+  const shouldLog = Date.now() % 5000 < 100; // Log roughly every 5 seconds
+  if (shouldLog) {
+    console.log('🔍 MOBILE AUTH:', {
+      hasAuth: !!authData,
+      hasUser: !!mobileUser,
+      userEmail: mobileUser?.email || 'none'
     });
   }
   
   return {
-    isAuthenticated: hasValidAuth,
+    isAuthenticated,
     user: mobileUser,
-    isLoading: false, // Never loading since we don't fetch from server
-    canAccessOffline: hasValidAuth,
+    isLoading: false,
+    canAccessOffline: isAuthenticated,
     guestAccessToken: localStorage.getItem('guest_invitation_token') || undefined
   };
 };
