@@ -17,20 +17,38 @@ export async function apiRequest(
     credentials: "include",
   };
 
+  // Add mobile auth header if available
+  const mobileAuthData = localStorage.getItem('mobile_auth_data');
+  const baseHeaders: Record<string, string> = {};
+  
+  if (mobileAuthData) {
+    try {
+      const authData = JSON.parse(mobileAuthData);
+      if (authData.id) {
+        baseHeaders['x-mobile-auth-id'] = authData.id;
+      }
+    } catch (e) {
+      // Invalid auth data, ignore
+    }
+  }
+
   if (body && method !== "GET") {
     // Handle FormData for file uploads
     if (body instanceof FormData) {
       options.body = body;
+      options.headers = baseHeaders;
       // Don't set Content-Type for FormData - browser sets it automatically with boundary
     } else {
       options.headers = {
         "Content-Type": "application/json",
+        ...baseHeaders
       };
       options.body = JSON.stringify(body);
     }
   } else if (method === "GET") {
     options.headers = {
       "Content-Type": "application/json",
+      ...baseHeaders
     };
   }
 
@@ -46,8 +64,24 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
+    // Add mobile auth header if available
+    const mobileAuthData = localStorage.getItem('mobile_auth_data');
+    const headers: Record<string, string> = {};
+    
+    if (mobileAuthData) {
+      try {
+        const authData = JSON.parse(mobileAuthData);
+        if (authData.id) {
+          headers['x-mobile-auth-id'] = authData.id;
+        }
+      } catch (e) {
+        // Invalid auth data, ignore
+      }
+    }
+
     const res = await fetch(queryKey[0] as string, {
       credentials: "include",
+      headers
     });
 
     if (unauthorizedBehavior === "returnNull" && res.status === 401) {

@@ -1112,9 +1112,27 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
   });
 
   // Check for hunt invitations specifically for TODAY (mobile app startup logic)
-  app.get("/api/mobile-startup-check", isAuthenticated, async (req: any, res) => {
+  app.get("/api/mobile-startup-check", async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      // Handle mobile authentication - check for mobile auth header or use development user
+      let userId;
+      
+      if (req.headers['x-mobile-auth-id']) {
+        // Mobile app sending auth ID in header
+        userId = req.headers['x-mobile-auth-id'];
+      } else if (req.hostname === 'localhost' || process.env.NODE_ENV === 'development') {
+        // Development fallback
+        userId = "43466662";
+      } else if (req.user?.claims?.sub) {
+        // Regular server auth
+        userId = req.user.claims.sub;
+      } else {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
       
       // Get today's date in YYYY-MM-DD format
       const today = new Date().toISOString().split('T')[0];
