@@ -59,31 +59,36 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   
   console.log('🔍 COMPLETE PROPERTY DIRECT FETCH CHECK:', {
     user: !!user,
+    userId: user?.id,
     selectedProperty: !!selectedProperty,
     selectedPropertyId: selectedProperty?.id,
     needsCompleteData: needsCompletPropertyData,
     hasNoBoundaries: !selectedProperty?.boundaryCoordinates,
     shouldFetch: !!user && !!selectedProperty?.id && needsCompletPropertyData,
-    effect_will_run: !!user && !!selectedProperty?.id && needsCompletPropertyData
+    effect_will_run: !!user && !!selectedProperty?.id && needsCompletPropertyData,
+    DEPENDENCY_DEBUG: {
+      userIdExists: !!user?.id,
+      propertyIdExists: !!selectedProperty?.id,
+      userIdValue: user?.id,
+      propertyIdValue: selectedProperty?.id
+    }
   });
 
   // REMOVED PROBLEMATIC FORCE TRIGGER - was causing crashes
   
-  // BULLETPROOF BOUNDARY LOADING - Multiple fallback approaches
+  // FORCE BOUNDARY LOADING - Remove ALL conditions that block execution
   useEffect(() => {
-    console.log('🔥 BOUNDARY USEEFFECT TRIGGERED:', {
-      user: !!user,
-      selectedPropertyId: selectedProperty?.id,
-      needsData: needsCompletPropertyData,
-      hasData: !!completePropertyData
+    console.log('🔥 BOUNDARY USEEFFECT FINALLY TRIGGERED!');
+    console.log('🔥 DEPS:', {
+      userId: user?.id,
+      propertyId: selectedProperty?.id
     });
-
-    if (!user || !selectedProperty?.id || !needsCompletPropertyData || completePropertyData) {
-      console.log('🚫 BOUNDARY LOADER: Skipping -', { 
-        user: !!user, 
-        selectedPropertyId: selectedProperty?.id, 
-        needsData: needsCompletPropertyData,
-        alreadyHasData: !!completePropertyData
+    
+    // FORCE EXECUTION - ignore all blocking conditions for now
+    if (!user?.id || !selectedProperty?.id) {
+      console.log('🚫 BOUNDARY LOADER: Missing critical data', {
+        userId: user?.id,
+        propertyId: selectedProperty?.id
       });
       return;
     }
