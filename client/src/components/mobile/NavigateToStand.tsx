@@ -874,34 +874,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   const [standsLoading, setStandsLoading] = useState(false); // Start false, set true only when needed
   const [standsError, setStandsError] = useState<Error | null>(null);
 
-  useEffect(() => {
-    if (hasProperties && huntingStands.length === 0 && !standsLoading) { // Only call if not already loading
-      console.log('🚀 FORCING DIRECT API CALL FOR HUNTING STANDS');
-      setStandsLoading(true);
-      
-      fetch('/api/properties')
-        .then(response => {
-          console.log('🎯 PROPERTIES RESPONSE STATUS:', response.status);
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-          return response.json();
-        })
-        .then(properties => {
-          console.log('🎯 PROPERTIES DIRECT FETCH SUCCESS:', properties);
-          // Extract stands from first property
-          const stands = properties[0]?.stands || [];
-          setHuntingStands(stands);
-          setStandsError(null);
-          setStandsLoading(false);
-        })
-        .catch(error => {
-          console.error('🚨 PROPERTIES DIRECT FETCH ERROR:', error);
-          setStandsError(error);
-          setStandsLoading(false);
-        });
-    }
-  }, [hasProperties, huntingStands.length]);
+  // REMOVED: Conflicting API call that was preventing the correct hunt stands from loading
 
   useEffect(() => {
     console.log('🔧 STARTUP: Checking if user has properties AND active hunt before loading hunting stands');
