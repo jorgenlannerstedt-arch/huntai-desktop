@@ -782,14 +782,16 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   const { data: huntAssignments, isLoading: assignmentsLoading, error: assignmentsError } = useQuery({
     queryKey: [`/api/mobile-hunt/${activeHuntId}/my-assignments`],
     enabled: !!activeHuntId, // SIMPLIFIED: Just check for activeHuntId - force the call
-    retry: false, // Don't retry if user has no access
-    onError: (error) => {
-      console.error('🚨 ASSIGNMENTS QUERY ERROR:', error);
-    },
-    onSuccess: (data) => {
-      console.log('🎯 ASSIGNMENTS QUERY SUCCESS:', data);
-    }
+    retry: false // Don't retry if user has no access
   });
+
+  // Log query results separately (TanStack Query v5 compatible)
+  if (assignmentsError) {
+    console.error('🚨 ASSIGNMENTS QUERY ERROR:', assignmentsError);
+  }
+  if (huntAssignments) {
+    console.log('🎯 ASSIGNMENTS QUERY SUCCESS:', huntAssignments);
+  }
 
   // Log assignment query status
   console.log('🎯 ASSIGNMENT QUERY STATUS:', {
@@ -1097,7 +1099,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       // Handle empty assignments - valid state meaning no stands assigned
       if (stands.length === 0) {
         console.log('🎯 CRITICAL: Valid empty assignments - user has no assigned stands');
-        setHuntState(prevState => ({
+        setCurrentHunt(prevState => ({
           ...prevState,
           name: "HuntAi",
           userName: (huntAssignments as any).recipientName || user?.firstName + " " + user?.lastName || "",
