@@ -108,7 +108,8 @@ export default function MobileApp() {
     // Check if user is already authenticated
     if (isAuthenticated && user) {
       await cacheEssentialData(user);
-      setCurrentScreen('authenticated');
+      // FIXED: Go directly to NavigateToStand since we disabled startup check
+      setCurrentScreen('navigate-to-stand');
       return;
     }
 
