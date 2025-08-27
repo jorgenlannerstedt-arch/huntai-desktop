@@ -1118,6 +1118,66 @@ export class DatabaseStorage implements IStorage {
     }
   }
 
+  // Get all active hunts for a user (both created and invited)
+  async getAllActiveHuntsForUser(userId: string): Promise<any[]> {
+    try {
+      const user = await this.getUser(userId);
+      if (!user?.email) return [];
+
+      // Get hunts where user is the creator
+      const createdHunts = await db
+        .select({
+          id: huntInvitations.id,
+          title: huntInvitations.title,
+          propertyId: huntInvitations.propertyId,
+          huntDate: huntInvitations.huntDate,
+          huntEndDate: huntInvitations.huntEndDate,
+          status: huntInvitations.status,
+          userRole: sql<string>`'creator'`
+        })
+        .from(huntInvitations)
+        .where(
+          and(
+            eq(huntInvitations.creatorId, userId),
+            eq(huntInvitations.status, "sent"),
+            gte(huntInvitations.huntDate, new Date())
+          )
+        );
+
+      // Get hunts where user is a recipient
+      const invitedHunts = await db
+        .select({
+          id: huntInvitations.id,
+          title: huntInvitations.title,
+          propertyId: huntInvitations.propertyId,
+          huntDate: huntInvitations.huntDate,
+          huntEndDate: huntInvitations.huntEndDate,
+          status: huntInvitations.status,
+          userRole: sql<string>`'recipient'`
+        })
+        .from(huntInvitations)
+        .innerJoin(huntInvitationRecipients, eq(huntInvitations.id, huntInvitationRecipients.invitationId))
+        .where(
+          and(
+            eq(huntInvitationRecipients.recipientEmail, user.email),
+            eq(huntInvitations.status, "sent"),
+            gte(huntInvitations.huntDate, new Date())
+          )
+        );
+
+      // Combine and deduplicate (in case user is both creator and recipient)
+      const allHunts = [...createdHunts, ...invitedHunts];
+      const uniqueHunts = allHunts.filter((hunt, index, self) => 
+        index === self.findIndex(h => h.id === hunt.id)
+      );
+
+      return uniqueHunts;
+    } catch (error) {
+      console.error("Error getting all active hunts for user:", error);
+      return [];
+    }
+  }
+
   // Check if user is within hunting property (with 500m buffer)
   async isUserWithinHuntingProperty(propertyId: number, userLat: number, userLng: number): Promise<boolean> {
     try {

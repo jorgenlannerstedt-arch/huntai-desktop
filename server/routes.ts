@@ -1105,8 +1105,8 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
         return res.status(401).json({ message: "Unauthorized" });
       }
       
-      // Get active hunt invitations for the user
-      const activeInvitations = await storage.getActiveHuntInvitationsForUser(userId);
+      // Get active hunt invitations for the user (both created and invited)
+      const activeInvitations = await storage.getAllActiveHuntsForUser(userId);
       
       // Format the hunts for mobile app consumption
       const formattedHunts = activeInvitations.map(invitation => ({
@@ -1155,8 +1155,8 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       // Get today's date in YYYY-MM-DD format
       const today = new Date().toISOString().split('T')[0];
       
-      // Get all hunt invitations for the user
-      const allInvitations = await storage.getActiveHuntInvitationsForUser(userId);
+      // Get all hunt invitations for the user (both created and invited)
+      const allInvitations = await storage.getAllActiveHuntsForUser(userId);
       
       // Filter for invitations that are happening TODAY
       const todayInvitations = allInvitations.filter(invitation => {
