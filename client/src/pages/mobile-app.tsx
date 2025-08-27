@@ -370,6 +370,10 @@ export default function MobileApp() {
         console.log('🎯 SCENARIO A: User has today hunt invitation');
         setHuntToConnect(startupCheck.todayHunts[0]); // Take first hunt for today
         setCurrentScreen('hunt-connect-prompt');
+      } else if (hasConnectedToHunt) {
+        // User has already connected to hunt - stay connected and on hunt screen
+        console.log('🎯 ALREADY CONNECTED: User already connected to hunt, staying on hunt screen');
+        // Don't change anything - keep existing hunt connection and screen
       } else if (startupCheck.hasProperties) {
         if (startupCheck.multipleProperties) {
           // Scenario E: Multiple properties - show selection dialog
