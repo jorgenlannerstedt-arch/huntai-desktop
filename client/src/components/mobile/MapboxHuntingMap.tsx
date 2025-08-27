@@ -655,6 +655,10 @@ export default function MapboxHuntingMap({
   const safeUserProperties = Array.isArray(userProperties) ? userProperties : [];
   console.log('🗺️ MapboxHuntingMap DEBUG - hasProperties:', hasProperties, 'userProperties:', safeUserProperties?.length, 'firstProperty:', safeUserProperties?.[0]?.name);
   
+  // Debug the actual property structure
+  console.log('🗺️ PROPERTY STRUCTURE DEBUG:', safeUserProperties[0]);
+  console.log('🗺️ Available property keys:', safeUserProperties[0] ? Object.keys(safeUserProperties[0]) : 'none');
+  
   const bergvikProperty = (hasProperties && safeUserProperties.length > 0) ? {
     id: safeUserProperties[0]?.id || 1,
     name: safeUserProperties[0]?.name || "Property",
