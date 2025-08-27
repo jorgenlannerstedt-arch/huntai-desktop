@@ -25,7 +25,6 @@ export default function MobileWelcomeImproved({
           className="w-full h-full object-cover min-h-screen"
         />
       </div>
-      
       {/* Content overlay with proper React components */}
       <div className="relative z-10 flex flex-col h-full">
         {/* Logo at the top with consistent positioning */}
@@ -125,13 +124,11 @@ export default function MobileWelcomeImproved({
         
         {/* Copyright footer */}
         <div className="pb-6 px-4 text-center">
-          <p className="text-black opacity-50 mobile-text-safe"
+          <p className="text-black opacity-50 mobile-text-safe text-[12px]"
              style={{ 
                fontSize: 'clamp(9px, 2.5vw, 11px)',
                fontFamily: 'Inter, sans-serif'
-             }}>
-            © 2025 Huntbase
-          </p>
+             }}>©2025 HuntAi - Alla rättigheter förbehålles</p>
         </div>
       </div>
     </div>
