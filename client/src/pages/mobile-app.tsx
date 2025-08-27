@@ -190,14 +190,15 @@ export default function MobileApp() {
           timestamp: localStorage.getItem('mobile_auth_timestamp')
         });
         
-        // Clear any existing auth error
+        // Clear any existing auth error and set loading to false
         setAuthError('');
+        setIsLoggingIn(false);
         
-        // Force the component to re-render and redirect after a brief moment to ensure localStorage is properly read
+        // For iPhone Safari, add a longer delay to ensure localStorage is properly written
         setTimeout(() => {
-          setIsLoggingIn(false);
           refetchStartup();
-        }, 50);
+          console.log('🔍 LOGIN SUCCESS: Triggering startup check after delay');
+        }, 200);
       } else {
         setAuthError(result.error || 'Inloggning misslyckades');
       }
@@ -327,11 +328,17 @@ export default function MobileApp() {
       return;
     }
 
-    // If not authenticated, ensure we're on welcome screen
+    // If not authenticated, ensure we're on welcome screen (with delay to prevent iPhone Safari race conditions)
     if (!isAuthenticated && currentScreen !== 'welcome' && currentScreen !== 'create-account' && currentScreen !== 'login' && currentScreen !== 'password-recovery') {
-      console.log('🎯 Not authenticated - redirecting to welcome screen');
-      setCurrentScreen('welcome');
-      return;
+      // Add delay for iPhone Safari to properly detect localStorage changes
+      const hasRecentAuth = localStorage.getItem('mobile_auth_timestamp');
+      const recentLogin = hasRecentAuth && (Date.now() - parseInt(hasRecentAuth)) < 5000; // 5 second window
+      
+      if (!recentLogin) {
+        console.log('🎯 Not authenticated - redirecting to welcome screen');
+        setCurrentScreen('welcome');
+        return;
+      }
     }
 
     // Handle authentication state changes and startup scenarios
