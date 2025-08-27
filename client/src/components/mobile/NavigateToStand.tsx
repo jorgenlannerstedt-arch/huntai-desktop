@@ -937,7 +937,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         message = `${displayName}, gå med i en jakt eller skapa din jaktmark för att komma igång.`;
       } else if (hasProperties === true || hasPropertyAccess === true) {
         // CRITICAL FIX: Property owners and members should always see their passes for admin purposes
-        message = displayName;
+        message = `tillbaka ${displayName}`;
       } else {
         // Still loading properties
         message = `${displayName}, laddar...`;
@@ -3677,27 +3677,6 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
                 <ChevronRight className="w-5 h-5 text-gray-300" />
               </button>
 
-              {/* 8b. Logga ut - MOVED BACK inside Om HuntAi section as requested */}
-              <button
-                onClick={() => {
-                  setMenuOpen(false);
-                  mobileLogout();
-                }}
-                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg ml-4"
-              >
-                <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
-                    <LogOut className="w-5 h-5 text-white" />
-                  </div>
-                  <span 
-                    className="text-base text-white"
-                    style={{ fontFamily: 'Rockwell, serif' }}
-                  >
-                    Logga ut
-                  </span>
-                </div>
-                <ChevronRight className="w-5 h-5 text-gray-300" />
-              </button>
 
               {/* 9. Avbryt navigering till pass - Only show when actively navigating */}
               {isNavigatingToPass && (
