@@ -93,24 +93,27 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     idsMatch: user?.id === (hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] ? userProperties[0].ownerId : null)
   });
 
-  // Check for active hunts first
+  // Check for active hunts first - but prioritize hunt data passed from mobile app
   const { data: activeHunts, isLoading: activeHuntsLoading } = useQuery({
     queryKey: ['/api/my-active-hunts'],
-    enabled: !!user,
+    enabled: !!user && !hasActiveHunt, // Only load when no hunt data passed from mobile app
     staleTime: 30000
   });
 
-  // Get the first active hunt ID, if any
-  const activeHuntId = activeHunts && Array.isArray(activeHunts) && activeHunts.length > 0 ? activeHunts[0]?.id : null;
+  // CRITICAL FIX: Use hunt data from mobile app connection if available
+  const activeHuntId = hasActiveHunt && huntData ? (huntData as any).id : (activeHunts && Array.isArray(activeHunts) && activeHunts.length > 0 ? activeHunts[0]?.id : null);
   const hasActiveHuntData = !!activeHuntId;
   
-  console.log('🔧 ACTIVE HUNT DEBUG - activeHunts:', activeHunts, 'activeHuntId:', activeHuntId, 'hasActiveHuntData:', hasActiveHuntData);
+  console.log('🔧 ACTIVE HUNT DEBUG - activeHunts:', activeHunts, 'activeHuntId:', activeHuntId, 'hasActiveHuntData:', hasActiveHuntData, 'mobileAppHuntData:', hasActiveHunt ? (huntData as any)?.id : 'none');
 
   const { data: huntInvitationData } = useQuery({
     queryKey: [`/api/mobile-hunt/${activeHuntId}`],
-    enabled: Boolean(user && activeHuntId && hasProperties), // Only load when we have an active hunt and properties
+    enabled: Boolean(user && activeHuntId && hasProperties) && !hasActiveHunt, // Skip if hunt data already passed from mobile app
     staleTime: 30000
   });
+
+  // CRITICAL FIX: Use hunt data from mobile app if available, otherwise use API data
+  const effectiveHuntData = hasActiveHunt && huntData ? huntData : huntInvitationData;
   
   // State management
   const [, setLocation] = useLocation();
@@ -958,10 +961,10 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
   // Update hunt data when hunt invitation data loads (only if hasActiveHunt)
   useEffect(() => {
-    if (hasActiveHunt && huntData && (huntData as any).title) {
+    if (hasActiveHunt && effectiveHuntData && (effectiveHuntData as any).title) {
       setCurrentHunt(prev => ({
         ...prev,
-        name: (huntData as any).title
+        name: (effectiveHuntData as any).title
       }));
     } else if (!hasActiveHunt) {
       // Reset to generic app name when no active hunt
@@ -971,7 +974,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         passName: ""
       }));
     }
-  }, [huntData, hasActiveHunt]);
+  }, [effectiveHuntData, hasActiveHunt]);
 
   // Check for selected pass from localStorage on component mount and when storage changes
   useEffect(() => {
@@ -3418,7 +3421,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
                         transcribedText: editableText,
                         sessionNumber: 1, // Current session number
                         standName: currentHunt.passName, // Current pass name
-                        huntDate: huntInvitationData && typeof huntInvitationData === 'object' && 'huntDate' in huntInvitationData ? new Date((huntInvitationData as any).huntDate).toISOString().split('T')[0] : '2025-08-06', // Hunt date from invitation
+                        huntDate: effectiveHuntData && typeof effectiveHuntData === 'object' && 'huntDate' in effectiveHuntData ? new Date((effectiveHuntData as any).huntDate).toISOString().split('T')[0] : '2025-08-06', // Hunt date from invitation
                         huntInvitationId: activeHuntId // Dynamic hunt invitation ID
                       })
                     });
