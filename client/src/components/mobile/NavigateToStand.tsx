@@ -43,39 +43,44 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   // Use prop user directly - no redundant queries
   const user = propUser;
 
-  // Fetch properties data directly when user is available
+  // CRITICAL FIX: Use startup data if available, otherwise fetch properties
   const { data: userProperties, isLoading: propertiesLoading, error: propertiesError } = useQuery({
     queryKey: ["/api/properties"],
-    enabled: !!user,
+    enabled: !!user && !selectedProperty, // Only fetch if no startup data provided
     staleTime: 30000,
     retry: 3,
     retryDelay: 1000
   });
 
-  // Properties data management
+  // Properties data management - prioritize startup data
+  const effectiveProperties = selectedProperty ? [selectedProperty] : userProperties;
+  const effectivePropertiesLoading = selectedProperty ? false : propertiesLoading;
+  
   console.log('🏠 PROPERTIES QUERY DEBUG:', { 
     user: !!user, 
+    selectedProperty: !!selectedProperty,
     userProperties: userProperties, 
-    propertiesLoading, 
+    effectiveProperties: effectiveProperties,
+    propertiesLoading: effectivePropertiesLoading, 
     propertiesError,
-    enabled: !!user 
+    enabled: !!user && !selectedProperty 
   });
 
-  // Determine if user has hunting properties - with loading safety check
-  const hasProperties = !propertiesLoading && userProperties && Array.isArray(userProperties) && userProperties.length > 0;
+  // Determine if user has hunting properties - use startup data if available
+  const hasProperties = !effectivePropertiesLoading && effectiveProperties && Array.isArray(effectiveProperties) && effectiveProperties.length > 0;
   
   // Get the first property ID for membership check - with safety check
-  const firstPropertyId = hasProperties && userProperties && userProperties[0] ? userProperties[0].id : null;
+  const firstPropertyId = hasProperties && effectiveProperties && effectiveProperties[0] ? effectiveProperties[0].id : null;
   
   // Check if user is a member of the first property
   const { data: propertyMembers } = useQuery({
     queryKey: [`/api/properties/${firstPropertyId}/members`],
-    enabled: !!firstPropertyId && !propertiesLoading,
+    enabled: !!firstPropertyId && !effectivePropertiesLoading,
     staleTime: 30000
   });
   
   // CRITICAL FIX: Proper property ownership check with safety guards
-  const isPropertyOwner = hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] && userProperties[0].ownerId === user?.id;
+  const isPropertyOwner = hasProperties && effectiveProperties && Array.isArray(effectiveProperties) && effectiveProperties[0] && effectiveProperties[0].ownerId === user?.id;
   const isPropertyMember = propertyMembers && Array.isArray(propertyMembers) && 
                           propertyMembers.some((member: any) => member && typeof member === 'object' && member.userId === user?.id);
   const hasPropertyAccess = isPropertyOwner || isPropertyMember;
@@ -88,9 +93,9 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     hasPropertyAccess,
     userId: user?.id,
     userIdType: typeof user?.id,
-    propertyOwnerId: hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] ? userProperties[0].ownerId : null,
-    propertyOwnerIdType: hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] ? typeof userProperties[0].ownerId : null,
-    idsMatch: user?.id === (hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] ? userProperties[0].ownerId : null)
+    propertyOwnerId: hasProperties && effectiveProperties && Array.isArray(effectiveProperties) && effectiveProperties[0] ? effectiveProperties[0].ownerId : null,
+    propertyOwnerIdType: hasProperties && effectiveProperties && Array.isArray(effectiveProperties) && effectiveProperties[0] ? typeof effectiveProperties[0].ownerId : null,
+    idsMatch: user?.id === (hasProperties && effectiveProperties && Array.isArray(effectiveProperties) && effectiveProperties[0] ? effectiveProperties[0].ownerId : null)
   });
 
   // Check for active hunts first - but prioritize hunt data passed from mobile app
