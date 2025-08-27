@@ -67,27 +67,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     effect_will_run: !!user && !!selectedProperty?.id && needsCompletPropertyData
   });
 
-  // FORCE BOUNDARY LOADING - Add this as backup if useEffect fails
-  if (user && selectedProperty?.id && needsCompletPropertyData && !completePropertyData && !completePropertyLoading) {
-    console.log('🔴 FORCE TRIGGER: Property boundaries needed but not loading - forcing fetch');
-    setCompletePropertyLoading(true);
-    
-    apiRequest(`/api/properties/${selectedProperty.id}`, {
-      method: 'GET',
-      headers: { 'x-mobile-auth-id': user.id }
-    }).then(response => {
-      console.log('✅ FORCE FETCH SUCCESS:', {
-        propertyId: response.id,
-        hasBoundaries: !!response.boundaryCoordinates,
-        boundariesCount: response.boundaryCoordinates?.length || 0
-      });
-      setCompletePropertyData(response);
-      setCompletePropertyLoading(false);
-    }).catch(error => {
-      console.error('❌ FORCE FETCH ERROR:', error);
-      setCompletePropertyLoading(false);
-    });
-  }
+  // REMOVED PROBLEMATIC FORCE TRIGGER - was causing crashes
   
   // BOUNDARY FIX: Direct fetch using same pattern as working hunt assignments
   useEffect(() => {

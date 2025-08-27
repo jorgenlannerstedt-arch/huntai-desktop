@@ -654,11 +654,21 @@ export default function MobileApp() {
           </p>
           <div className="flex gap-3">
             <button
-              onClick={() => {
-                // Connect to hunt - go to hunt interface with active hunt
-                console.log('🎯 User connecting to hunt:', huntToConnect?.id);
-                setHasConnectedToHunt(true); // Mark as connected
-                setCurrentScreen('navigate-to-stand');
+              onClick={(e) => {
+                console.log('🔴 ANSLUT BUTTON CLICKED!!! Event:', e);
+                console.log('🔴 huntToConnect:', huntToConnect);
+                console.log('🔴 currentScreen before:', currentScreen);
+                
+                try {
+                  // Connect to hunt - go to hunt interface with active hunt
+                  console.log('🎯 User connecting to hunt:', huntToConnect?.id);
+                  setHasConnectedToHunt(true); // Mark as connected
+                  console.log('🔴 About to set navigate-to-stand screen...');
+                  setCurrentScreen('navigate-to-stand');
+                  console.log('🔴 Screen changed successfully!');
+                } catch (error) {
+                  console.error('🔴 ERROR in Anslut click handler:', error);
+                }
               }}
               className="flex-1 bg-green-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-green-700"
             >
