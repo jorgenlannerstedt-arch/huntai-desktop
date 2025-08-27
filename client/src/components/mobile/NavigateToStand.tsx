@@ -66,62 +66,47 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     shouldFetch: !!user && !!selectedProperty?.id && needsCompletPropertyData
   });
   
-  // Direct fetch for complete property data - bypassing React Query
+  // BOUNDARY FIX: Direct fetch using same pattern as working hunt assignments
   useEffect(() => {
-    const fetchCompleteProperty = async () => {
+    const fetchCompletePropertyData = async () => {
       if (!user || !selectedProperty?.id || !needsCompletPropertyData) {
-        console.log('🚫 DIRECT FETCH: Skipping fetch -', { user: !!user, selectedPropertyId: selectedProperty?.id, needsCompleteData: needsCompletPropertyData });
+        console.log('🚫 PROPERTY FETCH: Skipping -', { user: !!user, selectedPropertyId: selectedProperty?.id, needsCompleteData: needsCompletPropertyData });
         return;
       }
       
-      console.log('🚀 DIRECT FETCH: Loading complete property data from /api/properties/' + selectedProperty.id);
+      console.log('🚀 PROPERTY FETCH: Direct API call for complete property data:', selectedProperty.id);
       setCompletePropertyLoading(true);
       
       try {
-        // Add timeout to prevent hanging
-        const timeoutPromise = new Promise((_, reject) => 
-          setTimeout(() => reject(new Error('Fetch timeout after 10 seconds')), 10000)
-        );
+        const url = `/api/properties/${selectedProperty.id}`;
+        console.log('🔗 PROPERTY FETCH: Calling', url);
         
-        const fetchPromise = fetch(`/api/properties/${selectedProperty.id}`, {
+        const response = await apiRequest(url, {
           method: 'GET',
-          credentials: 'include',
           headers: {
-            'Content-Type': 'application/json',
             'x-mobile-auth-id': user.id
           }
         });
         
-        console.log('🚀 DIRECT FETCH: Starting fetch with timeout...');
-        const response = await Promise.race([fetchPromise, timeoutPromise]);
-        console.log('🚀 DIRECT FETCH response status:', response.status, response.statusText);
+        console.log('✅ PROPERTY FETCH SUCCESS:', {
+          propertyId: response.id,
+          name: response.name,
+          hasBoundaries: !!response.boundaryCoordinates,
+          boundariesCount: response.boundaryCoordinates?.length || 0,
+          allKeys: Object.keys(response)
+        });
         
-        if (response.ok) {
-          const data = await response.json();
-          console.log('✅ DIRECT FETCH SUCCESS - Complete property data loaded:', {
-            propertyId: data.id,
-            name: data.name,
-            hasBoundaries: !!data.boundaryCoordinates,
-            boundariesCount: data.boundaryCoordinates?.length || 0,
-            allKeys: Object.keys(data)
-          });
-          setCompletePropertyData(data);
-          console.log('🔄 DIRECT FETCH: State updated, completePropertyData should now be available');
-        } else {
-          console.error('❌ DIRECT FETCH FAILED:', response.status, response.statusText);
-          const errorText = await response.text();
-          console.error('❌ DIRECT FETCH ERROR BODY:', errorText);
-        }
+        setCompletePropertyData(response);
+        console.log('🔄 PROPERTY FETCH: Complete property state updated');
+        
       } catch (error) {
-        console.error('❌ DIRECT FETCH ERROR:', error);
-        console.error('❌ DIRECT FETCH ERROR STACK:', error.stack);
+        console.error('❌ PROPERTY FETCH ERROR:', error);
       } finally {
-        console.log('🏁 DIRECT FETCH: Finally block - setting loading to false');
         setCompletePropertyLoading(false);
       }
     };
     
-    fetchCompleteProperty();
+    fetchCompletePropertyData();
   }, [user?.id, selectedProperty?.id, needsCompletPropertyData]);
 
   // Properties data management - CRITICAL FIX: Always prioritize complete data when available
