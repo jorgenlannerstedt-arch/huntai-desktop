@@ -78,14 +78,22 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       setCompletePropertyLoading(true);
       
       try {
-        const response = await fetch(`/api/properties/${selectedProperty.id}`, {
+        // Add timeout to prevent hanging
+        const timeoutPromise = new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Fetch timeout after 10 seconds')), 10000)
+        );
+        
+        const fetchPromise = fetch(`/api/properties/${selectedProperty.id}`, {
           method: 'GET',
-          credentials: 'include', // Include session cookies
+          credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
-            'x-mobile-auth-id': user.id // Add mobile authentication header
+            'x-mobile-auth-id': user.id
           }
         });
+        
+        console.log('🚀 DIRECT FETCH: Starting fetch with timeout...');
+        const response = await Promise.race([fetchPromise, timeoutPromise]);
         console.log('🚀 DIRECT FETCH response status:', response.status, response.statusText);
         
         if (response.ok) {
