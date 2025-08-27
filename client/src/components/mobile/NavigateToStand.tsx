@@ -916,14 +916,17 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     assignedStands: [] as any[] // Empty - only populate from real hunt data
   });
 
-  // Update userName when user data loads
+  // Update userName when user data loads - CRITICAL: Fix user name display
   useEffect(() => {
     if (user) {
-      const displayName = (user as any).firstName && (user as any).lastName 
-        ? `${(user as any).firstName} ${(user as any).lastName}`
-        : (user as any).email 
-          ? (user as any).email.split('@')[0]
+      console.log('🔧 Setting userName from user data:', user);
+      const displayName = user.firstName && user.lastName 
+        ? `${user.firstName} ${user.lastName}`
+        : user.email 
+          ? user.email.split('@')[0]
           : "Användare";
+      
+      console.log('🔧 Final displayName:', displayName);
       
       // Different message based on whether user has properties
       let message;
@@ -3677,6 +3680,28 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
                 <ChevronRight className="w-5 h-5 text-gray-300" />
               </button>
 
+              {/* 8b. Logga ut - MOVED BACK inside Om HuntAi section as requested */}
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  mobileLogout();
+                }}
+                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg ml-4"
+              >
+                <div className="flex items-center space-x-3">
+                  <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
+                    <LogOut className="w-5 h-5 text-white" />
+                  </div>
+                  <span 
+                    className="text-base text-white"
+                    style={{ fontFamily: 'Rockwell, serif' }}
+                  >
+                    Logga ut
+                  </span>
+                </div>
+                <ChevronRight className="w-5 h-5 text-gray-300" />
+              </button>
+
               {/* 9. Avbryt navigering till pass - Only show when actively navigating */}
               {isNavigatingToPass && (
                 <button
@@ -3711,27 +3736,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
                 </button>
               )}
 
-              {/* 10. Logga ut */}
-              <button
-                onClick={() => {
-                  setMenuOpen(false);
-                  mobileLogout();
-                }}
-                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
-              >
-                <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
-                    <LogOut className="w-5 h-5 text-white" />
-                  </div>
-                  <span 
-                    className="text-base text-white"
-                    style={{ fontFamily: 'Rockwell, serif' }}
-                  >
-                    Logga ut
-                  </span>
-                </div>
-                <ChevronRight className="w-5 h-5 text-gray-300" />
-              </button>
+              {/* 10. Logga ut - REMOVED: Now inside Om HuntAi section */}
 
 
             </div>
