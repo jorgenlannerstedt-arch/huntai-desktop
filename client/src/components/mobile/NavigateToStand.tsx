@@ -71,10 +71,20 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     retryDelay: 1000
   });
 
-  // Properties data management - use complete data if available, otherwise startup data or fetched properties
-  const effectiveProperties = completePropertyData ? [completePropertyData] : 
+  // Properties data management - CRITICAL FIX: Always prioritize complete data when available
+  const effectiveProperties = completePropertyData && !completePropertyLoading ? [completePropertyData] : 
                               selectedProperty ? [selectedProperty] : 
                               userProperties;
+  
+  console.log('🔧 EFFECTIVE PROPERTIES SELECTION DEBUG:', {
+    completePropertyExists: !!completePropertyData,
+    completePropertyLoading,
+    selectedPropertyExists: !!selectedProperty, 
+    usingCompleteData: !!completePropertyData && !completePropertyLoading,
+    usingSelectedProperty: !completePropertyData || completePropertyLoading,
+    finalChoice: effectiveProperties === (completePropertyData && !completePropertyLoading ? [completePropertyData] : null) ? 'complete' : 
+                 effectiveProperties === (selectedProperty ? [selectedProperty] : null) ? 'selected' : 'userProperties'
+  });
   // CRITICAL FIX: Never show loading when we have selectedProperty - use it immediately while fetching complete data in background
   const effectivePropertiesLoading = selectedProperty ? false : propertiesLoading;
   
