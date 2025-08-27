@@ -18,6 +18,13 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
+### August 27, 2025 - Mobile Authentication & UI Fixes Complete
+- **AUTHENTICATION FIX**: Fixed mobile device authentication bypass causing unauthorized access to property borders
+- **UI LOADING FIX**: Resolved "Användare, laddar..." loading state stuck on TheBox for unauthenticated mobile users
+- **ADMIN MENU FIX**: Restricted "Jaktledare admin" menu item to only show for authenticated users with active hunts
+- **MOBILE ROUTING**: Enhanced mobile app startup logic to prevent unauthenticated users from accessing NavigateToStand component
+- **DATA CLEANUP**: Added automatic clearing of stale localStorage authentication data for proper mobile testing
+
 ### August 24, 2025 - Trophy Card Species Filtering System Complete
 - **CRITICAL BUG FIX**: Fixed trophy card click handlers that were completely broken due to React Hook order violations
 - **Navigation Fix**: Replaced window.location.href with React Router navigation using wouter's useLocation hook

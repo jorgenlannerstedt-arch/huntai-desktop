@@ -126,6 +126,17 @@ export const isUserAuthenticated = (): boolean => {
   const timestamp = parseInt(cachedTimestamp);
   const oneWeekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
   
+  // Additional check: verify the cached data is actually valid
+  try {
+    const authData = JSON.parse(cachedAuth);
+    if (!authData || !authData.id) return false;
+  } catch (e) {
+    // Invalid cached data
+    localStorage.removeItem('mobile_auth_data');
+    localStorage.removeItem('mobile_auth_timestamp');
+    return false;
+  }
+  
   return timestamp > oneWeekAgo;
 };
 

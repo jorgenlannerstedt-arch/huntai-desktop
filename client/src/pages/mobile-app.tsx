@@ -62,15 +62,22 @@ export default function MobileApp() {
     // Enable offline functionality
     enableOfflineMode();
 
-    // Check URL for direct access to NavigateToStand for iPhone testing
+    // Clear any stale mobile auth data if we're not actually authenticated
+    if (!isAuthenticated) {
+      localStorage.removeItem('mobile_auth_data');
+      localStorage.removeItem('mobile_auth_timestamp');
+      localStorage.removeItem('mobile_auth_method');
+    }
+
+    // Check URL for direct access to NavigateToStand for iPhone testing - ONLY for development
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('test') === 'navigate') {
+    if (urlParams.get('test') === 'navigate' && process.env.NODE_ENV === 'development') {
       setCurrentScreen('navigate-to-stand');
       return;
     }
 
-    // Check if user is already authenticated offline
-    if (isUserAuthenticated()) {
+    // Check if user is already authenticated offline - but only if we have real auth data
+    if (isUserAuthenticated() && isAuthenticated) {
       setCurrentScreen('authenticated');
       return;
     }
