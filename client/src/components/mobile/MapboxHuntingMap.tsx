@@ -1310,7 +1310,11 @@ export default function MapboxHuntingMap({
       // The unified updateAllPassMarkers() system now handles all hunting stand markers
       // Add property boundary if available
       if (property.boundaries && property.boundaries.length > 0) {
+        console.log('🗺️ BOUNDARY DEBUG - Processing', property.boundaries.length, 'boundary points');
+        console.log('🗺️ First boundary point:', property.boundaries[0]);
+        
         const coordinates = property.boundaries.map((point: any) => [point.longitude, point.latitude]);
+        console.log('🗺️ Processed coordinates sample:', coordinates.slice(0, 3));
         
         // Close the polygon
         coordinates.push(coordinates[0]);
