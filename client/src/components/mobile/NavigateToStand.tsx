@@ -1136,7 +1136,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     if (user) {
       console.log('🎯 HUNT WELCOME: Setting complete hunt data for user:', user);
       console.log('🎯 HUNT WELCOME: Active hunt ID:', activeHuntId);
-      console.log('🎯 HUNT WELCOME: huntToConnect:', huntToConnect);
+      console.log('🎯 HUNT WELCOME: effectiveHuntData:', effectiveHuntData);
       
       const displayName = user.firstName && user.lastName 
         ? `${user.firstName} ${user.lastName}`
@@ -1150,8 +1150,9 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       let huntName = "HuntAi"; // Default app name
       let userName = "";
       
-      if (activeHuntId && huntToConnect) {
-        huntName = huntToConnect.title || `Jakt på ${selectedProperty?.name}` || "Aktiv jakt";
+      if (activeHuntId && effectiveHuntData) {
+        const huntTitle = (effectiveHuntData as any)?.title || `Jakt på ${selectedProperty?.name}` || "Aktiv jakt";
+        huntName = huntTitle;
         userName = `Välkommen till ${huntName}, ${displayName}`;
         console.log('🎯 HUNT WELCOME: Active hunt detected!');
         console.log('🎯 HUNT WELCOME: Hunt name set to:', huntName);
@@ -1179,7 +1180,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         userName: "laddar..."
       }));
     }
-  }, [user, hasProperties, activeHuntId, huntToConnect, selectedProperty]);
+  }, [user, hasProperties, activeHuntId, effectiveHuntData, selectedProperty]);
 
   // Update hunt data when hunt invitation data loads (only if hasActiveHunt)
   useEffect(() => {
