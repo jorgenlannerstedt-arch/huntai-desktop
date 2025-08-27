@@ -648,15 +648,25 @@ export default function MapboxHuntingMap({
   }, [selectedAreaName, mapLoaded, huntMode]);
 
   // Use authenticated user's actual properties from database - NO hardcoded boundaries for security
-  const bergvikProperty = (hasProperties && userProperties.find(p => p.name === "Bergvik")) ? {
-    id: userProperties.find(p => p.name === "Bergvik")?.id || 1,
-    name: "Bergvik",
-    boundaries: userProperties.find(p => p.name === "Bergvik")?.boundaryCoordinates || [],
+  console.log('🗺️ MapboxHuntingMap DEBUG - hasProperties:', hasProperties, 'userProperties:', userProperties?.length, 'firstProperty:', userProperties?.[0]?.name);
+  
+  const bergvikProperty = (hasProperties && userProperties && Array.isArray(userProperties) && userProperties.length > 0) ? {
+    id: userProperties[0]?.id || 1,
+    name: userProperties[0]?.name || "Property",
+    boundaries: userProperties[0]?.boundaryCoordinates || [],
     huntingStands: [
       // Legacy stands disabled when using passLocation - prevents duplicate markers
     ],
-    huntingAreas: userProperties.find(p => p.name === "Bergvik")?.huntingAreas || []
-  } : { boundaries: [], huntingStands: [], huntingAreas: [] };
+    huntingAreas: userProperties[0]?.huntingAreas || []
+  } : { 
+    id: 0,
+    name: "No Property", 
+    boundaries: [], 
+    huntingStands: [], 
+    huntingAreas: [] 
+  };
+  
+  console.log('🗺️ MapboxHuntingMap DEBUG - bergvikProperty:', bergvikProperty.name, 'boundaries:', bergvikProperty.boundaries?.length, 'areas:', bergvikProperty.huntingAreas?.length);
 
   useEffect(() => {
     if (!mapContainer.current) return;
