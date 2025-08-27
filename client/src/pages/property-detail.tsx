@@ -2166,8 +2166,8 @@ export default function PropertyDetailPage() {
                             await Promise.all(promises);
                             
                             toast({
-                              title: "Inbjudningar skickade",
-                              description: `${validMembers.length} inbjudningar har skickats till jaktlaget`,
+                              title: "Medlemmar tillagda",
+                              description: `${validMembers.length} medlemmar har lagts till i jaktlaget`,
                             });
 
                             // Reset form
@@ -2180,14 +2180,14 @@ export default function PropertyDetailPage() {
                             console.error('Error sending invitations:', error);
                             toast({
                               title: "Fel",
-                              description: "Kunde inte skicka inbjudningar. Försök igen.",
+                              description: "Kunde inte lägga till medlemmar. Försök igen.",
                               variant: "destructive"
                             });
                           }
                         }}
                       >
-                        <Mail className="h-4 w-4 mr-2" />
-                        Skicka alla inbjudningar
+                        <Users className="h-4 w-4 mr-2" />
+                        Lägg till alla medlemmar
                       </Button>
                     </div>
                   </div>

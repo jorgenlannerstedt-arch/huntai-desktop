@@ -4229,76 +4229,81 @@ Huntcenter
     try {
       const userId = req.user.claims.sub;
       const propertyId = parseInt(req.params.id);
-      const { invitedName, invitedEmail, invitedPhone, role, expiresAt } = req.body;
+      const { invitedName, invitedEmail, invitedPhone, role } = req.body;
       
-      // Validate required fields - email is now mandatory
-      const validationResult = insertPropertyInvitationSchema.safeParse({
-        propertyId,
-        invitedBy: userId,
-        invitedName,
-        invitedEmail,
-        invitedPhone,
-        role: role || "hunter",
-        permissions: ["contribute_hunts"],
-        inviteCode: "temp", // Will be generated below
-        expiresAt: new Date(expiresAt),
-        status: "pending",
-      });
-
-      if (!validationResult.success) {
-        return res.status(400).json({ 
-          message: "Ogiltig data",
-          errors: validationResult.error.issues 
+      // Instead of creating invitation, directly add user as member
+      // First check if user with this email already exists
+      let existingUser = await storage.getUserByEmailOrPhone(invitedEmail);
+      
+      if (!existingUser) {
+        // Create new user account
+        const nameParts = invitedName.split(' ');
+        const firstName = nameParts[0] || 'Användare';
+        const lastName = nameParts.slice(1).join(' ') || '';
+        
+        existingUser = await storage.createUser({
+          firstName,
+          lastName,
+          email: invitedEmail,
+          phone: invitedPhone || '',
+          profileImageUrl: null
         });
       }
       
-      // Generate unique invite code
-      const inviteCode = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
-      
-      const invitation = await storage.createPropertyInvitation({
-        propertyId,
-        invitedBy: userId,
-        invitedName,
-        invitedEmail,
-        invitedPhone,
-        role: role || "hunter",
-        permissions: ["contribute_hunts"],
-        inviteCode,
-        expiresAt: new Date(expiresAt),
-        status: "pending",
-      });
-
-      // Send email invitation if email is provided
-      if (invitedEmail) {
-        try {
-          const property = await storage.getProperty(propertyId);
-          const inviter = await storage.getUser(userId);
-          const inviterName = inviter?.firstName && inviter?.lastName 
-            ? `${inviter.firstName} ${inviter.lastName}`
-            : inviter?.username || inviter?.email || 'Okänd användare';
-          
-          // Create invitation link
-          const invitationLink = `${req.get('host')?.includes('localhost') ? 'http' : 'https'}://${req.get('host')}/guest-access/${inviteCode}`;
-          
-          await sendGuestInvitationEmail(
-            invitedEmail,
-            invitedName || 'Gästjägare',
-            property?.name || 'Jaktmark',
-            invitationLink,
-            new Date().toISOString().split('T')[0], // Start date (today)
-            new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // End date (30 days from now)
-            'noreply@resend.dev'
-          );
-        } catch (emailError) {
-          console.error('Error sending invitation email:', emailError);
-          // Continue even if email fails
-        }
+      // Check if user is already a member
+      const existingMember = await db
+        .select()
+        .from(propertyMembers)
+        .where(and(
+          eq(propertyMembers.propertyId, propertyId),
+          eq(propertyMembers.userId, existingUser.id)
+        ))
+        .limit(1);
+        
+      if (existingMember.length > 0) {
+        return res.status(400).json({ message: "Användaren är redan medlem i jaktlaget" });
       }
       
-      res.json(invitation);
+      // Add user directly as property member
+      await db.insert(propertyMembers).values({
+        propertyId,
+        userId: existingUser.id,
+        role: role || 'hunter'
+      });
+      
+      // Send a simple confirmation email instead of invitation
+      try {
+        const property = await storage.getProperty(propertyId);
+        const emailProvider = createEmailProvider();
+        await emailProvider.sendEmail({
+          to: invitedEmail,
+          subject: 'Välkommen till jaktlaget!',
+          html: `
+            <h2>Välkommen till jaktlaget!</h2>
+            <p>Hej ${invitedName}!</p>
+            <p>Du har lagts till som medlem i jaktlaget för <strong>${property?.name || 'jaktmarken'}</strong>.</p>
+            <p>Du kan nu logga in på HuntAi med din e-postadress: <strong>${invitedEmail}</strong></p>
+            <p>Logga in på: <a href="https://huntai.se">huntai.se</a></p>
+            <p>Med vänliga hälsningar,<br>HuntAi-teamet</p>
+          `
+        });
+      } catch (emailError) {
+        console.error('Failed to send confirmation email:', emailError);
+        // Don't fail the whole operation if email fails
+      }
+      
+      res.json({ 
+        message: 'Medlem tillagd',
+        user: {
+          id: existingUser.id,
+          name: invitedName,
+          email: invitedEmail,
+          role: role || 'hunter'
+        }
+      });
     } catch (error) {
-      console.error("Error creating batch invitation:", error);
-      res.status(500).json({ message: "Misslyckades att skapa inbjudan" });
+      console.error("Error adding member:", error);
+      res.status(500).json({ message: "Misslyckades att lägga till medlem" });
     }
   });
 
