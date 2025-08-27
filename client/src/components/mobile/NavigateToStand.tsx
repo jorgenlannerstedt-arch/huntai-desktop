@@ -789,6 +789,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   useEffect(() => {
     console.log('🎯 HUNT ASSIGNMENTS CHANGED:', huntAssignments);
     console.log('🎯 Assignment loading state:', assignmentsLoading);
+    console.log('🎯 Assignment data type:', typeof huntAssignments);
+    console.log('🎯 Has assignedStands property:', huntAssignments && 'assignedStands' in huntAssignments);
   }, [huntAssignments, assignmentsLoading]);
 
   // Load hunt data with hunt day configurations for meeting points
@@ -1074,8 +1076,25 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     console.log('🎯 huntAssignments type:', typeof huntAssignments);
     console.log('🎯 assignedStands:', (huntAssignments as any)?.assignedStands);
     
-    if (huntAssignments && (huntAssignments as any).assignedStands && Array.isArray((huntAssignments as any).assignedStands) && (huntAssignments as any).assignedStands.length > 0) {
+    // CRITICAL FIX: Accept empty arrays as valid data (means no assigned stands)
+    if (huntAssignments && (huntAssignments as any).assignedStands && Array.isArray((huntAssignments as any).assignedStands)) {
       const stands = (huntAssignments as any).assignedStands;
+      
+      // Handle empty assignments - valid state meaning no stands assigned
+      if (stands.length === 0) {
+        console.log('🎯 CRITICAL: Valid empty assignments - user has no assigned stands');
+        setHuntState(prevState => ({
+          ...prevState,
+          name: "HuntAi",
+          userName: (huntAssignments as any).recipientName || user?.firstName + " " + user?.lastName || "",
+          currentDay: 1,
+          totalDays: 1,
+          currentPassIndex: 0,
+          passName: "" // No pass assigned
+        }));
+        return;
+      }
+      
       const uniqueDays = Array.from(new Set(stands.map((s: any) => s.day || 1)));
       const currentDay = 1; // Always start with day 1
       
