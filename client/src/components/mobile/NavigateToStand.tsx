@@ -2454,29 +2454,6 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         </div>
       )}
 
-      {/* QR Scanner for guest access - only show for users with no property access and no guest hunt */}
-      {!activeMode && hasProperties === false && !guestHuntData && (
-        <div className="fixed bottom-32 left-4 right-4 z-[1000]">
-          <div className="bg-green-600 rounded-lg p-4 shadow-lg">
-            <div className="text-center mb-3">
-              <QrCode className="w-8 h-8 mx-auto mb-2 text-white" />
-              <h3 className="text-white font-bold text-lg" style={{ fontFamily: 'Rockwell, serif' }}>
-                Anslut till jakt
-              </h3>
-              <p className="text-green-100 text-sm">
-                Skanna en QR-kod från en jaktledare för att gå med i jakten som gäst
-              </p>
-            </div>
-            <button
-              onClick={() => setShowQRScanner(true)}
-              disabled={guestAccessLoading}
-              className="w-full bg-white text-green-700 py-3 px-4 rounded-lg font-bold hover:bg-gray-100 transition-colors disabled:opacity-50"
-            >
-              {guestAccessLoading ? 'Ansluter...' : 'Skanna QR-kod'}
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* TheBox - only show when not in active mode */}
       {/* DEBUG INFO: activeMode=${activeMode}, selectedMode=${selectedMode}, huntMode=${huntMode} */}
@@ -3591,29 +3568,33 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
                 </button>
               )}
 
-              {/* 5. Visa QR-kod för jakten - Only show if has active hunt */}
-              {hasActiveHunt && (
-                <button
-                  onClick={() => {
-                    setMenuOpen(false);
+              {/* 5. QR kod - Show QR code if has active hunt, scanner if not */}
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  if (hasActiveHunt || guestHuntData) {
+                    // User has active hunt - show QR code for sharing
                     setLocation('/mobile/hunt-qr-code');
-                  }}
-                  className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
-                >
-                  <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                      <QrCode className="w-5 h-5 text-gray-700" />
-                    </div>
-                    <span 
-                      className="text-base text-white"
-                      style={{ fontFamily: 'Rockwell, serif' }}
-                    >
-                      Visa QR-kod för jakten
-                    </span>
+                  } else {
+                    // User has no active hunt - open QR scanner to join hunt
+                    setShowQRScanner(true);
+                  }
+                }}
+                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
+              >
+                <div className="flex items-center space-x-3">
+                  <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                    <QrCode className="w-5 h-5 text-gray-700" />
                   </div>
-                  <ChevronRight className="w-5 h-5 text-gray-300" />
-                </button>
-              )}
+                  <span 
+                    className="text-base text-white"
+                    style={{ fontFamily: 'Rockwell, serif' }}
+                  >
+                    QR kod
+                  </span>
+                </div>
+                <ChevronRight className="w-5 h-5 text-gray-300" />
+              </button>
 
               {/* 6. Jaktledare admin - Only show during development */}
               <button
