@@ -322,7 +322,18 @@ export default function MobileApp() {
     const urlParams = new URLSearchParams(window.location.search);
     const isDevelopmentMode = urlParams.get('dev') === 'true';
     
+    console.log('🔍 STARTUP USEEFFECT DEBUG:', {
+      isDevelopmentMode,
+      isLoading,
+      startupLoading,
+      isAuthenticated,
+      hasUser: !!user,
+      hasStartupCheck: !!startupCheck,
+      startupCheckData: startupCheck
+    });
+    
     if (isDevelopmentMode || isLoading || startupLoading) {
+      console.log('🔍 STARTUP: Skipping due to loading/dev mode');
       return;
     }
 

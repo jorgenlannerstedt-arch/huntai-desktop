@@ -309,7 +309,7 @@ export const useMobileAuth = (): MobileAuthState => {
   const user = serverUser || mobileUser;
   
   // Very limited debug logging to prevent iPhone performance issues
-  const shouldLog = Date.now() % 5000 < 100; // Log roughly every 5 seconds
+  const shouldLog = Date.now() % 3000 < 100; // Log roughly every 3 seconds
   if (shouldLog) {
     console.log('🔍 MOBILE AUTH DEBUG:', {
       hasAuth: !!authData,
@@ -317,7 +317,8 @@ export const useMobileAuth = (): MobileAuthState => {
       hasMobileUser: !!mobileUser,
       finalUser: !!user,
       userEmail: user?.email || 'none',
-      isAuthenticated
+      isAuthenticated,
+      isLoading
     });
   }
   
