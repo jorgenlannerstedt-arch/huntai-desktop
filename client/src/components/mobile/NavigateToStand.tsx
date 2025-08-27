@@ -76,96 +76,31 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
   // REMOVED PROBLEMATIC FORCE TRIGGER - was causing crashes
   
-  // FORCE BOUNDARY LOADING - Remove ALL conditions that block execution
+  // NUCLEAR OPTION - No conditions, no dependencies, force execution
   useEffect(() => {
-    console.log('🔥 BOUNDARY USEEFFECT FINALLY TRIGGERED!');
-    console.log('🔥 DEPS:', {
-      userId: user?.id,
-      propertyId: selectedProperty?.id
-    });
+    console.log('🚨 NUCLEAR USEEFFECT RUNS UNCONDITIONALLY');
     
-    // FORCE EXECUTION - ignore all blocking conditions for now
-    if (!user?.id || !selectedProperty?.id) {
-      console.log('🚫 BOUNDARY LOADER: Missing critical data', {
-        userId: user?.id,
-        propertyId: selectedProperty?.id
-      });
-      return;
-    }
-
-    console.log('🎯 BULLETPROOF BOUNDARY LOADER: Starting multiple approaches for property', selectedProperty.id);
-    setCompletePropertyLoading(true);
-
-    // Approach 1: Direct fetch with aggressive timeout
-    const fetchBoundaries = async () => {
-      console.log('🎯 SIMPLIFIED: Removing complex timeouts and controllers');
-
-      try {
-        console.log('🎯 SIMPLE FETCH: Direct request');
-        const response = await fetch(`/api/properties/${selectedProperty.id}`);
-        console.log('✅ BOUNDARY RESPONSE:', response.status);
-
-        if (response.ok) {
-          const data = await response.json();
-          console.log('🎉 BOUNDARIES SUCCESS:', data.boundaryCoordinates?.length || 0, 'coordinates');
-          
+    if (user?.id && selectedProperty?.id) {
+      console.log('🎯 FORCING BOUNDARY FETCH - Nuclear option');
+      setCompletePropertyLoading(true);
+      
+      // Direct fetch with zero complexity
+      fetch(`/api/properties/${selectedProperty.id}`)
+        .then(response => {
+          console.log('🎉 NUCLEAR FETCH RESPONSE:', response.status);
+          return response.json();
+        })
+        .then(data => {
+          console.log('🎉 NUCLEAR SUCCESS:', data.boundaryCoordinates?.length || 0, 'coordinates');
           setCompletePropertyData(data);
-          console.log('🗺️ BOUNDARIES: Property data state updated successfully!');
-          console.log('🗺️ BOUNDARIES: Map will receive', data.boundaryCoordinates?.length || 0, 'boundary coordinates');
-          
-          // FORCE a re-render of the map component
-          setTimeout(() => {
-            console.log('🗺️ BOUNDARIES: Forced refresh for map rendering');
-          }, 100);
-          
-          return;
-        } else {
-          console.error('🔴 BOUNDARY RESPONSE: Non-OK status:', response.status, response.statusText);
-        }
-        
-        throw new Error(`Failed: ${response.status}`);
-      } catch (error) {
-        clearTimeout(timeoutId);
-        console.error('🔴 BOUNDARY FETCH FAILED:', error.message);
-        
-        // Approach 2: Force cache bypass with timestamp
-        console.log('🎯 ATTEMPT 2: Cache bypass with timestamp');
-        try {
-          const timestamp = Date.now();
-          const response2 = await fetch(`/api/properties/${selectedProperty.id}?t=${timestamp}`, {
-            method: 'GET',
-            credentials: 'include',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-mobile-auth-id': user.id,
-              'Cache-Control': 'no-cache, no-store, must-revalidate',
-              'Pragma': 'no-cache'
-            }
-          });
-
-          if (response2.ok) {
-            const data2 = await response2.json();
-            console.log('🎉 ATTEMPT 2 SUCCESS!', {
-              boundaries: data2.boundaryCoordinates?.length || 0
-            });
-            
-            if (data2.boundaryCoordinates?.length > 0) {
-              setCompletePropertyData(data2);
-              return;
-            }
-          }
-        } catch (error2) {
-          console.error('🔴 ATTEMPT 2 FAILED:', error2.message);
-        }
-        
-        console.error('🔴 ALL BOUNDARY LOADING ATTEMPTS FAILED');
-      } finally {
-        setCompletePropertyLoading(false);
-      }
-    };
-
-    fetchBoundaries();
-  }, [user?.id, selectedProperty?.id]);
+          setCompletePropertyLoading(false);
+        })
+        .catch(error => {
+          console.error('🔴 NUCLEAR FETCH ERROR:', error);
+          setCompletePropertyLoading(false);
+        });
+    }
+  }); // No dependency array = runs every render
 
   // Properties data management - CRITICAL FIX: Always prioritize complete data when available
   const effectiveProperties = completePropertyData && !completePropertyLoading ? [completePropertyData] : 
