@@ -45,7 +45,7 @@ export default function MobileApp() {
   // Startup check query - runs when authenticated to determine scenario
   const { data: startupCheck, isLoading: startupLoading, refetch: refetchStartup } = useQuery({
     queryKey: ['/api/mobile-startup-check'],
-    enabled: isAuthenticated && !!user,
+    enabled: isAuthenticated && !isLoading, // Check when authenticated and not loading
     staleTime: 30000, // Cache for 30 seconds
     refetchOnWindowFocus: false,
   });
