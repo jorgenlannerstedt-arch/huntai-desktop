@@ -52,9 +52,23 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     retryDelay: 1000
   });
 
-  // Properties data management - prioritize startup data
-  const effectiveProperties = selectedProperty ? [selectedProperty] : userProperties;
-  const effectivePropertiesLoading = selectedProperty ? false : propertiesLoading;
+  // BOUNDARY FIX: Fetch complete property data when selectedProperty exists but lacks boundary data
+  const needsCompletPropertyData = selectedProperty && !selectedProperty.boundaryCoordinates;
+  const { data: completePropertyData, isLoading: completePropertyLoading } = useQuery({
+    queryKey: [`/api/properties/${selectedProperty?.id}`],
+    enabled: !!user && !!selectedProperty && needsCompletPropertyData,
+    staleTime: 30000,
+    retry: 3,
+    retryDelay: 1000
+  });
+
+  // Properties data management - use complete data if available, otherwise startup data or fetched properties
+  const effectiveProperties = completePropertyData ? [completePropertyData] : 
+                              selectedProperty ? [selectedProperty] : 
+                              userProperties;
+  const effectivePropertiesLoading = selectedProperty ? 
+                                    (needsCompletPropertyData ? completePropertyLoading : false) : 
+                                    propertiesLoading;
   
   console.log('🏠 PROPERTIES QUERY DEBUG:', { 
     user: !!user, 
