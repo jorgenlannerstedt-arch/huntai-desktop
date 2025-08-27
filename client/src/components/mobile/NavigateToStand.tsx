@@ -54,9 +54,18 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
   // BOUNDARY FIX: Fetch complete property data when selectedProperty exists but lacks boundary data
   const needsCompletPropertyData = selectedProperty && !selectedProperty.boundaryCoordinates;
+  console.log('🔍 COMPLETE PROPERTY QUERY ENABLED CHECK:', {
+    user: !!user,
+    selectedProperty: !!selectedProperty,
+    selectedPropertyId: selectedProperty?.id,
+    needsCompleteData: needsCompletPropertyData,
+    hasNoBoundaries: !selectedProperty?.boundaryCoordinates,
+    finalEnabled: !!user && !!selectedProperty?.id && needsCompletPropertyData
+  });
+  
   const { data: completePropertyData, isLoading: completePropertyLoading } = useQuery({
     queryKey: [`/api/properties/${selectedProperty?.id}`],
-    enabled: !!user && !!selectedProperty && needsCompletPropertyData,
+    enabled: !!user && !!selectedProperty?.id && needsCompletPropertyData,
     staleTime: 30000,
     retry: 3,
     retryDelay: 1000
