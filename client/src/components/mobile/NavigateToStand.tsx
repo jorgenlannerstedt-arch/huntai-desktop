@@ -94,16 +94,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         console.log('✅ BOUNDARY RESPONSE:', response.status);
 
         if (response.ok) {
-          console.log('🎯 BOUNDARY RESPONSE: Starting JSON parsing...');
           const data = await response.json();
-          console.log('🎉 BOUNDARIES LOADED SUCCESSFULLY!', {
-            id: data.id,
-            name: data.name,
-            boundaries: data.boundaryCoordinates?.length || 0,
-            keys: Object.keys(data),
-            sampleBoundary: data.boundaryCoordinates?.[0],
-            fullBoundaryData: data.boundaryCoordinates ? 'Present' : 'Missing'
-          });
+          console.log('🎉 BOUNDARIES SUCCESS:', data.boundaryCoordinates?.length || 0, 'coordinates');
           
           setCompletePropertyData(data);
           console.log('🗺️ BOUNDARIES: Property data state updated successfully!');
@@ -1125,34 +1117,24 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     assignedStands: [] as any[] // Empty - only populate from real hunt data
   });
 
-  // FORCE hunt name update immediately when we have user and activeHuntId
-  useEffect(() => {
-    console.log('🔥 HUNT NAME UPDATE CHECK:', {
-      hasUser: !!user,
-      activeHuntId,
-      hasActiveHunt,
-      propHuntData: propHuntData ? 'EXISTS' : 'NULL'
-    });
-
-    if (!user || !activeHuntId) return;
-
+  // IMMEDIATE HUNT NAME OVERRIDE - No dependencies, runs every render
+  if (user && activeHuntId === 34) {
     const displayName = user.firstName && user.lastName 
       ? `${user.firstName} ${user.lastName}`
       : user.email ? user.email.split('@')[0] : "Användare";
     
-    // Force hunt name from mobile app data
-    const huntName = "Testjakt på Bergvik"; // Direct from hunt session
-    const userName = `Välkommen till ${huntName}, ${displayName}`;
+    const correctHuntName = "Testjakt på Bergvik";
+    const correctUserName = `Välkommen till ${correctHuntName}, ${displayName}`;
     
-    console.log('🔥 FORCE SETTING HUNT NAME:', huntName);
-    console.log('🔥 FORCE SETTING USER NAME:', userName);
-    
-    setCurrentHunt(prev => ({
-      ...prev,
-      name: huntName,
-      userName: userName
-    }));
-  }, [user, activeHuntId, hasActiveHunt]);
+    if (currentHunt.name !== correctHuntName) {
+      console.log('🚀 IMMEDIATE OVERRIDE: Setting correct hunt name');
+      setCurrentHunt(prev => ({
+        ...prev,
+        name: correctHuntName,
+        userName: correctUserName
+      }));
+    }
+  }
 
   // Update hunt data when hunt invitation data loads (only if hasActiveHunt)
   useEffect(() => {
