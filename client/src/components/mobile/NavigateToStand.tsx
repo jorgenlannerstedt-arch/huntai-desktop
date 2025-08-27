@@ -74,6 +74,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     selectedProperty: !!selectedProperty,
     needsCompletPropertyData,
     completePropertyLoading,
+    completePropertyData: !!completePropertyData,
+    completePropertyKeys: completePropertyData ? Object.keys(completePropertyData) : null,
     userProperties: userProperties, 
     effectiveProperties: effectiveProperties,
     propertiesLoading: effectivePropertiesLoading, 
