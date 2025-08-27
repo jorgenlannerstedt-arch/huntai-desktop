@@ -74,20 +74,23 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     staleTime: 30000
   });
   
-  // Check if user is owner or member of the property
+  // CRITICAL FIX: Proper property ownership check
   const isPropertyOwner = hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] && userProperties[0].ownerId === user?.id;
   const isPropertyMember = propertyMembers && Array.isArray(propertyMembers) && 
                           propertyMembers.some((member: any) => member && typeof member === 'object' && member.userId === user?.id);
   const hasPropertyAccess = isPropertyOwner || isPropertyMember;
   
-  console.log('🏠 PROPERTY ACCESS DEBUG:', {
+  console.log('🏠 PROPERTY ACCESS DEBUG - AUTHENTICATION CHECK:', {
     hasProperties,
     firstPropertyId,
     isPropertyOwner,
     isPropertyMember,
     hasPropertyAccess,
     userId: user?.id,
-    propertyOwnerId: hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] ? userProperties[0].ownerId : null
+    userIdType: typeof user?.id,
+    propertyOwnerId: hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] ? userProperties[0].ownerId : null,
+    propertyOwnerIdType: hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] ? typeof userProperties[0].ownerId : null,
+    idsMatch: user?.id === (hasProperties && userProperties && Array.isArray(userProperties) && userProperties[0] ? userProperties[0].ownerId : null)
   });
 
   // Check for active hunts first
@@ -932,8 +935,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       let message;
       if (hasProperties === false) {
         message = `${displayName}, gå med i en jakt eller skapa din jaktmark för att komma igång.`;
-      } else if (hasProperties === true) {
-        // Property owners should always see their passes for admin purposes
+      } else if (hasProperties === true || hasPropertyAccess === true) {
+        // CRITICAL FIX: Property owners and members should always see their passes for admin purposes
         message = `${displayName}, välj pass nedan för att visa på kartan eller vänta på jaktinbjudan.`;
       } else {
         // Still loading properties
