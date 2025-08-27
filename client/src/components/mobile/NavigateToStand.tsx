@@ -64,13 +64,11 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   });
   
   const { data: completePropertyData, isLoading: completePropertyLoading, refetch: refetchProperty } = useQuery({
-    queryKey: [`/api/properties/${selectedProperty?.id}`, Date.now()], // Force unique cache key
+    queryKey: [`/api/properties/${selectedProperty?.id}`], // Fixed cache key
     enabled: !!user && !!selectedProperty?.id && needsCompletPropertyData,
-    staleTime: 0, // Disable cache to force fresh fetch
+    staleTime: 5000, // 5 second cache
     retry: 3,
-    retryDelay: 1000,
-    refetchOnMount: true, // Force refetch
-    refetchOnWindowFocus: false
+    retryDelay: 1000
   });
 
   // Properties data management - use complete data if available, otherwise startup data or fetched properties
@@ -87,8 +85,10 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     completePropertyLoading,
     completePropertyData: !!completePropertyData,
     completePropertyKeys: completePropertyData ? Object.keys(completePropertyData) : null,
+    completePropertyBoundaries: completePropertyData?.boundaryCoordinates?.length || 0,
     userProperties: userProperties, 
     effectiveProperties: effectiveProperties,
+    effectivePropertiesBoundaries: effectiveProperties?.[0]?.boundaryCoordinates?.length || 0,
     propertiesLoading: effectivePropertiesLoading, 
     propertiesError,
     enabled: !!user && !selectedProperty 
