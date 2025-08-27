@@ -33,7 +33,7 @@ export default function MobileWelcomeImproved({
           <img 
             src={HuntbaseLogoVertical}
             alt="HuntAi Logo" 
-            className="w-40 h-auto"
+            className="w-42 h-auto"
           />
         </div>
         
