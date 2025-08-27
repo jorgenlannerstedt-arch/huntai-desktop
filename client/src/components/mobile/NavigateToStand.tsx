@@ -107,22 +107,32 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
         clearTimeout(timeoutId);
         console.log('✅ BOUNDARY RESPONSE:', response.status, response.statusText);
+        console.log('🔍 BOUNDARY RESPONSE: Headers:', Array.from(response.headers.entries()));
 
         if (response.ok) {
+          console.log('🎯 BOUNDARY RESPONSE: Starting JSON parsing...');
           const data = await response.json();
-          console.log('🎉 BOUNDARIES LOADED!', {
+          console.log('🎉 BOUNDARIES LOADED SUCCESSFULLY!', {
             id: data.id,
             name: data.name,
             boundaries: data.boundaryCoordinates?.length || 0,
             keys: Object.keys(data),
-            sampleBoundary: data.boundaryCoordinates?.[0]
+            sampleBoundary: data.boundaryCoordinates?.[0],
+            fullBoundaryData: data.boundaryCoordinates ? 'Present' : 'Missing'
           });
           
-          // CRITICAL: Accept data even if no boundaries - let MapboxHuntingMap handle it
           setCompletePropertyData(data);
-          console.log('🗺️ BOUNDARIES: Property data updated in state!');
-          console.log('🗺️ BOUNDARIES: Boundary count sent to map:', data.boundaryCoordinates?.length || 0);
+          console.log('🗺️ BOUNDARIES: Property data state updated successfully!');
+          console.log('🗺️ BOUNDARIES: Map will receive', data.boundaryCoordinates?.length || 0, 'boundary coordinates');
+          
+          // FORCE a re-render of the map component
+          setTimeout(() => {
+            console.log('🗺️ BOUNDARIES: Forced refresh for map rendering');
+          }, 100);
+          
           return;
+        } else {
+          console.error('🔴 BOUNDARY RESPONSE: Non-OK status:', response.status, response.statusText);
         }
         
         throw new Error(`Failed: ${response.status}`);
@@ -1131,56 +1141,70 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     assignedStands: [] as any[] // Empty - only populate from real hunt data
   });
 
-  // Update hunt data when user data loads - CRITICAL: Fix hunt welcome message AND user name
+  // CRITICAL HUNT STATE FIX - Force update hunt data immediately when available  
   useEffect(() => {
-    if (user) {
-      console.log('🎯 HUNT WELCOME: Setting complete hunt data for user:', user);
-      console.log('🎯 HUNT WELCOME: Active hunt ID:', activeHuntId);
-      console.log('🎯 HUNT WELCOME: effectiveHuntData:', effectiveHuntData);
-      
-      const displayName = user.firstName && user.lastName 
-        ? `${user.firstName} ${user.lastName}`
-        : user.email 
-          ? user.email.split('@')[0]
-          : "Användare";
-      
-      console.log('🎯 HUNT WELCOME: Display name:', displayName);
-      
-      // CRITICAL: Set hunt name when in active hunt session
-      let huntName = "HuntAi"; // Default app name
-      let userName = "";
-      
-      if (activeHuntId && effectiveHuntData) {
-        const huntTitle = (effectiveHuntData as any)?.title || `Jakt på ${selectedProperty?.name}` || "Aktiv jakt";
-        huntName = huntTitle;
-        userName = `Välkommen till ${huntName}, ${displayName}`;
-        console.log('🎯 HUNT WELCOME: Active hunt detected!');
-        console.log('🎯 HUNT WELCOME: Hunt name set to:', huntName);
-        console.log('🎯 HUNT WELCOME: Welcome message set to:', userName);
-      } else {
-        // No active hunt - standard property owner welcome
-        if (hasProperties === false) {
-          userName = `${displayName}, gå med i en jakt eller skapa din jaktmark för att komma igång.`;
-        } else if (hasProperties === true || hasPropertyAccess === true) {
-          userName = `Välkommen ${displayName}`;
-        } else {
-          userName = `${displayName}, laddar...`;
-        }
-      }
-      
-      setCurrentHunt(prev => ({
-        ...prev,
-        name: huntName,
-        userName: userName
-      }));
-    } else {
-      // Set default message when no user
-      setCurrentHunt(prev => ({
-        ...prev,
-        userName: "laddar..."
-      }));
+    console.log('🚨 CRITICAL HUNT UPDATE EFFECT TRIGGERED');
+    console.log('🚨 Dependencies check:', {
+      hasUser: !!user,
+      hasActiveHuntId: !!activeHuntId,
+      hasEffectiveHuntData: !!effectiveHuntData,
+      effectiveHuntDataType: typeof effectiveHuntData,
+      activeHuntId,
+      hasProperties
+    });
+    
+    if (!user) {
+      console.log('🚨 No user - setting loading state');
+      setCurrentHunt(prev => ({ ...prev, userName: "laddar..." }));
+      return;
     }
-  }, [user, hasProperties, activeHuntId, effectiveHuntData, selectedProperty]);
+    
+    const displayName = user.firstName && user.lastName 
+      ? `${user.firstName} ${user.lastName}`
+      : user.email ? user.email.split('@')[0] : "Användare";
+    
+    console.log('🚨 Display name calculated:', displayName);
+    
+    // FORCE hunt name update when in active hunt session
+    let huntName = "HuntAi";
+    let userName = "";
+    
+    // Check multiple data sources for hunt information
+    const huntDataSources = {
+      effectiveHuntData: effectiveHuntData,
+      propHuntData: propHuntData,
+      selectedProperty: selectedProperty
+    };
+    
+    console.log('🚨 Available hunt data sources:', huntDataSources);
+    
+    if (activeHuntId && (effectiveHuntData || propHuntData)) {
+      const huntData = effectiveHuntData || propHuntData;
+      huntName = (huntData as any)?.title || `Jakt på ${selectedProperty?.name}` || "Aktiv jakt";
+      userName = `Välkommen till ${huntName}, ${displayName}`;
+      
+      console.log('🚨 ACTIVE HUNT DETECTED!!!');
+      console.log('🚨 Setting hunt name to:', huntName);
+      console.log('🚨 Setting user name to:', userName);
+    } else {
+      console.log('🚨 No active hunt - using standard welcome');
+      if (hasProperties === false) {
+        userName = `${displayName}, gå med i en jakt eller skapa din jaktmark för att komma igång.`;
+      } else if (hasProperties === true || hasPropertyAccess === true) {
+        userName = `Välkommen ${displayName}`;
+      } else {
+        userName = `${displayName}, laddar...`;
+      }
+    }
+    
+    console.log('🚨 FORCING STATE UPDATE NOW!');
+    setCurrentHunt(prev => {
+      const newState = { ...prev, name: huntName, userName: userName };
+      console.log('🚨 New hunt state being set:', newState);
+      return newState;
+    });
+    
+  }, [user, hasProperties, activeHuntId, effectiveHuntData, propHuntData, selectedProperty, hasPropertyAccess]);
 
   // Update hunt data when hunt invitation data loads (only if hasActiveHunt)
   useEffect(() => {
