@@ -3081,94 +3081,87 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         </div>
       )}
 
-      {/* DEV Buttons - Only show during navigation mode */}
-      {isNavigatingToPass && (
-        <div className="absolute bottom-16 left-4 flex gap-2 z-30">
-          {!activeMode ? (
-            <>
-              <button
-                onClick={handleDevNearPass}
-                className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Near Pass
-              </button>
-              <button
-                onClick={handleDevActiveHunt}
-                className="bg-orange-600 hover:bg-orange-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Active Hunt
-              </button>
-            </>
-          ) : (
-            <>
-              <button
-                onClick={simulateShotFromOther}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Shot Other
-              </button>
-              <button
-                onClick={simulateShotFromSelf}
-                className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Shot Self
-              </button>
-              <button
-                onClick={() => {
-                  // Calculate hunt duration if hunt was started
-                  let duration = 0;
-                  if (huntStartTime) {
-                    duration = Math.floor((Date.now() - huntStartTime.getTime()) / (1000 * 60));
-                  }
-                  
-                  setHuntDurationMinutes(duration);
-                  setHuntTerminated(true);
-                  console.log('DEV: Hunt terminated by jaktledare, duration:', duration, 'minutes');
-                }}
-                className="bg-gray-600 hover:bg-gray-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Terminate
-              </button>
-
-            </>
-          )}
-        </div>
-      )}
-
-      {/* Round Menu Button */}
-      <button
-        onClick={() => setMenuOpen(!menuOpen)}
-        className="absolute bottom-4 left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full shadow-lg flex items-center justify-center z-30 hover:scale-105 transition-transform"
+      {/* Bottom Menu Bar with Logo and Menu Button */}
+      <div 
+        className="absolute bottom-0 left-0 right-0 h-20 flex items-center justify-between px-4 z-30"
+        style={{ backgroundColor: '#EFEDDE' }}
       >
-        <svg viewBox="0 0 61.62 61.62" className="w-12 h-12">
-          <defs>
-            <style>
-              {`.cls-1,.cls-2{fill:#f97315;}.cls-3{fill:#fff;}.cls-2{stroke:#fff;stroke-miterlimit:10;}`}
-            </style>
-          </defs>
-          <g>
-            <circle className="cls-2" cx="30.81" cy="30.81" r="30.31"/>
-          </g>
-          <g>
-            <g>
-              <g>
-                <path className="cls-3" d="M22.09,9.92l18.15.1c7.63,0,11.39,4.11,11.39,11.75l.09,17.46c0,7.63-3.55,12.34-11.18,12.34l-18.65.05c-7.63,0-12.05-4.38-11.84-12.35v-17.23c0-7.63,4.41-12.13,12.05-12.13Z"/>
-                <g>
-                  <path className="cls-1" d="M39.98,9.89l-17.62-.13c-7.35,0-12.52,3.14-12.52,10.49l.07,18.64c0,7.35,2.86,12.8,10.21,12.8l19.91.17c7.35,0,11.76-3.42,11.76-10.77v-20.3c0-7.35-4.45-10.9-11.81-10.9ZM51.38,41.01c0,5.68-4.62,10.33-10.3,10.33h-20.52c-5.68,0-10.33-4.64-10.33-10.33v-20.5c0-5.68,4.64-10.33,10.33-10.33h20.5c5.68,0,10.33,4.64,10.33,10.33v20.5h0Z"/>
-                  <path className="cls-1" d="M33.6,44.92c-4.2-.37-6.39-3.18-5.66-7.25.23-1.25.78-1.62,1.98-1.12,1.33.55,2.69.99,4.17.89.63-.05,1.2-.13,1.59-.76-.37-.21-.52.16-.78.18-.91.13-1.51-.42-2.06-1.02-.34-.37-.39-.83-.13-1.25.42-.68,1.15-.37,1.72-.37,1.75.05,1.77.05,1.62-1.69-.08-.83-.18-1.69-.37-2.53-.44-1.85-1.72-2.97-3.6-3.05-2.27-.1-4.25.68-5.24,2.82-1.72,3.68-3.55,7.35-4.35,11.4-.6,2.97-.63,5.76.63,8.11h18.04c2.06,0,3.94-.76,5.4-1.98-2.5-1.3-4.64-1.75-6.18-1.9-2.5-.26-3.68-.21-6.7-.47h-.08ZM30.73,29.9c.5,0,.86.29.83.83,0,.57-.39.89-.99.83-.52,0-.76-.39-.78-.86.08-.57.42-.83.91-.81h.03Z"/>
-                  <path className="cls-1" d="M38.37,29.43c1.9.37,3.73.21,5.27-1.12.29-.23.76-.52.63-.94-.16-.47-.68-.23-1.04-.26h-.94c-1.54,0-3.02.29-4.2,1.38-.18.18-.47.34-.39.65.08.34.42.23.68.29h0Z"/>
-                  <path className="cls-1" d="M41.08,12.19h-20.5c-4.56,0-8.29,3.73-8.29,8.29v20.5c0,4.56,3.73,8.29,8.29,8.29h.6c-.6-1.46-.83-3-.83-4.62,0-4.22,1.49-8.06,3.16-11.84.78-1.8.81-1.8-1.12-1.88-2.71-.13-4.98-1.1-6.39-3.55-.5-.86-.47-1.62.63-1.88,3.1-.73,6.13-.73,8.84,1.33.29.23.52.89,1.07.31.55-.58.21-1.02-.08-1.54-.78-1.38-2.27-1.88-3.73-2.09-2.19-.31-4.45-.05-6.68-.13-.68-.02-1.33-.18-1.75.76-.31.68-.05,1.28.5,1.72.89.71,1.91,1.15,2.97,1.46,1.85.52,3.63.29,5.4-.31.86-.29,1.7-.68,2.63-.76,1.44-.13,2.79.18,4.12.68,2.4,0.86,4.41,2.35,5.76,4.7.29.5.47,1.07.99,1.33.29.13.57-.02.81-.21,1.51-1.15,2.84-2.5,3.86-4.14.29-.47.47-1.02.13-1.51-.29-.42-.76-.23-1.15-.26-1.07-.08-2.14.05-3.18-.21-1.77-.44-3.47-1.02-4.91-2.06-.68-.5-1.28-1.1-2.19-1.25-1.36-.23-2.74.02-4.04.39-.21.05-.44.13-.65.02-.18-.1-.26-.31-.21-.5.08-.34.39-.52.68-.65,1.38-.6,2.86-.84,4.33-.86,2.27-.05,4.53.21,6.76.68,1.28.26,2.5.68,3.58,1.38,1.49,0.97,2.63,2.29,3.47,3.84.21.39.39.81.76,1.07.18.13.39.18.6.13.84-.21,1.62-.63,2.27-1.20,1.15-1,1.98-2.27,2.45-3.68.18-.55.26-1.12.08-1.67-.13-.39-.42-.65-.78-.78-1.49-.52-3.05-.73-4.64-.78-2.61-.08-5.22.13-7.79.52-.55.08-1.1.18-1.62.36-.31.1-.6.26-.94.21-.29-.05-.52-.29-.55-.58-.05-.44.34-.76.68-.94,1.62-.86,3.42-1.25,5.24-1.38,3.16-.23,6.34.02,9.4.86,1.1.31,2.14.76,3.05,1.41,1.33.94,2.35,2.27,2.88,3.84.18.52.26,1.07.13,1.59-.1.39-.34.71-.65.89-1.33.78-2.84,1.15-4.38,1.25-2.84.18-5.68-.05-8.45-.68-.73-.16-1.44-.39-2.19-.47-.47-.05-.94.02-1.38.18-.21.08-.42.21-.52.44-.08.18-.02.39.13.52.26.23.63.26.97.31,1.67.26,3.36.31,5.03.18,2.86-.23,5.66-.84,8.24-2.09.71-.34,1.38-.76,1.91-1.33.34-.36.55-.81.52-1.28-.02-.31-.13-.6-.31-.84-.71-.94-1.65-1.67-2.71-2.14-2.06-.91-4.33-1.25-6.63-1.33-3.42-.13-6.86.23-10.14,1.15-.86.24-1.7.55-2.45,1.02-.47.29-.86.68-1.07,1.15-.16.36-.18.76-.05,1.12.16.45.5.81.94.99.89.36,1.85.44,2.82.39,1.75-.1,3.45-.52,5.06-1.20.68-.29,1.33-.63,1.85-1.12.26-.24.47-.52.55-.84.05-.21.02-.44-.08-.63-.13-.26-.36-.44-.63-.52-.71-.21-1.46-.18-2.19-.02-.94.21-1.85.55-2.66,1.07-.34.21-.65.47-.81.81-.10.21-.13.45-.05.68.10.29.34.52.65.62.52.16,1.07.05,1.59-.16.39-.16.76-.36,1.02-.68.13-.16.21-.36.18-.55-.02-.13-.08-.26-.18-.34-.13-.10-.31-.13-.47-.08-.21.08-.39.23-.47.44-.05.13-.05.28.02.39.05.08.13.13.21.13.05,0,.10-.02.13-.05.02-.02.05-.05.05-.08,0-.02-.02-.05-.05-.05-.02,0-.05.02-.05.05,0,.02.02.02.02.02s.02,0,.02-.02c0-.02-.02-.02-.02-.02s-.02,0-.02.02v.02s0,.02.02.02.02,0,.02-.02v-.02s0-.02-.02-.02-.02,0-.02.02v.02h0Z"/>
-                </g>
-              </g>
-            </g>
-          </g>
-        </svg>
-      </button>
+        <div className="flex items-center">
+          <img 
+            src={HuntAiLogo}
+            alt="HuntAi"
+            className="h-10 w-auto"
+          />
+        </div>
+
+
+
+        {/* DEV Buttons - Only show during navigation mode */}
+        {isNavigatingToPass && (
+          <div className="flex gap-2">
+            {!activeMode ? (
+              <>
+                <button
+                  onClick={handleDevNearPass}
+                  className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded text-sm font-bold"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  [DEV] Near Pass
+                </button>
+                <button
+                  onClick={handleDevActiveHunt}
+                  className="bg-orange-600 hover:bg-orange-700 text-white px-3 py-2 rounded text-sm font-bold"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  [DEV] Active Hunt
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  onClick={simulateShotFromOther}
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded text-sm font-bold"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  [DEV] Shot Other
+                </button>
+                <button
+                  onClick={simulateShotFromSelf}
+                  className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded text-sm font-bold"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  [DEV] Shot Self
+                </button>
+                <button
+                  onClick={() => {
+                    // Calculate hunt duration if hunt was started
+                    let duration = 0;
+                    if (huntStartTime) {
+                      duration = Math.floor((Date.now() - huntStartTime.getTime()) / (1000 * 60));
+                    }
+                    
+                    setHuntDurationMinutes(duration);
+                    setHuntTerminated(true);
+                    console.log('DEV: Hunt terminated by jaktledare, duration:', duration, 'minutes');
+                  }}
+                  className="bg-gray-600 hover:bg-gray-700 text-white px-3 py-2 rounded text-sm font-bold"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  [DEV] Terminate
+                </button>
+
+              </>
+            )}
+          </div>
+        )}
+
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="p-2 rounded-full hover:bg-black hover:bg-opacity-10 transition-colors flex items-center justify-center"
+        >
+          <ChevronUp className="w-6 h-6 text-black" style={{ transform: 'translateY(1px)' }} />
+        </button>
+      </div>
 
       {/* Shot detection will be implemented with native mobile APIs */}
       
