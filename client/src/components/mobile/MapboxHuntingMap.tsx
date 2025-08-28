@@ -711,34 +711,52 @@ export default function MapboxHuntingMap({
         customAttribution: ''
       }), 'bottom-left');
 
-      // Add event listeners
-      map.current.on('load', () => {
-        console.log('🗺️ MAP LOAD EVENT FIRED - Now calling addPropertyToMap');
-        setMapLoaded(true);
-        
-        // Close popup when clicking on empty map areas (not on markers)
-        map.current!.on('click', (e) => {
-          // Only close popup if not clicking on a marker
-          if (currentPopupRef.current && !(e.originalEvent.target as HTMLElement)?.closest('.mapboxgl-marker')) {
-            currentPopupRef.current.remove();
-            currentPopupRef.current = null;
-          }
-        });
-        
-        // Add Bergvik property data ONCE on load
-        if (map.current) {
-          console.log('🗺️ Calling addPropertyToMap with bergvikProperty:', bergvikProperty.name);
-          addPropertyToMap(bergvikProperty);
-          addHuntersToMap(); // Only add hunters once on initial load
-          
-          // Initial startup: Show entire hunting area first, then navigate to pass
-          zoomToEntireHuntingArea();
+      // Set up click handler immediately
+      map.current.on('click', (e) => {
+        // Only close popup if not clicking on a marker
+        if (currentPopupRef.current && !(e.originalEvent.target as HTMLElement)?.closest('.mapboxgl-marker')) {
+          currentPopupRef.current.remove();
+          currentPopupRef.current = null;
         }
+      });
 
-        // Notify parent component that map is ready
-        if (onMapReady && map.current) {
-          onMapReady(map.current);
+      // IMMEDIATE APPROACH: Add boundaries right away with delays for style loading
+      console.log('🔥 IMMEDIATE BOUNDARY LOADING - Not waiting for load event');
+      setMapLoaded(true); // Force loaded state immediately
+      
+      // Try to add boundaries with progressive delays
+      setTimeout(() => {
+        if (map.current && bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
+          console.log('🔥 ATTEMPT 1: Adding boundaries after 500ms');
+          try {
+            addPropertyToMap(bergvikProperty);
+          } catch (err) {
+            console.log('Attempt 1 failed:', err);
+          }
         }
+      }, 500);
+
+      setTimeout(() => {
+        if (map.current && bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
+          console.log('🔥 ATTEMPT 2: Adding boundaries after 1500ms');
+          try {
+            addPropertyToMap(bergvikProperty);
+            addHuntersToMap();
+            zoomToEntireHuntingArea();
+          } catch (err) {
+            console.log('Attempt 2 failed:', err);
+          }
+        }
+      }, 1500);
+
+      // Notify parent immediately
+      if (onMapReady && map.current) {
+        onMapReady(map.current);
+      }
+
+      // Legacy load event listener (still try it as backup)
+      map.current.on('load', () => {
+        console.log('🗺️ MAP LOAD EVENT FIRED (backup)');
       });
 
       map.current.on('error', (e) => {
@@ -751,16 +769,7 @@ export default function MapboxHuntingMap({
         setTimeout(() => setMapLoaded(true), 2000);
       });
 
-      // BACKUP: Force loaded state if load event doesn't fire within 3 seconds
-      setTimeout(() => {
-        if (!mapLoaded && map.current) {
-          console.log('🔥 FORCING MAP LOADED STATE - load event never fired after 3 seconds');
-          setMapLoaded(true);
-          if (onMapReady && map.current) {
-            onMapReady(map.current);
-          }
-        }
-      }, 3000);
+      // Remove the backup timer since we're using immediate approach
 
     } catch (err) {
       console.error('❌ Failed to initialize Mapbox:', err);
@@ -849,15 +858,7 @@ export default function MapboxHuntingMap({
     }
   };
 
-  // Restore property and hunters - minimal approach without re-renders
-  useEffect(() => {
-    console.log('🔥 MAP LOADED EFFECT - mapLoaded:', mapLoaded, 'map.current:', !!map.current, 'bergvikProperty:', bergvikProperty.name);
-    if (map.current && mapLoaded && bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
-      console.log('🔥 MAP LOADED EFFECT - Calling addPropertyToMap with boundaries:', bergvikProperty.boundaries?.length);
-      addPropertyToMap(bergvikProperty);
-      addHuntersToMap(); // Re-enabled with stable approach
-    }
-  }, [mapLoaded]); // Only depends on mapLoaded, not boundaries to prevent loops
+  // REMOVED: Map loaded effect since we're using immediate approach
 
 
 
