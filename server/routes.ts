@@ -6514,11 +6514,19 @@ Huntcenter
       
       console.log('✅ Access granted, processing', Object.keys(passAssignments).length, 'recipients');
       
-      // First, clear all existing assignments for this invitation
-      console.log('🧹 Clearing all existing pass assignments for invitation:', invitationId);
-      await db.update(huntInvitationRecipients)
-        .set({ assignedStands: [] })
+      // Get existing assignments to preserve assignments for recipients not being updated
+      const existingRecipients = await db
+        .select()
+        .from(huntInvitationRecipients)
         .where(eq(huntInvitationRecipients.invitationId, invitationId));
+      
+      // Create a map of existing assignments
+      const existingAssignmentsMap = new Map();
+      existingRecipients.forEach(r => {
+        existingAssignmentsMap.set(r.id.toString(), r.assignedStands || []);
+      });
+      
+      console.log('🔍 Preserving existing assignments for recipients not being updated');
       
       // Always clean up any existing unassigned passes to prevent phantom markers
       const existingInvitation = await storage.getHuntInvitation(invitationId);
@@ -6539,7 +6547,13 @@ Huntcenter
         delete passAssignments.unassigned;
       }
 
-      // Then update each recipient's assigned stands with new assignments
+      // Update only recipients with new assignments (preserve others)
+      const recipientsToUpdate = Object.keys(passAssignments).filter(key => !isNaN(parseInt(key)));
+      const preservedCount = existingRecipients.length - recipientsToUpdate.length;
+      
+      console.log(`✅ Pass Assignment Preservation: updating ${recipientsToUpdate.length} recipients, preserving ${preservedCount} existing assignments`);
+      
+      // Update each recipient's assigned stands with new assignments
       for (const [recipientId, assignments] of Object.entries(passAssignments)) {
         // Skip if recipientId is not a valid number (like 'unassigned')
         if (isNaN(parseInt(recipientId))) {
