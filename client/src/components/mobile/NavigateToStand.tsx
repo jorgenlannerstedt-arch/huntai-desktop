@@ -1018,7 +1018,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     passName: "", // No pass when no active hunt
     huntType: "älgjakt",
     currentDayStatus: 'inactive' as 'active' | 'inactive', // Start as inactive (waiting for hunt leader)
-    assignedStands: [] as any[] // Empty - only populate from real hunt data
+    assignedStands: [] as any[], // Empty - only populate from real hunt data
+    participants: [] as any[] // Add participants field for real hunt invitation recipient data
   });
 
   // IMMEDIATE HUNT NAME OVERRIDE - No dependencies, runs every render
@@ -1164,7 +1165,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           currentDay: 1,
           totalDays: 1,
           currentPassIndex: 0,
-          passName: "" // No pass assigned
+          passName: "", // No pass assigned
+          participants: participantData || [] // Use real participant data from hunt invitation
         }));
         return;
       }
@@ -1192,7 +1194,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         totalDays: uniqueDays.length,
         passName: selectedPassName, // Use validated pass or first pass for day 1
         currentDay: currentDay,
-        currentPassIndex: 0 // Reset to first pass
+        currentPassIndex: 0, // Reset to first pass
+        participants: participantData || prev.participants || [] // Use real participant data from hunt invitation
       }));
       
       console.log('🎯 CRITICAL: Hunt updated - currentPassIndex:', 0, 'passName:', selectedPassName);

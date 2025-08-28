@@ -1,0 +1,149 @@
+[Warning] 770 console messages are not shown.
+[Log] 🔧 Processing stand: – "V3" – "lat:" – 59.282715 – "lng:" – 18.387388 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "V3" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] 🔧 Processing stand: – "V3a" – "lat:" – 59.28245 – "lng:" – 18.386497 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "V3a" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] 🔧 Processing stand: – "V4" – "lat:" – 59.288876 – "lng:" – 18.388794 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "V4" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] 🔧 Processing stand: – "V5" – "lat:" – 59.28702 – "lng:" – 18.37039 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "V5" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] 🔧 Processing stand: – "Vedboden" – "lat:" – 59.27822 – "lng:" – 18.39484 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "Vedboden" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] 🔧 Processing stand: – "Västeräng" – "lat:" – 59.278896 – "lng:" – 18.381763 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "Västeräng" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] 🔧 Processing stand: – "ÄlgPass" – "lat:" – 59.30083 – "lng:" – 18.381777 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "ÄlgPass" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] 🔧 Processing stand: – "ÄlgPassb" – "lat:" – 59.294193 – "lng:" – 18.3805 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "ÄlgPassb" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] 🔧 Processing stand: – "ÄlgPassc" – "lat:" – 59.294437 – "lng:" – 18.378416 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "ÄlgPassc" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] 🔧 Processing stand: – "ÄlgPassd" – "lat:" – 59.300674 – "lng:" – 18.369799 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "ÄlgPassd" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] 🔧 Processing stand: – "ÄlgPasse" – "lat:" – 59.295944 – "lng:" – 18.376791 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "ÄlgPasse" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] 🔧 Processing stand: – "Övrigt" – "lat:" – 59.297813 – "lng:" – 18.38928 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "Övrigt" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] 🔧 Processing stand: – "Övrigtb" – "lat:" – 59.296726 – "lng:" – 18.366856 (NavigateToStand.tsx, line 935)
+[Log] ✅ Added location for – "Övrigtb" – "→" – Object (NavigateToStand.tsx, line 941)
+Object
+[Log] ✅ FINAL passLocations object: – Object (NavigateToStand.tsx, line 958)
+Object
+[Log] ✅ Available pass names: – Array (249) (NavigateToStand.tsx, line 959)
+Array (249)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – Object (NavigateToStand.tsx, line 52)
+Object
+[Log] 🏠 PROPERTY ACCESS DEBUG - AUTHENTICATION CHECK: – Object (NavigateToStand.tsx, line 83)
+Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – 28 – "hasActiveHuntData:" – true – "mobileAppHuntData:" – 28 (NavigateToStand.tsx, line 103)
+[Log] 🎯 ASSIGNMENT QUERY STATUS: – Object (NavigateToStand.tsx, line 618)
+Object
+[Log] 🎯 ALL ASSIGNED PASSES WITH COORDS: – 0 – "passes ready for map" (NavigateToStand.tsx, line 1013)
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1751)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1752)
+Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1753)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1757)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – true – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1758)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – true – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1759)
+[Log] 🔧 Showing loading state - waiting for data (NavigateToStand.tsx, line 1761)
+[Log] 🔧 hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1762)
+[Log] 🎯 HUNT DATA RESPONSE STATUS: – 200 (NavigateToStand.tsx, line 638)
+[Log] 🎯 HUNT DATA DIRECT FETCH SUCCESS: – Object (NavigateToStand.tsx, line 644)
+Object
+[Log] 🏠 PROPERTIES QUERY DEBUG: – Object (NavigateToStand.tsx, line 52)
+Object
+[Log] 🏠 PROPERTY ACCESS DEBUG - AUTHENTICATION CHECK: – Object (NavigateToStand.tsx, line 83)
+Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – 28 – "hasActiveHuntData:" – true – "mobileAppHuntData:" – 28 (NavigateToStand.tsx, line 103)
+[Log] 🎯 ASSIGNMENT QUERY STATUS: – Object (NavigateToStand.tsx, line 618)
+Object
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1751)
+[Log] 🔧 Current hunt state in render: – Object (NavigateToStand.tsx, line 1752)
+Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1753)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1757)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1758)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1759)
+[Log] 🎯 BRIEFING/WAITING MODE - NOT passing passLocation to MapboxHuntingMap, huntMode: – "waiting" (NavigateToStand.tsx, line 1817)
+[Log] 🎯 Found user assignment: – "39b" (NavigateToStand.tsx, line 1834)
+[Log] DEBUG: Sending passName to MapboxHuntingMap: – "39b" – "currentPassIndex:" – 0 – "targetPassName:" – null – "assignedFromParticipants:" – "39b" (NavigateToStand.tsx, line 1837)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2775)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ PROPERTY STRUCTURE DEBUG: – Object (MapboxHuntingMap.tsx, line 708)
+Object
+[Log] 🗺️ Available property keys: – Array (13) (MapboxHuntingMap.tsx, line 709)
+Array (13)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 12 (MapboxHuntingMap.tsx, line 725)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – Object (TheBox.tsx, line 905)
+Object
+[Log] 🔧 MapboxHuntingMap setting token, length: – 89 (MapboxHuntingMap.tsx, line 733)
+[Log] 🔧 MapboxHuntingMap updating with – 250 – "stands" (MapboxHuntingMap.tsx, line 1182)
+[Log] 🎤 Voice recognition support check: (TheBox.tsx, line 105)
+[Log] 🎤 SpeechRecognition available: – true (TheBox.tsx, line 106)
+[Log] 🎤 Is HTTPS or localhost: – true (TheBox.tsx, line 107)
+[Log] 🎤 User agent: – "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15" (TheBox.tsx, line 108)
+[Log] 🎤 Final support status: – true (TheBox.tsx, line 109)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – Object (TheBox.tsx, line 905)
+Object
+[Log] 🗺️ addPropertyToMap called - SKIPPING hunting stands creation to prevent duplicates with updateAllPassMarkers (MapboxHuntingMap.tsx, line 1190)
+[Log] 🗺️ BOUNDARY DEBUG - Processing – 56 – "boundary points" (MapboxHuntingMap.tsx, line 1192)
+[Log] 🗺️ First boundary point: – Array (2) (MapboxHuntingMap.tsx, line 1193)
+Array (2)
+[Log] 🗺️ Processed coordinates sample: – Array (3) (MapboxHuntingMap.tsx, line 1195)
+Array (3)
+[Log] 🎯 Pass marker creation in addPropertyToMap - DISABLED (using assigned passes system) (MapboxHuntingMap.tsx, line 1240)
+[Log] 🎯 Legacy hunting stands section - SKIPPED (assigned passes system active) (MapboxHuntingMap.tsx, line 1241)
+[Log] 🎯 Starting zoom sequence: showing entire hunting area first (MapboxHuntingMap.tsx, line 789)
+[Log] 🎯 ZOOM SAFETY CHECK - huntMode: – "waiting" – "passLocation:" – undefined (MapboxHuntingMap.tsx, line 790)
+[Log] 🎯 ZOOM SAFETY CHECK - bergvikProperty.boundaries: – Array (56) (MapboxHuntingMap.tsx, line 791)
+Array (56)
+[Error] Error: Invalid LngLat object: (NaN, NaN)
+	Hl (mapbox-gl.js:5523:98)
+	convert (mapbox-gl.js:5548:90)
+	extend (mapbox-gl.js:5575:165)
+	(anonym funktion) (MapboxHuntingMap.tsx:813)
+	forEach
+	zoomToEntireHuntingArea (MapboxHuntingMap.tsx:812)
+	(anonym funktion) (MapboxHuntingMap.tsx:763)
+	fire (mapbox-gl.js:831)
+	_render (mapbox-gl.js:30537:962)
+	(anonym funktion) (mapbox-gl.js:30641:84)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ PROPERTY STRUCTURE DEBUG: – Object (MapboxHuntingMap.tsx, line 708)
+Object
+[Log] 🗺️ Available property keys: – Array (13) (MapboxHuntingMap.tsx, line 709)
+Array (13)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 12 (MapboxHuntingMap.tsx, line 725)
+[Log] 🗺️ addPropertyToMap called - SKIPPING hunting stands creation to prevent duplicates with updateAllPassMarkers (MapboxHuntingMap.tsx, line 1190)
+[Log] 🗺️ BOUNDARY DEBUG - Processing – 56 – "boundary points" (MapboxHuntingMap.tsx, line 1192)
+[Log] 🗺️ First boundary point: – Array (2) (MapboxHuntingMap.tsx, line 1193)
+Array (2)
+[Log] 🗺️ Processed coordinates sample: (MapboxHuntingMap.tsx, line 1195)
+Array (3)
+0
+[undefined, undefined] (2)
+1
+[undefined, undefined] (2)
+2
+[undefined, undefined] (2)
+
+Array-prototyp
+[Log] 🎯 Pass marker creation in addPropertyToMap - DISABLED (using assigned passes system) (MapboxHuntingMap.tsx, line 1240)
+[Log] 🎯 Legacy hunting stands section - SKIPPED (assigned passes system active) (MapboxHuntingMap.tsx, line 1241)
+[Log] 🔧 MapboxHuntingMap updating with – 250 – "stands" (MapboxHuntingMap.tsx, line 1182)
+[Log] 🎯 BRIEFING/WAITING MODE: Showing other passes but hiding user assigned pass: – "39b" – "huntMode:" – "waiting" (MapboxHuntingMap.tsx, line 942)
+[Log] 🧹 Cleaning up all existing markers: – 0 (MapboxHuntingMap.tsx, line 945)
+[Log] 🎯 Showing – 249 – "markers (" – 0 – "navigation," – 0 – "assigned," – 249 – "waypoints," – 0 – "regular)" (MapboxHuntingMap.tsx, line 1007)
+[Log] 🎯 All hunting stands processed - total markers added: – 250 (MapboxHuntingMap.tsx, line 1176)

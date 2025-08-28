@@ -795,7 +795,20 @@ export default function MapboxHuntingMap({
     
     const bounds = new mapboxgl.LngLatBounds();
     coordinates.forEach(coord => {
-      bounds.extend([coord.longitude, coord.latitude]);
+      // Handle both array format [lng, lat] and object format {longitude, latitude}
+      let lng, lat;
+      if (Array.isArray(coord)) {
+        [lng, lat] = coord;
+      } else if (coord && typeof coord === 'object') {
+        lng = coord.longitude || coord.lng;
+        lat = coord.latitude || coord.lat;
+      }
+      
+      if (typeof lng === 'number' && typeof lat === 'number' && !isNaN(lng) && !isNaN(lat)) {
+        bounds.extend([lng, lat]);
+      } else {
+        console.warn('🔴 Invalid coordinate:', coord);
+      }
     });
     
     // Add padding and zoom to show entire hunting area
