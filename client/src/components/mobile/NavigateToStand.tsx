@@ -2398,8 +2398,24 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     );
   }
   
+  // DEBUG: Log render state
+  console.log('🔥 NavigateToStand RENDER:', {
+    sleepMode,
+    activeMode,
+    huntMode,
+    effectiveProperties: effectiveProperties?.length,
+    user: !!user,
+    hasActiveHunt,
+    mapInstance: !!mapInstance
+  });
+
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
+      {/* DEBUG: Always show a visible element */}
+      <div className="absolute top-0 left-0 z-50 bg-red-500 text-white p-2 text-xs">
+        DEBUG: sleepMode={sleepMode ? 'true' : 'false'}, huntMode={huntMode}
+      </div>
+      
       {/* Mapbox Hunt Map Component - HIDDEN IN SLEEP MODE for battery conservation */}
       {!sleepMode && (
         <MapboxHuntingMap 
