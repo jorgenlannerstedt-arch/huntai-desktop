@@ -727,6 +727,7 @@ export default function MapboxHuntingMap({
         
         // Add Bergvik property data ONCE on load
         if (map.current) {
+          console.log('🔥 MAP LOAD EVENT - About to call addPropertyToMap with:', bergvikProperty.name, 'boundaries:', bergvikProperty.boundaries?.length);
           addPropertyToMap(bergvikProperty);
           addHuntersToMap(); // Only add hunters once on initial load
           
@@ -839,7 +840,9 @@ export default function MapboxHuntingMap({
 
   // Restore property and hunters - minimal approach without re-renders
   useEffect(() => {
+    console.log('🔥 MAP LOADED EFFECT - mapLoaded:', mapLoaded, 'map.current:', !!map.current, 'bergvikProperty:', bergvikProperty.name);
     if (map.current && mapLoaded) {
+      console.log('🔥 MAP LOADED EFFECT - Calling addPropertyToMap with boundaries:', bergvikProperty.boundaries?.length);
       addPropertyToMap(bergvikProperty);
       addHuntersToMap(); // Re-enabled with stable approach
     }
@@ -884,6 +887,7 @@ export default function MapboxHuntingMap({
         // Re-add data when style loads
         map.current.once('style.load', () => {
           if (map.current) {
+            console.log('🔥 STYLE LOAD EVENT - Calling addPropertyToMap with boundaries:', bergvikProperty.boundaries?.length);
             addPropertyToMap(bergvikProperty);
             setTimeout(() => {
               addHuntersToMap();
@@ -1318,15 +1322,23 @@ export default function MapboxHuntingMap({
   // }, [mapLoaded, passName, passLocation]);
 
   const addPropertyToMap = (property: any) => {
-    if (!map.current) return;
+    console.log('🔥 addPropertyToMap ENTRY - map.current:', !!map.current, 'property:', property?.name);
+    if (!map.current) {
+      console.log('🔥 addPropertyToMap EARLY RETURN - No map.current');
+      return;
+    }
 
     try {
       console.log('🗺️ addPropertyToMap called - SKIPPING hunting stands creation to prevent duplicates with updateAllPassMarkers');
+      console.log('🔥 Property object keys:', Object.keys(property || {}));
+      console.log('🔥 Property.boundaries:', property?.boundaries?.length);
+      console.log('🔥 Property.boundaryCoordinates:', property?.boundaryCoordinates?.length);
       
       // DISABLED: Hunting stands creation to prevent duplicates with updateAllPassMarkers()
       // The unified updateAllPassMarkers() system now handles all hunting stand markers
       // Add property boundary if available - check both boundaries and boundaryCoordinates
       const boundaryData = property.boundaries || property.boundaryCoordinates;
+      console.log('🔥 Resolved boundaryData:', boundaryData?.length);
       if (boundaryData && boundaryData.length > 0) {
         console.log('🗺️ BOUNDARY DEBUG - Processing', boundaryData.length, 'boundary points');
         console.log('🗺️ First boundary point:', boundaryData[0]);
