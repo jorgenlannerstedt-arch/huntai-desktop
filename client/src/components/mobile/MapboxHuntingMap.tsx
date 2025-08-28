@@ -675,7 +675,7 @@ export default function MapboxHuntingMap({
     huntingAreas: [] 
   };
   
-  console.log('🗺️ MapboxHuntingMap DEBUG - bergvikProperty:', bergvikProperty.name, 'boundaries:', bergvikProperty.boundaries?.length, 'areas:', bergvikProperty.huntingAreas?.length);
+  console.log('🗺️ MapboxHuntingMap DEBUG - bergvikProperty:', bergvikProperty.name, 'boundaries:', (bergvikProperty.boundaries || bergvikProperty.boundaryCoordinates)?.length, 'areas:', bergvikProperty.huntingAreas?.length);
 
   useEffect(() => {
     if (!mapContainer.current) return;
@@ -1325,12 +1325,13 @@ export default function MapboxHuntingMap({
       
       // DISABLED: Hunting stands creation to prevent duplicates with updateAllPassMarkers()
       // The unified updateAllPassMarkers() system now handles all hunting stand markers
-      // Add property boundary if available
-      if (property.boundaries && property.boundaries.length > 0) {
-        console.log('🗺️ BOUNDARY DEBUG - Processing', property.boundaries.length, 'boundary points');
-        console.log('🗺️ First boundary point:', property.boundaries[0]);
+      // Add property boundary if available - check both boundaries and boundaryCoordinates
+      const boundaryData = property.boundaries || property.boundaryCoordinates;
+      if (boundaryData && boundaryData.length > 0) {
+        console.log('🗺️ BOUNDARY DEBUG - Processing', boundaryData.length, 'boundary points');
+        console.log('🗺️ First boundary point:', boundaryData[0]);
         
-        const coordinates = property.boundaries.map((point: any) => [point.longitude, point.latitude]);
+        const coordinates = boundaryData.map((point: any) => [point.longitude, point.latitude]);
         console.log('🗺️ Processed coordinates sample:', coordinates.slice(0, 3));
         
         // Close the polygon

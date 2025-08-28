@@ -1162,7 +1162,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         console.log('🎯 CRITICAL: Valid empty assignments - user has no assigned stands');
         setCurrentHunt(prevState => ({
           ...prevState,
-          name: "HuntAi",
+          name: effectiveHuntData?.title || "HuntAi", // Use real hunt title
           userName: user && typeof user === 'object' && 'firstName' in user && 'lastName' in user 
             ? `${(user as any).firstName} ${(user as any).lastName}` 
             : (huntAssignments as any).recipientName || "",
@@ -1193,6 +1193,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       
       setCurrentHunt(prev => ({
         ...prev,
+        name: effectiveHuntData?.title || prev.name, // Use real hunt title
         assignedStands: stands,
         totalPasses: passesForCurrentDay.length, // Passes for current day, not total
         totalDays: uniqueDays.length,
