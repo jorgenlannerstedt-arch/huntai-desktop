@@ -712,8 +712,9 @@ export default function MapboxHuntingMap({
       }), 'bottom-left');
 
       // Add event listeners
+      console.log('🔥 REGISTERING MAP LOAD EVENT LISTENER');
       map.current.on('load', () => {
-        // console.log('Map loaded - adding initial data');
+        console.log('🔥 MAP LOAD EVENT FIRED! Setting mapLoaded to true');
         setMapLoaded(true);
         
         // Close popup when clicking on empty map areas (not on markers)
@@ -741,6 +742,16 @@ export default function MapboxHuntingMap({
         }
       });
 
+      // FALLBACK: Force load boundaries after 3 seconds if map load event doesn't fire
+      const fallbackTimer = setTimeout(() => {
+        if (!mapLoaded && map.current) {
+          console.log('🔥 FALLBACK TIMER: Map load event did not fire, forcing boundary load');
+          setMapLoaded(true);
+          addPropertyToMap(bergvikProperty);
+          addHuntersToMap();
+        }
+      }, 3000);
+
       map.current.on('error', (e) => {
         console.error('❌ Mapbox error:', e);
         console.error('❌ Error details:', e.error);
@@ -758,6 +769,9 @@ export default function MapboxHuntingMap({
 
     // Cleanup
     return () => {
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+      }
       if (map.current) {
         map.current.remove();
       }
