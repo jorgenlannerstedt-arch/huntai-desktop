@@ -712,9 +712,8 @@ export default function MapboxHuntingMap({
       }), 'bottom-left');
 
       // Add event listeners
-      console.log('🔥 REGISTERING MAP LOAD EVENT LISTENER');
       map.current.on('load', () => {
-        console.log('🔥 MAP LOAD EVENT FIRED! Setting mapLoaded to true');
+        console.log('🗺️ MAP LOAD EVENT FIRED - Now calling addPropertyToMap');
         setMapLoaded(true);
         
         // Close popup when clicking on empty map areas (not on markers)
@@ -728,7 +727,7 @@ export default function MapboxHuntingMap({
         
         // Add Bergvik property data ONCE on load
         if (map.current) {
-          console.log('🔥 MAP LOAD EVENT - About to call addPropertyToMap with:', bergvikProperty.name, 'boundaries:', bergvikProperty.boundaries?.length);
+          console.log('🗺️ Calling addPropertyToMap with bergvikProperty:', bergvikProperty.name);
           addPropertyToMap(bergvikProperty);
           addHuntersToMap(); // Only add hunters once on initial load
           
@@ -741,16 +740,6 @@ export default function MapboxHuntingMap({
           onMapReady(map.current);
         }
       });
-
-      // FALLBACK: Force load boundaries after 3 seconds if map load event doesn't fire
-      const fallbackTimer = setTimeout(() => {
-        if (!mapLoaded && map.current) {
-          console.log('🔥 FALLBACK TIMER: Map load event did not fire, forcing boundary load');
-          setMapLoaded(true);
-          addPropertyToMap(bergvikProperty);
-          addHuntersToMap();
-        }
-      }, 3000);
 
       map.current.on('error', (e) => {
         console.error('❌ Mapbox error:', e);
@@ -769,9 +758,6 @@ export default function MapboxHuntingMap({
 
     // Cleanup
     return () => {
-      if (fallbackTimer) {
-        clearTimeout(fallbackTimer);
-      }
       if (map.current) {
         map.current.remove();
       }
