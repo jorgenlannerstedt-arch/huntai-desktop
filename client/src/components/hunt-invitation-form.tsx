@@ -2756,7 +2756,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
 
           <div className="flex justify-between items-center gap-4">
             <div className="flex items-center gap-2">
-              {initialData?.id && (initialData?.status === "utkast" || initialData?.status === "draft" || initialData?.status === "skickad" || initialData?.status === "sent") && (
+              {initialData?.id && (initialData?.status === "utkast" || initialData?.status === "draft" || initialData?.status === "skickad" || initialData?.status === "sent" || initialData?.status === "active" || initialData?.status === "aktiv") && (
                 <Button 
                   type="button" 
                   variant="outline"
@@ -2781,24 +2781,38 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
               >
                 Avbryt
               </Button>
-              <Button 
-                type="button" 
-                variant={(initialData?.status === "active" || initialData?.status === "skickad") ? "default" : "outline"}
-                onClick={handleSaveDraft}
-                disabled={saveDraftMutation.isPending}
-                className={(initialData?.status === "active" || initialData?.status === "skickad") ? "bg-black hover:bg-gray-800 text-white" : ""}
-              >
-                {saveDraftMutation.isPending ? "Sparar..." : ((initialData?.status === "active" || initialData?.status === "skickad") ? "Spara" : "Spara utkast")}
-              </Button>
-              {(initialData?.status !== "active" && initialData?.status !== "skickad") && (
+              {(initialData?.status === "active" || initialData?.status === "aktiv") ? (
                 <Button 
                   type="button" 
-                  onClick={() => handleSendNow()}
-                  disabled={sendInvitationMutation.isPending}
-                  className="bg-orange-500 hover:bg-orange-600 font-bold pt-3"
+                  variant="default"
+                  onClick={handleSaveDraft}
+                  disabled={saveDraftMutation.isPending}
+                  className="bg-black hover:bg-gray-800 text-white"
                 >
-                  {sendInvitationMutation.isPending ? "Skickar..." : "Skicka ut inbjudan"}
+                  {saveDraftMutation.isPending ? "Uppdaterar..." : "Uppdatera inbjudan"}
                 </Button>
+              ) : (
+                <>
+                  <Button 
+                    type="button" 
+                    variant={(initialData?.status === "skickad" || initialData?.status === "sent") ? "default" : "outline"}
+                    onClick={handleSaveDraft}
+                    disabled={saveDraftMutation.isPending}
+                    className={(initialData?.status === "skickad" || initialData?.status === "sent") ? "bg-black hover:bg-gray-800 text-white" : ""}
+                  >
+                    {saveDraftMutation.isPending ? "Sparar..." : ((initialData?.status === "skickad" || initialData?.status === "sent") ? "Spara" : "Spara utkast")}
+                  </Button>
+                  {(initialData?.status !== "skickad" && initialData?.status !== "sent") && (
+                    <Button 
+                      type="button" 
+                      onClick={() => handleSendNow()}
+                      disabled={sendInvitationMutation.isPending}
+                      className="bg-orange-500 hover:bg-orange-600 font-bold pt-3"
+                    >
+                      {sendInvitationMutation.isPending ? "Skickar..." : "Skicka ut inbjudan"}
+                    </Button>
+                  )}
+                </>
               )}
             </div>
           </div>
