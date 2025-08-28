@@ -1351,7 +1351,16 @@ export default function MapboxHuntingMap({
         console.log('🗺️ BOUNDARY DEBUG - Processing', boundaryData.length, 'boundary points');
         console.log('🗺️ First boundary point:', boundaryData[0]);
         
-        const coordinates = boundaryData.map((point: any) => [point.longitude, point.latitude]);
+        // Handle both array format [lat, lng] and object format {latitude, longitude}
+        const coordinates = boundaryData.map((point: any) => {
+          if (Array.isArray(point)) {
+            // Array format: [latitude, longitude] -> [longitude, latitude] for MapboxGL
+            return [point[1], point[0]];
+          } else {
+            // Object format: {latitude, longitude} -> [longitude, latitude]
+            return [point.longitude, point.latitude];
+          }
+        });
         console.log('🗺️ Processed coordinates sample:', coordinates.slice(0, 3));
         
         // Close the polygon
@@ -1366,6 +1375,18 @@ export default function MapboxHuntingMap({
         }
         if (map.current.getSource('property-boundary')) {
           map.current.removeSource('property-boundary');
+        }
+
+        // Check if style is loaded before adding source
+        if (!map.current.isStyleLoaded()) {
+          console.log('🗺️ Style not loaded yet, waiting for style.load event');
+          map.current.once('style.load', () => {
+            console.log('🗺️ Style loaded, now adding boundary');
+            if (map.current) {
+              addPropertyToMap(bergvikProperty);
+            }
+          });
+          return;
         }
 
         // Add boundary source and layer
