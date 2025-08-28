@@ -751,17 +751,6 @@ export default function MapboxHuntingMap({
         setTimeout(() => setMapLoaded(true), 2000);
       });
 
-      // ALTERNATIVE APPROACH: Force boundary loading without waiting for load event
-      // Since the load event isn't firing, let's try direct approach after a short delay
-      const directBoundaryTimer = setTimeout(() => {
-        console.log('🔥 DIRECT BOUNDARY APPROACH: Load event did not fire, forcing boundary creation');
-        if (map.current && !mapLoaded) {
-          console.log('🔥 FORCING addPropertyToMap call directly');
-          addPropertyToMap(bergvikProperty);
-          setMapLoaded(true);
-        }
-      }, 2000);
-
     } catch (err) {
       console.error('❌ Failed to initialize Mapbox:', err);
       setError(`Initialization error: ${err instanceof Error ? err.message : 'Unknown error'}`);
@@ -769,9 +758,6 @@ export default function MapboxHuntingMap({
 
     // Cleanup
     return () => {
-      if (directBoundaryTimer) {
-        clearTimeout(directBoundaryTimer);
-      }
       if (map.current) {
         map.current.remove();
       }
@@ -861,6 +847,14 @@ export default function MapboxHuntingMap({
       addHuntersToMap(); // Re-enabled with stable approach
     }
   }, [mapLoaded]); // Removed addAllAssignedPasses from here - will be called separately
+
+  // SIMPLE FIX: Force boundaries to load even if mapLoaded is false, when map exists
+  useEffect(() => {
+    if (map.current && bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
+      console.log('🗺️ SIMPLE BOUNDARY FIX: Calling addPropertyToMap regardless of mapLoaded state');
+      addPropertyToMap(bergvikProperty);
+    }
+  }, [map.current, bergvikProperty.boundaries]);
 
 
 
