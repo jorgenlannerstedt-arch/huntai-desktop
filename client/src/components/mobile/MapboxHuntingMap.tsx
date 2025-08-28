@@ -751,6 +751,17 @@ export default function MapboxHuntingMap({
         setTimeout(() => setMapLoaded(true), 2000);
       });
 
+      // BACKUP: Force loaded state if load event doesn't fire within 3 seconds
+      setTimeout(() => {
+        if (!mapLoaded && map.current) {
+          console.log('🔥 FORCING MAP LOADED STATE - load event never fired after 3 seconds');
+          setMapLoaded(true);
+          if (onMapReady && map.current) {
+            onMapReady(map.current);
+          }
+        }
+      }, 3000);
+
     } catch (err) {
       console.error('❌ Failed to initialize Mapbox:', err);
       setError(`Initialization error: ${err instanceof Error ? err.message : 'Unknown error'}`);
