@@ -6267,7 +6267,7 @@ Huntcenter
       const userId = req.user.claims.sub;
       const { recipients } = req.body;
       
-      console.log(`Updating recipients for invitation ${invitationId}:`, recipients);
+      console.log(`🔄 Updating recipients for invitation ${invitationId}:`, recipients);
       
       // First check if the user owns this invitation
       const existing = await storage.getHuntInvitation(invitationId);
@@ -6275,23 +6275,54 @@ Huntcenter
         return res.status(403).json({ message: "Access denied" });
       }
       
+      // Get existing recipients to preserve their RSVP status
+      const existingRecipients = await db
+        .select()
+        .from(huntInvitationRecipients)
+        .where(eq(huntInvitationRecipients.invitationId, invitationId));
+      
+      // Create a map of existing recipients by email to preserve their status
+      const existingStatusMap = new Map();
+      existingRecipients.forEach(r => {
+        existingStatusMap.set(r.recipientEmail, {
+          status: r.status,
+          rsvpAt: r.rsvpAt,
+          respondedAt: r.respondedAt
+        });
+      });
+      
       // Delete existing recipients first
       await db.delete(huntInvitationRecipients).where(eq(huntInvitationRecipients.invitationId, invitationId));
       
       // Add new recipients
       if (recipients && recipients.length > 0) {
-        // Map recipients to database format
-        const recipientsToInsert = recipients.map((r: any) => ({
-          recipientEmail: r.email,
-          recipientFirstName: r.firstName || null,
-          recipientLastName: r.lastName || null,
-          recipientName: r.name || null, // Keep for backward compatibility
-          recipientPhone: r.phone || null,
-          recipientRole: r.role || 'Skytt',
-          personalMessage: r.personalMessage || null,
-          assignedStands: r.assignedStands && r.assignedStands.length > 0 ? r.assignedStands : null,
-          status: 'pending'
-        }));
+        // Map recipients to database format, preserving existing RSVP status
+        const recipientsToInsert = recipients.map((r: any) => {
+          const existingData = existingStatusMap.get(r.email);
+          return {
+            recipientEmail: r.email,
+            recipientFirstName: r.firstName || null,
+            recipientLastName: r.lastName || null,
+            recipientName: r.name || null, // Keep for backward compatibility
+            recipientPhone: r.phone || null,
+            recipientRole: r.role || 'Skytt',
+            personalMessage: r.personalMessage || null,
+            assignedStands: r.assignedStands && r.assignedStands.length > 0 ? r.assignedStands : null,
+            // Preserve existing status or default to 'pending' for new recipients
+            status: existingData?.status || 'pending',
+            rsvpAt: existingData?.rsvpAt || null,
+            respondedAt: existingData?.respondedAt || null
+          };
+        });
+        
+        // Log RSVP status preservation for debugging
+        const preservedCount = recipientsToInsert.filter(r => r.status !== 'pending').length;
+        console.log(`✅ RSVP Status Preservation: ${preservedCount} existing responses preserved, ${recipientsToInsert.length - preservedCount} new recipients set to pending`);
+        console.log("📋 Recipients with preserved status:", 
+          recipientsToInsert
+            .filter(r => r.status !== 'pending')
+            .map(r => `${r.recipientEmail}: ${r.status}`)
+        );
         
         console.log("Inserting recipients:", recipientsToInsert);
         
