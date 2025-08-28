@@ -711,53 +711,21 @@ export default function MapboxHuntingMap({
         customAttribution: ''
       }), 'bottom-left');
 
-      // Set up click handler immediately
+      // Simple approach: just set map as loaded and let the effect handle boundaries
+      setMapLoaded(true);
+      
+      // Set up click handler
       map.current.on('click', (e) => {
-        // Only close popup if not clicking on a marker
         if (currentPopupRef.current && !(e.originalEvent.target as HTMLElement)?.closest('.mapboxgl-marker')) {
           currentPopupRef.current.remove();
           currentPopupRef.current = null;
         }
       });
 
-      // IMMEDIATE APPROACH: Add boundaries right away with delays for style loading
-      console.log('🔥 IMMEDIATE BOUNDARY LOADING - Not waiting for load event');
-      setMapLoaded(true); // Force loaded state immediately
-      
-      // Try to add boundaries with progressive delays
-      setTimeout(() => {
-        if (map.current && bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
-          console.log('🔥 ATTEMPT 1: Adding boundaries after 500ms');
-          try {
-            addPropertyToMap(bergvikProperty);
-          } catch (err) {
-            console.log('Attempt 1 failed:', err);
-          }
-        }
-      }, 500);
-
-      setTimeout(() => {
-        if (map.current && bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
-          console.log('🔥 ATTEMPT 2: Adding boundaries after 1500ms');
-          try {
-            addPropertyToMap(bergvikProperty);
-            addHuntersToMap();
-            zoomToEntireHuntingArea();
-          } catch (err) {
-            console.log('Attempt 2 failed:', err);
-          }
-        }
-      }, 1500);
-
-      // Notify parent immediately
+      // Notify parent
       if (onMapReady && map.current) {
         onMapReady(map.current);
       }
-
-      // Legacy load event listener (still try it as backup)
-      map.current.on('load', () => {
-        console.log('🗺️ MAP LOAD EVENT FIRED (backup)');
-      });
 
       map.current.on('error', (e) => {
         console.error('❌ Mapbox error:', e);
@@ -858,7 +826,19 @@ export default function MapboxHuntingMap({
     }
   };
 
-  // REMOVED: Map loaded effect since we're using immediate approach
+  // Simple effect to add boundaries when map is ready
+  useEffect(() => {
+    if (map.current && mapLoaded && bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
+      setTimeout(() => {
+        try {
+          addPropertyToMap(bergvikProperty);
+          addHuntersToMap();
+        } catch (err) {
+          console.warn('Failed to add boundaries:', err);
+        }
+      }, 1000);
+    }
+  }, [mapLoaded]);
 
 
 
