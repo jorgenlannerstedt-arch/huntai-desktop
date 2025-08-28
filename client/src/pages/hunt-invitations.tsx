@@ -605,7 +605,18 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
             </div>
           )}
 
-
+          {/* Delete button at bottom */}
+          <div className="pt-3 border-t border-gray-100">
+            <Button 
+              size="sm"
+              variant="outline"
+              className="text-red-600 border-red-600 hover:bg-red-50 h-8 px-3 text-xs"
+              onClick={() => onDelete(invitation.id)}
+            >
+              <Trash2 className="h-3 w-3 mr-1" />
+              Radera inbjudan
+            </Button>
+          </div>
 
           {/* Phase-specific actions */}
           <div className="flex items-center justify-between pt-3 border-t border-gray-100">
@@ -632,15 +643,6 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
               )}
             </div>
             <div className="flex items-center gap-2">
-              <Button 
-                size="sm"
-                variant="outline"
-                className="text-red-600 border-red-600 hover:bg-red-50 h-9 px-3 text-sm"
-                onClick={() => onDelete(invitation.id)}
-              >
-                <Trash2 className="h-4 w-4 mr-1" />
-                Radera
-              </Button>
               <Button 
                 size="sm"
                 className="bg-black text-white hover:bg-gray-800 h-9 px-3 text-sm"
