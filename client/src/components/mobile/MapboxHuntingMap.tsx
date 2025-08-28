@@ -1348,8 +1348,6 @@ export default function MapboxHuntingMap({
       const boundaryData = property.boundaries || property.boundaryCoordinates;
       console.log('🔥 Resolved boundaryData:', boundaryData?.length);
       if (boundaryData && boundaryData.length > 0) {
-        console.log('🗺️ BOUNDARY DEBUG - Processing', boundaryData.length, 'boundary points');
-        console.log('🗺️ First boundary point:', boundaryData[0]);
         
         // Handle both array format [lat, lng] and object format {latitude, longitude}
         const coordinates = boundaryData.map((point: any) => {
@@ -1361,7 +1359,6 @@ export default function MapboxHuntingMap({
             return [point.longitude, point.latitude];
           }
         });
-        console.log('🗺️ Processed coordinates sample:', coordinates.slice(0, 3));
         
         // Close the polygon
         coordinates.push(coordinates[0]);
