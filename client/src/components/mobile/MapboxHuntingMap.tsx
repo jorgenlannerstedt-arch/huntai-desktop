@@ -1374,37 +1374,17 @@ export default function MapboxHuntingMap({
           map.current.removeSource('property-boundary');
         }
 
-        // BYPASS STYLE LOADING ISSUE - Try multiple approaches
+        // Simple approach: try after a short delay if style not loaded
         if (!map.current.isStyleLoaded()) {
-          console.log('🗺️ Style not loaded yet, using fallback approaches');
-          
-          // Approach 1: Try after a delay
           setTimeout(() => {
-            if (map.current) {
-              console.log('🗺️ TIMEOUT APPROACH: Forcing boundary creation after 1 second');
+            if (map.current && !map.current.getSource('property-boundary')) {
               try {
                 addPropertyToMap(bergvikProperty);
               } catch (err) {
-                console.log('🗺️ Timeout approach failed, trying direct method');
-                // Approach 2: Force it regardless of style state
-                setTimeout(() => {
-                  if (map.current) {
-                    console.log('🗺️ DIRECT FORCE: Adding boundaries regardless of style state');
-                    addPropertyToMap(bergvikProperty);
-                  }
-                }, 2000);
+                console.warn('Failed to add property to map:', err);
               }
             }
-          }, 1000);
-          
-          // Approach 3: Still try the style.load event as backup
-          map.current.once('style.load', () => {
-            console.log('🗺️ Style load event finally fired');
-            if (map.current) {
-              addPropertyToMap(bergvikProperty);
-            }
-          });
-          
+          }, 1500);
           return;
         }
 
