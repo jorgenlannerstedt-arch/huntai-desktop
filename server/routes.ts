@@ -6267,8 +6267,7 @@ Huntcenter
       const userId = req.user.claims.sub;
       const { recipients } = req.body;
       
-      console.log(`🔄 Updating recipients for invitation ${invitationId}:`);
-      console.log("📋 Recipients data structure:", JSON.stringify(recipients, null, 2));
+      console.log(`🔄 Updating recipients for invitation ${invitationId}`);
       
       // First check if the user owns this invitation
       const existing = await storage.getHuntInvitation(invitationId);
@@ -6301,7 +6300,6 @@ Huntcenter
         const recipientsToInsert = recipients.map((r: any) => {
           // Check multiple possible email field names from the form
           const emailField = r.email || r.recipientEmail;
-          console.log(`🔍 Processing recipient: emailField="${emailField}", hasExistingData=${!!existingStatusMap.get(emailField)}`);
           const existingData = existingStatusMap.get(emailField);
           return {
             recipientEmail: emailField,
@@ -6319,14 +6317,9 @@ Huntcenter
           };
         });
         
-        // Log RSVP status preservation for debugging
+        // Log RSVP status preservation
         const preservedCount = recipientsToInsert.filter(r => r.status !== 'pending').length;
         console.log(`✅ RSVP Status Preservation: ${preservedCount} existing responses preserved, ${recipientsToInsert.length - preservedCount} new recipients set to pending`);
-        console.log("📋 Recipients with preserved status:", 
-          recipientsToInsert
-            .filter(r => r.status !== 'pending')
-            .map(r => `${r.recipientEmail}: ${r.status}`)
-        );
         
         console.log("Inserting recipients:", recipientsToInsert);
         
