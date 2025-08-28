@@ -43,10 +43,15 @@ export default function MobileApp() {
   const [passwordRecoverySuccess, setPasswordRecoverySuccess] = useState(false);
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
 
-  // DISABLED: Startup check to stop infinite loop
-  const startupCheck = null;
-  const startupLoading = false;
-  const refetchStartup = () => {};
+  // Re-enable startup check with proper safeguards for intelligent hunt detection
+  const { data: startupCheck, isLoading: startupLoading, refetch: refetchStartup } = useQuery({
+    queryKey: ['/api/mobile-startup-check'],
+    enabled: !!isAuthenticated && !!user,
+    staleTime: 30000, // Cache for 30 seconds to prevent excessive calls
+    retry: 1, // Only retry once to prevent loops
+    refetchOnWindowFocus: false,
+    refetchOnMount: true
+  });
 
   // Mobile app state management
 
