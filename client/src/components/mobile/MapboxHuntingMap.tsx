@@ -711,8 +711,21 @@ export default function MapboxHuntingMap({
         customAttribution: ''
       }), 'bottom-left');
 
-      // Simple approach: just set map as loaded and let the effect handle boundaries
-      setMapLoaded(true);
+      // Simple load event handling
+      map.current.on('load', () => {
+        console.log('🗺️ Map loaded, adding boundaries immediately');
+        setMapLoaded(true);
+        
+        // Add boundaries right away
+        if (bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
+          addPropertyToMap(bergvikProperty);
+          addHuntersToMap();
+        }
+        
+        if (onMapReady && map.current) {
+          onMapReady(map.current);
+        }
+      });
       
       // Set up click handler
       map.current.on('click', (e) => {
@@ -721,11 +734,6 @@ export default function MapboxHuntingMap({
           currentPopupRef.current = null;
         }
       });
-
-      // Notify parent
-      if (onMapReady && map.current) {
-        onMapReady(map.current);
-      }
 
       map.current.on('error', (e) => {
         console.error('❌ Mapbox error:', e);
@@ -826,19 +834,7 @@ export default function MapboxHuntingMap({
     }
   };
 
-  // Simple effect to add boundaries when map is ready
-  useEffect(() => {
-    if (map.current && mapLoaded && bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
-      setTimeout(() => {
-        try {
-          addPropertyToMap(bergvikProperty);
-          addHuntersToMap();
-        } catch (err) {
-          console.warn('Failed to add boundaries:', err);
-        }
-      }, 1000);
-    }
-  }, [mapLoaded]);
+  // Removed effect - handling in load event instead
 
 
 

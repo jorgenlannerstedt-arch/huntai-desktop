@@ -2398,26 +2398,39 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     );
   }
   
-  // DEBUG: Log render state
-  console.log('🔥 NavigateToStand RENDER:', {
-    sleepMode,
-    activeMode,
-    huntMode,
-    effectiveProperties: effectiveProperties?.length,
-    user: !!user,
-    hasActiveHunt,
-    mapInstance: !!mapInstance
-  });
-
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
-      {/* DEBUG: Always show a visible element */}
-      <div className="absolute top-0 left-0 z-50 bg-red-500 text-white p-2 text-xs">
-        DEBUG: sleepMode={sleepMode ? 'true' : 'false'}, huntMode={huntMode}
+      {/* Mapbox Hunt Map Component */}
+      <div className="w-full h-full">
+        {/* FORCE SHOW MAP - Remove sleep mode hiding */}
+        <MapboxHuntingMap 
+          userLocation={userLocation}
+          onMapReady={setMapInstance}
+          showLabels={showTextLabels}
+          mapStyle={mapStyleType}
+          className="absolute inset-0 w-full h-full"
+          huntMode={huntMode}
+          passName={currentHunt.passName}
+          userProperties={effectiveProperties || []}
+          user={user}
+          passLocation={getCurrentPassLocation()}
+          distanceToPass={distanceToPass}
+          directionToPass={directionToPass}
+          showCompassElements={showTextLabels}
+          allAssignedPasses={allAssignedPassesWithCoords}
+          allHuntingStands={huntingStands || []}
+          hideAllPasses={false}
+          windDirection={Math.round(userHeading)}
+        />
       </div>
       
-      {/* Mapbox Hunt Map Component - HIDDEN IN SLEEP MODE for battery conservation */}
-      {!sleepMode && (
+      {/* Map successfully loaded indicator */}
+      <div className="absolute top-4 left-4 z-50 bg-green-500 text-white p-2 rounded">
+        Map Active
+      </div>
+
+      {/* Rest of the components - but hidden for now to focus on map */}
+      {false && (
         <MapboxHuntingMap 
           userLocation={userLocation}
           onMapReady={setMapInstance}
