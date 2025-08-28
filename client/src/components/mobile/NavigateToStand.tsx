@@ -1010,7 +1010,9 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   // Hunt data from real hunt invitation system (current user's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
     name: "HuntAi", // Generic app name - only show hunt name when real hunt data loads
-    userName: "", // Will be updated when user data loads
+    userName: user && typeof user === 'object' && 'firstName' in user && 'lastName' in user 
+      ? `${(user as any).firstName} ${(user as any).lastName}` 
+      : "", // Set from current user data
     currentDay: 1,
     totalDays: 1, // Default to 1 day
     currentPassIndex: 0, // Index in assigned stands array
@@ -1161,7 +1163,9 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         setCurrentHunt(prevState => ({
           ...prevState,
           name: "HuntAi",
-          userName: (huntAssignments as any).recipientName || user?.firstName + " " + user?.lastName || "",
+          userName: user && typeof user === 'object' && 'firstName' in user && 'lastName' in user 
+            ? `${(user as any).firstName} ${(user as any).lastName}` 
+            : (huntAssignments as any).recipientName || "",
           currentDay: 1,
           totalDays: 1,
           currentPassIndex: 0,
@@ -1195,6 +1199,9 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         passName: selectedPassName, // Use validated pass or first pass for day 1
         currentDay: currentDay,
         currentPassIndex: 0, // Reset to first pass
+        userName: user && typeof user === 'object' && 'firstName' in user && 'lastName' in user 
+          ? `${(user as any).firstName} ${(user as any).lastName}` 
+          : prev.userName,
         participants: participantData || prev.participants || [] // Use real participant data from hunt invitation
       }));
       
