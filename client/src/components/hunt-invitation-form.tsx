@@ -2794,7 +2794,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                   variant="default"
                   onClick={handleSaveDraft}
                   disabled={saveDraftMutation.isPending}
-                  className="bg-orange-500 hover:bg-orange-600 text-white"
+                  className="bg-orange-500 hover:bg-orange-600 text-white font-bold"
                 >
                   {saveDraftMutation.isPending ? "Uppdaterar..." : "Uppdatera inbjudan"}
                 </Button>
