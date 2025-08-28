@@ -841,14 +841,12 @@ export default function MapboxHuntingMap({
   // Restore property and hunters - minimal approach without re-renders
   useEffect(() => {
     console.log('🔥 MAP LOADED EFFECT - mapLoaded:', mapLoaded, 'map.current:', !!map.current, 'bergvikProperty:', bergvikProperty.name);
-    if (map.current && mapLoaded) {
+    if (map.current && mapLoaded && bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
       console.log('🔥 MAP LOADED EFFECT - Calling addPropertyToMap with boundaries:', bergvikProperty.boundaries?.length);
       addPropertyToMap(bergvikProperty);
       addHuntersToMap(); // Re-enabled with stable approach
     }
-  }, [mapLoaded]); // Removed addAllAssignedPasses from here - will be called separately
-
-  // REMOVED: The effect that was causing infinite loops
+  }, [mapLoaded]); // Only depends on mapLoaded, not boundaries to prevent loops
 
 
 
