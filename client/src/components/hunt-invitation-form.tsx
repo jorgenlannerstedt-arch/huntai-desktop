@@ -2768,7 +2768,8 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                   disabled={deleteMutation.isPending}
                   className="text-red-600 border-red-600 hover:bg-red-50"
                 >
-                  <Trash2 className="h-4 w-4" />
+                  <Trash2 className="h-4 w-4 mr-2" />
+                  Radera
                 </Button>
               )}
             </div>
