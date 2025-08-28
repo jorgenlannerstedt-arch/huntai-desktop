@@ -15,6 +15,16 @@ import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye, Settings, CheckCircle, XCircle, Clock4, Trees, UtensilsCrossed, ChevronDown } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
@@ -135,6 +145,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   const [locationInput, setLocationInput] = useState(initialData?.googleMapsAddress || "");
   const [mapsUrl, setMapsUrl] = useState(initialData?.mapsUrl || "");
   const [isDragOver, setIsDragOver] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   // Determine if we should force full mode based on status or prop
   // Phase 2 (sent/skickad) and Phase 3 (active/aktiv) should only show full invitations
   const shouldForceFullMode = forceFullMode || 
@@ -2760,11 +2771,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                 <Button 
                   type="button" 
                   variant="outline"
-                  onClick={() => {
-                    if (confirm('Är du säker på att du vill radera denna jaktinbjudan?')) {
-                      deleteMutation.mutate(initialData.id);
-                    }
-                  }}
+                  onClick={() => setShowDeleteConfirm(true)}
                   disabled={deleteMutation.isPending}
                   className="text-red-600 border-red-600 hover:bg-red-50"
                 >
@@ -2818,6 +2825,31 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
           </div>
         </form>
       </Form>
+
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Radera jaktinbjudan</AlertDialogTitle>
+            <AlertDialogDescription>
+              Är du säker på att du vill radera denna jaktinbjudan? Denna åtgärd kan inte ångras.
+              Alla deltagare kommer att förlora tillgång till inbjudan.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Avbryt</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                deleteMutation.mutate(initialData.id);
+                setShowDeleteConfirm(false);
+              }}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              Radera
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
