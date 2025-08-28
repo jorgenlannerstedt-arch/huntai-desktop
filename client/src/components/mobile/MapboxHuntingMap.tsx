@@ -848,13 +848,7 @@ export default function MapboxHuntingMap({
     }
   }, [mapLoaded]); // Removed addAllAssignedPasses from here - will be called separately
 
-  // SIMPLE FIX: Force boundaries to load even if mapLoaded is false, when map exists
-  useEffect(() => {
-    if (map.current && bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
-      console.log('🗺️ SIMPLE BOUNDARY FIX: Calling addPropertyToMap regardless of mapLoaded state');
-      addPropertyToMap(bergvikProperty);
-    }
-  }, [map.current, bergvikProperty.boundaries]);
+  // REMOVED: The effect that was causing infinite loops
 
 
 
@@ -1374,19 +1368,8 @@ export default function MapboxHuntingMap({
           map.current.removeSource('property-boundary');
         }
 
-        // Simple approach: try after a short delay if style not loaded
-        if (!map.current.isStyleLoaded()) {
-          setTimeout(() => {
-            if (map.current && !map.current.getSource('property-boundary')) {
-              try {
-                addPropertyToMap(bergvikProperty);
-              } catch (err) {
-                console.warn('Failed to add property to map:', err);
-              }
-            }
-          }, 1500);
-          return;
-        }
+        // Simple approach: just try to add it, ignore style loading issues
+        try {
 
         // Add boundary source and layer
         map.current.addSource('property-boundary', {
@@ -1429,7 +1412,9 @@ export default function MapboxHuntingMap({
           map.current.fitBounds(bounds, { padding: 50 });
         }
 
-
+        } catch (boundaryError) {
+          console.warn('Failed to add property boundary:', boundaryError);
+        }
       }
 
       // DISABLED: Duplicate pass marker creation - using addAllAssignedPasses() exclusively
