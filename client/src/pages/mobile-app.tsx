@@ -391,13 +391,11 @@ export default function MobileApp() {
       setStartupData(startupCheck);
       
       // Implement the 5 scenarios
-      if (startupCheck.hasTodayHunts) {
+      if (startupCheck.hasTodayHunts && !hasConnectedToHunt) {
         // Scenario A: User has hunt invitation for TODAY (only if not already connected)
         console.log('🎯 SCENARIO A: User has today hunt invitation');
-        console.log('🎯 SETTING SCREEN TO hunt-connect-prompt');
         setHuntToConnect(startupCheck.todayHunts[0]); // Take first hunt for today
         setCurrentScreen('hunt-connect-prompt');
-        return; // PREVENT FURTHER EXECUTION
       } else if (hasConnectedToHunt) {
         // User has already connected to hunt - stay connected and on hunt screen
         console.log('🎯 ALREADY CONNECTED: User already connected to hunt, staying on hunt screen');
