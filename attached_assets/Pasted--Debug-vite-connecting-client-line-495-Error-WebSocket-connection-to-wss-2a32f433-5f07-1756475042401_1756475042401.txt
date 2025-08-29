@@ -1,0 +1,175 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=V-UmJ45ndo7Y' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=V-UmJ45ndo7Y
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 466)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 467)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 468)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 469)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Error] Failed to load resource: the server responded with a status of 403 () (css2, line 0)
+[Log] App component rendered (App.tsx, line 352)
+[Log] Router component rendered (App.tsx, line 66)
+[Log] 🔍 STARTUP USEEFFECT DEBUG: – {isDevelopmentMode: false, isLoading: false, startupLoading: true, …} (mobile-app.tsx, line 275)
+{isDevelopmentMode: false, isLoading: false, startupLoading: true, isAuthenticated: true, hasUser: true, …}Object
+[Log] 🔍 STARTUP: Skipping due to loading state – {isLoading: false, startupLoading: true} (mobile-app.tsx, line 289)
+[Log] Mobile service worker registered: – ServiceWorkerRegistration {installing: null, waiting: null, active: ServiceWorker, …} (mobile-auth.ts, line 151)
+ServiceWorkerRegistration {installing: null, waiting: null, active: ServiceWorker, navigationPreload: NavigationPreloadManager, scope: "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/", …}ServiceWorkerRegistration
+[Log] 🔍 STARTUP USEEFFECT DEBUG: – {isDevelopmentMode: false, isLoading: false, startupLoading: true, …} (mobile-app.tsx, line 275)
+{isDevelopmentMode: false, isLoading: false, startupLoading: true, isAuthenticated: true, hasUser: true, …}Object
+[Log] 🔍 STARTUP: Skipping due to loading state – {isLoading: false, startupLoading: true} (mobile-app.tsx, line 289)
+[Log] 🔍 STARTUP USEEFFECT DEBUG: – {isDevelopmentMode: false, isLoading: false, startupLoading: false, …} (mobile-app.tsx, line 275)
+{isDevelopmentMode: false, isLoading: false, startupLoading: false, isAuthenticated: true, hasUser: true, …}Object
+[Log] 🎯 STARTUP: Processing scenarios with data: – {hasTodayHunts: true, todayHunts: Array, hasProperties: true, …} (mobile-app.tsx, line 302)
+{hasTodayHunts: true, todayHunts: Array, hasProperties: true, properties: [{id: 54, name: "Bergvik", ownerId: "43466662"}], multipleProperties: false}Object
+[Log] 🎯 STARTUP DEBUG: hasTodayHunts = – true (mobile-app.tsx, line 303)
+[Log] 🎯 STARTUP DEBUG: todayHunts = – [Object] (1) (mobile-app.tsx, line 304)
+[Object]Array (1)
+[Log] 🎯 STARTUP DEBUG: hasProperties = – true (mobile-app.tsx, line 305)
+[Log] 🎯 SCENARIO A: User has today hunt invitation (mobile-app.tsx, line 309)
+[Log] 🔍 STARTUP USEEFFECT DEBUG: – {isDevelopmentMode: false, isLoading: false, startupLoading: false, …} (mobile-app.tsx, line 275)
+{isDevelopmentMode: false, isLoading: false, startupLoading: false, isAuthenticated: true, hasUser: true, …}Object
+[Log] 🎯 STARTUP: Processing scenarios with data: – {hasTodayHunts: true, todayHunts: Array, hasProperties: true, …} (mobile-app.tsx, line 302)
+{hasTodayHunts: true, todayHunts: Array, hasProperties: true, properties: [{id: 54, name: "Bergvik", ownerId: "43466662"}], multipleProperties: false}Object
+[Log] 🎯 STARTUP DEBUG: hasTodayHunts = – true (mobile-app.tsx, line 303)
+[Log] 🎯 STARTUP DEBUG: todayHunts = – [Object] (1) (mobile-app.tsx, line 304)
+[Object]Array (1)
+[Log] 🎯 STARTUP DEBUG: hasProperties = – true (mobile-app.tsx, line 305)
+[Log] 🎯 SCENARIO A: User has today hunt invitation (mobile-app.tsx, line 309)
+[Log] 🎯 ACTIVE HUNT DETECTED: – "Klövviltsjakt på Bergvik " – "Property ID:" – 54 (mobile-app.tsx, line 102)
+[Log] 🏠 PROPERTY LOADED: – "Bergvik" – "Boundaries:" – 56 (mobile-app.tsx, line 106)
+[Log] 🎯 NavigateToStand - hasActiveHunt: – true – "selectedProperty:" – "Bergvik" (mobile-app.tsx, line 935)
+[Log] 🏠 PROPERTIES QUERY DEBUG: – {user: true, selectedProperty: true, needsCompletPropertyData: false, …} (NavigateToStand.tsx, line 52)
+{user: true, selectedProperty: true, needsCompletPropertyData: false, completePropertyLoading: false, completePropertyData: false, …}Object
+[Log] 🏠 PROPERTY ACCESS DEBUG - AUTHENTICATION CHECK: – {hasProperties: true, firstPropertyId: 54, isPropertyOwner: true, …} (NavigateToStand.tsx, line 83)
+{hasProperties: true, firstPropertyId: 54, isPropertyOwner: true, isPropertyMember: undefined, hasPropertyAccess: true, …}Object
+[Log] 🔧 ACTIVE HUNT DEBUG - activeHunts: – undefined – "activeHuntId:" – 28 – "hasActiveHuntData:" – true – "mobileAppHuntData:" – 28 (NavigateToStand.tsx, line 103)
+[Log] 🎯 ASSIGNMENT QUERY STATUS: – {huntAssignments: undefined, assignmentsLoading: false, assignmentsError: null, …} (NavigateToStand.tsx, line 619)
+{huntAssignments: undefined, assignmentsLoading: false, assignmentsError: null, queryKey: "/api/mobile-hunt/28/my-assignments"}Object
+[Log] 🔧 NavigateToStand component reaching return statement (NavigateToStand.tsx, line 1762)
+[Log] 🔧 Current hunt state in render: – {name: "HuntAi", userName: "Jörgen Lannerstedt", currentDay: 1, …} (NavigateToStand.tsx, line 1763)
+{name: "HuntAi", userName: "Jörgen Lannerstedt", currentDay: 1, totalDays: 1, currentPassIndex: 0, …}Object
+[Log] 🔧 Current hunt mode in render: – "waiting" (NavigateToStand.tsx, line 1764)
+[Log] 🔧 LOADING DEBUG - hasProperties: – true – "hasActiveHunt:" – true (NavigateToStand.tsx, line 1768)
+[Log] 🔧 LOADING DEBUG - huntDataLoading: – false – "assignmentsLoading:" – false – "standsLoading:" – false (NavigateToStand.tsx, line 1769)
+[Log] 🔧 LOADING DEBUG - shouldWait: huntData= – false – "assignments=" – false – "stands=" – false (NavigateToStand.tsx, line 1770)
+[Log] 🎯 getCurrentPassLocation called for: – "" (NavigateToStand.tsx, line 1038)
+[Log] 🎯 Available passLocations: – [] (0) (NavigateToStand.tsx, line 1039)
+[Log] 🎯 Current passLocations object: – {} (NavigateToStand.tsx, line 1040)
+[Log] 🎯 getCurrentPassLocation for – "\"\"" – "→" – undefined (NavigateToStand.tsx, line 1042)
+[Log] 🎯 Available passes in passLocations: – [] (0) (NavigateToStand.tsx, line 1043)
+[Log] 🎯 passLocations object has – 0 – "entries" (NavigateToStand.tsx, line 1044)
+[Log] ❌ CRITICAL: Pass location not found for – "" (NavigateToStand.tsx, line 1046)
+[Log] ❌ Not found in hunting stands either for – "" – "or" – "" (NavigateToStand.tsx, line 1071)
+[Log] 🩸 showWoundedInstructions state: – false (NavigateToStand.tsx, line 2768)
+[Log] 🗺️ MapboxHuntingMap DEBUG - hasProperties: – true – "userProperties:" – 1 – "firstProperty:" – "Bergvik" (MapboxHuntingMap.tsx, line 707)
+[Log] 🗺️ PROPERTY STRUCTURE DEBUG: – {id: 54, ownerId: "43466662", name: "Bergvik", …} (MapboxHuntingMap.tsx, line 708)
+{id: 54, ownerId: "43466662", name: "Bergvik", description: "Importerat från WeHunt GPX - 2025-07-31", boundaryCoordinates: Array, …}Object
+[Log] 🗺️ Available property keys: – ["id", "ownerId", "name", …] (13) (MapboxHuntingMap.tsx, line 709)
+["id", "ownerId", "name", "description", "boundaryCoordinates", "centerLatitude", "centerLongitude", "badgeUrl", "isActive", "createdAt", …]Array (13)
+[Log] 🗺️ MapboxHuntingMap DEBUG - bergvikProperty: – "Bergvik" – "boundaries:" – 56 – "areas:" – 12 (MapboxHuntingMap.tsx, line 725)
+[Log] 🎤 VOICE INTERFACE VISIBILITY CHECK (End Screen Only): – {isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, …} (TheBox.tsx, line 905)
+{isNavigatingToPass: false, huntMode: "waiting", hasConfirmedArrival: false, huntTerminated: false, devVoiceMode: false, …}Object
+[Error] Warning: validateDOMNesting(...): <div> cannot appear as a descendant of <p>.
+div
+p
+div
+div
+div
+div
+TheBox@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/mobile/TheBox.tsx:23:11
+div
+NavigateToStand@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/mobile/NavigateToStand.tsx:32:53
+div
+MobileApp@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/mobile-app.tsx:39:53
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:20
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:379:25
+Router
+div
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+	printWarning (chunk-RPCDYKBN.js:521)
+	error (chunk-RPCDYKBN.js:505)
+	validateDOMNesting (chunk-RPCDYKBN.js:8256)
+	createInstance (chunk-RPCDYKBN.js:8328)
+	completeWork (chunk-RPCDYKBN.js:16290)
+	completeUnitOfWork (chunk-RPCDYKBN.js:19224)
+	performUnitOfWork (chunk-RPCDYKBN.js:19206)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performConcurrentWorkOnRoot (chunk-RPCDYKBN.js:18678:98)
+	workLoop (chunk-RPCDYKBN.js:197)
+	flushWork (chunk-RPCDYKBN.js:176)
+	performWorkUntilDeadline (chunk-RPCDYKBN.js:384)
+[Log] 🔧 MapboxHuntingMap setting token, length: – 89 (MapboxHuntingMap.tsx, line 733)
+[Log] 🔧 MapboxHuntingMap updating with – 0 – "stands" (MapboxHuntingMap.tsx, line 1188)
+[Log] 🎤 Voice recognition support check: (TheBox.tsx, line 105)
+[Log] 🎤 SpeechRecognition available: – true (TheBox.tsx, line 106)
+[Log] 🎤 Is HTTPS or localhost: – true (TheBox.tsx, line 107)
+[Log] 🎤 User agent: – "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15" (TheBox.tsx, line 108)
+[Log] 🎤 Final support status: – true (TheBox.tsx, line 109)
+[Log] 🚀 FORCING DIRECT API CALL FOR ASSIGNMENTS: – 28 (NavigateToStand.tsx, line 599)
+[Log] 🎯 HUNT ASSIGNMENTS CHANGED: – undefined (NavigateToStand.tsx, line 626)
+[Log] 🎯 Assignment loading state: – false (NavigateToStand.tsx, line 627)
+[Log] 🎯 Assignment data type: – "undefined" (NavigateToStand.tsx, line 628)
+[Log] 🎯 Has assignedStands property: – undefined (NavigateToStand.tsx, line 629)
+[Log] 🚀 FORCING DIRECT API CALL FOR HUNT DATA: – 28 (NavigateToStand.tsx, line 636)
+[Log] 🔧 STARTUP: Checking if user has properties AND active hunt before loading hunting stands (NavigateToStand.tsx, line 670)
+[Log] 🔧 Loading hunting stands from: – "/api/mobile-hunt/28/hunting-stands" (NavigateToStand.tsx, line 695)
+[Log] 🎯 STARTUP: Checking localStorage for selectedPass: – null (NavigateToStand.tsx, line 799)
+[Log] 🎯 CRITICAL DEBUG: Hunt assignments effect triggered (NavigateToStand.tsx, line 865)
+[Log] 🎯 huntAssignments: – undefined (NavigateToStand.tsx, line 866)
+[Log] 🎯 huntAssignments type: – "undefined" (NavigateToStand.tsx, line 867)
+[Log] 🎯 assignedStands: – undefined (NavigateToStand.tsx, line 868)
+[Log] 🎯 CRITICAL: Hunt assignments NOT loaded - missing or invalid data (NavigateToStand.tsx, line 919)
+[Log] 🎯 Has huntAssignments: – false (NavigateToStand.tsx, line 920)
+[Log] 🎯 Has assignedStands: – false (NavigateToStand.tsx, line 921)
+[Log] 🎯 Is array: – false (NavigateToStand.tsx, line 922)
+[Log] 🎯 Array length: – undefined (NavigateToStand.tsx, line 923)
+[Log] 🔧 PASS LOCATIONS EFFECT TRIGGERED (NavigateToStand.tsx, line 927)
+[Log] 🔧 huntingStands state: – 0 – "stands" (NavigateToStand.tsx, line 928)
+[Log] 🔧 standsLoading: – false (NavigateToStand.tsx, line 929)
+[Log] 🔧 PASS LOCATIONS DEBUG - huntingStands: – 0 – "stands" (NavigateToStand.tsx, line 930)
+[Log] ❌ No hunting stands data available (NavigateToStand.tsx, line 966)
+[Log] ✅ FINAL passLocations object: – {} (NavigateToStand.tsx, line 969)
+[Log] ✅ Available pass names: – [] (0) (NavigateToStand.tsx, line 970)
+[Log] 🔍 STARTUP USEEFFECT DEBUG: – {isDevelopmentMode: false, isLoading: false, startupLoading: false, …} (mobile-app.tsx, line 275)
+{isDevelopmentMode: false, isLoading: false, startupLoading: false, isAuthenticated: true, hasUser: true, …}Object
+[Log] 🎯 STARTUP: Processing scenarios with data: – {hasTodayHunts: true, todayHunts: Array, hasProperties: true, …} (mobile-app.tsx, line 302)
+{hasTodayHunts: true, todayHunts: Array, hasProperties: true, properties: [{id: 54, name: "Bergvik", ownerId: "43466662"}], multipleProperties: false}Object
+[Log] 🎯 STARTUP DEBUG: hasTodayHunts = – true (mobile-app.tsx, line 303)
+[Log] 🎯 STARTUP DEBUG: todayHunts = – [Object] (1) (mobile-app.tsx, line 304)
+[Object]Array (1)
+[Log] 🎯 STARTUP DEBUG: hasProperties = – true (mobile-app.tsx, line 305)
+[Log] 🎯 SCENARIO A: User has today hunt invitation (mobile-app.tsx, line 309)
+[Log] 🔍 STARTUP USEEFFECT DEBUG: – {isDevelopmentMode: false, isLoading: false, startupLoading: false, …} (mobile-app.tsx, line 275)
+{isDevelopmentMode: false, isLoading: false, startupLoading: false, isAuthenticated: true, hasUser: true, …}Object
+[Log] 🎯 STARTUP: Processing scenarios with data: – {hasTodayHunts: true, todayHunts: Array, hasProperties: true, …} (mobile-app.tsx, line 302)
+{hasTodayHunts: true, todayHunts: Array, hasProperties: true, properties: [{id: 54, name: "Bergvik", ownerId: "43466662"}], multipleProperties: false}Object
+[Log] 🎯 STARTUP DEBUG: hasTodayHunts = – true (mobile-app.tsx, line 303)
+[Log] 🎯 STARTUP DEBUG: todayHunts = – [Object] (1) (mobile-app.tsx, line 304)
+[Object]Array (1)
+[Log] 🎯 STARTUP DEBUG: hasProperties = – true (mobile-app.tsx, line 305)
+[Log] 🎯 SCENARIO A: User has today hunt invitation (mobile-app.tsx, line 309)
+[Log] 🎯 ASSIGNMENTS RESPONSE STATUS: – 200 (NavigateToStand.tsx, line 602)
+[Log] 🎯 ASSIGNMENTS DIRECT FETCH SUCCESS: – {assignedStands: [], recipientName: "Olga Drev", recipientRole: "Drev"} (NavigateToStand.tsx, line 608)
+[Log] 🎯 HUNT DATA RESPONSE STATUS: – 200 (NavigateToStand.tsx, line 639)
+[Log] 🎯 HUNT DATA DIRECT FETCH SUCCESS: – {id: 28, title: "Klövviltsjakt på Bergvik ", huntDate: "2025-08-28T00:00:00.000Z", …} (NavigateToStand.tsx, line 645)
+{id: 28, title: "Klövviltsjakt på Bergvik ", huntDate: "2025-08-28T00:00:00.000Z", huntTime: null, status: "aktiv", …}Object
+[Log] 🔧 API response status: – 200 – "OK" (NavigateToStand.tsx, line 697)
+[Log] ✅ Loaded ALL hunting stands from API: – 250 (NavigateToStand.tsx, line 700)
+[Log] 🔧 Setting hunting stands in state: – 250 (NavigateToStand.tsx, line 728)
+[Log] 🔧 Sample stands: – ["1 at 59.279972, 18.385609", "10 at 59.28334, 18.37184", "11 at 59.290306, 18.407166"] (3) (NavigateToStand.tsx, line 729)
+[Log] ✅ ALL hunting stands loaded and set in state: – 250 (NavigateToStand.tsx, line 733)
