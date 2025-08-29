@@ -685,7 +685,7 @@ export default function MobileApp() {
           <p className="text-xl font-bold mb-4 text-center">
             {huntToConnect?.title}
           </p>
-          <p className="text-gray-600 mb-6 text-center text-sm">
+          <p className="text-gray-600 mb-6 text-center text-base">
             Vill du ansluta till jakten?
           </p>
           <div className="flex gap-3">
