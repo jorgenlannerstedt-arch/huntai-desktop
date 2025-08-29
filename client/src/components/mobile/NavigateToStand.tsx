@@ -67,9 +67,26 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   // useEffect(() => { ... }) - DISABLED
 
   // Properties data management - CRITICAL FIX: Always prioritize complete data when available
-  const effectiveProperties = completePropertyData && !completePropertyLoading ? [completePropertyData] : 
-                              selectedProperty ? [selectedProperty] : 
-                              userProperties;
+  const baseProperties = completePropertyData && !completePropertyLoading ? [completePropertyData] : 
+                         selectedProperty ? [selectedProperty] : 
+                         userProperties;
+
+  // CRITICAL FIX: Merge property areas/boundaries into properties for boundary display
+  const effectiveProperties = baseProperties && propertyAreas && propertyAreas.length > 0 ? 
+    baseProperties.map(prop => {
+      // Find the main property boundary (usually the largest area or one matching property name)
+      const mainBoundary = propertyAreas.find((area: any) => 
+        area.name === prop.name || area.name === "Bergvik" || area.weHuntCategory === "boundaries"
+      ) || propertyAreas[0]; // Fallback to first area
+      
+      console.log('🗺️ BOUNDARY FIX: Found main boundary area:', mainBoundary?.name, 'coordinates:', mainBoundary?.boundaryCoordinates?.length);
+      
+      return {
+        ...prop,
+        boundaryCoordinates: mainBoundary?.boundaryCoordinates || prop.boundaryCoordinates || [],
+        huntingAreas: propertyAreas || prop.huntingAreas || []
+      };
+    }) : baseProperties;
   
   // CRITICAL FIX: Never show loading when we have selectedProperty - use it immediately while fetching complete data in background
   const effectivePropertiesLoading = selectedProperty ? false : propertiesLoading;
@@ -107,6 +124,13 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     queryKey: [`/api/properties/${firstPropertyId}/members`],
     enabled: !!firstPropertyId && !effectivePropertiesLoading,
     staleTime: 30000
+  });
+
+  // CRITICAL FIX: Load property areas/boundaries for boundary display on map
+  const { data: propertyAreas = [] } = useQuery({
+    queryKey: [`/api/properties/${firstPropertyId}/areas`],
+    enabled: !!firstPropertyId && !effectivePropertiesLoading,
+    staleTime: 60000
   });
   
   // CRITICAL FIX: Proper property ownership check with safety guards
