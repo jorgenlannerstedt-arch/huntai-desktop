@@ -46,10 +46,18 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   // Re-enable property queries with proper caching to avoid infinite loops
   const { data: userProperties, isLoading: propertiesLoading, error: propertiesError } = useQuery({
     queryKey: ['/api/properties'],
-    enabled: !!user && !selectedProperty, // Only fetch if no selectedProperty
+    enabled: !!user, // Always enabled when user exists
     staleTime: 60000, // Cache for 1 minute to prevent excessive calls
     refetchOnWindowFocus: false,
     retry: 1
+  });
+
+  console.log('🏠 PROPERTIES QUERY RESULT:', { 
+    userProperties: userProperties, 
+    propertiesLoading,
+    propertiesError,
+    userExists: !!user,
+    queryEnabled: !!user 
   });
 
   // BOUNDARY FIX: Direct fetch complete property data - bypassing broken React Query
