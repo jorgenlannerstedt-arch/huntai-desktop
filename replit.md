@@ -18,6 +18,14 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
+### August 29, 2025 - Critical Hunt Security Fixes Complete
+- **SECURITY CRITICAL**: Fixed hunt assignment API that was hardcoded to hunt 18, now works for all hunts including hunt 28
+- **HUNT SAFETY**: Resolved hunting stands loading issue (0 stands) by fixing property access checks for invited hunters
+- **API SECURITY**: Hunt assignment endpoint now properly validates users and returns correct pass assignments (Jörgen → stand "39b")
+- **ACCESS CONTROL**: Mobile users with active hunt invitations can now see hunting stands even without property ownership
+- **DATA INTEGRITY**: All 250 hunting stands from property 54 (Bergvik) now load correctly for hunt participants
+- **AUTHENTICATION**: Mobile hunt API endpoints working properly with isMobileAuthenticated middleware
+
 ### August 27, 2025 - Mobile Authentication & UI Fixes Complete
 - **AUTHENTICATION FIX**: Fixed mobile device authentication bypass causing unauthorized access to property borders
 - **UI LOADING FIX**: Resolved "Användare, laddar..." loading state stuck on TheBox for unauthenticated mobile users
