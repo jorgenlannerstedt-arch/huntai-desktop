@@ -706,7 +706,7 @@ export default function MobileApp() {
                   console.error('🔴 ERROR in Anslut click handler:', error);
                 }
               }}
-              className="flex-1 bg-green-600 text-white py-3 px-4 rounded-lg font-bold hover:bg-green-700 mt-1"
+              className="flex-1 bg-green-600 text-white py-4 px-4 rounded-lg font-bold hover:bg-green-700 mt-1"
             >
               Anslut
             </button>
@@ -727,7 +727,7 @@ export default function MobileApp() {
                   setCurrentScreen('navigate-to-stand');
                 }
               }}
-              className="flex-1 bg-gray-300 text-gray-700 py-3 px-4 rounded-lg font-medium hover:bg-gray-400 mt-1"
+              className="flex-1 bg-gray-300 text-gray-700 py-4 px-4 rounded-lg font-medium hover:bg-gray-400 mt-1"
             >
               Hoppa över
             </button>
