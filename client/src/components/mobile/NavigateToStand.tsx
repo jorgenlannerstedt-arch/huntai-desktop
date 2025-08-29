@@ -210,6 +210,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   const [directionToPass, setDirectionToPass] = useState<number>(0);
   const [targetPassLocation, setTargetPassLocation] = useState<{lat: number; lng: number} | null>(null);
   const [compassPermissionNeeded, setCompassPermissionNeeded] = useState(false);
+  const [userHeading, setUserHeading] = useState<number>(0);
   const [simulateNearPass, setSimulateNearPass] = useState(false);
   const [isNearPass, setIsNearPass] = useState(false);
   const [hasConfirmedArrival, setHasConfirmedArrival] = useState(false);
