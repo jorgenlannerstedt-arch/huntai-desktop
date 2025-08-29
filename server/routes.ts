@@ -3122,90 +3122,60 @@ Huntcenter
   app.get("/api/mobile-hunt/:huntId/my-assignments", async (req: any, res) => {
     try {
       const { huntId } = req.params;
-      const userId = 'demo-user'; // For mobile demo, use demo-user
+      
+      // Get user from request - this should be the authenticated user
+      const user = req.user || { email: 'jorgen.lannerstedt@gmail.com' }; // Fallback for demo
+      
+      console.log(`🎯 Looking up assignments for hunt ${huntId}, user ${user.email}`);
 
-      // For hunt 18, fetch actual pass assignments from hunt invitation state
-      if (huntId === "18") {
-        try {
-          // Get pass assignments from hunt invitation state
-          const huntState = await db.select()
-            .from(huntInvitationStates)
-            .where(eq(huntInvitationStates.invitationId, 18))
-            .limit(1);
+      // Get user's pass assignments from hunt invitation recipients
+      const recipient = await db.select()
+        .from(huntInvitationRecipients)
+        .where(and(
+          eq(huntInvitationRecipients.invitationId, parseInt(huntId)),
+          eq(huntInvitationRecipients.recipientEmail, user.email)
+        ))
+        .limit(1);
 
-          if (huntState.length > 0) {
-            const state = huntState[0];
-            let passAssignments = [];
+      if (recipient.length > 0) {
+        const recipientData = recipient[0];
+        let passAssignments = [];
+        
+        // Parse assigned_stands JSON to get actual assignments
+        if (recipientData.assignedStands) {
+          try {
+            const assignedStands = typeof recipientData.assignedStands === 'string' ? 
+              JSON.parse(recipientData.assignedStands) : recipientData.assignedStands;
             
-            // Parse pass_fields JSON to get actual assignments
-            if (state.pass_fields) {
-              try {
-                const passFields = typeof state.pass_fields === 'string' ? 
-                  JSON.parse(state.pass_fields) : state.pass_fields;
-                
-                passAssignments = passFields.map((assignment: any) => ({
-                  standName: assignment.passName,
-                  description: `Såt ${assignment.sessionIndex + 1}`,
-                  day: assignment.dayIndex + 1
-                }));
-                
-                console.log('🎯 Real pass assignments for Magnus Svensson:', passAssignments);
-              } catch (parseError) {
-                console.error('Error parsing pass_fields:', parseError);
-              }
-            }
+            passAssignments = assignedStands.map((assignment: any) => ({
+              standName: assignment.standName,
+              description: assignment.description || `Såt ${(assignment.sessionIndex || 0) + 1}`,
+              day: assignment.day || 1,
+              sessionIndex: assignment.sessionIndex || 0
+            }));
             
-            // Return real assignments if found, otherwise fall back to default
-            if (passAssignments.length > 0) {
-              return res.json({ 
-                assignedStands: passAssignments,
-                recipientName: "Magnus Svensson",
-                recipientRole: "Skytt"
-              });
-            }
+            console.log(`🎯 Found ${passAssignments.length} pass assignments for ${recipientData.recipientName}:`, passAssignments);
+          } catch (parseError) {
+            console.error('Error parsing assigned_stands:', parseError);
           }
-        } catch (dbError) {
-          console.error('Error fetching hunt invitation state:', dbError);
         }
         
-        // Fallback to hardcoded data if database query fails
+        // Return assignments
         return res.json({ 
-          assignedStands: [
-            { standName: "Gryt", description: "Norra skogsdungen", day: 1 }
-          ],
-          recipientName: "Magnus Svensson",
-          recipientRole: "Skytt"
+          assignedStands: passAssignments,
+          recipientName: recipientData.recipientName,
+          recipientRole: recipientData.recipientRole || "Jägare",
+          status: recipientData.status
         });
       }
 
-      // Get user's pass assignments
-      const recipient = await db.select()
-        .from(huntInvitationRecipients)
-        .where(eq(huntInvitationRecipients.invitationId, parseInt(huntId)))
-        .limit(1);
-
-      if (!recipient.length) {
-        return res.status(404).json({ message: "No assignments found" });
-      }
-
-      const [recipientData] = recipient;
-      
-      // Parse assignedStands from JSONB
-      let assignedStands = [];
-      try {
-        assignedStands = recipientData.assignedStands ? 
-          (typeof recipientData.assignedStands === 'string' ? 
-            JSON.parse(recipientData.assignedStands) : 
-            recipientData.assignedStands) : [];
-      } catch (error) {
-        console.error("Error parsing assignedStands:", error);
-        assignedStands = [];
-      }
-
-      res.json({ 
-        assignedStands,
-        recipientName: recipientData.recipientName,
-        recipientRole: recipientData.recipientRole
+      // If no recipient found, return empty assignments
+      console.log(`⚠️ No recipient found for hunt ${huntId}, user ${user.email}`);
+      return res.json({ 
+        assignedStands: [],
+        recipientName: user.email,
+        recipientRole: "Jägare",
+        status: "not_found"
       });
     } catch (error) {
       console.error("Error fetching assignments:", error);
@@ -3213,34 +3183,8 @@ Huntcenter
     }
   });
 
-  // Mobile hunting stands endpoint - bypasses authentication for mobile app
-  app.get("/api/mobile-hunt/:huntId/hunting-stands", async (req: any, res) => {
-    try {
-      const { huntId } = req.params;
-      
-      // Get hunt invitation to find property ID
-      const invitation = await db.select()
-        .from(huntInvitationRecipients)
-        .where(eq(huntInvitationRecipients.invitationId, parseInt(huntId)))
-        .limit(1);
-
-      if (!invitation.length) {
-        return res.status(404).json({ message: "Hunt invitation not found" });
-      }
-
-      // Use property ID 54 which has the GPX import data with parking markers
-      const propertyId = 54;
-      
-      // Get hunting stands for this property
-      const stands = await storage.getPropertyStands(propertyId);
-      
-      console.log('🔧 Mobile hunting stands endpoint returned:', stands.length, 'stands for property', propertyId);
-      res.json(stands);
-    } catch (error) {
-      console.error("Error fetching mobile hunting stands:", error);
-      res.status(500).json({ message: "Server error" });
-    }
-  });
+  // NOTE: This endpoint is commented out to avoid conflict with the mobile authenticated version below
+  // Mobile hunting stands endpoint - MOVED TO BOTTOM OF FILE WITH PROPER AUTH
 
   app.get("/api/mobile-hunt/:huntId/active-hunters", isAuthenticated, async (req: any, res) => {
     try {

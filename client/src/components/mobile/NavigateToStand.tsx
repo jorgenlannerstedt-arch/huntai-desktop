@@ -922,23 +922,27 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       }
       
       // Load hunting stands if user has property access OR has an active hunt
-      if (!hasProperties) {
-        console.log('🚫 User has no properties - skipping hunting stands load');
+      // CRITICAL FIX: For mobile hunt, allow hunting stands loading if user has active hunt invitation
+      if (!hasProperties && !activeHuntId) {
+        console.log('🚫 User has no properties and no active hunt - skipping hunting stands load');
         setHuntingStands([]);
         setStandsError(null);
         setStandsLoading(false);
         return;
       }
       
-      // Property owners/members can always see stands, others need active hunt
-      if (!hasPropertyAccess && !activeHuntId) {
-        console.log('🚫 User is not property owner/member and has no active hunt - skipping hunting stands load');
+      // Property owners/members can always see stands, invited hunters with active hunt can also see stands
+      const canAccessStands = hasPropertyAccess || activeHuntId;
+      if (!canAccessStands) {
+        console.log('🚫 User has no property access and no active hunt - skipping hunting stands load');
         console.log('  hasPropertyAccess:', hasPropertyAccess, 'activeHuntId:', activeHuntId);
         setHuntingStands([]);
         setStandsError(null);
         setStandsLoading(false);
         return;
       }
+      
+      console.log('✅ User can access hunting stands - hasPropertyAccess:', hasPropertyAccess, 'activeHuntId:', activeHuntId);
       
       // For property access, we can load stands from property API instead of hunt API
       const usePropertyStands = hasPropertyAccess && !activeHuntId;
