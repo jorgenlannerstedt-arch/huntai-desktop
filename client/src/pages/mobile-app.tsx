@@ -23,6 +23,7 @@ import {
 } from '@/services/mobile-auth';
 import { apiRequest } from '@/lib/queryClient';
 import { useQuery } from '@tanstack/react-query';
+import callingBackgroundImage from "@assets/Figma/ Web Save date/images/calling.jpg";
 
 export default function MobileApp() {
   const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'loading' | 'hunt-connect-prompt' | 'property-selection' | 'navigate-to-stand'>('loading');
@@ -668,7 +669,15 @@ export default function MobileApp() {
   // Hunt Connection Prompt - Scenario A & B
   if (currentScreen === 'hunt-connect-prompt') {
     return (
-      <div className="w-full h-screen overflow-hidden bg-gray-900 flex items-center justify-center">
+      <div 
+        className="w-full h-screen overflow-hidden flex items-center justify-center"
+        style={{
+          backgroundImage: `url(${callingBackgroundImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
         <div className="bg-white rounded-lg p-6 m-4 max-w-sm">
           <h2 className="text-xl font-bold mb-4 text-center">Jaktkallelse idag!</h2>
           <p className="text-gray-700 mb-4 text-center">
