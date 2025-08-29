@@ -682,8 +682,8 @@ export default function MobileApp() {
       >
         <div className="bg-white rounded-lg p-6 m-4 max-w-lg w-full mx-4 -mt-10">
           <h2 className="text-xl font-bold mb-4 text-center">Jakt idag!</h2>
-          <p className="text-gray-700 mb-4 text-center">
-            <strong>{huntToConnect?.title}</strong>
+          <p className="text-xl font-bold mb-4 text-center">
+            {huntToConnect?.title}
           </p>
           <p className="text-gray-600 mb-6 text-center text-sm">
             Vill du ansluta till jakten?
