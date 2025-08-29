@@ -680,7 +680,7 @@ export default function MobileApp() {
           backgroundRepeat: 'no-repeat'
         }}
       >
-        <div className="bg-white rounded-lg p-6 m-4 max-w-md -mt-7.5">
+        <div className="bg-white rounded-lg p-6 m-4 max-w-lg w-full mx-4 -mt-8">
           <h2 className="text-xl font-bold mb-4 text-center">Jakt idag!</h2>
           <p className="text-gray-700 mb-4 text-center">
             <strong>{huntToConnect?.title}</strong>
