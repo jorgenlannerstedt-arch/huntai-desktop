@@ -72,7 +72,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
                          userProperties;
 
   // Get the first property ID for property areas query
-  const firstPropertyId = baseProperties && baseProperties.length > 0 && baseProperties[0] ? baseProperties[0].id : null;
+  const firstPropertyId = baseProperties && Array.isArray(baseProperties) && baseProperties.length > 0 && baseProperties[0] ? baseProperties[0].id : null;
 
   // CRITICAL FIX: Load property areas/boundaries for boundary display on map
   const { data: propertyAreas = [] } = useQuery({
@@ -82,7 +82,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   });
 
   // CRITICAL FIX: Merge property areas/boundaries into properties for boundary display
-  const effectiveProperties = baseProperties && propertyAreas && propertyAreas.length > 0 ? 
+  const effectiveProperties = baseProperties && Array.isArray(baseProperties) && propertyAreas && Array.isArray(propertyAreas) && propertyAreas.length > 0 ? 
     baseProperties.map(prop => {
       // Find the main property boundary (usually the largest area or one matching property name)
       const mainBoundary = propertyAreas.find((area: any) => 
@@ -90,6 +90,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       ) || propertyAreas[0]; // Fallback to first area
       
       console.log('🗺️ BOUNDARY FIX: Found main boundary area:', mainBoundary?.name, 'coordinates:', mainBoundary?.boundaryCoordinates?.length);
+      console.log('🗺️ BOUNDARY FIX: Main boundary data sample:', mainBoundary?.boundaryCoordinates?.slice(0, 3));
       
       return {
         ...prop,
@@ -2432,6 +2433,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       {/* Mapbox Hunt Map Component */}
       <div className="w-full h-full">
         {/* FORCE SHOW MAP - Remove sleep mode hiding */}
+        {console.log('🗺️ PASSING TO MAP: effectiveProperties with boundaries:', effectiveProperties?.[0]?.boundaryCoordinates?.length || 0, 'coords') || null}
         <MapboxHuntingMap 
           userLocation={userLocation}
           onMapReady={setMapInstance}
