@@ -680,7 +680,7 @@ export default function MobileApp() {
           backgroundRepeat: 'no-repeat'
         }}
       >
-        <div className="bg-white rounded-lg p-6 m-4 max-w-lg w-full mx-4 -mt-8">
+        <div className="bg-white rounded-lg p-6 m-4 max-w-lg w-full mx-4 -mt-10">
           <h2 className="text-xl font-bold mb-4 text-center">Jakt idag!</h2>
           <p className="text-gray-700 mb-4 text-center">
             <strong>{huntToConnect?.title}</strong>
@@ -706,7 +706,7 @@ export default function MobileApp() {
                   console.error('🔴 ERROR in Anslut click handler:', error);
                 }
               }}
-              className="flex-1 bg-green-600 text-white py-3 px-4 rounded-lg font-bold hover:bg-green-700"
+              className="flex-1 bg-green-600 text-white py-3 px-4 rounded-lg font-bold hover:bg-green-700 mt-1"
             >
               Anslut
             </button>
@@ -727,7 +727,7 @@ export default function MobileApp() {
                   setCurrentScreen('navigate-to-stand');
                 }
               }}
-              className="flex-1 bg-gray-300 text-gray-700 py-3 px-4 rounded-lg font-medium hover:bg-gray-400"
+              className="flex-1 bg-gray-300 text-gray-700 py-3 px-4 rounded-lg font-medium hover:bg-gray-400 mt-1"
             >
               Hoppa över
             </button>
