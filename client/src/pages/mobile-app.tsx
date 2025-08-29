@@ -391,7 +391,7 @@ export default function MobileApp() {
       setStartupData(startupCheck);
       
       // Implement the 5 scenarios
-      if (startupCheck.hasTodayHunts && !hasConnectedToHunt) {
+      if (startupCheck.hasTodayHunts) {
         // Scenario A: User has hunt invitation for TODAY (only if not already connected)
         console.log('🎯 SCENARIO A: User has today hunt invitation');
         setHuntToConnect(startupCheck.todayHunts[0]); // Take first hunt for today
