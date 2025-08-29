@@ -71,6 +71,16 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
                          selectedProperty ? [selectedProperty] : 
                          userProperties;
 
+  // Get the first property ID for property areas query
+  const firstPropertyId = baseProperties && baseProperties.length > 0 && baseProperties[0] ? baseProperties[0].id : null;
+
+  // CRITICAL FIX: Load property areas/boundaries for boundary display on map
+  const { data: propertyAreas = [] } = useQuery({
+    queryKey: [`/api/properties/${firstPropertyId}/areas`],
+    enabled: !!firstPropertyId,
+    staleTime: 60000
+  });
+
   // CRITICAL FIX: Merge property areas/boundaries into properties for boundary display
   const effectiveProperties = baseProperties && propertyAreas && propertyAreas.length > 0 ? 
     baseProperties.map(prop => {
@@ -116,21 +126,11 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   // Determine if user has hunting properties - use startup data if available
   const hasProperties = !effectivePropertiesLoading && effectiveProperties && Array.isArray(effectiveProperties) && effectiveProperties.length > 0;
   
-  // Get the first property ID for membership check - with safety check
-  const firstPropertyId = hasProperties && effectiveProperties && effectiveProperties[0] ? effectiveProperties[0].id : null;
-  
-  // Check if user is a member of the first property
+  // Check if user is a member of the first property  
   const { data: propertyMembers } = useQuery({
     queryKey: [`/api/properties/${firstPropertyId}/members`],
     enabled: !!firstPropertyId && !effectivePropertiesLoading,
     staleTime: 30000
-  });
-
-  // CRITICAL FIX: Load property areas/boundaries for boundary display on map
-  const { data: propertyAreas = [] } = useQuery({
-    queryKey: [`/api/properties/${firstPropertyId}/areas`],
-    enabled: !!firstPropertyId && !effectivePropertiesLoading,
-    staleTime: 60000
   });
   
   // CRITICAL FIX: Proper property ownership check with safety guards
