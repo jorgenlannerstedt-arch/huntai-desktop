@@ -1046,7 +1046,10 @@ export class DatabaseStorage implements IStorage {
           and(
             eq(huntInvitations.creatorId, userId),
             or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad"), eq(huntInvitations.status, "aktiv")),
-            gte(huntInvitations.huntDate, sql`CURRENT_DATE`)
+            and(
+              lte(huntInvitations.huntDate, sql`CURRENT_DATE`),
+              gte(huntInvitations.huntEndDate, sql`CURRENT_DATE`)
+            )
           )
         )
         .orderBy(desc(huntInvitations.createdAt))
@@ -1107,7 +1110,10 @@ export class DatabaseStorage implements IStorage {
           and(
             eq(huntInvitationRecipients.recipientEmail, user.email),
             or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad"), eq(huntInvitations.status, "aktiv")),
-            gte(huntInvitations.huntDate, sql`CURRENT_DATE`)
+            and(
+              lte(huntInvitations.huntDate, sql`CURRENT_DATE`),
+              gte(huntInvitations.huntEndDate, sql`CURRENT_DATE`)
+            )
           )
         );
 
@@ -1146,7 +1152,10 @@ export class DatabaseStorage implements IStorage {
           and(
             eq(huntInvitations.creatorId, userId),
             or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad"), eq(huntInvitations.status, "aktiv")),
-            gte(huntInvitations.huntDate, sql`CURRENT_DATE`)
+            and(
+              lte(huntInvitations.huntDate, sql`CURRENT_DATE`),
+              gte(huntInvitations.huntEndDate, sql`CURRENT_DATE`)
+            )
           )
         );
 
@@ -1170,7 +1179,10 @@ export class DatabaseStorage implements IStorage {
           and(
             eq(huntInvitationRecipients.recipientEmail, user.email),
             or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad"), eq(huntInvitations.status, "aktiv")),
-            gte(huntInvitations.huntDate, sql`CURRENT_DATE`)
+            and(
+              lte(huntInvitations.huntDate, sql`CURRENT_DATE`),
+              gte(huntInvitations.huntEndDate, sql`CURRENT_DATE`)
+            )
           )
         );
 
