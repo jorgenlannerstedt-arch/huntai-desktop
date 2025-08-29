@@ -2420,7 +2420,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           allAssignedPasses={allAssignedPassesWithCoords}
           allHuntingStands={huntingStands || []}
           hideAllPasses={false}
-          windDirection={Math.round(userHeading)}
+          windDirection={Math.round(userHeading || 0)}
         />
       </div>
       

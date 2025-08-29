@@ -1158,10 +1158,11 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       // Get all hunt invitations for the user (both created and invited)
       const allInvitations = await storage.getAllActiveHuntsForUser(userId);
       
-      // Filter for invitations that are happening TODAY
+      // Filter for invitations that are happening TODAY (include multi-day hunts)
       const todayInvitations = allInvitations.filter(invitation => {
         const huntDate = new Date(invitation.huntDate).toISOString().split('T')[0];
-        return huntDate === today;
+        const huntEndDate = new Date(invitation.huntEndDate).toISOString().split('T')[0];
+        return huntDate <= today && huntEndDate >= today;
       });
       
       // Get user's properties
