@@ -2425,10 +2425,6 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
         />
       </div>
       
-      {/* Map successfully loaded indicator */}
-      <div className="absolute top-4 left-4 z-50 bg-green-500 text-white p-2 rounded">
-        Map Active
-      </div>
 
       {/* Rest of the components - but hidden for now to focus on map */}
       {false && (
