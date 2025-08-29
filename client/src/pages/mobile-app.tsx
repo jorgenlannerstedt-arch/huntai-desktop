@@ -679,9 +679,9 @@ export default function MobileApp() {
         }}
       >
         <div className="bg-white rounded-lg p-6 m-4 max-w-sm">
-          <h2 className="text-xl font-bold mb-4 text-center">Jaktkallelse idag!</h2>
+          <h2 className="text-xl font-bold mb-4 text-center">Jakt idag!</h2>
           <p className="text-gray-700 mb-4 text-center">
-            Du har en jaktkallelse för <strong>{huntToConnect?.title}</strong> idag.
+            <strong>{huntToConnect?.title}</strong>
           </p>
           <p className="text-gray-600 mb-6 text-center text-sm">
             Vill du ansluta till jakten?
@@ -704,7 +704,7 @@ export default function MobileApp() {
                   console.error('🔴 ERROR in Anslut click handler:', error);
                 }
               }}
-              className="flex-1 bg-green-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-green-700"
+              className="flex-1 bg-green-600 text-white py-3 px-4 rounded-lg font-bold hover:bg-green-700"
             >
               Anslut
             </button>
