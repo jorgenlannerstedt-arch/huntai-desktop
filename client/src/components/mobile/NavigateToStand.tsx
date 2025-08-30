@@ -54,6 +54,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
   console.log('🏠 PROPERTIES QUERY RESULT:', { 
     userProperties: userProperties, 
+    userPropertiesLength: userProperties?.length,
+    userPropertiesBoundaries: userProperties?.[0]?.boundaryCoordinates?.length,
     propertiesLoading,
     propertiesError,
     userExists: !!user,
@@ -89,23 +91,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     staleTime: 60000
   });
 
-  // CRITICAL FIX: Merge property areas/boundaries into properties for boundary display
-  const effectiveProperties = baseProperties && Array.isArray(baseProperties) && propertyAreas && Array.isArray(propertyAreas) && propertyAreas.length > 0 ? 
-    baseProperties.map(prop => {
-      // Find the main property boundary (usually the largest area or one matching property name)
-      const mainBoundary = propertyAreas.find((area: any) => 
-        area.name === prop.name || area.name === "Bergvik" || area.weHuntCategory === "boundaries"
-      ) || propertyAreas[0]; // Fallback to first area
-      
-      console.log('🗺️ BOUNDARY FIX: Found main boundary area:', mainBoundary?.name, 'coordinates:', mainBoundary?.boundaryCoordinates?.length);
-      console.log('🗺️ BOUNDARY FIX: Main boundary data sample:', mainBoundary?.boundaryCoordinates?.slice(0, 3));
-      
-      return {
-        ...prop,
-        boundaryCoordinates: mainBoundary?.boundaryCoordinates || prop.boundaryCoordinates || [],
-        huntingAreas: propertyAreas || prop.huntingAreas || []
-      };
-    }) : baseProperties;
+  // CRITICAL FIX: Use base properties directly since they already have boundary coordinates from API
+  const effectiveProperties = baseProperties;
   
   // CRITICAL FIX: Never show loading when we have selectedProperty - use it immediately while fetching complete data in background
   const effectivePropertiesLoading = selectedProperty ? false : propertiesLoading;
@@ -134,6 +121,15 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
   // Determine if user has hunting properties - use startup data if available
   const hasProperties = !effectivePropertiesLoading && effectiveProperties && Array.isArray(effectiveProperties) && effectiveProperties.length > 0;
+  
+  console.log('🏠 PROPERTIES STATUS DEBUG:', { 
+    effectivePropertiesLoading,
+    effectiveProperties: effectiveProperties,
+    hasProperties,
+    firstProperty: effectiveProperties?.[0],
+    propertyId: effectiveProperties?.[0]?.id,
+    boundariesCount: effectiveProperties?.[0]?.boundaryCoordinates?.length
+  });
   
   // Check if user is a member of the first property  
   const { data: propertyMembers } = useQuery({
