@@ -199,13 +199,12 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     try {
       console.log('🎯 QR SCAN: Processing guest access token:', qrValue);
       
-      // Call guest access API
+      // Call guest access API (no location restriction)
       const response = await fetch('/api/guest-access/validate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          token: qrValue,
-          userLocation: userLocation
+          token: qrValue
         })
       });
       const data = await response.json();

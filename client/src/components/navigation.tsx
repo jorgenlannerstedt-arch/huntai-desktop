@@ -40,26 +40,20 @@ export default function Navigation() {
   // Get user's current location
   const { latitude, longitude, error: locationError } = useGeolocation();
 
-  // Check hunt eligibility based on location and invitations
+  // Check hunt eligibility based on invitations only (no location restriction)
   const huntEligibilityMutation = useMutation({
-    mutationFn: async ({ lat, lng }: { lat: number; lng: number }) => {
-      const response = await apiRequest("/api/check-hunt-eligibility", "POST", {
-        latitude: lat,
-        longitude: lng,
-      });
+    mutationFn: async () => {
+      const response = await apiRequest("/api/check-hunt-eligibility", "POST", {});
       return await response.json();
     },
   });
 
-  // Check eligibility when location is available
+  // Check eligibility when user is available
   useEffect(() => {
     if (user) {
-      // Use actual location if available, otherwise use demo coordinates for testing
-      const lat = latitude || 59.290707; // Bergvik hunting area coordinates
-      const lng = longitude || 18.388554;
-      huntEligibilityMutation.mutate({ lat, lng });
+      huntEligibilityMutation.mutate();
     }
-  }, [latitude, longitude, user]);
+  }, [user]);
 
   // Check for active hunt (for admin)
   const { data: activeHunt } = useQuery({

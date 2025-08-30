@@ -35,20 +35,17 @@ const HuntStart: React.FC = () => {
     queryKey: ['/api/logo-mobile'],
   });
 
-  // Check for eligible hunts
+  // Check for eligible hunts (no location restriction - access based on invitation only)
   const { data: eligibility, isLoading: isEligibilityLoading } = useQuery<{
     canConnect: boolean;
     nearbyHunt?: ActiveHunt;
     invitationCount: number;
   }>({
-    queryKey: ['/api/check-hunt-eligibility', userLocation],
-    enabled: isAuthenticated && userLocation !== null,
+    queryKey: ['/api/check-hunt-eligibility'],
+    enabled: isAuthenticated,
     refetchInterval: 10000,
     queryFn: async () => {
-      const response = await apiRequest('/api/check-hunt-eligibility', 'POST', {
-        latitude: userLocation!.lat,
-        longitude: userLocation!.lng,
-      });
+      const response = await apiRequest('/api/check-hunt-eligibility', 'POST', {});
       return response as unknown as { canConnect: boolean; nearbyHunt?: ActiveHunt; invitationCount: number; };
     },
   });

@@ -1014,62 +1014,17 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
-  // Check if user can connect to hunt (is invited and within hunting area)
+  // Check if user can connect to hunt (is invited - location check removed for demo access)
   app.post("/api/check-hunt-eligibility", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { latitude, longitude } = req.body;
-
-      // TEMPORARY: Force return success for user 43466662 to test button visibility
-      if (userId === "43466662") {
-        const response = {
-          canConnect: true,
-          nearbyHunt: {
-            id: 2,
-            title: "Morgonjakten",
-            huntDate: "2025-01-11",
-            startTime: "06:00",
-            endTime: "10:00",
-            meetingPoint: "Gamla stugan",
-            huntLeaderName: "Jörgen Lannerstedt",
-            huntLeaderPhone: "+46 70 123 45 67",
-            currentSat: 1,
-            totalSats: 3,
-            isActive: true,
-            propertyName: "Bergvik"
-          },
-          invitationCount: 1
-        };
-        
-        return res.json(response);
-      }
-
-      if (!latitude || !longitude) {
-        return res.status(400).json({ message: "Location coordinates required" });
-      }
 
       // Get active hunt invitations for the user
       const activeInvitations = await storage.getActiveHuntInvitationsForUser(userId);
       
-      // Check if user is within any hunting area they're invited to
-      let canConnect = false;
-      let nearbyHunt = null;
-
-      for (const invitation of activeInvitations) {
-        if (invitation.propertyId) {
-          const isWithinArea = await storage.isUserWithinHuntingProperty(
-            invitation.propertyId, 
-            latitude, 
-            longitude
-          );
-          
-          if (isWithinArea) {
-            canConnect = true;
-            nearbyHunt = invitation;
-            break;
-          }
-        }
-      }
+      // SIMPLIFIED: If user has any active invitation, they can connect (no location restriction)
+      let canConnect = activeInvitations.length > 0;
+      let nearbyHunt = activeInvitations.length > 0 ? activeInvitations[0] : null;
 
       res.json({ 
         canConnect, 
