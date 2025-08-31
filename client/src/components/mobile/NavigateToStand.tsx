@@ -41,6 +41,68 @@ interface NavigateToStandProps {
 
 function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, selectedProperty, huntData: propHuntData }: NavigateToStandProps) {
   
+  // iPhone Safari debugging
+  console.log('🔍 NavigateToStand component starting - iPhone Safari Debug');
+  console.log('🔍 Props received:', { hasActiveHunt, hasUser: !!propUser, hasProperty: !!selectedProperty });
+  
+  // iPhone Safari compatibility: Early detection and safe rendering
+  const isIPhone = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  
+  if (isIPhone) {
+    console.log('🔍 iPhone detected - using iPhone-safe rendering path');
+    
+    // iPhone-safe minimal hunting interface using your design patterns
+    return (
+      <div className="h-screen w-full flex flex-col" style={{ background: 'linear-gradient(135deg, #1a365d 0%, #2d5a3d 100%)' }}>
+        {/* Header matching your design */}
+        <div className="bg-black bg-opacity-20 p-4 flex items-center justify-between" style={{ paddingTop: '40px' }}>
+          <div className="text-white">
+            <h1 className="text-lg font-bold">HuntAi</h1>
+            <p className="text-sm opacity-80">Jaktmarkskarta</p>
+          </div>
+          <button 
+            onClick={() => window.location.href = '/mobile'}
+            className="text-white hover:text-gray-300"
+          >
+            ← Meny
+          </button>
+        </div>
+        
+        {/* Property Info */}
+        {selectedProperty && (
+          <div className="mx-4 mt-4 bg-white bg-opacity-90 rounded-lg p-4">
+            <h2 className="font-semibold text-gray-800">{selectedProperty.name}</h2>
+            <p className="text-gray-600 text-sm">
+              {hasActiveHunt ? 'Aktivt jakt pågår' : 'Redo för jakt'}
+            </p>
+          </div>
+        )}
+        
+        {/* Action buttons */}
+        <div className="flex-1 flex items-center justify-center p-4">
+          <div className="space-y-3 w-full max-w-sm">
+            <button
+              onClick={() => window.location.href = '/mobile/hunt-qr-code'}
+              className="w-full bg-orange-500 text-white py-3 px-4 rounded-lg font-medium"
+            >
+              📱 QR-kod för gäster
+            </button>
+            <button
+              onClick={() => window.location.href = '/mobile/hunt-memory'}
+              className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium"
+            >
+              📸 Jaktminnen
+            </button>
+            <div className="text-center mt-4">
+              <p className="text-white text-sm opacity-80">
+                Fullständig karta finns i HuntAi appen
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
   
   // Type guard for user with required properties
   const hasUserData = (user: any): user is { firstName: string; lastName: string; email: string } => {
@@ -397,7 +459,7 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
     } catch (error) {
       console.log('URL parsing not available');
     }
-    if (urlParams.get('menu') === 'open') {
+    if (urlParams && urlParams.get('menu') === 'open') {
       setMenuOpen(true);
       // Clean up URL parameter without causing navigation
       // iPhone Safari compatibility: Safe history manipulation
