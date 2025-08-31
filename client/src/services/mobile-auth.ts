@@ -44,14 +44,14 @@ export const initiateHybridAuthentication = async (method: 'email' | 'google' | 
       localStorage.setItem('mobile_auth_method', method);
       
       // For Google/Apple users, check if they need to set up offline credentials
-      if (method !== 'email' && !(authData as any)?.hasOfflineCredentials) {
+      if (method !== 'email' && !authData.hasOfflineCredentials) {
         return { success: true, needsOfflineSetup: true };
       }
       
       return { success: true };
     } else {
       const error = await authResponse.json();
-      return { success: false, error: (error as any)?.message || 'Inloggning misslyckades' };
+      return { success: false, error: error.message || 'Inloggning misslyckades' };
     }
   } catch (error) {
     // Offline fallback: Check for cached credentials

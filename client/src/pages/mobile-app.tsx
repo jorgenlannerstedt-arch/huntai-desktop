@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Target } from 'lucide-react';
 import { MobileWelcome } from '@/components/mobile/mobile-welcome';
 import MobileWelcomeImproved from '@/components/mobile/mobile-welcome-improved';
 import MobileCreateAccount from '@/components/mobile/mobile-create-account';
@@ -27,7 +26,7 @@ import { useQuery } from '@tanstack/react-query';
 import callingBackgroundImage from "@assets/Figma/ Web Save date/images/calling.jpg";
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'loading' | 'hunt-connect-prompt' | 'property-selection' | 'navigate-to-stand' | 'authenticated' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'loading' | 'hunt-connect-prompt' | 'property-selection' | 'navigate-to-stand'>('loading');
   
   // State for startup logic scenarios
   const [startupData, setStartupData] = useState<any>(null);
@@ -57,15 +56,7 @@ export default function MobileApp() {
 
   // Mobile app state management
 
-  // iPhone detection
-  const isIPhone = /iPhone/.test(navigator.userAgent);
-  
   useEffect(() => {
-    console.log('🔍 MOBILE APP INIT - User Agent:', navigator.userAgent);
-    console.log('🔍 MOBILE APP INIT - Screen:', window.screen.width, 'x', window.screen.height);
-    console.log('🔍 MOBILE APP INIT - isMobileDevice:', isMobileDevice());
-    console.log('🔍 MOBILE APP INIT - isIPhone:', isIPhone);
-    
     // Temporarily disable mobile device check for development
     // if (!isMobileDevice()) {
     //   window.location.href = '/';
@@ -255,11 +246,11 @@ export default function MobileApp() {
       // Simulate Google authentication with offline credentials check
       try {
         const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { provider: 'google' });
-        setUserEmail((authData as any)?.email || '');
+        setUserEmail(authData.email || '');
         setOauthMethod('google');
         
         // Check if user needs to set up offline credentials
-        if (!(authData as any)?.hasOfflineCredentials) {
+        if (!authData.hasOfflineCredentials) {
           setCurrentScreen('offline-setup');
         } else {
           setCurrentScreen('authenticated');
@@ -282,11 +273,11 @@ export default function MobileApp() {
       // Simulate Apple authentication with offline credentials check
       try {
         const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { provider: 'apple' });
-        setUserEmail((authData as any)?.email || '');
+        setUserEmail(authData.email || '');
         setOauthMethod('apple');
         
         // Check if user needs to set up offline credentials
-        if (!(authData as any)?.hasOfflineCredentials) {
+        if (!authData.hasOfflineCredentials) {
           setCurrentScreen('offline-setup');
         } else {
           setCurrentScreen('authenticated');
@@ -393,31 +384,31 @@ export default function MobileApp() {
     // Handle authentication state changes and startup scenarios
     if (isAuthenticated && user && startupCheck) {
       console.log('🎯 STARTUP: Processing scenarios with data:', startupCheck);
-      console.log('🎯 STARTUP DEBUG: hasTodayHunts =', (startupCheck as any)?.hasTodayHunts);
-      console.log('🎯 STARTUP DEBUG: todayHunts =', (startupCheck as any)?.todayHunts);
-      console.log('🎯 STARTUP DEBUG: hasProperties =', (startupCheck as any)?.hasProperties);
+      console.log('🎯 STARTUP DEBUG: hasTodayHunts =', startupCheck.hasTodayHunts);
+      console.log('🎯 STARTUP DEBUG: todayHunts =', startupCheck.todayHunts);
+      console.log('🎯 STARTUP DEBUG: hasProperties =', startupCheck.hasProperties);
       cacheEssentialData(user);
       setStartupData(startupCheck);
       
       // Implement the 5 scenarios
-      if ((startupCheck as any)?.hasTodayHunts && !hasConnectedToHunt) {
+      if (startupCheck.hasTodayHunts && !hasConnectedToHunt) {
         // Scenario A: User has hunt invitation for TODAY (only if not already connected)
         console.log('🎯 SCENARIO A: User has today hunt invitation');
-        setHuntToConnect((startupCheck as any)?.todayHunts?.[0]); // Take first hunt for today
+        setHuntToConnect(startupCheck.todayHunts[0]); // Take first hunt for today
         setCurrentScreen('hunt-connect-prompt');
       } else if (hasConnectedToHunt) {
         // User has already connected to hunt - stay connected and on hunt screen
         console.log('🎯 ALREADY CONNECTED: User already connected to hunt, staying on hunt screen');
         // Don't change anything - keep existing hunt connection and screen
-      } else if ((startupCheck as any)?.hasProperties) {
-        if ((startupCheck as any)?.multipleProperties) {
+      } else if (startupCheck.hasProperties) {
+        if (startupCheck.multipleProperties) {
           // Scenario E: Multiple properties - show selection dialog
           console.log('🎯 SCENARIO E: User has multiple properties');
           setCurrentScreen('property-selection');
         } else {
           // Scenario C: Single property - show jaktmark without hunt menu
           console.log('🎯 SCENARIO C: User has single property, no active hunt');
-          setSelectedProperty((startupCheck as any)?.properties?.[0]);
+          setSelectedProperty(startupCheck.properties[0]);
           setCurrentScreen('navigate-to-stand');
         }
       } else {
@@ -434,13 +425,11 @@ export default function MobileApp() {
 
   // Loading screen
   if (currentScreen === 'loading') {
-    console.log('🔍 MOBILE APP RENDERING: Loading screen - isAuthenticated:', isAuthenticated, 'isLoading:', isLoading);
     return (
       <div className="h-screen w-full bg-white flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Laddar HuntAi...</p>
-          <p className="mt-2 text-sm text-gray-400">Kontrollerar authentication...</p>
+          <p className="mt-4 text-gray-600">Laddar...</p>
         </div>
       </div>
     );
@@ -448,7 +437,6 @@ export default function MobileApp() {
 
   // Welcome screen for new users
   if (currentScreen === 'welcome') {
-    console.log('🔍 MOBILE APP RENDERING: Welcome screen');
     return (
       <MobileWelcomeImproved 
         onCreateAccount={handleCreateAccount}
@@ -778,10 +766,6 @@ export default function MobileApp() {
 
   // Navigate to Stand screen - All scenarios end here
   if (currentScreen === 'navigate-to-stand') {
-    console.log('🎯 RENDERING navigate-to-stand screen');
-    console.log('🎯 User data:', { user: !!user, userEmail: user?.email });
-    console.log('🎯 Properties:', { selectedProperty: !!selectedProperty, startupProperties: startupData?.properties?.length });
-    
     // Determine if we have an active hunt (user connected to today's hunt)
     const hasActiveHunt = !!huntToConnect;
     const selectedPropertyData = selectedProperty || (startupData?.properties?.[0]);
@@ -801,14 +785,8 @@ export default function MobileApp() {
   }
 
 
-  // Fallback for any unhandled screen states - prevent blank screen on iPhone
-  return (
-    <div className="h-screen w-full bg-white flex items-center justify-center">
-      <div className="text-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto"></div>
-        <p className="mt-4 text-gray-600">Laddar HuntAi...</p>
-        <p className="mt-2 text-sm text-gray-400">Screen: {currentScreen}</p>
-      </div>
-    </div>
-  );
+  // REMOVED: No more 'authenticated' screen redirect
+  // The startup logic useEffect is now the single source of truth for screen transitions
+
+  return null;
 }
