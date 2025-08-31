@@ -55,6 +55,7 @@ import VoiceRecognitionTest from "@/pages/mobile/VoiceRecognitionTest";
 import HostedHuntInvitation from "@/pages/hosted-hunt-invitation";
 import FullHuntInvitation from "@/pages/full-hunt-invitation";
 import MobileTest from "@/pages/mobile-test";
+import SimpleReactTest from "@/pages/simple-react-test";
 
 function Router() {
   console.log('Router component rendered');
@@ -66,7 +67,7 @@ function Router() {
       <Route path="/hunt/:huntId/invitation" component={HostedHuntInvitation} />
       <Route path="/hosted-hunt-invitation/:huntId" component={HostedHuntInvitation} />
       <Route path="/hunt/:huntId/full" component={FullHuntInvitation} />
-      <Route path="/mobile" component={MobileTest} />
+      <Route path="/mobile" component={SimpleReactTest} />
       <Route path="/mobile-full" component={MobileApp} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
       <Route path="/hunt-navigation-test" component={HuntNavigationTest} />
