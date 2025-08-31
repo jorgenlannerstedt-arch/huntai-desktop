@@ -26,7 +26,7 @@ import { useQuery } from '@tanstack/react-query';
 import callingBackgroundImage from "@assets/Figma/ Web Save date/images/calling.jpg";
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'loading' | 'hunt-connect-prompt' | 'property-selection' | 'navigate-to-stand'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'loading' | 'hunt-connect-prompt' | 'property-selection' | 'navigate-to-stand' | 'authenticated' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation'>('loading');
   
   // State for startup logic scenarios
   const [startupData, setStartupData] = useState<any>(null);
@@ -245,7 +245,7 @@ export default function MobileApp() {
       
       // Simulate Google authentication with offline credentials check
       try {
-        const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { provider: 'google' });
+        const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { provider: 'google' }) as any;
         setUserEmail(authData.email || '');
         setOauthMethod('google');
         
@@ -272,7 +272,7 @@ export default function MobileApp() {
       
       // Simulate Apple authentication with offline credentials check
       try {
-        const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { provider: 'apple' });
+        const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { provider: 'apple' }) as any;
         setUserEmail(authData.email || '');
         setOauthMethod('apple');
         
@@ -384,31 +384,32 @@ export default function MobileApp() {
     // Handle authentication state changes and startup scenarios
     if (isAuthenticated && user && startupCheck) {
       console.log('🎯 STARTUP: Processing scenarios with data:', startupCheck);
-      console.log('🎯 STARTUP DEBUG: hasTodayHunts =', startupCheck.hasTodayHunts);
-      console.log('🎯 STARTUP DEBUG: todayHunts =', startupCheck.todayHunts);
-      console.log('🎯 STARTUP DEBUG: hasProperties =', startupCheck.hasProperties);
+      const startupData = startupCheck as any;
+      console.log('🎯 STARTUP DEBUG: hasTodayHunts =', startupData.hasTodayHunts);
+      console.log('🎯 STARTUP DEBUG: todayHunts =', startupData.todayHunts);
+      console.log('🎯 STARTUP DEBUG: hasProperties =', startupData.hasProperties);
       cacheEssentialData(user);
-      setStartupData(startupCheck);
+      setStartupData(startupData);
       
       // Implement the 5 scenarios
-      if (startupCheck.hasTodayHunts && !hasConnectedToHunt) {
+      if (startupData.hasTodayHunts && !hasConnectedToHunt) {
         // Scenario A: User has hunt invitation for TODAY (only if not already connected)
         console.log('🎯 SCENARIO A: User has today hunt invitation');
-        setHuntToConnect(startupCheck.todayHunts[0]); // Take first hunt for today
+        setHuntToConnect(startupData.todayHunts[0]); // Take first hunt for today
         setCurrentScreen('hunt-connect-prompt');
       } else if (hasConnectedToHunt) {
         // User has already connected to hunt - stay connected and on hunt screen
         console.log('🎯 ALREADY CONNECTED: User already connected to hunt, staying on hunt screen');
         // Don't change anything - keep existing hunt connection and screen
-      } else if (startupCheck.hasProperties) {
-        if (startupCheck.multipleProperties) {
+      } else if (startupData.hasProperties) {
+        if (startupData.multipleProperties) {
           // Scenario E: Multiple properties - show selection dialog
           console.log('🎯 SCENARIO E: User has multiple properties');
           setCurrentScreen('property-selection');
         } else {
           // Scenario C: Single property - show jaktmark without hunt menu
           console.log('🎯 SCENARIO C: User has single property, no active hunt');
-          setSelectedProperty(startupCheck.properties[0]);
+          setSelectedProperty(startupData.properties[0]);
           setCurrentScreen('navigate-to-stand');
         }
       } else {
