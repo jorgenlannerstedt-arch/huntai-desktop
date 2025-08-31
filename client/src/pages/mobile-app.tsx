@@ -355,27 +355,45 @@ export default function MobileApp() {
       isAuthenticated,
       hasUser: !!user,
       hasStartupCheck: !!startupCheck,
-      startupCheckData: startupCheck
+      startupCheckData: startupCheck,
+      currentScreen
     });
     
     if (isDevelopmentMode) {
       console.log('🔍 STARTUP: Skipping due to dev mode');
+      setCurrentScreen('welcome'); // Ensure we don't stay stuck on loading
       return;
     }
     
+    // CRITICAL FIX: Don't wait for loading forever - add timeout fallback
     if (isLoading || startupLoading) {
       console.log('🔍 STARTUP: Skipping due to loading state', { isLoading, startupLoading });
+      // If we've been loading for more than 5 seconds, force move to welcome screen
+      setTimeout(() => {
+        if (currentScreen === 'loading') {
+          console.log('🚨 TIMEOUT: Forcing move from loading to welcome screen');
+          setCurrentScreen('welcome');
+        }
+      }, 5000);
       return;
     }
 
     // If not authenticated, ensure we're on welcome screen (with delay to prevent iPhone Safari race conditions)
-    if (!isAuthenticated && currentScreen !== 'welcome' && currentScreen !== 'create-account' && currentScreen !== 'login' && currentScreen !== 'password-recovery') {
-      // Add delay for iPhone Safari to properly detect localStorage changes
-      const hasRecentAuth = localStorage.getItem('mobile_auth_timestamp');
-      const recentLogin = hasRecentAuth && (Date.now() - parseInt(hasRecentAuth)) < 5000; // 5 second window
-      
-      if (!recentLogin) {
-        console.log('🎯 Not authenticated - redirecting to welcome screen');
+    if (!isAuthenticated) {
+      if (currentScreen !== 'welcome' && currentScreen !== 'create-account' && currentScreen !== 'login' && currentScreen !== 'password-recovery') {
+        // Add delay for iPhone Safari to properly detect localStorage changes
+        const hasRecentAuth = localStorage.getItem('mobile_auth_timestamp');
+        const recentLogin = hasRecentAuth && (Date.now() - parseInt(hasRecentAuth)) < 5000; // 5 second window
+        
+        if (!recentLogin) {
+          console.log('🎯 Not authenticated - redirecting to welcome screen');
+          setCurrentScreen('welcome');
+          return;
+        }
+      }
+      // CRITICAL: If not authenticated and still on loading, force to welcome
+      if (currentScreen === 'loading') {
+        console.log('🚨 CRITICAL FIX: Not authenticated but stuck on loading - forcing to welcome');
         setCurrentScreen('welcome');
         return;
       }
