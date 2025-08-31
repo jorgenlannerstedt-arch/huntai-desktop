@@ -713,20 +713,13 @@ export default function MapboxHuntingMap({
 
       // Simple load event handling
       map.current.on('load', () => {
-        console.log('🗺️ Map loaded, checking for boundaries to add');
-        console.log('🗺️ bergvikProperty on map load:', bergvikProperty);
-        console.log('🗺️ bergvikProperty.boundaries:', bergvikProperty.boundaries?.length);
-        console.log('🗺️ bergvikProperty.boundaryCoordinates:', bergvikProperty.boundaryCoordinates?.length);
         setMapLoaded(true);
         
         // Add boundaries right away if available
         const boundaryData = bergvikProperty.boundaries || bergvikProperty.boundaryCoordinates;
         if (boundaryData && boundaryData.length > 0) {
-          console.log('🗺️ Map load: Adding property boundaries immediately');
           addPropertyToMap(bergvikProperty);
           addHuntersToMap();
-        } else {
-          console.log('🗺️ Map load: No boundaries available yet, will add when data arrives');
         }
         
         if (onMapReady && map.current) {
@@ -767,19 +760,13 @@ export default function MapboxHuntingMap({
     };
   }, []);
   
-  // CRITICAL FIX: Add boundaries when userProperties data arrives after map load
+  // Add boundaries when userProperties data arrives after map load
   useEffect(() => {
     if (!map.current || !mapLoaded) return;
     
-    console.log('🔧 BOUNDARY UPDATE EFFECT: Map loaded, checking for new boundary data');
-    console.log('🔧 BOUNDARY UPDATE: bergvikProperty.boundaries:', bergvikProperty.boundaries?.length);
-    
     const boundaryData = bergvikProperty.boundaries || bergvikProperty.boundaryCoordinates;
     if (boundaryData && boundaryData.length > 0) {
-      console.log('🔧 BOUNDARY UPDATE: Adding boundaries to existing map');
       addPropertyToMap(bergvikProperty);
-    } else {
-      console.log('🔧 BOUNDARY UPDATE: Still no boundary data available');
     }
   }, [mapLoaded, bergvikProperty.boundaries, bergvikProperty.boundaryCoordinates]);
 

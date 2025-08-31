@@ -54,7 +54,6 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     const fetchProperties = async () => {
       try {
         setPropertiesLoading(true);
-        console.log('🔧 DIRECT FETCH: Starting properties fetch...');
         const response = await fetch('/api/properties', {
           credentials: 'include',
           headers: {
@@ -62,21 +61,14 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
             'Content-Type': 'application/json',
           }
         });
-        console.log('🔧 DIRECT FETCH: Response status:', response.status);
         if (response.ok) {
           const data = await response.json();
-          console.log('🔧 DIRECT FETCH: Raw data:', data);
-          console.log('🔧 DIRECT FETCH: Properties loaded with boundaries:', data?.[0]?.boundaryCoordinates?.length || 0);
-          console.log('🔧 DIRECT FETCH: First property keys:', data?.[0] ? Object.keys(data[0]) : 'none');
-          console.log('🔧 DIRECT FETCH: First few boundary points:', data?.[0]?.boundaryCoordinates?.slice(0, 3) || 'none');
           setUserProperties(data);
           setPropertiesError(null);
-          console.log('🔧 DIRECT FETCH: State updated, userProperties should now have', data?.length || 0, 'properties');
         } else {
           throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
       } catch (error) {
-        console.error('🔧 DIRECT FETCH ERROR:', error);
         setPropertiesError(error);
       } finally {
         setPropertiesLoading(false);
@@ -2485,11 +2477,6 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       {/* Mapbox Hunt Map Component */}
       <div className="w-full h-full">
         {/* FORCE SHOW MAP - Remove sleep mode hiding */}
-        {console.log('🗺️ CRITICAL MAP DATA FLOW CHECK:') || null}
-        {console.log('  - userProperties (direct fetch):', userProperties?.[0]?.boundaryCoordinates?.length || 0, 'boundary points') || null}
-        {console.log('  - effectiveProperties:', effectiveProperties?.[0]?.boundaryCoordinates?.length || 0, 'boundary points') || null}
-        {console.log('  - selectedProperty:', selectedProperty?.boundaryCoordinates?.length || 0, 'boundary points') || null}
-        {console.log('  - Final prop to map:', (userProperties || effectiveProperties)?.[0]?.boundaryCoordinates?.length || 0, 'boundary points') || null}
         <MapboxHuntingMap 
           key={`map-${userProperties?.[0]?.id || 'loading'}-${userProperties?.[0]?.boundaryCoordinates?.length || 0}`}
           userLocation={userLocation}
