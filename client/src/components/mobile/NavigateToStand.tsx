@@ -54,21 +54,17 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     const fetchProperties = async () => {
       try {
         setPropertiesLoading(true);
-        const response = await fetch('/api/properties', {
-          credentials: 'include',
-          headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json',
-          }
-        });
+        const response = await fetch('/api/properties');
         if (response.ok) {
           const data = await response.json();
+          console.log('🔧 DIRECT FETCH: Properties loaded with boundaries:', data?.[0]?.boundaryCoordinates?.length || 0);
           setUserProperties(data);
           setPropertiesError(null);
         } else {
-          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+          throw new Error('Failed to fetch properties');
         }
       } catch (error) {
+        console.error('🔧 DIRECT FETCH ERROR:', error);
         setPropertiesError(error);
       } finally {
         setPropertiesLoading(false);
@@ -85,8 +81,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     propertiesLoading,
     propertiesError,
     userExists: !!user,
-    queryEnabled: !!user,
-    fetchCompleted: !propertiesLoading && userProperties !== null
+    queryEnabled: !!user 
   });
 
   // BOUNDARY FIX: Direct fetch complete property data - bypassing broken React Query
@@ -118,20 +113,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     staleTime: 60000
   });
 
-  // CRITICAL FIX: Prioritize userProperties (with boundaries) over selectedProperty (without boundaries)
-  const effectiveProperties = userProperties && userProperties.length > 0 ? userProperties : baseProperties;
-  
-  console.log('🔧 EFFECTIVE PROPERTIES LOGIC:', {
-    userPropertiesExists: !!userProperties,
-    userPropertiesLength: userProperties?.length || 0,
-    userPropertiesBoundaries: userProperties?.[0]?.boundaryCoordinates?.length || 0,
-    basePropertiesExists: !!baseProperties,
-    basePropertiesLength: baseProperties?.length || 0,
-    basePropertiesBoundaries: baseProperties?.[0]?.boundaryCoordinates?.length || 0,
-    effectivePropertiesLength: effectiveProperties?.length || 0,
-    effectivePropertiesBoundaries: effectiveProperties?.[0]?.boundaryCoordinates?.length || 0,
-    selectedPropertyBoundaries: selectedProperty?.boundaryCoordinates?.length || 0
-  });
+  // CRITICAL FIX: Ensure properties with boundaries reach the map component
+  const effectiveProperties = userProperties || baseProperties;
   
   // CRITICAL FIX: Never show loading when we have selectedProperty - use it immediately while fetching complete data in background
   const effectivePropertiesLoading = selectedProperty ? false : propertiesLoading;
@@ -2477,8 +2460,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       {/* Mapbox Hunt Map Component */}
       <div className="w-full h-full">
         {/* FORCE SHOW MAP - Remove sleep mode hiding */}
+        {console.log('🗺️ PASSING TO MAP: effectiveProperties with boundaries:', effectiveProperties?.[0]?.boundaryCoordinates?.length || 0, 'coords') || null}
         <MapboxHuntingMap 
-          key={`map-${userProperties?.[0]?.id || 'loading'}-${userProperties?.[0]?.boundaryCoordinates?.length || 0}`}
           userLocation={userLocation}
           onMapReady={setMapInstance}
           showLabels={showTextLabels}
@@ -2486,7 +2469,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           className="absolute inset-0 w-full h-full"
           huntMode={huntMode}
           passName={currentHunt.passName}
-          userProperties={userProperties || effectiveProperties || []}
+          userProperties={effectiveProperties || []}
           user={user}
           passLocation={getCurrentPassLocation()}
           distanceToPass={distanceToPass}

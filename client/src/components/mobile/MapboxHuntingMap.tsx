@@ -713,11 +713,11 @@ export default function MapboxHuntingMap({
 
       // Simple load event handling
       map.current.on('load', () => {
+        console.log('🗺️ Map loaded, adding boundaries immediately');
         setMapLoaded(true);
         
-        // Add boundaries right away if available
-        const boundaryData = bergvikProperty.boundaries || bergvikProperty.boundaryCoordinates;
-        if (boundaryData && boundaryData.length > 0) {
+        // Add boundaries right away
+        if (bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
           addPropertyToMap(bergvikProperty);
           addHuntersToMap();
         }
@@ -759,16 +759,6 @@ export default function MapboxHuntingMap({
       }
     };
   }, []);
-  
-  // Add boundaries when userProperties data arrives after map load
-  useEffect(() => {
-    if (!map.current || !mapLoaded) return;
-    
-    const boundaryData = bergvikProperty.boundaries || bergvikProperty.boundaryCoordinates;
-    if (boundaryData && boundaryData.length > 0) {
-      addPropertyToMap(bergvikProperty);
-    }
-  }, [mapLoaded, bergvikProperty.boundaries, bergvikProperty.boundaryCoordinates]);
 
   // Function to zoom to entire hunting area on startup
   const zoomToEntireHuntingArea = () => {
