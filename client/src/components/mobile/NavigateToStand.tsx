@@ -54,20 +54,34 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     const fetchProperties = async () => {
       try {
         setPropertiesLoading(true);
-        const response = await fetch('/api/properties');
+        console.log('🔧 STARTING PROPERTIES FETCH for mobile...');
+        const response = await fetch('/api/properties', {
+          credentials: 'include', // Ensure cookies are sent for authentication
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        });
+        console.log('🔧 FETCH RESPONSE status:', response.status, response.statusText);
+        
         if (response.ok) {
           const data = await response.json();
-          console.log('🔧 DIRECT FETCH: Properties loaded with boundaries:', data?.[0]?.boundaryCoordinates?.length || 0);
+          console.log('🔧 DIRECT FETCH: Properties loaded successfully:', data?.length, 'properties');
+          console.log('🔧 DIRECT FETCH: First property boundaries:', data?.[0]?.boundaryCoordinates?.length || 0);
+          console.log('🔧 DIRECT FETCH: Full property data:', data?.[0]);
           setUserProperties(data);
           setPropertiesError(null);
         } else {
-          throw new Error('Failed to fetch properties');
+          const errorText = await response.text();
+          console.error('🔧 FETCH ERROR: Response not ok:', response.status, errorText);
+          throw new Error(`HTTP ${response.status}: ${errorText}`);
         }
       } catch (error) {
         console.error('🔧 DIRECT FETCH ERROR:', error);
         setPropertiesError(error);
+        setUserProperties([]); // Set empty array instead of null to stop loading
       } finally {
         setPropertiesLoading(false);
+        console.log('🔧 FETCH COMPLETED - propertiesLoading set to false');
       }
     };
 
