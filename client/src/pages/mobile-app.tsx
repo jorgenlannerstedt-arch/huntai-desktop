@@ -10,7 +10,6 @@ import HuntVerification from '@/components/mobile/hunt-verification';
 import MapboxHuntNavigation from '@/components/mobile/MapboxHuntNavigation';
 import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
 import NavigateToStand from '@/components/mobile/NavigateToStand';
-import NavigateToStandiPhone from '@/components/mobile/NavigateToStand-iPhone';
 
 import { 
   useMobileAuth, 
@@ -789,20 +788,6 @@ export default function MobileApp() {
     
     console.log('🎯 NavigateToStand - hasActiveHunt:', hasActiveHunt, 'selectedProperty:', selectedPropertyData?.name);
     
-    // iPhone Safari: Use compatible version that preserves your design
-    if (isIPhone) {
-      console.log('🔍 Using iPhone-compatible NavigateToStand');
-      return (
-        <NavigateToStandiPhone
-          hasActiveHunt={hasActiveHunt} 
-          user={user}
-          selectedProperty={selectedPropertyData}
-          huntData={huntToConnect}
-        />
-      );
-    }
-    
-    // Desktop/Android: Use full original interface
     return (
       <div className="w-full h-screen overflow-hidden">
         <NavigateToStand 

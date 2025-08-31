@@ -19,7 +19,6 @@ import RestBackground from '@assets/Figma/rest.jpg';
 import EndBackground from '@assets/Figma/end.jpg';
 
 import DogTrackingOverlay from './DogTrackingOverlay';
-import QRCodeScanner from './qr-code-scanner';
 
 
 interface NavigateToStandProps {
@@ -237,43 +236,6 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
   });
   const lastOrientationUpdate = useRef<number>(0);
   
-  // QR Code scanning state for guest access
-  const [showQRScanner, setShowQRScanner] = useState(false);
-  const [guestAccessLoading, setGuestAccessLoading] = useState(false);
-  const [guestHuntData, setGuestHuntData] = useState<any>(null);
-
-  // Handle QR code scan for guest access
-  const handleQRScan = async (qrValue: string) => {
-    setGuestAccessLoading(true);
-    try {
-      console.log('🎯 QR SCAN: Processing guest access token:', qrValue);
-      
-      // Call guest access API (no location restriction)
-      const response = await fetch('/api/guest-access/validate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          token: qrValue
-        })
-      });
-      const data = await response.json();
-
-      if (data && data.success) {
-        console.log('🎯 QR SCAN: Guest access granted to hunt:', data.huntData?.title);
-        setGuestHuntData(data.huntData);
-        setShowQRScanner(false);
-        // Trigger re-render with guest hunt access
-      } else {
-        console.error('QR SCAN: Invalid hunt token');
-        // Show error message
-      }
-    } catch (error) {
-      console.error('QR SCAN: Error validating hunt token:', error);
-      // Show error message
-    } finally {
-      setGuestAccessLoading(false);
-    }
-  };
   
   // Remove debug logging to reduce console spam
   const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
@@ -2843,18 +2805,6 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
         />
       )}
 
-      {/* QR Code Scanner Modal */}
-      {showQRScanner && (
-        <QRCodeScanner
-          isOpen={showQRScanner}
-          onScanSuccess={handleQRScan}
-          onScanError={(error) => {
-            console.error('QR scan error:', error);
-            setShowQRScanner(false);
-          }}
-          onClose={() => setShowQRScanner(false)}
-        />
-      )}
 
       {/* Separate Safety Warning Box */}
       {showSafetyWarning && nearbyHundforare.length > 0 && (
