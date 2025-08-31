@@ -116,13 +116,6 @@ export default function Settings() {
         description: error.message || "Kunde inte skicka feedback just nu",
         variant: "destructive",
       });
-    },
-    onError: (error: any) => {
-      toast({
-        title: "Fel vid skickande",
-        description: error.message || "Kunde inte skicka feedback just nu",
-        variant: "destructive",
-      });
     }
   });
 
