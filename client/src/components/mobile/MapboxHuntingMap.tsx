@@ -397,6 +397,81 @@ export default function MapboxHuntingMap({
   const [hideCurrentStand, setHideCurrentStand] = useState(false);
   const [targetPassName, setTargetPassName] = useState<string | null>(null);
 
+  // Function to add dimming overlay that highlights Bergvik hunting area
+  const addBergvikDimmingOverlay = useCallback(() => {
+    if (!map.current || !bergvikProperty.boundaries || bergvikProperty.boundaries.length === 0) {
+      console.log('🎯 No boundary data available for dimming overlay');
+      return;
+    }
+
+    try {
+      // Remove existing dimming layer if it exists
+      if (map.current.getLayer('bergvik-dimming')) {
+        map.current.removeLayer('bergvik-dimming');
+      }
+      if (map.current.getSource('bergvik-dimming')) {
+        map.current.removeSource('bergvik-dimming');
+      }
+
+      // Create large outer boundary (covers entire visible area)
+      const outerBounds = [
+        [17.0, 58.5], // Southwest corner
+        [19.5, 58.5], // Southeast corner  
+        [19.5, 60.0], // Northeast corner
+        [17.0, 60.0], // Northwest corner
+        [17.0, 58.5]  // Close the polygon
+      ];
+
+      // Convert Bergvik boundaries to GeoJSON format (lng, lat)
+      const bergvikCoords = bergvikProperty.boundaries.map((coord: any) => [
+        coord.longitude || coord.lng || coord[1], 
+        coord.latitude || coord.lat || coord[0]
+      ]);
+
+      // Close the Bergvik polygon if not already closed
+      if (bergvikCoords.length > 0) {
+        const first = bergvikCoords[0];
+        const last = bergvikCoords[bergvikCoords.length - 1];
+        if (first[0] !== last[0] || first[1] !== last[1]) {
+          bergvikCoords.push([first[0], first[1]]);
+        }
+      }
+
+      // Create polygon with hole (outer boundary minus Bergvik area)
+      const dimmingPolygon = {
+        type: 'Feature',
+        geometry: {
+          type: 'Polygon',
+          coordinates: [
+            outerBounds,      // Outer ring (large area)
+            bergvikCoords     // Inner ring (hole for Bergvik)
+          ]
+        }
+      };
+
+      // Add the dimming source
+      map.current.addSource('bergvik-dimming', {
+        type: 'geojson',
+        data: dimmingPolygon
+      });
+
+      // Add the dimming layer
+      map.current.addLayer({
+        id: 'bergvik-dimming',
+        type: 'fill',
+        source: 'bergvik-dimming',
+        paint: {
+          'fill-color': '#000000',
+          'fill-opacity': 0.3 // Semi-transparent dark overlay
+        }
+      });
+
+      console.log('🎯 Added Bergvik dimming overlay successfully');
+    } catch (error) {
+      console.error('🎯 Error adding dimming overlay:', error);
+    }
+  }, [bergvikProperty.boundaries]);
+
   
 
   // Weather API disabled - wind functionality removed per user request
@@ -715,6 +790,9 @@ export default function MapboxHuntingMap({
       map.current.on('load', () => {
         console.log('🗺️ Map loaded, adding boundaries immediately');
         setMapLoaded(true);
+        
+        // Add dimming overlay to highlight Bergvik hunting area
+        addBergvikDimmingOverlay();
         
         // Add boundaries right away
         if (bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
