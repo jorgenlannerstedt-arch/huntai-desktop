@@ -675,7 +675,7 @@ export default function MapboxHuntingMap({
     huntingAreas: [] 
   };
   
-  console.log('🗺️ MapboxHuntingMap DEBUG - bergvikProperty:', bergvikProperty.name, 'boundaries:', (bergvikProperty.boundaries || bergvikProperty.boundaryCoordinates)?.length, 'areas:', bergvikProperty.huntingAreas?.length);
+  console.log('🗺️ MapboxHuntingMap DEBUG - bergvikProperty:', bergvikProperty.name, 'boundaries:', bergvikProperty.boundaries?.length, 'areas:', bergvikProperty.huntingAreas?.length);
 
   useEffect(() => {
     if (!mapContainer.current) return;
@@ -817,10 +817,10 @@ export default function MapboxHuntingMap({
     console.log('🎯 Showing entire jaktområde for 3 seconds...');
     
     // After showing entire area, zoom to specific pass if available - BUT NOT during briefing or waiting
-    if (passLocation && huntMode !== 'briefing' && huntMode !== 'waiting') {
+    if (passLocation && huntMode === 'started') {
       setTimeout(() => {
         // CRITICAL: Re-check huntMode inside timeout to prevent delayed zoom during briefing or waiting
-        if (map.current && huntMode !== 'briefing' && huntMode !== 'waiting' && passLocation) {
+        if (map.current && huntMode === 'started' && passLocation) {
           console.log('🎯 Now transitioning to specific pass:', passLocation);
           map.current.flyTo({
             center: [passLocation.lng, passLocation.lat],
@@ -1064,8 +1064,8 @@ export default function MapboxHuntingMap({
           return true;
         }
         
-        // ALWAYS show current user's assigned pass for navigation (regardless of showLabels) - BUT NOT during briefing/waiting
-        if (stand.name === passName && huntMode !== 'briefing' && huntMode !== 'waiting') return true;
+        // ALWAYS show current user's assigned pass for navigation (regardless of showLabels) - during started mode
+        if (stand.name === passName && huntMode === 'started') return true;
         
         // Show other markers only when eye button is enabled
         if (!showLabels) return false;
