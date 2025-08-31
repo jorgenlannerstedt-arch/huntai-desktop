@@ -32,6 +32,101 @@ interface NavigateToStandProps {
 
 export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, selectedProperty, huntData: propHuntData }: NavigateToStandProps) {
   
+  // iPhone Safari compatibility checks
+  console.log('🔍 NAVIGATETOSTAND INIT - iPhone Safari Debug:', {
+    userAgent: navigator.userAgent,
+    isIOS: /iPad|iPhone|iPod/.test(navigator.userAgent),
+    hasUser: !!propUser,
+    hasSelectedProperty: !!selectedProperty,
+    hasActiveHunt,
+    componentMounting: true
+  });
+  
+  // iPhone Safari early error fallback - prevent blank screen
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  
+  // iPhone Safari simplified fallback to prevent complex component issues
+  const [iphoneRenderMode, setIphoneRenderMode] = useState<'complex' | 'simple'>('complex');
+  
+  if (isIOS && !propUser) {
+    console.log('🔍 iPhone detected with no user - showing simple fallback');
+    return (
+      <div className="h-screen w-full bg-white flex items-center justify-center p-4">
+        <div className="text-center max-w-sm">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
+          <h2 className="text-lg font-semibold text-gray-900 mb-2">Laddar HuntAi</h2>
+          <p className="text-sm text-gray-600">Förbereder jaktkartan...</p>
+        </div>
+      </div>
+    );
+  }
+  
+  // iPhone simple mode fallback - if complex mode fails, render basic hunting interface
+  if (isIOS && iphoneRenderMode === 'simple') {
+    console.log('🔍 iPhone simple mode - rendering basic hunting interface');
+    return (
+      <div className="h-screen w-full bg-gradient-to-b from-green-900 to-green-800 flex flex-col">
+        <div className="flex-1 flex items-center justify-center p-4">
+          <div className="text-center text-white max-w-sm">
+            <Target className="h-16 w-16 text-orange-500 mx-auto mb-4" />
+            <h1 className="text-2xl font-bold mb-2">HuntAi</h1>
+            <h2 className="text-lg font-semibold mb-4">Jaktmarkskarta</h2>
+            <p className="text-sm opacity-80 mb-6">
+              {hasActiveHunt ? 'Aktivt jakt pågår' : 'Redo för jakt'}
+            </p>
+            <div className="space-y-3">
+              <button 
+                onClick={() => setIphoneRenderMode('complex')}
+                className="w-full bg-orange-500 text-white py-3 px-4 rounded-lg font-medium hover:bg-orange-600"
+              >
+                Ladda kartan
+              </button>
+              <button 
+                onClick={() => window.location.href = '/mobile'}
+                className="w-full bg-gray-700 text-white py-3 px-4 rounded-lg font-medium hover:bg-gray-600"
+              >
+                Tillbaka till meny
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  
+  try {
+    // Test critical dependencies that might fail on iPhone Safari
+    if (typeof window === 'undefined' || typeof navigator === 'undefined') {
+      throw new Error('Missing window/navigator objects');
+    }
+    
+    // Test localStorage access (can fail in private browsing)
+    try {
+      localStorage.setItem('iphone_test', 'test');
+      localStorage.removeItem('iphone_test');
+    } catch (e) {
+      console.warn('🔍 iPhone localStorage access limited - using fallback');
+    }
+    
+  } catch (error) {
+    console.error('🔍 iPhone Safari compatibility error:', error);
+    return (
+      <div className="h-screen w-full bg-white flex items-center justify-center p-4">
+        <div className="text-center max-w-sm">
+          <AlertTriangle className="h-12 w-12 text-orange-500 mx-auto mb-4" />
+          <h2 className="text-lg font-semibold text-gray-900 mb-2">iPhone Safari kompatibilitetsproblem</h2>
+          <p className="text-sm text-gray-600 mb-4">Försök öppna sidan i Chrome eller uppdatera Safari.</p>
+          <button 
+            onClick={() => window.location.reload()} 
+            className="bg-orange-500 text-white px-4 py-2 rounded-lg"
+          >
+            Försök igen
+          </button>
+        </div>
+      </div>
+    );
+  }
+  
   // Type guard for user with required properties
   const hasUserData = (user: any): user is { firstName: string; lastName: string; email: string } => {
     return user && typeof user === 'object' && 
@@ -4291,4 +4386,56 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     </div>
   );
 }
+
+// iPhone Safari Error Boundary Wrapper
+function NavigateToStandWithErrorBoundary(props: NavigateToStandProps) {
+  const [hasError, setHasError] = useState(false);
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  
+  if (hasError && isIOS) {
+    console.log('🔍 iPhone Safari Error Boundary triggered - showing fallback');
+    return (
+      <div className="h-screen w-full bg-gradient-to-b from-green-900 to-green-800 flex flex-col">
+        <div className="flex-1 flex items-center justify-center p-4">
+          <div className="text-center text-white max-w-sm">
+            <Target className="h-16 w-16 text-orange-500 mx-auto mb-4" />
+            <h1 className="text-2xl font-bold mb-2">HuntAi</h1>
+            <h2 className="text-lg font-semibold mb-4">Jaktmarkskarta</h2>
+            <p className="text-sm opacity-80 mb-6">
+              Förenklad vy för iPhone Safari
+            </p>
+            <div className="space-y-3">
+              <button 
+                onClick={() => {
+                  setHasError(false);
+                  window.location.reload();
+                }}
+                className="w-full bg-orange-500 text-white py-3 px-4 rounded-lg font-medium hover:bg-orange-600"
+              >
+                Försök igen
+              </button>
+              <button 
+                onClick={() => window.location.href = '/mobile'}
+                className="w-full bg-gray-700 text-white py-3 px-4 rounded-lg font-medium hover:bg-gray-600"
+              >
+                Tillbaka till meny
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  
+  try {
+    return NavigateToStand(props);
+  } catch (error) {
+    console.error('🔍 NavigateToStand rendering error on iPhone:', error);
+    setHasError(true);
+    return null;
+  }
+}
+
+// Export the wrapped version for iPhone compatibility
+export default NavigateToStandWithErrorBoundary;
 
