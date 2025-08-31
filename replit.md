@@ -35,7 +35,7 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
     - **Hunt Tracking**: GPS-based recording, AI-assisted species classification, photo uploads, weather data integration. Enhanced wildlife observation system distinguishes between shots and observations, supporting complex sentences and alternative animal names. Mobile hunt voice observations appear as blue dots on maps. Trophy card filtering by species implemented.
     - **Hunt Invitation System**: Comprehensive creation, stand/area assignment, draft saving, email delivery, RSVP tracking, automatic phase transitions, notification badges. Includes robust pass assignment (fixed for all hunts and participants), duplicate name validation, and hunt day configuration. Admin-controlled content background image system. Mobile admin pass assignment system fully functional.
     - **Communication**: Real-time chat, push notifications, friend system, comments/likes.
-    - **Mobile App**: Cross-platform native app development (iOS/Android) with universal links. Focus on privacy-friendly and battery-efficient shot detection using accelerometer/gyroscope and sound level monitoring, with manual confirmation. Swedish voice recognition for wildlife observations.
+    - **Mobile Strategy**: Three-tier approach: 1) Desktop web version for hunt planning and admin, 2) Mobile web version for demos and basic functionality (desktop-optimized), 3) Native iOS/Android app via Natively conversion for production hunting with advanced features like shot detection, QR codes, and GPS tracking. iPhone Safari compatibility only required for demo purposes, not production hunting features.
     - **Advanced Dog Tracking**: Universal dog visibility, proximity safety alerts, AI-powered game contact detection, real-time trail visualization, support for various GPS brands.
 - **Hunt Leader Admin Interface**: Complete administrative control with participant management, pass assignment system, hunt status control, voice observation monitoring, and real-time participant tracking.
 
@@ -45,7 +45,7 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 - **Data Integrity**: Complete duplicate name validation for hunting stands and service markers, with automatic numbering for GPX imports and user-friendly error messages.
 - **State Management**: Sophisticated temporary state system with automatic cleanup, cross-session persistence, and seamless database integration for hunt pass assignments.
 - **Deployment**: Replit deployment with autoscale, Vite for frontend, ESBuild for backend, PostgreSQL with Drizzle migrations, local filesystem for image uploads.
-- **Cross-Platform Compatibility**: All features must work identically on both iOS and Android, leveraging QR code universal links for seamless web-to-native app transition.
+- **Cross-Platform Strategy**: Desktop web for planning, mobile web for demos (desktop-compatible), native iOS/Android via Natively for production hunting. QR code universal links and advanced mobile features to be implemented during native conversion.
 - **Privacy and Battery Optimization**: Critical consideration for native app features like shot detection and GPS tracking.
 
 ## External Dependencies
