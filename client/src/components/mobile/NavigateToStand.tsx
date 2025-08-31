@@ -68,8 +68,10 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           console.log('🔧 DIRECT FETCH: Raw data:', data);
           console.log('🔧 DIRECT FETCH: Properties loaded with boundaries:', data?.[0]?.boundaryCoordinates?.length || 0);
           console.log('🔧 DIRECT FETCH: First property keys:', data?.[0] ? Object.keys(data[0]) : 'none');
+          console.log('🔧 DIRECT FETCH: First few boundary points:', data?.[0]?.boundaryCoordinates?.slice(0, 3) || 'none');
           setUserProperties(data);
           setPropertiesError(null);
+          console.log('🔧 DIRECT FETCH: State updated, userProperties should now have', data?.length || 0, 'properties');
         } else {
           throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
@@ -91,7 +93,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     propertiesLoading,
     propertiesError,
     userExists: !!user,
-    queryEnabled: !!user 
+    queryEnabled: !!user,
+    fetchCompleted: !propertiesLoading && userProperties !== null
   });
 
   // BOUNDARY FIX: Direct fetch complete property data - bypassing broken React Query
@@ -2482,8 +2485,13 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       {/* Mapbox Hunt Map Component */}
       <div className="w-full h-full">
         {/* FORCE SHOW MAP - Remove sleep mode hiding */}
-        {console.log('🗺️ PASSING TO MAP: effectiveProperties with boundaries:', effectiveProperties?.[0]?.boundaryCoordinates?.length || 0, 'coords') || null}
+        {console.log('🗺️ CRITICAL MAP DATA FLOW CHECK:') || null}
+        {console.log('  - userProperties (direct fetch):', userProperties?.[0]?.boundaryCoordinates?.length || 0, 'boundary points') || null}
+        {console.log('  - effectiveProperties:', effectiveProperties?.[0]?.boundaryCoordinates?.length || 0, 'boundary points') || null}
+        {console.log('  - selectedProperty:', selectedProperty?.boundaryCoordinates?.length || 0, 'boundary points') || null}
+        {console.log('  - Final prop to map:', (userProperties || effectiveProperties)?.[0]?.boundaryCoordinates?.length || 0, 'boundary points') || null}
         <MapboxHuntingMap 
+          key={`map-${userProperties?.[0]?.id || 'loading'}-${userProperties?.[0]?.boundaryCoordinates?.length || 0}`}
           userLocation={userLocation}
           onMapReady={setMapInstance}
           showLabels={showTextLabels}
@@ -2491,7 +2499,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           className="absolute inset-0 w-full h-full"
           huntMode={huntMode}
           passName={currentHunt.passName}
-          userProperties={effectiveProperties || []}
+          userProperties={userProperties || effectiveProperties || []}
           user={user}
           passLocation={getCurrentPassLocation()}
           distanceToPass={distanceToPass}
