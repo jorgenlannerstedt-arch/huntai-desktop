@@ -10,7 +10,6 @@ import HuntVerification from '@/components/mobile/hunt-verification';
 import MapboxHuntNavigation from '@/components/mobile/MapboxHuntNavigation';
 import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
 import NavigateToStand from '@/components/mobile/NavigateToStand';
-import SimpleHuntingInterface from '@/components/mobile/SimpleHuntingInterface';
 
 import { 
   useMobileAuth, 
@@ -789,45 +788,16 @@ export default function MobileApp() {
     
     console.log('🎯 NavigateToStand - hasActiveHunt:', hasActiveHunt, 'selectedProperty:', selectedPropertyData?.name);
     
-    // iPhone Safari compatibility: Use simplified interface 
-    if (isIPhone) {
-      console.log('🔍 iPhone detected - using SimpleHuntingInterface');
-      return (
-        <SimpleHuntingInterface
-          hasActiveHunt={hasActiveHunt}
+    return (
+      <div className="w-full h-screen overflow-hidden">
+        <NavigateToStand 
+          hasActiveHunt={hasActiveHunt} 
           user={user}
           selectedProperty={selectedPropertyData}
           huntData={huntToConnect}
-          onBack={() => setCurrentScreen('welcome')}
         />
-      );
-    }
-    
-    // Desktop and Android - use complex component
-    try {
-      return (
-        <div className="w-full h-screen overflow-hidden">
-          <NavigateToStand 
-            hasActiveHunt={hasActiveHunt} 
-            user={user}
-            selectedProperty={selectedPropertyData}
-            huntData={huntToConnect}
-          />
-        </div>
-      );
-    } catch (error) {
-      console.error('🚨 NavigateToStand component failed to render:', error);
-      // Fallback to simple interface if complex component fails
-      return (
-        <SimpleHuntingInterface
-          hasActiveHunt={hasActiveHunt}
-          user={user}
-          selectedProperty={selectedPropertyData}
-          huntData={huntToConnect}
-          onBack={() => setCurrentScreen('welcome')}
-        />
-      );
-    }
+      </div>
+    );
   }
 
 
