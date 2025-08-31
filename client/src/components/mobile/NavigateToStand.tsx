@@ -2787,7 +2787,12 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       {/* QR Code Scanner Modal */}
       {showQRScanner && (
         <QRCodeScanner
+          isOpen={showQRScanner}
           onScanSuccess={handleQRScan}
+          onScanError={(error) => {
+            console.error('QR scan error:', error);
+            setShowQRScanner(false);
+          }}
           onClose={() => setShowQRScanner(false)}
         />
       )}

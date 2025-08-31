@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, Camera, Flashlight, FlashlightOff } from 'lucide-react';
 import { HuntVerificationService } from '@/services/hunt-verification';
+import QrScanner from 'qr-scanner';
 
 interface QRCodeScannerProps {
   isOpen: boolean;
@@ -16,8 +17,7 @@ export default function QRCodeScanner({
   onScanError
 }: QRCodeScannerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [stream, setStream] = useState<MediaStream | null>(null);
+  const qrScannerRef = useRef<QrScanner | null>(null);
   const [isScanning, setIsScanning] = useState(false);
   const [flashEnabled, setFlashEnabled] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,76 +37,65 @@ export default function QRCodeScanner({
   const startCamera = async () => {
     try {
       setError(null);
-      const mediaStream = await HuntVerificationService.requestCameraAccess();
-      setStream(mediaStream);
       
-      if (videoRef.current) {
-        videoRef.current.srcObject = mediaStream;
-        videoRef.current.play();
-        setIsScanning(true);
-        startQRDetection();
+      if (!videoRef.current) {
+        setError('Video element inte tillgängligt');
+        return;
       }
+
+      // Initialize QR Scanner
+      qrScannerRef.current = new QrScanner(
+        videoRef.current,
+        (result) => {
+          console.log('QR Code detected:', result.data);
+          onScanSuccess(result.data);
+        },
+        {
+          onDecodeError: (err) => {
+            // Don't log every frame decode error, it's normal
+          },
+          preferredCamera: 'environment', // Use back camera
+          highlightScanRegion: true,
+          highlightCodeOutline: true,
+        }
+      );
+
+      await qrScannerRef.current.start();
+      setIsScanning(true);
+      
     } catch (error) {
+      console.error('Camera access error:', error);
       setError('Kunde inte komma åt kameran. Kontrollera behörigheter.');
       onScanError('Kamera åtkomst nekades');
     }
   };
 
   const stopCamera = () => {
-    if (stream) {
-      stream.getTracks().forEach(track => track.stop());
-      setStream(null);
+    if (qrScannerRef.current) {
+      qrScannerRef.current.stop();
+      qrScannerRef.current.destroy();
+      qrScannerRef.current = null;
     }
     setIsScanning(false);
   };
 
-  const startQRDetection = () => {
-    if (!videoRef.current || !canvasRef.current) return;
-
-    const video = videoRef.current;
-    const canvas = canvasRef.current;
-    const context = canvas.getContext('2d');
-
-    const detectQR = () => {
-      if (!isScanning || !video || !context) return;
-
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      context.drawImage(video, 0, 0);
-
-      const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
-      
-      // Simple QR detection (would need proper QR library in production)
-      // For now, simulate QR detection with a tap gesture
-      
-      // Continue scanning
-      requestAnimationFrame(detectQR);
-    };
-
-    video.addEventListener('loadeddata', detectQR);
-  };
-
   const handleVideoClick = () => {
-    // Simulate QR code detection on tap
-    // In production, this would be handled by a proper QR library
-    const mockQRCode = 'huntbase://hunt/access/abc123';
-    onScanSuccess(mockQRCode);
+    // QR detection is handled automatically by QrScanner
+    // This click handler is kept for accessibility but QR detection happens automatically
+    console.log('Video clicked - QR scanner is running automatically');
   };
 
   const toggleFlash = async () => {
-    if (stream) {
-      const track = stream.getVideoTracks()[0];
-      const capabilities = track.getCapabilities();
-      
-      if (capabilities.torch) {
-        try {
-          await track.applyConstraints({
-            advanced: [{ torch: !flashEnabled }]
-          });
-          setFlashEnabled(!flashEnabled);
-        } catch (error) {
-          console.error('Flash toggle failed:', error);
+    if (qrScannerRef.current) {
+      try {
+        if (flashEnabled) {
+          await qrScannerRef.current.turnFlashOff();
+        } else {
+          await qrScannerRef.current.turnFlashOn();
         }
+        setFlashEnabled(!flashEnabled);
+      } catch (error) {
+        console.error('Flash toggle failed:', error);
       }
     }
   };
@@ -170,14 +159,12 @@ export default function QRCodeScanner({
             {/* Instructions */}
             <div className="absolute bottom-20 left-0 right-0 text-center text-white px-4">
               <p className="text-lg mb-2">Rikta kameran mot QR-koden</p>
-              <p className="text-sm text-gray-300">Tryck på skärmen för att skanna</p>
+              <p className="text-sm text-gray-300">Scanning automatiskt när QR-kod hittas</p>
             </div>
           </>
         )}
       </div>
 
-      {/* Hidden canvas for QR processing */}
-      <canvas ref={canvasRef} style={{ display: 'none' }} />
     </div>
   );
 }
