@@ -30,7 +30,7 @@ interface NavigateToStandProps {
   huntData?: any;
 }
 
-export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, selectedProperty, huntData: propHuntData }: NavigateToStandProps) {
+function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, selectedProperty, huntData: propHuntData }: NavigateToStandProps) {
   
   // iPhone Safari compatibility checks
   console.log('🔍 NAVIGATETOSTAND INIT - iPhone Safari Debug:', {
