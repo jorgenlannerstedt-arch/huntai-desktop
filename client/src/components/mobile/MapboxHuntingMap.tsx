@@ -766,13 +766,14 @@ export default function MapboxHuntingMap({
     };
   }, []);
 
-  // Effect to add boundaries when data becomes available
+  // Effect to add boundaries when data becomes available - use stable dependency
   useEffect(() => {
-    if (mapLoaded && bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
-      console.log('🗺️ Boundaries data available - adding to map:', bergvikProperty.boundaries.length, 'coordinates');
+    const boundaryLength = bergvikProperty.boundaries?.length || 0;
+    if (mapLoaded && boundaryLength > 0) {
+      console.log('🗺️ Boundaries data available - adding to map:', boundaryLength, 'coordinates');
       addPropertyToMap(bergvikProperty);
     }
-  }, [mapLoaded, bergvikProperty.boundaries]);
+  }, [mapLoaded, bergvikProperty.boundaries?.length]);
 
   // Function to zoom to entire hunting area on startup
   const zoomToEntireHuntingArea = () => {
