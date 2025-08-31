@@ -1258,7 +1258,7 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
           totalDays: 1,
           currentPassIndex: 0,
           passName: "", // No pass assigned
-          participants: participantData || [] // Use real participant data from hunt invitation
+          participants: (participantData as any[]) || [] // Use real participant data from hunt invitation
         }));
         return;
       }
@@ -1291,7 +1291,7 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
         userName: user && typeof user === 'object' && 'firstName' in user && 'lastName' in user 
           ? `${(user as any).firstName} ${(user as any).lastName}` 
           : prev.userName,
-        participants: participantData || prev.participants || [] // Use real participant data from hunt invitation
+        participants: (participantData as any[]) || prev.participants || [] // Use real participant data from hunt invitation
       }));
       
       console.log('🎯 CRITICAL: Hunt updated - currentPassIndex:', 0, 'passName:', selectedPassName);
@@ -2532,7 +2532,7 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
           isNavigatingToPass={isNavigatingToPass}
           hideCurrentStand={false}
           targetPassName={targetPassName}
-          huntMode={huntMode as 'briefing' | 'waiting' | 'started' | undefined}
+          huntMode={huntMode === 'waiting-for-leader' ? 'started' : huntMode as 'briefing' | 'waiting' | 'started' | undefined}
           hasProperties={Boolean(hasProperties)}
           userProperties={effectiveProperties || []} // CRITICAL: Pass effective properties for map boundaries
           user={user} // CRITICAL: Pass user data for property access checks
@@ -2555,7 +2555,7 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
           passName={(() => {
             // Get assigned pass from participant data - show current user's assignment
             let assignedPassFromParticipants = null;
-            if (participantData && Array.isArray(participantData) && participantData.length > 0 && user && typeof user === 'object' && 'firstName' in user && 'lastName' in user) {
+            if (participantData && Array.isArray(participantData as any) && (participantData as any[]).length > 0 && user && typeof user === 'object' && 'firstName' in user && 'lastName' in user) {
               // Find current user's assignment
               const currentUserName = `${(user as any).firstName} ${(user as any).lastName}`;
               const userAssignment = (participantData as any[]).find((p: any) => p.name === currentUserName);
@@ -3810,12 +3810,13 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
               <button
                 onClick={() => {
                   setMenuOpen(false);
-                  if (hasActiveHunt || guestHuntData) {
+                  if (hasActiveHunt) {
                     // User has active hunt - show QR code for sharing
                     setLocation('/mobile/hunt-qr-code');
                   } else {
                     // User has no active hunt - open QR scanner to join hunt
-                    setShowQRScanner(true);
+                    // Navigate to QR scanner page
+                    setLocation('/mobile/hunt-qr-code');
                   }
                 }}
                 className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
@@ -3835,7 +3836,7 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
               </button>
 
               {/* 6. Jaktledare admin - Only show for authenticated users with active hunts */}
-              {(hasActiveHunt || guestHuntData) && (
+              {hasActiveHunt && (
                 <button
                   onClick={() => {
                     setMenuOpen(false);
@@ -4186,7 +4187,7 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
               // Set up proper Day 2/2 scenario using participant assignment data
               // Get assigned pass from participant data - show current user's assignment  
               let assignedPassFromParticipants = 'Gryt'; // fallback
-              if (participantData && Array.isArray(participantData) && participantData.length > 0 && user && typeof user === 'object' && 'firstName' in user && 'lastName' in user) {
+              if (participantData && Array.isArray(participantData as any) && (participantData as any[]).length > 0 && user && typeof user === 'object' && 'firstName' in user && 'lastName' in user) {
                 // Find current user's assignment
                 const currentUserName = `${(user as any).firstName} ${(user as any).lastName}`;
                 const userAssignment = (participantData as any[]).find((p: any) => p.name === currentUserName);
