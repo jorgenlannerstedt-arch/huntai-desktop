@@ -43,14 +43,36 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   // Use prop user directly - no redundant queries
   const user = propUser;
 
-  // Re-enable property queries with proper caching to avoid infinite loops
-  const { data: userProperties, isLoading: propertiesLoading, error: propertiesError } = useQuery({
-    queryKey: ['/api/properties'],
-    enabled: !!user, // Always enabled when user exists
-    staleTime: 60000, // Cache for 1 minute to prevent excessive calls
-    refetchOnWindowFocus: false,
-    retry: 1
-  });
+  // CRITICAL FIX: Use direct API call for properties to ensure boundary data reaches map
+  const [userProperties, setUserProperties] = useState<any>(null);
+  const [propertiesLoading, setPropertiesLoading] = useState(true);
+  const [propertiesError, setPropertiesError] = useState<any>(null);
+
+  useEffect(() => {
+    if (!user) return;
+    
+    const fetchProperties = async () => {
+      try {
+        setPropertiesLoading(true);
+        const response = await fetch('/api/properties');
+        if (response.ok) {
+          const data = await response.json();
+          console.log('🔧 DIRECT FETCH: Properties loaded with boundaries:', data?.[0]?.boundaryCoordinates?.length || 0);
+          setUserProperties(data);
+          setPropertiesError(null);
+        } else {
+          throw new Error('Failed to fetch properties');
+        }
+      } catch (error) {
+        console.error('🔧 DIRECT FETCH ERROR:', error);
+        setPropertiesError(error);
+      } finally {
+        setPropertiesLoading(false);
+      }
+    };
+
+    fetchProperties();
+  }, [user]);
 
   console.log('🏠 PROPERTIES QUERY RESULT:', { 
     userProperties: userProperties, 
@@ -91,8 +113,8 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     staleTime: 60000
   });
 
-  // CRITICAL FIX: Use base properties directly since they already have boundary coordinates from API
-  const effectiveProperties = baseProperties;
+  // CRITICAL FIX: Ensure properties with boundaries reach the map component
+  const effectiveProperties = userProperties || baseProperties;
   
   // CRITICAL FIX: Never show loading when we have selectedProperty - use it immediately while fetching complete data in background
   const effectivePropertiesLoading = selectedProperty ? false : propertiesLoading;
@@ -128,7 +150,9 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     hasProperties,
     firstProperty: effectiveProperties?.[0],
     propertyId: effectiveProperties?.[0]?.id,
-    boundariesCount: effectiveProperties?.[0]?.boundaryCoordinates?.length
+    boundariesCount: effectiveProperties?.[0]?.boundaryCoordinates?.length,
+    userPropertiesDirectFetch: userProperties?.length || 0,
+    userPropertiesBoundaries: userProperties?.[0]?.boundaryCoordinates?.length || 0
   });
   
   // Check if user is a member of the first property  
