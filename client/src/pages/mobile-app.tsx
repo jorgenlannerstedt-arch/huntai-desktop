@@ -10,6 +10,7 @@ import HuntVerification from '@/components/mobile/hunt-verification';
 import MapboxHuntNavigation from '@/components/mobile/MapboxHuntNavigation';
 import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
 import NavigateToStand from '@/components/mobile/NavigateToStand';
+import SimpleHuntingInterface from '@/components/mobile/SimpleHuntingInterface';
 
 import { 
   useMobileAuth, 
@@ -778,93 +779,55 @@ export default function MobileApp() {
 
   // Navigate to Stand screen - All scenarios end here
   if (currentScreen === 'navigate-to-stand') {
-    // iPhone-specific simplified interface to prevent blank screen
-    if (isIPhone) {
-      console.log('🔍 iPhone detected - rendering simplified hunting interface');
-      const hasActiveHunt = !!huntToConnect;
-      const selectedPropertyData = selectedProperty || (startupData?.properties?.[0]);
-      
-      return (
-        <div className="h-screen w-full bg-gradient-to-b from-green-900 to-green-800 flex flex-col">
-          {/* Header */}
-          <div className="bg-black bg-opacity-20 p-4 flex items-center justify-between">
-            <div className="text-white">
-              <h1 className="text-lg font-bold">HuntAi</h1>
-              <p className="text-sm opacity-80">Jaktmarkskarta</p>
-            </div>
-            <button 
-              onClick={() => window.location.href = '/mobile'}
-              className="text-white hover:text-gray-300"
-            >
-              ← Meny
-            </button>
-          </div>
-          
-          {/* Main Content */}
-          <div className="flex-1 flex items-center justify-center p-4">
-            <div className="text-center text-white max-w-sm">
-              <Target className="h-20 w-20 text-orange-500 mx-auto mb-6" />
-              
-              <h2 className="text-xl font-bold mb-4">
-                {hasActiveHunt ? 'Aktivt jakt' : 'Jaktmarkskarta'}
-              </h2>
-              
-              {selectedPropertyData && (
-                <div className="bg-black bg-opacity-20 rounded-lg p-4 mb-6">
-                  <h3 className="font-semibold mb-2">{selectedPropertyData.name}</h3>
-                  <p className="text-sm opacity-80">
-                    {hasActiveHunt ? 'Jakt pågår' : 'Redo för jakt'}
-                  </p>
-                </div>
-              )}
-              
-              <div className="space-y-3">
-                <button 
-                  onClick={() => {
-                    // Try to navigate to full map - this might work better than loading complex component
-                    window.location.href = `/mobile/hunt/${huntToConnect?.id || 'demo'}`;
-                  }}
-                  className="w-full bg-orange-500 text-white py-4 px-6 rounded-lg font-medium text-lg"
-                >
-                  📍 Navigera till pass
-                </button>
-                
-                <button 
-                  onClick={() => window.location.href = '/mobile/hunt-qr-code'}
-                  className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium"
-                >
-                  📱 QR kod
-                </button>
-                
-                <button 
-                  onClick={() => window.location.href = '/mobile/hunt-memory'}
-                  className="w-full bg-gray-700 text-white py-3 px-4 rounded-lg font-medium"
-                >
-                  📋 Jaktminnen
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      );
-    }
+    console.log('🎯 RENDERING navigate-to-stand screen');
+    console.log('🎯 User data:', { user: !!user, userEmail: user?.email });
+    console.log('🎯 Properties:', { selectedProperty: !!selectedProperty, startupProperties: startupData?.properties?.length });
     
-    // Desktop and Android - use complex component
+    // Determine if we have an active hunt (user connected to today's hunt)
     const hasActiveHunt = !!huntToConnect;
     const selectedPropertyData = selectedProperty || (startupData?.properties?.[0]);
     
     console.log('🎯 NavigateToStand - hasActiveHunt:', hasActiveHunt, 'selectedProperty:', selectedPropertyData?.name);
     
-    return (
-      <div className="w-full h-screen overflow-hidden">
-        <NavigateToStand 
-          hasActiveHunt={hasActiveHunt} 
+    // iPhone Safari compatibility: Use simplified interface 
+    if (isIPhone) {
+      console.log('🔍 iPhone detected - using SimpleHuntingInterface');
+      return (
+        <SimpleHuntingInterface
+          hasActiveHunt={hasActiveHunt}
           user={user}
           selectedProperty={selectedPropertyData}
           huntData={huntToConnect}
+          onBack={() => setCurrentScreen('welcome')}
         />
-      </div>
-    );
+      );
+    }
+    
+    // Desktop and Android - use complex component
+    try {
+      return (
+        <div className="w-full h-screen overflow-hidden">
+          <NavigateToStand 
+            hasActiveHunt={hasActiveHunt} 
+            user={user}
+            selectedProperty={selectedPropertyData}
+            huntData={huntToConnect}
+          />
+        </div>
+      );
+    } catch (error) {
+      console.error('🚨 NavigateToStand component failed to render:', error);
+      // Fallback to simple interface if complex component fails
+      return (
+        <SimpleHuntingInterface
+          hasActiveHunt={hasActiveHunt}
+          user={user}
+          selectedProperty={selectedPropertyData}
+          huntData={huntToConnect}
+          onBack={() => setCurrentScreen('welcome')}
+        />
+      );
+    }
   }
 
 
