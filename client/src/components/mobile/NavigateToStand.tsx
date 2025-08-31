@@ -4,7 +4,16 @@ import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
 import { apiRequest } from '@/lib/queryClient';
 import { mobileLogout } from '@/services/mobile-auth';
-import mapboxgl from 'mapbox-gl';
+// iPhone Safari compatibility: Import Mapbox with error handling
+let mapboxgl: any = null;
+try {
+  if (typeof window !== 'undefined' && !(/iPad|iPhone|iPod/.test(navigator.userAgent))) {
+    // Only load Mapbox on desktop/Android - iPhone Safari has WebGL issues
+    mapboxgl = require('mapbox-gl');
+  }
+} catch (error) {
+  console.log('Mapbox import failed - using fallback:', error);
+}
 import MapboxHuntingMap from './MapboxHuntingMap';
 import TheBox from './TheBox';
 // Shot detection imports removed - native app will use platform-specific audio APIs
@@ -225,9 +234,17 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
   const [, setLocation] = useLocation();
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
   const [deviceHeading, setDeviceHeading] = useState(0);
-  const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
+  const [mapInstance, setMapInstance] = useState<any>(null);
   const [showTextLabels, setShowTextLabels] = useState(true); // Eye button controls pass visibility
-  const [isOffline, setIsOffline] = useState(!navigator.onLine); // Track offline status
+  // iPhone Safari compatibility: Safe navigator.onLine check
+  const [isOffline, setIsOffline] = useState(() => {
+    try {
+      return !navigator?.onLine;
+    } catch (error) {
+      console.log('navigator.onLine not available, assuming online');
+      return false;
+    }
+  });
   const lastOrientationUpdate = useRef<number>(0);
   
   // QR Code scanning state for guest access
@@ -318,11 +335,23 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
   // Wind condition states - using session storage for persistence
   const [showWindInfo, setShowWindInfo] = useState(false);
   const [windDirection, setWindDirection] = useState(() => {
-    const stored = sessionStorage.getItem('huntWindDirection');
+    // iPhone Safari compatibility: Safe storage access
+    let stored = null;
+    try {
+      stored = sessionStorage?.getItem('huntWindDirection');
+    } catch (error) {
+      console.log('sessionStorage not available');
+    }
     return stored ? parseInt(stored) : 180 + Math.floor(Math.random() * 180); // Initial random direction
   });
   const [windSpeed, setWindSpeed] = useState(() => {
-    const stored = sessionStorage.getItem('huntWindSpeed');
+    // iPhone Safari compatibility: Safe storage access
+    let stored = null;
+    try {
+      stored = sessionStorage?.getItem('huntWindSpeed');
+    } catch (error) {
+      console.log('sessionStorage not available');
+    }
     return stored ? parseFloat(stored) : 2.5 + Math.random() * 3; // Initial random speed
   });
   const [windArrows, setWindArrows] = useState<Array<{id: number, x: number, y: number, opacity: number, angle: number, size: number, speed: number, age: number}>>([]);
@@ -361,12 +390,23 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
 
   // Check for menu=open URL parameter and automatically open menu
   useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
+    // iPhone Safari compatibility: Safe URL parsing
+    let urlParams = null;
+    try {
+      urlParams = new URLSearchParams(window?.location?.search || '');
+    } catch (error) {
+      console.log('URL parsing not available');
+    }
     if (urlParams.get('menu') === 'open') {
       setMenuOpen(true);
       // Clean up URL parameter without causing navigation
-      const newUrl = window.location.pathname;
-      window.history.replaceState({}, '', newUrl);
+      // iPhone Safari compatibility: Safe history manipulation
+      try {
+        const newUrl = window?.location?.pathname || '/mobile';
+        window?.history?.replaceState({}, '', newUrl);
+      } catch (error) {
+        console.log('History API not available');
+      }
     }
   }, []);
 
@@ -376,7 +416,13 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
       if (!user || typeof user !== 'object' || !('firstName' in user) || !('lastName' in user)) return;
       const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
       const alertKey = `wildlifeAlert_${hunterName}`;
-      const alertData = localStorage.getItem(alertKey);
+      // iPhone Safari compatibility: Safe localStorage access
+      let alertData = null;
+      try {
+        alertData = localStorage?.getItem(alertKey);
+      } catch (error) {
+        console.log('localStorage not available');
+      }
       
       if (alertData && !wildlifeAlert) {
         try {
@@ -384,7 +430,8 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
           console.log('🚨 Wildlife alert received from hunt leader:', alert);
           
           // Trigger vibration for wildlife alert
-          if (navigator.vibrate) {
+          // iPhone Safari compatibility: Safe vibration API
+          if (navigator?.vibrate) {
             // Strong vibration pattern for critical wildlife alert: long-short-long-short-long
             navigator.vibrate([800, 200, 800, 200, 800]);
             console.log('🔔 Wildlife alert vibration triggered');
@@ -441,7 +488,8 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
             setQuotaAlert(data.alert);
             
             // Trigger vibration for quota alert
-            if (navigator.vibrate) {
+            // iPhone Safari compatibility: Safe vibration API
+          if (navigator?.vibrate) {
               // Strong vibration pattern for critical quota alert: long-short-long-short-long
               navigator.vibrate([800, 200, 800, 200, 800]);
               console.log('🔔 Quota alert vibration triggered');
@@ -471,7 +519,13 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
       if (!user || typeof user !== 'object' || !('firstName' in user) || !('lastName' in user)) return;
       const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
       const phaseKey = `huntPhase_${hunterName}`;
-      const phaseData = localStorage.getItem(phaseKey);
+      // iPhone Safari compatibility: Safe localStorage access
+      let phaseData = null;
+      try {
+        phaseData = localStorage?.getItem(phaseKey);
+      } catch (error) {
+        console.log('localStorage not available');
+      }
       
       if (phaseData) {
         try {
@@ -528,7 +582,13 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
       if (!user || typeof user !== 'object' || !('firstName' in user) || !('lastName' in user)) return;
       const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
       const terminationKey = `huntTerminated_${hunterName}`;
-      const terminationData = localStorage.getItem(terminationKey);
+      // iPhone Safari compatibility: Safe localStorage access  
+      let terminationData = null;
+      try {
+        terminationData = localStorage?.getItem(terminationKey);
+      } catch (error) {
+        console.log('localStorage not available');
+      }
       
       if (terminationData && !huntTerminated) {
         try {
@@ -536,7 +596,8 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
           console.log('🏁 Hunt termination received from hunt leader:', termination);
           
           // EVENT 3: Triple vibration for hunt/såt finished
-          if (navigator.vibrate) {
+          // iPhone Safari compatibility: Safe vibration API
+          if (navigator?.vibrate) {
             navigator.vibrate([300, 200, 300, 200, 300]); // Triple vibration for hunt/såt finished
             console.log('🔔 EVENT 3: Triple vibration triggered for hunt/såt finished');
           }
@@ -2375,14 +2436,21 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
         if (!user || typeof user !== 'object' || !('firstName' in user) || !('lastName' in user)) return;
         const hunterName = `${(user as any).firstName} ${(user as any).lastName}`;
         const alertKey = `wildlifeAlert_${hunterName}`;
-        const alertData = localStorage.getItem(alertKey);
+        // iPhone Safari compatibility: Safe localStorage access
+      let alertData = null;
+      try {
+        alertData = localStorage?.getItem(alertKey);
+      } catch (error) {
+        console.log('localStorage not available');
+      }
         
         if (alertData && !wildlifeAlert) {
           const alert = JSON.parse(alertData);
           console.log('🚨 Wildlife alert received from hunt leader:', alert);
           
           // Trigger vibration for wildlife alert
-          if (navigator.vibrate) {
+          // iPhone Safari compatibility: Safe vibration API
+          if (navigator?.vibrate) {
             // Strong vibration pattern for critical wildlife alert: long-short-long-short-long
             navigator.vibrate([800, 200, 800, 200, 800]);
             console.log('🔔 Wildlife alert vibration triggered');
@@ -4056,7 +4124,8 @@ function NavigateToStand({ onMenuOpen, hasActiveHunt = false, user: propUser, se
                 console.log(`Quota alert acknowledged by hunter: ${quotaAlert.message}`);
                 
                 // Vibration feedback for confirmation
-                if (navigator.vibrate) {
+                // iPhone Safari compatibility: Safe vibration API
+          if (navigator?.vibrate) {
                   navigator.vibrate([100, 50, 100]); // Quick confirmation vibration
                 }
                 
