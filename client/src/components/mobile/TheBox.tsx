@@ -863,12 +863,12 @@ export default function TheBox({
                     >
                       Tack för denna gång! Glöm inte att gå till{' '}
                       <a 
-                        href="https://www.huntcenter.se" 
+                        href="https://www.huntai.se" 
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="text-orange-300 font-bold underline hover:text-orange-200 transition-colors"
                       >
-                        www.huntcenter.se
+                        www.huntai.se
                       </a>{' '}
                       om du vill lägga till ditt vilt.
                     </div>
