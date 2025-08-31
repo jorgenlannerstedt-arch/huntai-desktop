@@ -54,14 +54,24 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     const fetchProperties = async () => {
       try {
         setPropertiesLoading(true);
-        const response = await fetch('/api/properties');
+        console.log('🔧 DIRECT FETCH: Starting properties fetch...');
+        const response = await fetch('/api/properties', {
+          credentials: 'include',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+          }
+        });
+        console.log('🔧 DIRECT FETCH: Response status:', response.status);
         if (response.ok) {
           const data = await response.json();
+          console.log('🔧 DIRECT FETCH: Raw data:', data);
           console.log('🔧 DIRECT FETCH: Properties loaded with boundaries:', data?.[0]?.boundaryCoordinates?.length || 0);
+          console.log('🔧 DIRECT FETCH: First property keys:', data?.[0] ? Object.keys(data[0]) : 'none');
           setUserProperties(data);
           setPropertiesError(null);
         } else {
-          throw new Error('Failed to fetch properties');
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
       } catch (error) {
         console.error('🔧 DIRECT FETCH ERROR:', error);
@@ -113,8 +123,20 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     staleTime: 60000
   });
 
-  // CRITICAL FIX: Ensure properties with boundaries reach the map component
-  const effectiveProperties = userProperties || baseProperties;
+  // CRITICAL FIX: Prioritize userProperties (with boundaries) over selectedProperty (without boundaries)
+  const effectiveProperties = userProperties && userProperties.length > 0 ? userProperties : baseProperties;
+  
+  console.log('🔧 EFFECTIVE PROPERTIES LOGIC:', {
+    userPropertiesExists: !!userProperties,
+    userPropertiesLength: userProperties?.length || 0,
+    userPropertiesBoundaries: userProperties?.[0]?.boundaryCoordinates?.length || 0,
+    basePropertiesExists: !!baseProperties,
+    basePropertiesLength: baseProperties?.length || 0,
+    basePropertiesBoundaries: baseProperties?.[0]?.boundaryCoordinates?.length || 0,
+    effectivePropertiesLength: effectiveProperties?.length || 0,
+    effectivePropertiesBoundaries: effectiveProperties?.[0]?.boundaryCoordinates?.length || 0,
+    selectedPropertyBoundaries: selectedProperty?.boundaryCoordinates?.length || 0
+  });
   
   // CRITICAL FIX: Never show loading when we have selectedProperty - use it immediately while fetching complete data in background
   const effectivePropertiesLoading = selectedProperty ? false : propertiesLoading;
