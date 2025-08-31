@@ -663,6 +663,7 @@ export default function MapboxHuntingMap({
     id: safeUserProperties[0]?.id || 1,
     name: safeUserProperties[0]?.name || "Property",
     boundaries: safeUserProperties[0]?.boundaryCoordinates || [],
+    boundaryCoordinates: safeUserProperties[0]?.boundaryCoordinates || [], // Also add this for compatibility
     huntingStands: [
       // Legacy stands disabled when using passLocation - prevents duplicate markers
     ],
@@ -671,6 +672,7 @@ export default function MapboxHuntingMap({
     id: 0,
     name: "Loading...", 
     boundaries: [], 
+    boundaryCoordinates: [], // Add this for compatibility
     huntingStands: [], 
     huntingAreas: [] 
   };
@@ -717,9 +719,13 @@ export default function MapboxHuntingMap({
         setMapLoaded(true);
         
         // Add boundaries right away
+        console.log('🗺️ Map load - checking for boundaries:', bergvikProperty.boundaries?.length);
         if (bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
+          console.log('🗺️ Map load - calling addPropertyToMap with boundaries');
           addPropertyToMap(bergvikProperty);
           addHuntersToMap();
+        } else {
+          console.log('🗺️ Map load - no boundaries available yet');
         }
         
         if (onMapReady && map.current) {
@@ -759,6 +765,14 @@ export default function MapboxHuntingMap({
       }
     };
   }, []);
+
+  // Effect to add boundaries when data becomes available
+  useEffect(() => {
+    if (mapLoaded && bergvikProperty.boundaries && bergvikProperty.boundaries.length > 0) {
+      console.log('🗺️ Boundaries data available - adding to map:', bergvikProperty.boundaries.length, 'coordinates');
+      addPropertyToMap(bergvikProperty);
+    }
+  }, [mapLoaded, bergvikProperty.boundaries]);
 
   // Function to zoom to entire hunting area on startup
   const zoomToEntireHuntingArea = () => {
