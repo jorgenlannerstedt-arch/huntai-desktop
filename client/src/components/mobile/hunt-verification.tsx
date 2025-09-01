@@ -328,7 +328,7 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
               className="w-full bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-xl drop-shadow-lg"
               style={{ 
                 fontFamily: 'Rockwell, serif',
-                paddingTop: '20px',
+                paddingTop: '24px',
                 paddingBottom: '16px'
               }}
             >
@@ -341,7 +341,7 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
               className="w-full bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-xl drop-shadow-lg"
               style={{ 
                 fontFamily: 'Rockwell, serif',
-                paddingTop: '20px',
+                paddingTop: '24px',
                 paddingBottom: '16px'
               }}
             >
