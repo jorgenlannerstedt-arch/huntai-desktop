@@ -616,7 +616,7 @@ export default function Friends() {
               {/* Hitta nya vänner */}
               <Card className="bg-white/95 backdrop-blur-sm shadow-lg border-0">
                 <CardHeader className="pb-4">
-                  <CardTitle className="text-lg text-charcoal flex items-center gap-2 mt-1">
+                  <CardTitle className="text-lg text-charcoal flex items-center gap-2 mt-1" style={{ paddingTop: '4px' }}>
                     <UserPlus className="w-4 h-4" />
                     Hitta nya vänner
                   </CardTitle>
