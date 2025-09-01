@@ -782,7 +782,7 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
       </div>
       
       {/* Legend */}
-      <div className="mt-4 text-xs text-gray-600 space-y-1">
+      <div className="mt-4 text-xs text-gray-600 flex items-center gap-4">
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
           <span>Värd för jakt</span>
