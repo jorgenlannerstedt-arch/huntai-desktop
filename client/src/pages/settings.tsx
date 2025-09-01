@@ -348,6 +348,16 @@ function DogManagementSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {dogs.map((dog: Dog) => (
             <div key={dog.id} className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+              {/* Dog Image */}
+              {dog.imageUrl && (
+                <div className="flex justify-center mb-3">
+                  <img 
+                    src={dog.imageUrl} 
+                    alt={`${dog.name}`}
+                    className="w-20 h-20 rounded-full object-cover border-2 border-orange-200"
+                  />
+                </div>
+              )}
               <div className="flex justify-between items-start mb-3">
                 <div>
                   <h4 className="font-semibold text-charcoal text-lg">{dog.name}</h4>
