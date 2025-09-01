@@ -672,16 +672,12 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
   
   // Function to check if a date has hunt activities
   const getHuntMarkers = (date: Date) => {
-    const dateStr = date.toISOString().split('T')[0];
+    // Create date string in local timezone format (YYYY-MM-DD)
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const dateStr = `${year}-${month}-${day}`;
     const markers = [];
-    
-    // Debug: Log date conversion for September 5-6 range
-    if (dateStr >= '2025-09-05' && dateStr <= '2025-09-07') {
-      console.log('🗓️ Calendar date check:', {
-        calendarDate: dateStr,
-        displayDate: date.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][date.getMonth()]
-      });
-    }
     
     // Check hosted hunts (orange markers) - include all statuses except archived
     const hostedHunts = invitations.filter(inv => {
@@ -689,22 +685,14 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
       // Skip archived hunts for calendar display
       if (inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived') return false;
       
-      const huntStart = new Date(inv.huntDate).toISOString().split('T')[0];
-      const huntEnd = inv.huntEndDate ? new Date(inv.huntEndDate).toISOString().split('T')[0] : huntStart;
-      const matches = dateStr >= huntStart && dateStr <= huntEnd;
+      // Convert hunt dates to local date strings (YYYY-MM-DD)
+      const huntStartDate = new Date(inv.huntDate);
+      const huntStart = `${huntStartDate.getFullYear()}-${String(huntStartDate.getMonth() + 1).padStart(2, '0')}-${String(huntStartDate.getDate()).padStart(2, '0')}`;
       
-      // Debug: Log hunt matching for Bergvik hunt
-      if (inv.title?.includes('Bergvik') || (huntStart >= '2025-09-05' && huntStart <= '2025-09-07')) {
-        console.log('🎯 Hunt matching debug:', {
-          huntTitle: inv.title,
-          huntStart,
-          huntEnd,
-          calendarDate: dateStr,
-          matches,
-          rawHuntDate: inv.huntDate,
-          rawHuntEndDate: inv.huntEndDate
-        });
-      }
+      const huntEndDate = inv.huntEndDate ? new Date(inv.huntEndDate) : huntStartDate;
+      const huntEnd = `${huntEndDate.getFullYear()}-${String(huntEndDate.getMonth() + 1).padStart(2, '0')}-${String(huntEndDate.getDate()).padStart(2, '0')}`;
+      
+      const matches = dateStr >= huntStart && dateStr <= huntEnd;
       
       return matches;
     });
@@ -716,8 +704,14 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
     // Check invited hunts (blue markers)
     const invitedHunts = recipientInvitations.filter(inv => {
       if (!inv.huntDate) return false;
-      const huntStart = new Date(inv.huntDate).toISOString().split('T')[0];
-      const huntEnd = inv.huntEndDate ? new Date(inv.huntEndDate).toISOString().split('T')[0] : huntStart;
+      
+      // Convert hunt dates to local date strings (YYYY-MM-DD)
+      const huntStartDate = new Date(inv.huntDate);
+      const huntStart = `${huntStartDate.getFullYear()}-${String(huntStartDate.getMonth() + 1).padStart(2, '0')}-${String(huntStartDate.getDate()).padStart(2, '0')}`;
+      
+      const huntEndDate = inv.huntEndDate ? new Date(inv.huntEndDate) : huntStartDate;
+      const huntEnd = `${huntEndDate.getFullYear()}-${String(huntEndDate.getMonth() + 1).padStart(2, '0')}-${String(huntEndDate.getDate()).padStart(2, '0')}`;
+      
       return dateStr >= huntStart && dateStr <= huntEnd;
     });
     
