@@ -34,6 +34,7 @@ const formSchema = z.object({
   animalType: z.string().optional(),
   animalAge: z.number().optional(),
   animalWeight: z.number().optional(),
+  dogName: z.string().optional(),
   notes: z.string().optional(),
   propertyId: z.number().optional(),
 });
@@ -742,6 +743,26 @@ export default function HuntForm() {
                           )}
                         />
                       </div>
+
+                      {/* Dog */}
+                      <FormField
+                        control={form.control}
+                        name="dogName"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-charcoal font-medium">Hund</FormLabel>
+                            <FormControl>
+                              <Input 
+                                placeholder="T.ex. Bella" 
+                                className="focus:ring-forest"
+                                {...field}
+                                value={field.value || ""}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
                     </div>
                   )}
                 </div>
