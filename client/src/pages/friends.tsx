@@ -345,6 +345,7 @@ export default function Friends() {
                     <Button 
                       onClick={() => setIsCreatePostOpen(true)}
                       className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 text-sm font-bold"
+                      style={{ paddingTop: '12px' }}
                     >
                       <Plus className="w-4 h-4 mr-2" />
                       Skapa inlägg
