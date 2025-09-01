@@ -3529,7 +3529,14 @@ Huntcenter
   app.post("/api/dogs", isAuthenticated, upload.single('dogImage'), async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const dogData = insertDogSchema.parse(req.body);
+      
+      // Convert FormData strings to proper types
+      const formData = { ...req.body };
+      if (formData.age) {
+        formData.age = parseInt(formData.age);
+      }
+      
+      const dogData = insertDogSchema.parse(formData);
       
       // Handle image upload
       if (req.file) {
@@ -3582,7 +3589,12 @@ Huntcenter
     try {
       const userId = req.user.claims.sub;
       const dogId = parseInt(req.params.id);
-      const updates = req.body;
+      const updates = { ...req.body };
+      
+      // Convert FormData strings to proper types
+      if (updates.age) {
+        updates.age = parseInt(updates.age);
+      }
       
       // Handle image upload
       if (req.file) {
