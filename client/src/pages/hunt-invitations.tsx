@@ -439,8 +439,8 @@ export default function HuntInvitations() {
           )}
 
           {/* Two-column grid: Calendar on left, Archive on right */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
-            {/* Min kalender - Left Column */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12">
+            {/* Min kalender - Left Column (1/3) */}
             <div>
               <div className="bg-white rounded-lg shadow-sm border p-6">
                 <h2 className="text-xl font-semibold text-gray-900 mb-6">Min jaktkalender</h2>
@@ -448,8 +448,8 @@ export default function HuntInvitations() {
               </div>
             </div>
 
-            {/* Arkiv - Right Column */}
-            <div>
+            {/* Arkiv - Right Column (2/3) */}
+            <div className="lg:col-span-2">
               <div className="bg-white rounded-lg shadow-sm border p-6">
                 <h2 className="text-xl font-semibold text-gray-900 mb-6">Arkiv</h2>
                 {invitations.filter((inv: any) => 
