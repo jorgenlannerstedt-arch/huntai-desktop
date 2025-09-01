@@ -432,14 +432,14 @@ export default function StatisticsPage() {
                         />
                         
                         {/* Hour markers and labels */}
-                        {Array.from({ length: 24 }, (_, i) => {
-                          const hour = i;
-                          const angle = (hour * 15) - 90; // 15 degrees per hour, start from 12 o'clock
+                        {Array.from({ length: 12 }, (_, i) => {
+                          const hour = i === 0 ? 12 : i; // 12, 1, 2, 3... 11
+                          const angle = (i * 30) - 90; // 30 degrees per hour, start from 12 o'clock
                           const radian = (angle * Math.PI) / 180;
                           const x1 = 160 + Math.cos(radian) * 120;
                           const y1 = 160 + Math.sin(radian) * 120;
-                          const x2 = 160 + Math.cos(radian) * (hour % 6 === 0 ? 100 : 110);
-                          const y2 = 160 + Math.sin(radian) * (hour % 6 === 0 ? 100 : 110);
+                          const x2 = 160 + Math.cos(radian) * (hour % 3 === 0 ? 100 : 110);
+                          const y2 = 160 + Math.sin(radian) * (hour % 3 === 0 ? 100 : 110);
                           const textX = 160 + Math.cos(radian) * 130;
                           const textY = 160 + Math.sin(radian) * 130;
                           
@@ -452,10 +452,10 @@ export default function StatisticsPage() {
                                 x2={x2}
                                 y2={y2}
                                 stroke="#6b7280"
-                                strokeWidth={hour % 6 === 0 ? "3" : "1"}
+                                strokeWidth={hour % 3 === 0 ? "3" : "1"}
                               />
-                              {/* Hour labels (every 6 hours) */}
-                              {hour % 6 === 0 && (
+                              {/* Hour labels (3, 6, 9, 12) */}
+                              {hour % 3 === 0 && (
                                 <text
                                   x={textX}
                                   y={textY}
@@ -463,7 +463,7 @@ export default function StatisticsPage() {
                                   dominantBaseline="middle"
                                   className="text-sm font-semibold fill-gray-700"
                                 >
-                                  {hour.toString().padStart(2, '0')}
+                                  {hour}
                                 </text>
                               )}
                             </g>
@@ -472,8 +472,10 @@ export default function StatisticsPage() {
                         
                         {/* Hunt markers */}
                         {timeChartData.map((item, index) => {
-                          const hour = parseInt(item.time.split(':')[0]);
-                          const angle = (hour * 15) - 90;
+                          const hour24 = parseInt(item.time.split(':')[0]);
+                          const hour12 = hour24 % 12; // Convert 24h to 12h
+                          const clockPosition = hour12 === 0 ? 12 : hour12; // 0 becomes 12
+                          const angle = (clockPosition * 30) - 90; // 30 degrees per hour
                           const radian = (angle * Math.PI) / 180;
                           const markerX = 160 + Math.cos(radian) * 90;
                           const markerY = 160 + Math.sin(radian) * 90;
