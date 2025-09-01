@@ -127,7 +127,7 @@ export interface IStorage {
   checkDogNameAvailability(name: string): Promise<boolean>;
   updateDogPoints(name: string, pointsToAdd: number): Promise<void>;
   getDogLeaderboard(limit?: number): Promise<Array<Dog & { ownerName: string }>>;
-  processDogMentionsInHunt(huntNotes: string, isSuccessfulHunt: boolean): Promise<void>;
+  processDogMentionsInHunt(huntNotes: string, isSuccessfulHunt: boolean, assignedDogName?: string): Promise<void>;
   
   // Friend operations
   sendFriendRequest(requesterId: string, addresseeId: string): Promise<Friendship>;
@@ -701,8 +701,8 @@ export class DatabaseStorage implements IStorage {
       .returning();
     
     // Process dog mentions for point calculation if it's a successful hunt
-    if (newHunt.notes && newHunt.hitLocation && newHunt.hitLocation > 0) {
-      await this.processDogMentionsInHunt(newHunt.notes, true);
+    if (newHunt.hitLocation && newHunt.hitLocation > 0) {
+      await this.processDogMentionsInHunt(newHunt.notes || '', true, newHunt.dogName || undefined);
     }
     
     return newHunt;
@@ -752,9 +752,9 @@ export class DatabaseStorage implements IStorage {
       .where(eq(hunts.id, id))
       .returning();
     
-    // Process dog mentions for point calculation if notes were updated and it's a successful hunt
-    if (updates.notes && hunt.hitLocation && hunt.hitLocation > 0) {
-      await this.processDogMentionsInHunt(updates.notes, true);
+    // Process dog mentions for point calculation if it's a successful hunt
+    if (hunt.hitLocation && hunt.hitLocation > 0) {
+      await this.processDogMentionsInHunt(updates.notes || hunt.notes || '', true, updates.dogName || hunt.dogName || undefined);
     }
     
     return hunt;
@@ -954,28 +954,44 @@ export class DatabaseStorage implements IStorage {
     return result as Array<Dog & { ownerName: string }>;
   }
 
-  async processDogMentionsInHunt(huntNotes: string, isSuccessfulHunt: boolean): Promise<void> {
-    if (!huntNotes || !isSuccessfulHunt) {
-      return; // Only award points for successful hunts with notes
+  async processDogMentionsInHunt(huntNotes: string, isSuccessfulHunt: boolean, assignedDogName?: string): Promise<void> {
+    if (!isSuccessfulHunt) {
+      return; // Only award points for successful hunts
     }
 
     // Get all dogs to check for name mentions
     const allDogs = await db.select().from(dogs);
+    const dogsToAward = new Set<string>(); // Use Set to avoid duplicates
     
-    // Convert notes to lowercase for case-insensitive matching
-    const notesLower = huntNotes.toLowerCase();
+    // Award points to explicitly assigned dog
+    if (assignedDogName) {
+      const assignedDog = allDogs.find(dog => dog.name.toLowerCase() === assignedDogName.toLowerCase());
+      if (assignedDog) {
+        dogsToAward.add(assignedDog.name);
+      }
+    }
     
-    // Find dogs mentioned in the hunt notes
-    const mentionedDogs = allDogs.filter(dog => {
-      const dogNameLower = dog.name.toLowerCase();
-      // Look for whole word matches to avoid partial matches
-      const regex = new RegExp(`\\b${dogNameLower}\\b`, 'i');
-      return regex.test(notesLower);
-    });
+    // Also check for dog mentions in hunt notes if notes exist
+    if (huntNotes) {
+      const notesLower = huntNotes.toLowerCase();
+      
+      // Find dogs mentioned in the hunt notes
+      const mentionedDogs = allDogs.filter(dog => {
+        const dogNameLower = dog.name.toLowerCase();
+        // Look for whole word matches to avoid partial matches
+        const regex = new RegExp(`\\b${dogNameLower}\\b`, 'i');
+        return regex.test(notesLower);
+      });
+      
+      // Add mentioned dogs to the set
+      for (const dog of mentionedDogs) {
+        dogsToAward.add(dog.name);
+      }
+    }
 
-    // Award points to mentioned dogs (10 points per successful hunt mention)
-    for (const dog of mentionedDogs) {
-      await this.updateDogPoints(dog.name, 10);
+    // Award points to all dogs (10 points per successful hunt)
+    for (const dogName of dogsToAward) {
+      await this.updateDogPoints(dogName, 10);
     }
   }
 
