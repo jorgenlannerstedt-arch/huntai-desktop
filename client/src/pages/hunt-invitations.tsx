@@ -476,6 +476,27 @@ export default function HuntInvitations() {
                             </span>
                             <span>{invitation.recipients?.length || 0} deltagare</span>
                           </div>
+                          
+                          {/* Action buttons */}
+                          <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-gray-100">
+                            <Button 
+                              size="sm"
+                              className="bg-black text-white hover:bg-gray-800 h-8 px-3 text-xs"
+                              onClick={() => {/* Add edit handler */}}
+                            >
+                              <Eye className="h-3 w-3 mr-1" />
+                              Inbjudan
+                            </Button>
+                            <Button 
+                              size="sm"
+                              className="bg-orange-500 text-white hover:bg-orange-600 h-8 px-3 text-xs"
+                            >
+                              <Link href={`/hunt-journal/${invitation.id}`} className="flex items-center">
+                                <BookOpen className="h-3 w-3 mr-1" />
+                                Jaktjournal
+                              </Link>
+                            </Button>
+                          </div>
                         </CardContent>
                       </Card>
                     ))}
