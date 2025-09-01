@@ -248,7 +248,7 @@ export default function HuntInvitations() {
             <BackButton text="Tillbaka till Jaktminnen" forceHome={true} />
             <div className="flex justify-between items-center">
               <div>
-                <h1 className="text-3xl font-bold text-gray-900">Jaktinbjudningar</h1>
+                <h1 className="text-3xl font-bold text-gray-900">Bjud in till jakt</h1>
                 <p className="text-gray-600 mt-1">Skapa och hantera dina jaktinbjudningar</p>
               </div>
               
@@ -519,7 +519,7 @@ export default function HuntInvitations() {
         </div>
       </main>
     </div>
-  </div>
+    </div>
   );
 }
 
