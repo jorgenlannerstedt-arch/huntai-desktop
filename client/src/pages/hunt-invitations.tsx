@@ -645,20 +645,9 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
 
 // HuntCalendar component for displaying hunt dates
 const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[], recipientInvitations: any[] }) => {
-  const [currentDate, setCurrentDate] = useState(new Date());
-  
-  // Debug logging
-  console.log('Calendar invitations:', invitations.map(inv => ({ 
-    title: inv.title, 
-    huntDate: inv.huntDate, 
-    huntEndDate: inv.huntEndDate,
-    status: inv.status 
-  })));
-  console.log('Calendar recipient invitations:', recipientInvitations.map(inv => ({ 
-    title: inv.title, 
-    huntDate: inv.huntDate, 
-    huntEndDate: inv.huntEndDate 
-  })));
+  // Start with current month/year
+  const now = new Date();
+  const [currentDate, setCurrentDate] = useState(new Date(now.getFullYear(), now.getMonth(), 1));
   
   // Get current month and year
   const currentMonth = currentDate.getMonth();
@@ -686,26 +675,15 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
     const dateStr = date.toISOString().split('T')[0];
     const markers = [];
     
-    // Check hosted hunts (orange markers) - include all statuses
+    // Check hosted hunts (orange markers) - include all statuses except archived
     const hostedHunts = invitations.filter(inv => {
       if (!inv.huntDate) return false;
+      // Skip archived hunts for calendar display
+      if (inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived') return false;
+      
       const huntStart = new Date(inv.huntDate).toISOString().split('T')[0];
       const huntEnd = inv.huntEndDate ? new Date(inv.huntEndDate).toISOString().split('T')[0] : huntStart;
-      const matches = dateStr >= huntStart && dateStr <= huntEnd;
-      
-      // Debug logging for date matches
-      if (matches) {
-        console.log('Found hosted hunt match:', {
-          hunt: inv.title,
-          huntDate: inv.huntDate,
-          huntEnd: inv.huntEndDate,
-          dateStr,
-          huntStart,
-          huntEnd
-        });
-      }
-      
-      return matches;
+      return dateStr >= huntStart && dateStr <= huntEnd;
     });
     
     if (hostedHunts.length > 0) {
@@ -717,21 +695,7 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
       if (!inv.huntDate) return false;
       const huntStart = new Date(inv.huntDate).toISOString().split('T')[0];
       const huntEnd = inv.huntEndDate ? new Date(inv.huntEndDate).toISOString().split('T')[0] : huntStart;
-      const matches = dateStr >= huntStart && dateStr <= huntEnd;
-      
-      // Debug logging for date matches
-      if (matches) {
-        console.log('Found invited hunt match:', {
-          hunt: inv.title,
-          huntDate: inv.huntDate,
-          huntEnd: inv.huntEndDate,
-          dateStr,
-          huntStart,
-          huntEnd
-        });
-      }
-      
-      return matches;
+      return dateStr >= huntStart && dateStr <= huntEnd;
     });
     
     if (invitedHunts.length > 0) {
