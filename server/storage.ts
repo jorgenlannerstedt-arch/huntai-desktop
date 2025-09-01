@@ -88,7 +88,7 @@ export interface IStorage {
   getUserByEmail(email: string): Promise<User | undefined>;
   getUserByEmailOrPhone(emailOrPhone: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
-  updateUserProfile(id: string, updates: Partial<Pick<User, 'profileImageUrl' | 'username' | 'country'>>): Promise<User>;
+  updateUserProfile(id: string, updates: Partial<Pick<User, 'profileImageUrl' | 'username' | 'country' | 'passwordHash'>>): Promise<User>;
   checkUsernameAvailability(username: string): Promise<boolean>;
   deleteUserAccount(userId: string): Promise<void>;
   
@@ -299,7 +299,7 @@ export class DatabaseStorage implements IStorage {
     return matchedUsers;
   }
 
-  async updateUserProfile(id: string, updates: Partial<Pick<User, 'profileImageUrl' | 'username' | 'country' | 'email' | 'phone'>>): Promise<User> {
+  async updateUserProfile(id: string, updates: Partial<Pick<User, 'profileImageUrl' | 'username' | 'country' | 'email' | 'phone' | 'passwordHash'>>): Promise<User> {
     const [user] = await db
       .update(users)
       .set({

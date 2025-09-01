@@ -37,6 +37,13 @@ export default function Settings() {
   const [deleteConfirmed, setDeleteConfirmed] = useState(false);
   const [deleteConfirmationText, setDeleteConfirmationText] = useState("");
   const [isPrivacyPolicyOpen, setIsPrivacyPolicyOpen] = useState(false);
+  
+  // Password change states
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordsMatch, setPasswordsMatch] = useState(true);
+  const [passwordStrong, setPasswordStrong] = useState(false);
 
   // Update selectedCountry and email when user data changes
   useEffect(() => {
@@ -68,6 +75,85 @@ export default function Settings() {
     } finally {
       setCheckingUsername(false);
     }
+  };
+
+  // Password validation
+  const validatePassword = (password: string) => {
+    // At least 8 characters, 1 uppercase, 1 lowercase, 1 number
+    const strongRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{8,}$/;
+    return strongRegex.test(password);
+  };
+
+  // Handle password changes
+  const handleNewPasswordChange = (password: string) => {
+    setNewPassword(password);
+    setPasswordStrong(validatePassword(password));
+    if (confirmPassword) {
+      setPasswordsMatch(password === confirmPassword);
+    }
+  };
+
+  const handleConfirmPasswordChange = (password: string) => {
+    setConfirmPassword(password);
+    setPasswordsMatch(newPassword === password);
+  };
+
+  // Password change mutation
+  const changePasswordMutation = useMutation({
+    mutationFn: async (data: { currentPassword: string; newPassword: string }) => {
+      return await apiRequest("/api/auth/change-password", "POST", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Lösenord uppdaterat",
+        description: "Ditt lösenord har ändrats framgångsrikt.",
+        variant: "default"
+      });
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel vid lösenordsändring",
+        description: error.message || "Kunde inte ändra lösenordet. Kontrollera att ditt nuvarande lösenord är korrekt.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const handleChangePassword = () => {
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      toast({
+        title: "Fyll i alla fält",
+        description: "Alla lösenordsfält måste fyllas i.",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    if (!passwordsMatch) {
+      toast({
+        title: "Lösenorden matchar inte",
+        description: "Det nya lösenordet och bekräftelsen matchar inte.",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    if (!passwordStrong) {
+      toast({
+        title: "Svagt lösenord",
+        description: "Lösenordet måste vara minst 8 tecken och innehålla stora och små bokstäver samt siffror.",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    changePasswordMutation.mutate({
+      currentPassword,
+      newPassword
+    });
   };
 
   const updateProfileMutation = useMutation({
@@ -449,6 +535,88 @@ export default function Settings() {
                       </p>
                     )}
                   </div>
+                </div>
+              </div>
+
+              {/* Password Change */}
+              <div>
+                <h3 className="text-lg font-semibold text-charcoal mb-4">Lösenord</h3>
+                <div className="space-y-4">
+                  <div>
+                    <Label htmlFor="currentPassword">Nuvarande lösenord</Label>
+                    <Input
+                      id="currentPassword"
+                      type="password"
+                      value={currentPassword}
+                      onChange={(e) => setCurrentPassword(e.target.value)}
+                      placeholder="Ange ditt nuvarande lösenord"
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="newPassword">Nytt lösenord</Label>
+                    <div className="relative">
+                      <Input
+                        id="newPassword"
+                        type="password"
+                        value={newPassword}
+                        onChange={(e) => handleNewPasswordChange(e.target.value)}
+                        placeholder="Ange ditt nya lösenord"
+                        className="pr-10"
+                      />
+                      <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                        {newPassword && passwordStrong && (
+                          <Check className="h-4 w-4 text-green-500" />
+                        )}
+                        {newPassword && !passwordStrong && (
+                          <X className="h-4 w-4 text-red-500" />
+                        )}
+                      </div>
+                    </div>
+                    {newPassword && !passwordStrong && (
+                      <p className="text-sm text-red-500 mt-1">
+                        Lösenordet måste vara minst 8 tecken och innehålla stora och små bokstäver samt siffror
+                      </p>
+                    )}
+                    {newPassword && passwordStrong && (
+                      <p className="text-sm text-green-500 mt-1">Starkt lösenord</p>
+                    )}
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="confirmPassword">Bekräfta nytt lösenord</Label>
+                    <div className="relative">
+                      <Input
+                        id="confirmPassword"
+                        type="password"
+                        value={confirmPassword}
+                        onChange={(e) => handleConfirmPasswordChange(e.target.value)}
+                        placeholder="Bekräfta ditt nya lösenord"
+                        className="pr-10"
+                      />
+                      <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                        {confirmPassword && passwordsMatch && newPassword && (
+                          <Check className="h-4 w-4 text-green-500" />
+                        )}
+                        {confirmPassword && !passwordsMatch && (
+                          <X className="h-4 w-4 text-red-500" />
+                        )}
+                      </div>
+                    </div>
+                    {confirmPassword && !passwordsMatch && (
+                      <p className="text-sm text-red-500 mt-1">Lösenorden matchar inte</p>
+                    )}
+                  </div>
+                  
+                  {currentPassword && newPassword && confirmPassword && passwordsMatch && passwordStrong && (
+                    <Button 
+                      onClick={handleChangePassword}
+                      disabled={changePasswordMutation.isPending}
+                      className="w-full bg-orange-600 hover:bg-orange-700 text-white"
+                    >
+                      {changePasswordMutation.isPending ? "Ändrar lösenord..." : "Ändra lösenord"}
+                    </Button>
+                  )}
                 </div>
               </div>
 

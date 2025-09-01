@@ -41,6 +41,7 @@ export const users = pgTable("users", {
   username: varchar("username").unique(), // Unique username for hunters
   profileImageUrl: varchar("profile_image_url"),
   country: varchar("country"), // Country code (e.g., 'SE', 'NO', 'FI')
+  passwordHash: varchar("password_hash"), // Hashed password for authentication
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
