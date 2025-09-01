@@ -753,7 +753,7 @@ export default function HuntForm() {
                             <FormLabel className="text-charcoal font-medium">Hund</FormLabel>
                             <FormControl>
                               <Input 
-                                placeholder="T.ex. Bella" 
+                                placeholder="T.ex. Ursa" 
                                 className="focus:ring-forest"
                                 {...field}
                                 value={field.value || ""}
