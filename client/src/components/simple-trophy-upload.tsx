@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { useQuery } from "@tanstack/react-query";
 import {
   Select,
   SelectContent,
@@ -18,6 +19,13 @@ export default function SimpleTrophyUpload() {
   const { toast } = useToast();
   const [selectedSpecies, setSelectedSpecies] = useState<string>("");
   const [isUploading, setIsUploading] = useState(false);
+
+  // Fetch existing trophy cards to show which species are already imported
+  const { data: existingTrophyCards = [] } = useQuery({
+    queryKey: ["/api/admin/trophy-cards"],
+  });
+
+  const importedSpecies = existingTrophyCards.map((card: any) => card.species);
 
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -94,11 +102,17 @@ export default function SimpleTrophyUpload() {
               <SelectValue placeholder="Välj en art..." />
             </SelectTrigger>
             <SelectContent>
-              {SPECIES_OPTIONS.map((species) => (
-                <SelectItem key={species} value={species}>
-                  {species}
-                </SelectItem>
-              ))}
+              {SPECIES_OPTIONS.map((species) => {
+                const isImported = importedSpecies.includes(species);
+                return (
+                  <SelectItem key={species} value={species}>
+                    <span className={isImported ? "line-through text-gray-500" : ""}>
+                      {species}
+                      {isImported && " ✓"}
+                    </span>
+                  </SelectItem>
+                );
+              })}
             </SelectContent>
           </Select>
         </div>
