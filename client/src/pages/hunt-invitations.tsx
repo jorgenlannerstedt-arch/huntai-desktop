@@ -434,101 +434,56 @@ export default function HuntInvitations() {
                 );
               })()}
 
-              {/* Archive Section */}
-            <div className="mt-12">
-              <div className="mb-6">
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">Arkiv</h2>
-                <p className="text-gray-600">Slutförda jakter - flyttas hit automatiskt dagen efter sista jaktdag</p>
-              </div>
-              
-              <div className="space-y-4">
-                {invitations.filter((inv: any) => 
-                  inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
-                ).length > 0 ? (
-                  invitations.filter((inv: any) => 
-                    inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
-                  ).map((invitation: any) => (
-                    <div key={invitation.id} className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <h3 className="text-lg font-semibold text-gray-900">{invitation.title}</h3>
-                          {invitation.description && (
-                            <p className="text-gray-600 text-sm mt-1">{invitation.description}</p>
-                          )}
-                          
-                          <div className="mt-3 space-y-1 text-sm">
-                            <div className="flex items-center gap-2 text-gray-600">
-                              <Calendar className="h-4 w-4" />
-                              <span>
-                                {invitation.huntDate ? new Date(invitation.huntDate).toLocaleDateString('sv-SE') : 'Inget datum'}
-                                {invitation.huntEndDate && 
-                                  ` - ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}`
-                                }
-                                {invitation.huntTime && ` kl. ${invitation.huntTime}`}
-                              </span>
-                            </div>
-                            
-                            <div className="flex items-center gap-2 text-gray-600">
-                              <Users className="h-4 w-4" />
-                              <span>{invitation.recipients.length} deltagare</span>
-                              {invitation.recipients.length > 0 && (
-                                <span className="text-xs ml-2">
-                                  ({getRsvpCounts(invitation.recipients).accepted} accepterade)
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <div className="flex items-center gap-2 ml-4">
-                          <Badge variant="outline" className="text-green-600 border-green-600">
-                            Genomförd
-                          </Badge>
-                          <div className="flex gap-2">
-                            <Button 
-                              size="sm"
-                              className="bg-black text-white hover:bg-gray-800"
-                              onClick={() => handleEdit(invitation)}
-                            >
-                              <Eye className="h-4 w-4 mr-1" />
-                              Inbjudan
-                            </Button>
-                            <Button 
-                              size="sm"
-                              className="bg-orange-500 text-white hover:bg-orange-600"
-                            >
-                              <Link href={`/hunt-journal/${invitation.id}`} className="flex items-center">
-                                <BookOpen className="h-4 w-4 mr-1" />
-                                Jaktjournal
-                              </Link>
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <Card className="text-center py-8">
-                    <CardContent>
-                      <div className="text-gray-500">
-                        <p className="text-sm">Inga slutförda jakter ännu</p>
-                        <p className="text-xs mt-1">Jakter flyttas hit automatiskt dagen efter sista jaktdag</p>
-                      </div>
-                    </CardContent>
-                  </Card>
-                )}
-              </div>
-            </div>
 
-            {/* Calendar Section */}
-            <div className="mt-12">
+            </>
+          )}
+
+          {/* Two-column grid: Calendar on left, Archive on right */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
+            {/* Min kalender - Left Column */}
+            <div>
               <div className="bg-white rounded-lg shadow-sm border p-6">
                 <h2 className="text-xl font-semibold text-gray-900 mb-6">Min kalender</h2>
                 <HuntCalendar invitations={invitations} recipientInvitations={recipientInvitations} />
               </div>
             </div>
-            </>
-          )}
+
+            {/* Arkiv - Right Column */}
+            <div>
+              <div className="bg-white rounded-lg shadow-sm border p-6">
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Arkiv</h2>
+                {invitations.filter((inv: any) => 
+                  inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
+                ).length === 0 ? (
+                  <p className="text-gray-500 text-center py-8">Inga arkiverade jaktinbjudningar</p>
+                ) : (
+                  <div className="space-y-4">
+                    {invitations.filter((inv: any) => 
+                      inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
+                    ).map((invitation: any) => (
+                      <Card key={invitation.id} className="cursor-pointer hover:shadow-md transition-shadow">
+                        <CardContent className="p-4">
+                          <div className="flex justify-between items-start mb-2">
+                            <h3 className="font-semibold text-gray-900">{invitation.title}</h3>
+                            <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
+                              {formatStatus(invitation.status)}
+                            </span>
+                          </div>
+                          <p className="text-sm text-gray-600 mb-2">{invitation.description}</p>
+                          <div className="flex justify-between items-center text-xs text-gray-500">
+                            <span>
+                              {invitation.huntDate ? new Date(invitation.huntDate).toLocaleDateString('sv-SE') : 'Inget datum satt'}
+                            </span>
+                            <span>{invitation.recipients?.length || 0} deltagare</span>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </main>
     </div>
