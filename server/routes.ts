@@ -3844,48 +3844,82 @@ Huntcenter
     try {
       console.log('🔄 Checking hunt invitations for automatic status updates...');
       
-      // Get all sent hunt invitations
-      const sentInvitations = await db.select()
-        .from(huntInvitations)
-        .where(sql`${huntInvitations.status} = 'skickad' OR ${huntInvitations.status} = 'sent'`);
-      
-      if (!sentInvitations || sentInvitations.length === 0) {
-        console.log('📋 No sent invitations found for auto-update');
-        return res.json({ updated: 0, message: "Inga skickade inbjudningar att uppdatera" });
-      }
-
       const now = new Date();
       const tomorrow = new Date(now);
       tomorrow.setDate(tomorrow.getDate() + 1);
       tomorrow.setHours(0, 0, 0, 0); // Set to start of tomorrow
 
-      let updatedCount = 0;
+      let activatedCount = 0;
+      let archivedCount = 0;
 
-      for (const invitation of sentInvitations) {
-        if (!invitation.huntDate) continue;
+      // 1. Get all sent hunt invitations and activate them if hunt date has arrived
+      const sentInvitations = await db.select()
+        .from(huntInvitations)
+        .where(sql`${huntInvitations.status} = 'skickad' OR ${huntInvitations.status} = 'sent'`);
+      
+      if (sentInvitations && sentInvitations.length > 0) {
+        for (const invitation of sentInvitations) {
+          if (!invitation.huntDate) continue;
 
-        const huntDate = new Date(invitation.huntDate);
-        huntDate.setHours(0, 0, 0, 0); // Set to start of hunt day
+          const huntDate = new Date(invitation.huntDate);
+          huntDate.setHours(0, 0, 0, 0); // Set to start of hunt day
 
-        // If hunt starts tomorrow or has already started, move to active phase
-        if (huntDate <= tomorrow) {
-          console.log(`📅 Updating invitation ${invitation.id} to active - hunt date: ${huntDate.toISOString()}`);
-          
-          await db.update(huntInvitations)
-            .set({ 
-              status: 'aktiv',
-              updatedAt: new Date()
-            })
-            .where(eq(huntInvitations.id, invitation.id));
+          // If hunt starts tomorrow or has already started, move to active phase
+          if (huntDate <= tomorrow) {
+            console.log(`📅 Updating invitation ${invitation.id} to active - hunt date: ${huntDate.toISOString()}`);
             
-          updatedCount++;
+            await db.update(huntInvitations)
+              .set({ 
+                status: 'aktiv',
+                updatedAt: new Date()
+              })
+              .where(eq(huntInvitations.id, invitation.id));
+              
+            activatedCount++;
+          }
         }
+      } else {
+        console.log('📋 No sent invitations found for auto-update');
       }
 
-      console.log(`✅ Auto-updated ${updatedCount} hunt invitations to active status`);
+      // 2. Get all active hunt invitations and archive them if hunt has ended
+      const activeInvitations = await db.select()
+        .from(huntInvitations)
+        .where(sql`${huntInvitations.status} = 'aktiv' OR ${huntInvitations.status} = 'active'`);
+      
+      if (activeInvitations && activeInvitations.length > 0) {
+        for (const invitation of activeInvitations) {
+          if (!invitation.huntEndDate) continue;
+
+          const huntEndDate = new Date(invitation.huntEndDate);
+          huntEndDate.setHours(23, 59, 59, 999); // Set to end of hunt day
+
+          // If hunt has ended, move to archive
+          if (huntEndDate < now) {
+            console.log(`📦 Archiving invitation ${invitation.id} - hunt ended: ${huntEndDate.toISOString()}`);
+            
+            await db.update(huntInvitations)
+              .set({ 
+                status: 'arkiv',
+                updatedAt: new Date()
+              })
+              .where(eq(huntInvitations.id, invitation.id));
+              
+            archivedCount++;
+          }
+        }
+      } else {
+        console.log('📋 No active invitations found for archiving');
+      }
+
+      const totalUpdated = activatedCount + archivedCount;
+      console.log(`✅ Auto-updated ${activatedCount} hunt invitations to active status and ${archivedCount} to archive`);
+      
       res.json({ 
-        updated: updatedCount, 
-        message: `${updatedCount} inbjudningar uppdaterade till aktiv status` 
+        updated: totalUpdated,
+        activated: activatedCount,
+        archived: archivedCount,
+        message: `${activatedCount} inbjudningar aktiverade, ${archivedCount} arkiverade` 
       });
     } catch (error) {
       console.error("Error auto-updating hunt invitation statuses:", error);
