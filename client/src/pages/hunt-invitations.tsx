@@ -478,7 +478,7 @@ export default function HuntInvitations() {
                               <div className="flex justify-between items-start mb-2">
                                 <div className="flex items-center gap-2">
                                   {/* Color indicator */}
-                                  <div className={`w-3 h-3 rounded-full ${invitation.huntType === 'hosted' ? 'bg-orange-500' : 'bg-blue-500'}`}></div>
+                                  <div className="w-3 h-3 rounded-full bg-orange-500 pt-[2px] pb-[2px]"></div>
                                   <h3 className="font-semibold text-gray-900">{invitation.title}</h3>
                                 </div>
                                 <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
@@ -517,7 +517,6 @@ export default function HuntInvitations() {
                           </Card>
                         ))}
                       </div>
-                      
                       {/* Archive Legend */}
                       <div className="mt-6 pt-4 border-t border-gray-100 text-xs text-gray-600 flex items-center gap-4">
                         <div className="flex items-center gap-2">
