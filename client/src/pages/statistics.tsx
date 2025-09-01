@@ -122,11 +122,11 @@ export default function StatisticsPage() {
     count,
   }));
 
-  // Time distribution
+  // Time distribution (hourly)
   const timeData = processedData.reduce((acc: any, hunt) => {
     if (hunt.huntTime) {
       const hour = parseInt(hunt.huntTime.split(':')[0]);
-      const timeSlot = hour < 12 ? 'Morgon' : hour < 18 ? 'Eftermiddag' : 'Kväll';
+      const timeSlot = `${hour.toString().padStart(2, '0')}:00`;
       acc[timeSlot] = (acc[timeSlot] || 0) + 1;
     }
     return acc;
