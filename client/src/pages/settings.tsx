@@ -352,192 +352,207 @@ export default function Settings() {
             <p className="text-gray-600">{user?.email}</p>
           </div>
 
-          {/* Main Settings Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            
-            {/* Left Column */}
-            <div className="space-y-8">
+          {/* Profile & Basic Information Section */}
+          <div className="mt-8">
+            <h2 className="text-xl font-semibold text-charcoal mb-6 pb-2 border-b border-gray-200">
+              Profil & Grundläggande Information
+            </h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               
-              {/* Profile Image */}
-              <div>
-                <h3 className="text-lg font-semibold text-charcoal mb-4">Profilbild</h3>
-                <ProfileImageUpload />
-              </div>
+              {/* Profile Image & Display Name */}
+              <div className="space-y-8">
+                
+                {/* Profile Image */}
+                <div>
+                  <h3 className="text-lg font-semibold text-charcoal mb-4">Profilbild</h3>
+                  <ProfileImageUpload />
+                </div>
 
-              {/* Email Address */}
-              <div>
-                <h3 className="text-lg font-semibold text-charcoal mb-4">E-postadress</h3>
-                <div className="space-y-4">
-                  <div>
-                    <Label htmlFor="email">Din e-postadress</Label>
-                    <div className="relative">
-                      <Input
-                        id="email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => handleEmailChange(e.target.value)}
-                        placeholder="din@email.com"
-                        className="pr-10"
-                      />
-                      <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                        {email && emailValid && (
-                          <Check className="h-4 w-4 text-green-500" />
-                        )}
-                        {email && !emailValid && (
-                          <X className="h-4 w-4 text-red-500" />
-                        )}
+                {/* Display Name */}
+                <div>
+                  <h3 className="text-lg font-semibold text-charcoal mb-4">Visningsnamn</h3>
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="username">Visningsnamn (för andra jägare)</Label>
+                      <div className="relative">
+                        <Input
+                          id="username"
+                          value={username}
+                          onChange={(e) => handleUsernameChange(e.target.value)}
+                          placeholder="Välj ett visningsnamn"
+                          className="pr-10"
+                        />
+                        <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                          {checkingUsername && (
+                            <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />
+                          )}
+                          {!checkingUsername && usernameAvailable === true && (
+                            <Check className="h-4 w-4 text-green-500" />
+                          )}
+                          {!checkingUsername && usernameAvailable === false && (
+                            <X className="h-4 w-4 text-red-500" />
+                          )}
+                        </div>
                       </div>
+                      {usernameAvailable === false && (
+                        <p className="text-sm text-red-500 mt-1">Detta visningsnamn är upptaget</p>
+                      )}
+                      {usernameAvailable === true && (
+                        <p className="text-sm text-green-500 mt-1">Visningsnamnet är tillgängligt</p>
+                      )}
+                      
+                      {username && username.trim() && username !== (user as any)?.username && (
+                        <Button 
+                          onClick={handleSaveUsername} 
+                          disabled={updateProfileMutation.isPending || !usernameAvailable}
+                          variant="outline"
+                          className="mt-3 w-full"
+                          size="sm"
+                        >
+                          {updateProfileMutation.isPending ? "Sparar..." : "Spara visningsnamn"}
+                        </Button>
+                      )}
+                      
+                      {!username && (
+                        <p className="text-sm text-gray-500 mt-2">
+                          Visningsnamn används för att identifiera dig för andra jägare
+                        </p>
+                      )}
+                      
+                      {(user as any)?.username && (
+                        <p className="text-sm text-gray-600 mt-2">
+                          Nuvarande: <span className="font-medium">{(user as any).username}</span>
+                        </p>
+                      )}
                     </div>
-                    {email && !emailValid && (
-                      <p className="text-sm text-red-500 mt-1">Ange en giltig e-postadress</p>
-                    )}
-                    {email && emailValid && (
-                      <p className="text-sm text-green-500 mt-1">E-postadressen är giltig</p>
-                    )}
-                    
-                    {email && email.trim() && email !== (user as any)?.email && emailValid && (
-                      <Button 
-                        onClick={handleSaveEmail} 
-                        disabled={updateProfileMutation.isPending || !emailValid}
-                        variant="outline"
-                        className="mt-3 w-full"
-                        size="sm"
-                      >
-                        {updateProfileMutation.isPending ? "Sparar..." : "Spara e-postadress"}
-                      </Button>
-                    )}
-                    
-                    {(user as any)?.email && (
-                      <p className="text-sm text-gray-600 mt-2">
-                        Nuvarande: <span className="font-medium">{(user as any).email}</span>
-                      </p>
-                    )}
                   </div>
                 </div>
+                
               </div>
 
-              {/* Phone Number */}
-              <div>
-                <h3 className="text-lg font-semibold text-charcoal mb-4">Telefonnummer</h3>
-                <div className="space-y-4">
-                  <div>
-                    <Label htmlFor="phone">Ditt telefonnummer</Label>
-                    <div className="relative">
-                      <Input
-                        id="phone"
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => handlePhoneChange(e.target.value)}
-                        placeholder="073-123 45 67"
-                        className="pr-10"
-                      />
-                      <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                        {phone && phoneValid && (
-                          <Check className="h-4 w-4 text-green-500" />
-                        )}
-                        {phone && !phoneValid && (
-                          <X className="h-4 w-4 text-red-500" />
-                        )}
+              {/* Contact Information */}
+              <div className="space-y-8">
+                
+                {/* Email Address */}
+                <div>
+                  <h3 className="text-lg font-semibold text-charcoal mb-4">E-postadress</h3>
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="email">Din e-postadress</Label>
+                      <div className="relative">
+                        <Input
+                          id="email"
+                          type="email"
+                          value={email}
+                          onChange={(e) => handleEmailChange(e.target.value)}
+                          placeholder="din@email.com"
+                          className="pr-10"
+                        />
+                        <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                          {email && emailValid && (
+                            <Check className="h-4 w-4 text-green-500" />
+                          )}
+                          {email && !emailValid && (
+                            <X className="h-4 w-4 text-red-500" />
+                          )}
+                        </div>
                       </div>
+                      {email && !emailValid && (
+                        <p className="text-sm text-red-500 mt-1">Ange en giltig e-postadress</p>
+                      )}
+                      {email && emailValid && (
+                        <p className="text-sm text-green-500 mt-1">E-postadressen är giltig</p>
+                      )}
+                      
+                      {email && email.trim() && email !== (user as any)?.email && emailValid && (
+                        <Button 
+                          onClick={handleSaveEmail} 
+                          disabled={updateProfileMutation.isPending || !emailValid}
+                          variant="outline"
+                          className="mt-3 w-full"
+                          size="sm"
+                        >
+                          {updateProfileMutation.isPending ? "Sparar..." : "Spara e-postadress"}
+                        </Button>
+                      )}
+                      
+                      {(user as any)?.email && (
+                        <p className="text-sm text-gray-600 mt-2">
+                          Nuvarande: <span className="font-medium">{(user as any).email}</span>
+                        </p>
+                      )}
                     </div>
-                    {phone && !phoneValid && (
-                      <p className="text-sm text-red-500 mt-1">Ange ett giltigt telefonnummer</p>
-                    )}
-                    {phone && phoneValid && (
-                      <p className="text-sm text-green-500 mt-1">Telefonnumret är giltigt</p>
-                    )}
-                    
-                    {phone && phone.trim() && phone !== (user as any)?.phone && phoneValid && (
-                      <Button 
-                        onClick={handleSavePhone} 
-                        disabled={updateProfileMutation.isPending || !phoneValid}
-                        variant="outline"
-                        className="mt-3 w-full"
-                        size="sm"
-                      >
-                        {updateProfileMutation.isPending ? "Sparar..." : "Spara telefonnummer"}
-                      </Button>
-                    )}
-                    
-                    {(user as any)?.phone && (
-                      <p className="text-sm text-gray-600 mt-2">
-                        Nuvarande: <span className="font-medium">{(user as any).phone}</span>
-                      </p>
-                    )}
-                    {!(user as any)?.phone && (
-                      <p className="text-sm text-gray-500 mt-2">
-                        Inget telefonnummer registrerat
-                      </p>
-                    )}
                   </div>
                 </div>
+
+                {/* Phone Number */}
+                <div>
+                  <h3 className="text-lg font-semibold text-charcoal mb-4">Telefonnummer</h3>
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="phone">Ditt telefonnummer</Label>
+                      <div className="relative">
+                        <Input
+                          id="phone"
+                          type="tel"
+                          value={phone}
+                          onChange={(e) => handlePhoneChange(e.target.value)}
+                          placeholder="073-123 45 67"
+                          className="pr-10"
+                        />
+                        <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                          {phone && phoneValid && (
+                            <Check className="h-4 w-4 text-green-500" />
+                          )}
+                          {phone && !phoneValid && (
+                            <X className="h-4 w-4 text-red-500" />
+                          )}
+                        </div>
+                      </div>
+                      {phone && !phoneValid && (
+                        <p className="text-sm text-red-500 mt-1">Ange ett giltigt telefonnummer</p>
+                      )}
+                      {phone && phoneValid && (
+                        <p className="text-sm text-green-500 mt-1">Telefonnumret är giltigt</p>
+                      )}
+                      
+                      {phone && phone.trim() && phone !== (user as any)?.phone && phoneValid && (
+                        <Button 
+                          onClick={handleSavePhone} 
+                          disabled={updateProfileMutation.isPending || !phoneValid}
+                          variant="outline"
+                          className="mt-3 w-full"
+                          size="sm"
+                        >
+                          {updateProfileMutation.isPending ? "Sparar..." : "Spara telefonnummer"}
+                        </Button>
+                      )}
+                      
+                      {(user as any)?.phone && (
+                        <p className="text-sm text-gray-600 mt-2">
+                          Nuvarande: <span className="font-medium">{(user as any).phone}</span>
+                        </p>
+                      )}
+                      {!(user as any)?.phone && (
+                        <p className="text-sm text-gray-500 mt-2">
+                          Inget telefonnummer registrerat
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                
               </div>
-              
             </div>
+          </div>
 
-            {/* Right Column */}
-            <div className="space-y-8">
+          {/* Security Settings Section */}
+          <div className="mt-12 pt-8 border-t border-gray-200">
+            <h2 className="text-xl font-semibold text-charcoal mb-6 pb-2 border-b border-gray-200">
+              Säkerhetsinställningar
+            </h2>
+            <div className="max-w-lg">
               
-              {/* Display Name */}
-              <div>
-                <h3 className="text-lg font-semibold text-charcoal mb-4">Visningsnamn</h3>
-                <div className="space-y-4">
-                  <div>
-                    <Label htmlFor="username">Visningsnamn (för andra jägare)</Label>
-                    <div className="relative">
-                      <Input
-                        id="username"
-                        value={username}
-                        onChange={(e) => handleUsernameChange(e.target.value)}
-                        placeholder="Välj ett visningsnamn"
-                        className="pr-10"
-                      />
-                      <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                        {checkingUsername && (
-                          <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />
-                        )}
-                        {!checkingUsername && usernameAvailable === true && (
-                          <Check className="h-4 w-4 text-green-500" />
-                        )}
-                        {!checkingUsername && usernameAvailable === false && (
-                          <X className="h-4 w-4 text-red-500" />
-                        )}
-                      </div>
-                    </div>
-                    {usernameAvailable === false && (
-                      <p className="text-sm text-red-500 mt-1">Detta visningsnamn är upptaget</p>
-                    )}
-                    {usernameAvailable === true && (
-                      <p className="text-sm text-green-500 mt-1">Visningsnamnet är tillgängligt</p>
-                    )}
-                    
-                    {username && username.trim() && username !== (user as any)?.username && (
-                      <Button 
-                        onClick={handleSaveUsername} 
-                        disabled={updateProfileMutation.isPending || !usernameAvailable}
-                        variant="outline"
-                        className="mt-3 w-full"
-                        size="sm"
-                      >
-                        {updateProfileMutation.isPending ? "Sparar..." : "Spara visningsnamn"}
-                      </Button>
-                    )}
-                    
-                    {!username && (
-                      <p className="text-sm text-gray-500 mt-2">
-                        Visningsnamn används för att identifiera dig för andra jägare
-                      </p>
-                    )}
-                    
-                    {(user as any)?.username && (
-                      <p className="text-sm text-gray-600 mt-2">
-                        Nuvarande: <span className="font-medium">{(user as any).username}</span>
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
-
               {/* Password Change */}
               <div>
                 <h3 className="text-lg font-semibold text-charcoal mb-4">Lösenord</h3>
@@ -619,7 +634,17 @@ export default function Settings() {
                   )}
                 </div>
               </div>
+              
+            </div>
+          </div>
 
+          {/* Preferences Section */}
+          <div className="mt-12 pt-8 border-t border-gray-200">
+            <h2 className="text-xl font-semibold text-charcoal mb-6 pb-2 border-b border-gray-200">
+              Inställningar
+            </h2>
+            <div className="max-w-lg">
+              
               {/* Country Selection */}
               <div>
                 <h3 className="text-lg font-semibold text-charcoal mb-4">Land</h3>
