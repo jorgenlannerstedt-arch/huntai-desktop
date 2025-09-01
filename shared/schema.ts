@@ -96,6 +96,22 @@ export const huntImages = pgTable("hunt_images", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Dogs table for registered hunting dogs
+export const dogs = pgTable("dogs", {
+  id: serial("id").primaryKey(),
+  ownerId: varchar("owner_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  name: varchar("name").notNull().unique(), // Unique dog name across all users
+  breed: varchar("breed"), // Dog breed
+  age: integer("age"), // Age in years
+  role: varchar("role"), // Role: "spårhund", "retriever", "drivande", "ståndare"
+  description: text("description"), // Optional description/notes about the dog
+  imageUrl: varchar("image_url"), // Optional dog photo
+  points: integer("points").default(0), // Points from hunt mentions
+  isActive: boolean("is_active").default(true), // Active status
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Friendships table for hunter connections
 export const friendships = pgTable("friendships", {
   id: serial("id").primaryKey(),
@@ -787,6 +803,16 @@ export const insertHuntSchema = createInsertSchema(hunts).omit({
   createdAt: true,
 });
 
+export const insertDogSchema = createInsertSchema(dogs).omit({
+  id: true,
+  ownerId: true,
+  points: true,
+  createdAt: true,
+  updatedAt: true,
+}).extend({
+  name: z.string().min(1, "Hundnamn är obligatoriskt").max(50, "Hundnamn får vara max 50 tecken"),
+});
+
 export const insertFriendshipSchema = createInsertSchema(friendships).omit({
   id: true,
   requesterId: true,
@@ -907,6 +933,8 @@ export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
 export type InsertHunt = z.infer<typeof insertHuntSchema>;
 export type Hunt = typeof hunts.$inferSelect;
+export type InsertDog = z.infer<typeof insertDogSchema>;
+export type Dog = typeof dogs.$inferSelect;
 export type InsertFriendship = z.infer<typeof insertFriendshipSchema>;
 export type Friendship = typeof friendships.$inferSelect;
 export type InsertNotification = z.infer<typeof insertNotificationSchema>;

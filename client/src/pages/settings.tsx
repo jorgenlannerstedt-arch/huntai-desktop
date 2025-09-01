@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
 import ProfileImageUpload from "@/components/profile-image-upload";
@@ -10,15 +10,461 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Plus, Edit2, Trash2 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronDown } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Check, X } from "lucide-react";
-import { COUNTRIES } from "@shared/schema";
+import { COUNTRIES, insertDogSchema, type Dog } from "@shared/schema";
 import BackButton from "@/components/back-button";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { z } from "zod";
 
+// Dog Management Component
+function DogManagementSection() {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const [showAddDialog, setShowAddDialog] = useState(false);
+  const [editingDog, setEditingDog] = useState<Dog | null>(null);
+  const [showEditDialog, setShowEditDialog] = useState(false);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [dogToDelete, setDogToDelete] = useState<Dog | null>(null);
+
+  // Form schema for validation
+  const dogFormSchema = insertDogSchema.extend({
+    name: z.string().min(2, "Hundnamnet måste vara minst 2 tecken"),
+    breed: z.string().min(2, "Rasen måste vara minst 2 tecken"),
+    age: z.number().min(0, "Ålder måste vara positiv").max(20, "Ålder måste vara rimlig")
+  });
+
+  type DogFormData = z.infer<typeof dogFormSchema>;
+
+  // Query to fetch user's dogs
+  const { data: dogs = [], isLoading: isLoadingDogs } = useQuery({
+    queryKey: ["/api/dogs"],
+    queryFn: async () => {
+      const response = await fetch("/api/dogs");
+      if (!response.ok) throw new Error("Failed to fetch dogs");
+      return response.json();
+    }
+  });
+
+  // Add dog form
+  const addForm = useForm<DogFormData>({
+    resolver: zodResolver(dogFormSchema),
+    defaultValues: {
+      name: "",
+      breed: "",
+      age: 0,
+      role: "jakt",
+      points: 0
+    }
+  });
+
+  // Edit dog form
+  const editForm = useForm<DogFormData>({
+    resolver: zodResolver(dogFormSchema),
+    defaultValues: {
+      name: "",
+      breed: "",
+      age: 0,
+      role: "jakt",
+      points: 0
+    }
+  });
+
+  // Mutations
+  const createDogMutation = useMutation({
+    mutationFn: async (data: DogFormData) => {
+      return await apiRequest("/api/dogs", "POST", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Hund registrerad",
+        description: "Din hund har registrerats framgångsrikt."
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/dogs"] });
+      setShowAddDialog(false);
+      addForm.reset();
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: error.message || "Kunde inte registrera hund",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const updateDogMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: number; data: Partial<DogFormData> }) => {
+      return await apiRequest(`/api/dogs/${id}`, "PUT", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Hund uppdaterad",
+        description: "Hundinformationen har uppdaterats."
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/dogs"] });
+      setShowEditDialog(false);
+      setEditingDog(null);
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: error.message || "Kunde inte uppdatera hund",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const deleteDogMutation = useMutation({
+    mutationFn: async (id: number) => {
+      return await apiRequest(`/api/dogs/${id}`, "DELETE");
+    },
+    onSuccess: () => {
+      toast({
+        title: "Hund borttagen",
+        description: "Hunden har tagits bort från ditt konto."
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/dogs"] });
+      setShowDeleteDialog(false);
+      setDogToDelete(null);
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: error.message || "Kunde inte ta bort hund",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const handleEditDog = (dog: Dog) => {
+    setEditingDog(dog);
+    editForm.reset({
+      name: dog.name,
+      breed: dog.breed || "",
+      age: dog.age || 0,
+      role: dog.role || "jakt",
+      points: dog.points
+    });
+    setShowEditDialog(true);
+  };
+
+  const handleDeleteDog = (dog: Dog) => {
+    setDogToDelete(dog);
+    setShowDeleteDialog(true);
+  };
+
+  const onAddSubmit = (data: DogFormData) => {
+    createDogMutation.mutate(data);
+  };
+
+  const onEditSubmit = (data: DogFormData) => {
+    if (!editingDog) return;
+    updateDogMutation.mutate({ id: editingDog.id, data });
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Add New Dog Button */}
+      <div className="flex justify-between items-center">
+        <h3 className="text-lg font-semibold text-charcoal">Mina hundar</h3>
+        <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
+          <DialogTrigger asChild>
+            <Button variant="outline" size="sm" className="flex items-center space-x-2">
+              <Plus className="h-4 w-4" />
+              <span>Registrera hund</span>
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Registrera ny hund</DialogTitle>
+              <DialogDescription>
+                Lägg till en hund för att spåra prestationer och delta i topplistan.
+              </DialogDescription>
+            </DialogHeader>
+            <Form {...addForm}>
+              <form onSubmit={addForm.handleSubmit(onAddSubmit)} className="space-y-4">
+                <FormField
+                  control={addForm.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Hundnamn</FormLabel>
+                      <FormControl>
+                        <Input placeholder="T.ex. Ursa" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={addForm.control}
+                  name="breed"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Ras</FormLabel>
+                      <FormControl>
+                        <Input placeholder="T.ex. Labrador" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={addForm.control}
+                  name="age"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Ålder (år)</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="number" 
+                          placeholder="T.ex. 3" 
+                          {...field}
+                          onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={addForm.control}
+                  name="role"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Roll</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Välj roll" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="jakt">Jakthund</SelectItem>
+                          <SelectItem value="spår">Spårhund</SelectItem>
+                          <SelectItem value="drev">Drevhund</SelectItem>
+                          <SelectItem value="sökhund">Sökhund</SelectItem>
+                          <SelectItem value="annat">Annat</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <DialogFooter>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    onClick={() => setShowAddDialog(false)}
+                  >
+                    Avbryt
+                  </Button>
+                  <Button 
+                    type="submit" 
+                    disabled={createDogMutation.isPending}
+                    className="bg-orange-600 hover:bg-orange-700"
+                  >
+                    {createDogMutation.isPending ? "Registrerar..." : "Registrera hund"}
+                  </Button>
+                </DialogFooter>
+              </form>
+            </Form>
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      {/* Dogs List */}
+      {isLoadingDogs ? (
+        <div className="text-center py-8">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-600 mx-auto"></div>
+          <p className="text-gray-600 mt-2">Laddar hundar...</p>
+        </div>
+      ) : dogs.length === 0 ? (
+        <div className="text-center py-8 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+          <p className="text-gray-600 mb-4">Inga hundar registrerade än</p>
+          <p className="text-sm text-gray-500">Registrera din första hund för att börja spåra prestationer</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {dogs.map((dog: Dog) => (
+            <div key={dog.id} className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+              <div className="flex justify-between items-start mb-3">
+                <div>
+                  <h4 className="font-semibold text-charcoal text-lg">{dog.name}</h4>
+                  <p className="text-gray-600 text-sm">{dog.breed}</p>
+                </div>
+                <div className="flex space-x-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => handleEditDog(dog)}
+                    className="p-2"
+                  >
+                    <Edit2 className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => handleDeleteDog(dog)}
+                    className="p-2 text-red-600 hover:text-red-700"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+              <div className="space-y-1 text-sm">
+                <p><span className="font-medium">Ålder:</span> {dog.age} år</p>
+                <p><span className="font-medium">Roll:</span> {dog.role}</p>
+                <p><span className="font-medium">Poäng:</span> {dog.points}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Edit Dog Dialog */}
+      <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Redigera {editingDog?.name}</DialogTitle>
+            <DialogDescription>
+              Uppdatera hundinformation. Poäng uppdateras automatiskt baserat på jaktaktivitet.
+            </DialogDescription>
+          </DialogHeader>
+          <Form {...editForm}>
+            <form onSubmit={editForm.handleSubmit(onEditSubmit)} className="space-y-4">
+              <FormField
+                control={editForm.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Hundnamn</FormLabel>
+                    <FormControl>
+                      <Input placeholder="T.ex. Ursa" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={editForm.control}
+                name="breed"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Ras</FormLabel>
+                    <FormControl>
+                      <Input placeholder="T.ex. Labrador" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={editForm.control}
+                name="age"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Ålder (år)</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        placeholder="T.ex. 3" 
+                        {...field}
+                        onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={editForm.control}
+                name="role"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Roll</FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Välj roll" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="jakt">Jakthund</SelectItem>
+                        <SelectItem value="spår">Spårhund</SelectItem>
+                        <SelectItem value="drev">Drevhund</SelectItem>
+                        <SelectItem value="sökhund">Sökhund</SelectItem>
+                        <SelectItem value="annat">Annat</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <DialogFooter>
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  onClick={() => setShowEditDialog(false)}
+                >
+                  Avbryt
+                </Button>
+                <Button 
+                  type="submit" 
+                  disabled={updateDogMutation.isPending}
+                  className="bg-orange-600 hover:bg-orange-700"
+                >
+                  {updateDogMutation.isPending ? "Uppdaterar..." : "Spara ändringar"}
+                </Button>
+              </DialogFooter>
+            </form>
+          </Form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete Dog Dialog */}
+      <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle className="flex items-center space-x-2 text-red-800">
+              <AlertTriangle className="h-5 w-5" />
+              <span>Ta bort {dogToDelete?.name}</span>
+            </DialogTitle>
+            <DialogDescription>
+              Är du säker på att du vill ta bort {dogToDelete?.name}? Detta kommer att radera all spårad data permanent.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button 
+              variant="outline" 
+              onClick={() => {
+                setShowDeleteDialog(false);
+                setDogToDelete(null);
+              }}
+            >
+              Avbryt
+            </Button>
+            <Button 
+              variant="destructive"
+              onClick={() => dogToDelete && deleteDogMutation.mutate(dogToDelete.id)}
+              disabled={deleteDogMutation.isPending}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              {deleteDogMutation.isPending ? "Tar bort..." : "Ta bort hund"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
 
 export default function Settings() {
   const { toast } = useToast();
@@ -692,6 +1138,14 @@ export default function Settings() {
               </div>
               
             </div>
+          </div>
+
+          {/* Dog Management Section */}
+          <div className="mt-12 pt-8 border-t border-gray-200">
+            <h2 className="text-xl font-semibold text-charcoal mb-6 pb-2 border-b border-gray-200">
+              Hundhantering
+            </h2>
+            <DogManagementSection />
           </div>
 
           {/* Support Feedback Section - Full Width */}

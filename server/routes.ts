@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertShotLocationSchema, insertMapDownloadRequestSchema } from "@shared/schema";
 import { db } from "./db";
-import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates, voiceObservations, insertVoiceObservationSchema, notifications, wildlifeObservations, insertWildlifeObservationSchema, huntingStands, wildlifeImages, insertWildlifeImageSchema } from "@shared/schema";
+import { users, hunts, huntImages, dogs, insertDogSchema, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates, voiceObservations, insertVoiceObservationSchema, notifications, wildlifeObservations, insertWildlifeObservationSchema, huntingStands, wildlifeImages, insertWildlifeImageSchema } from "@shared/schema";
 import { and, or, sql, eq, desc } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
@@ -3522,6 +3522,122 @@ Huntcenter
     } catch (error) {
       console.error("Error deleting hunt comment:", error);
       res.status(500).json({ message: "Misslyckades att ta bort kommentar" });
+    }
+  });
+
+  // Dog management routes
+  app.post("/api/dogs", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const dogData = insertDogSchema.parse(req.body);
+      
+      // Check if dog name is already taken
+      const isNameAvailable = await storage.checkDogNameAvailability(dogData.name);
+      if (!isNameAvailable) {
+        return res.status(409).json({ message: "Hundnamnet är redan taget" });
+      }
+      
+      const newDog = await storage.createDog(userId, dogData);
+      res.json(newDog);
+    } catch (error) {
+      console.error("Error creating dog:", error);
+      res.status(500).json({ message: "Misslyckades att registrera hund" });
+    }
+  });
+
+  app.get("/api/dogs", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const dogs = await storage.getUserDogs(userId);
+      res.json(dogs);
+    } catch (error) {
+      console.error("Error fetching dogs:", error);
+      res.status(500).json({ message: "Misslyckades att hämta hundar" });
+    }
+  });
+
+  app.get("/api/dogs/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const dogId = parseInt(req.params.id);
+      const dog = await storage.getDog(dogId);
+      
+      if (!dog) {
+        return res.status(404).json({ message: "Hund hittades inte" });
+      }
+      
+      res.json(dog);
+    } catch (error) {
+      console.error("Error fetching dog:", error);
+      res.status(500).json({ message: "Misslyckades att hämta hund" });
+    }
+  });
+
+  app.put("/api/dogs/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const dogId = parseInt(req.params.id);
+      const updates = req.body;
+      
+      // Check if dog belongs to user
+      const existingDog = await storage.getDog(dogId);
+      if (!existingDog || existingDog.ownerId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      // If name is being updated, check availability
+      if (updates.name && updates.name !== existingDog.name) {
+        const isNameAvailable = await storage.checkDogNameAvailability(updates.name);
+        if (!isNameAvailable) {
+          return res.status(409).json({ message: "Hundnamnet är redan taget" });
+        }
+      }
+      
+      const updatedDog = await storage.updateDog(dogId, updates);
+      res.json(updatedDog);
+    } catch (error) {
+      console.error("Error updating dog:", error);
+      res.status(500).json({ message: "Misslyckades att uppdatera hund" });
+    }
+  });
+
+  app.delete("/api/dogs/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const dogId = parseInt(req.params.id);
+      
+      // Check if dog belongs to user
+      const existingDog = await storage.getDog(dogId);
+      if (!existingDog || existingDog.ownerId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      await storage.deleteDog(dogId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting dog:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort hund" });
+    }
+  });
+
+  app.get("/api/dogs/check-name/:name", isAuthenticated, async (req: any, res) => {
+    try {
+      const name = req.params.name;
+      const isAvailable = await storage.checkDogNameAvailability(name);
+      res.json({ available: isAvailable });
+    } catch (error) {
+      console.error("Error checking dog name availability:", error);
+      res.status(500).json({ message: "Misslyckades att kontrollera namn" });
+    }
+  });
+
+  app.get("/api/dogs/leaderboard", isAuthenticated, async (req: any, res) => {
+    try {
+      const limit = parseInt(req.query.limit as string) || 10;
+      const leaderboard = await storage.getDogLeaderboard(limit);
+      res.json(leaderboard);
+    } catch (error) {
+      console.error("Error fetching dog leaderboard:", error);
+      res.status(500).json({ message: "Misslyckades att hämta topplista" });
     }
   });
 

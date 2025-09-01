@@ -5,7 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line } from "recharts";
-import { Calendar, Target, TrendingUp, Award, MapPin, Clock, Users, BarChart3 } from "lucide-react";
+import { Calendar, Target, TrendingUp, Award, MapPin, Clock, Users, BarChart3, Dog } from "lucide-react";
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
 
@@ -48,6 +48,16 @@ export default function StatisticsPage() {
   // Fetch properties for filtering
   const { data: properties = [], isLoading: propertiesLoading } = useQuery<Property[]>({
     queryKey: ["/api/properties"],
+  });
+
+  // Fetch dog leaderboard
+  const { data: dogLeaderboard = [], isLoading: dogsLoading } = useQuery({
+    queryKey: ["/api/dogs/leaderboard"],
+    queryFn: async () => {
+      const response = await fetch("/api/dogs/leaderboard?limit=20");
+      if (!response.ok) throw new Error("Failed to fetch dog leaderboard");
+      return response.json();
+    }
   });
 
   // Get background image
@@ -288,11 +298,12 @@ export default function StatisticsPage() {
 
           {/* Charts */}
           <Tabs defaultValue="species" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-4">
+            <TabsList className="grid w-full grid-cols-5">
               <TabsTrigger value="species">Arter</TabsTrigger>
               <TabsTrigger value="monthly">Månader</TabsTrigger>
               <TabsTrigger value="properties">Jaktmarker</TabsTrigger>
               <TabsTrigger value="time">Tid på dagen</TabsTrigger>
+              <TabsTrigger value="dogs">Hundar</TabsTrigger>
             </TabsList>
 
             <TabsContent value="species">
@@ -379,6 +390,124 @@ export default function StatisticsPage() {
                   </ResponsiveContainer>
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            <TabsContent value="dogs">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Dog Leaderboard */}
+                <Card className="bg-white/95 backdrop-blur-sm shadow-lg">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Dog className="h-5 w-5" />
+                      Hundtopplista
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    {dogsLoading ? (
+                      <div className="text-center py-8">
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-600 mx-auto"></div>
+                        <p className="text-gray-600 mt-2">Laddar topplista...</p>
+                      </div>
+                    ) : dogLeaderboard.length === 0 ? (
+                      <div className="text-center py-8 text-gray-500">
+                        <Dog className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                        <p>Inga hundar registrerade än</p>
+                        <p className="text-sm mt-1">Registrera din hund i inställningar för att delta</p>
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        {dogLeaderboard.map((dog: any, index: number) => (
+                          <div key={dog.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div className="flex items-center space-x-4">
+                              <div className="flex-shrink-0">
+                                <Badge 
+                                  variant={index < 3 ? "default" : "secondary"} 
+                                  className={`
+                                    ${index === 0 ? "bg-yellow-500 text-white" : ""}
+                                    ${index === 1 ? "bg-gray-400 text-white" : ""}
+                                    ${index === 2 ? "bg-orange-600 text-white" : ""}
+                                  `}
+                                >
+                                  #{index + 1}
+                                </Badge>
+                              </div>
+                              <div>
+                                <h4 className="font-semibold text-charcoal">{dog.name}</h4>
+                                <p className="text-sm text-gray-600">
+                                  {dog.breed} • {dog.age} år • Ägare: {dog.ownerName}
+                                </p>
+                                <p className="text-xs text-gray-500">
+                                  Roll: {dog.role}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-lg font-bold text-orange-600">{dog.points}</p>
+                              <p className="text-xs text-gray-500">poäng</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+
+                {/* Dog Statistics */}
+                <Card className="bg-white/95 backdrop-blur-sm shadow-lg">
+                  <CardHeader>
+                    <CardTitle>Hundstatistik</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="text-center p-4 bg-blue-50 rounded-lg">
+                          <p className="text-2xl font-bold text-blue-600">{dogLeaderboard.length}</p>
+                          <p className="text-sm text-gray-600">Registrerade hundar</p>
+                        </div>
+                        <div className="text-center p-4 bg-green-50 rounded-lg">
+                          <p className="text-2xl font-bold text-green-600">
+                            {dogLeaderboard.length > 0 ? Math.round(dogLeaderboard.reduce((acc: number, dog: any) => acc + dog.points, 0) / dogLeaderboard.length) : 0}
+                          </p>
+                          <p className="text-sm text-gray-600">Genomsnittliga poäng</p>
+                        </div>
+                      </div>
+                      
+                      {/* Top performer */}
+                      {dogLeaderboard.length > 0 && (
+                        <div className="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                          <h4 className="font-semibold text-yellow-800 mb-2">🏆 Bästa prestanda</h4>
+                          <p className="text-sm">
+                            <span className="font-medium">{dogLeaderboard[0].name}</span> leder med {dogLeaderboard[0].points} poäng
+                          </p>
+                          <p className="text-xs text-gray-600 mt-1">
+                            {dogLeaderboard[0].breed} • Ägare: {dogLeaderboard[0].ownerName}
+                          </p>
+                        </div>
+                      )}
+
+                      {/* Role distribution */}
+                      {dogLeaderboard.length > 0 && (
+                        <div>
+                          <h4 className="font-semibold text-charcoal mb-3">Fördelning per roll</h4>
+                          <div className="space-y-2">
+                            {Object.entries(
+                              dogLeaderboard.reduce((acc: any, dog: any) => {
+                                acc[dog.role] = (acc[dog.role] || 0) + 1;
+                                return acc;
+                              }, {})
+                            ).map(([role, count]) => (
+                              <div key={role} className="flex justify-between items-center">
+                                <span className="text-sm capitalize">{role}</span>
+                                <Badge variant="outline">{count as number} hundar</Badge>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             </TabsContent>
           </Tabs>
 

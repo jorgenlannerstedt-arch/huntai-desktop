@@ -2,6 +2,7 @@ import {
   users,
   hunts,
   huntImages,
+  dogs,
   friendships,
   notifications,
   appSettings,
@@ -33,6 +34,8 @@ import {
   type HuntWithUser,
   type HuntImage,
   type InsertHuntImage,
+  type Dog,
+  type InsertDog,
   type Friendship,
   type InsertFriendship,
   type Notification,
@@ -114,6 +117,17 @@ export interface IStorage {
   getHuntImages(huntId: number): Promise<HuntImage[]>;
   deleteHuntImage(id: number): Promise<void>;
   setPrimaryHuntImage(huntId: number, imageId: number): Promise<void>;
+  
+  // Dog operations
+  createDog(ownerId: string, dog: InsertDog): Promise<Dog>;
+  getUserDogs(ownerId: string): Promise<Dog[]>;
+  getDog(id: number): Promise<Dog | undefined>;
+  updateDog(id: number, updates: Partial<Dog>): Promise<Dog>;
+  deleteDog(id: number): Promise<void>;
+  checkDogNameAvailability(name: string): Promise<boolean>;
+  updateDogPoints(name: string, pointsToAdd: number): Promise<void>;
+  getDogLeaderboard(limit?: number): Promise<Array<Dog & { ownerName: string }>>;
+  processDogMentionsInHunt(huntNotes: string, isSuccessfulHunt: boolean): Promise<void>;
   
   // Friend operations
   sendFriendRequest(requesterId: string, addresseeId: string): Promise<Friendship>;
@@ -685,6 +699,12 @@ export class DatabaseStorage implements IStorage {
       .insert(hunts)
       .values({ ...hunt, userId })
       .returning();
+    
+    // Process dog mentions for point calculation if it's a successful hunt
+    if (newHunt.notes && newHunt.hitLocation && newHunt.hitLocation > 0) {
+      await this.processDogMentionsInHunt(newHunt.notes, true);
+    }
+    
     return newHunt;
   }
 
@@ -731,6 +751,12 @@ export class DatabaseStorage implements IStorage {
       .set(updates)
       .where(eq(hunts.id, id))
       .returning();
+    
+    // Process dog mentions for point calculation if notes were updated and it's a successful hunt
+    if (updates.notes && hunt.hitLocation && hunt.hitLocation > 0) {
+      await this.processDogMentionsInHunt(updates.notes, true);
+    }
+    
     return hunt;
   }
 
@@ -857,6 +883,100 @@ export class DatabaseStorage implements IStorage {
       .update(huntImages)
       .set({ isPrimary: true })
       .where(eq(huntImages.id, imageId));
+  }
+
+  // Dog operations
+  async createDog(ownerId: string, dog: InsertDog): Promise<Dog> {
+    const [newDog] = await db
+      .insert(dogs)
+      .values({ ...dog, ownerId })
+      .returning();
+    return newDog;
+  }
+
+  async getUserDogs(ownerId: string): Promise<Dog[]> {
+    return await db
+      .select()
+      .from(dogs)
+      .where(eq(dogs.ownerId, ownerId))
+      .orderBy(desc(dogs.createdAt));
+  }
+
+  async getDog(id: number): Promise<Dog | undefined> {
+    const [dog] = await db
+      .select()
+      .from(dogs)
+      .where(eq(dogs.id, id));
+    return dog;
+  }
+
+  async updateDog(id: number, updates: Partial<Dog>): Promise<Dog> {
+    const [dog] = await db
+      .update(dogs)
+      .set(updates)
+      .where(eq(dogs.id, id))
+      .returning();
+    return dog;
+  }
+
+  async deleteDog(id: number): Promise<void> {
+    await db
+      .delete(dogs)
+      .where(eq(dogs.id, id));
+  }
+
+  async checkDogNameAvailability(name: string): Promise<boolean> {
+    const [existingDog] = await db
+      .select()
+      .from(dogs)
+      .where(eq(dogs.name, name));
+    return !existingDog;
+  }
+
+  async updateDogPoints(name: string, pointsToAdd: number): Promise<void> {
+    await db
+      .update(dogs)
+      .set({ points: sql`${dogs.points} + ${pointsToAdd}` })
+      .where(eq(dogs.name, name));
+  }
+
+  async getDogLeaderboard(limit: number = 10): Promise<Array<Dog & { ownerName: string }>> {
+    const result = await db
+      .select({
+        ...getTableColumns(dogs),
+        ownerName: sql<string>`COALESCE(${users.firstName} || ' ' || ${users.lastName}, ${users.username})`,
+      })
+      .from(dogs)
+      .leftJoin(users, eq(dogs.ownerId, users.id))
+      .orderBy(desc(dogs.points))
+      .limit(limit);
+    
+    return result as Array<Dog & { ownerName: string }>;
+  }
+
+  async processDogMentionsInHunt(huntNotes: string, isSuccessfulHunt: boolean): Promise<void> {
+    if (!huntNotes || !isSuccessfulHunt) {
+      return; // Only award points for successful hunts with notes
+    }
+
+    // Get all dogs to check for name mentions
+    const allDogs = await db.select().from(dogs);
+    
+    // Convert notes to lowercase for case-insensitive matching
+    const notesLower = huntNotes.toLowerCase();
+    
+    // Find dogs mentioned in the hunt notes
+    const mentionedDogs = allDogs.filter(dog => {
+      const dogNameLower = dog.name.toLowerCase();
+      // Look for whole word matches to avoid partial matches
+      const regex = new RegExp(`\\b${dogNameLower}\\b`, 'i');
+      return regex.test(notesLower);
+    });
+
+    // Award points to mentioned dogs (10 points per successful hunt mention)
+    for (const dog of mentionedDogs) {
+      await this.updateDogPoints(dog.name, 10);
+    }
   }
 
   // Friend operations
