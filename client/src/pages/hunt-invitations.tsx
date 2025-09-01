@@ -727,7 +727,7 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
     });
     
     if (hostedHunts.length > 0) {
-      markers.push({ type: 'hosting', count: hostedHunts.length, color: 'bg-orange-500' });
+      markers.push({ type: 'hosting', count: hostedHunts.length, color: 'bg-orange-500', hunts: hostedHunts });
     }
     
     // Check invited hunts (blue markers)
@@ -745,10 +745,22 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
     });
     
     if (invitedHunts.length > 0) {
-      markers.push({ type: 'invited', count: invitedHunts.length, color: 'bg-blue-500' });
+      markers.push({ type: 'invited', count: invitedHunts.length, color: 'bg-blue-500', hunts: invitedHunts });
     }
     
     return markers;
+  };
+  
+  // Handle clicking on calendar dates
+  const handleDateClick = (date: Date, markers: any[]) => {
+    if (markers.length === 0) return;
+    
+    // Find invited hunts and open the first one
+    const invitedMarker = markers.find(marker => marker.type === 'invited');
+    if (invitedMarker && invitedMarker.hunts.length > 0) {
+      const huntId = invitedMarker.hunts[0].id;
+      window.location.href = `/hunt-invitations/${huntId}`;
+    }
   };
   
   const monthNames = [
@@ -811,17 +823,19 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
                 ${isCurrentMonth ? 'text-gray-900' : 'text-gray-300'}
                 ${isToday ? 'font-bold' : ''}
                 hover:bg-gray-50 cursor-pointer
+                ${markers.length > 0 ? 'cursor-pointer' : ''}
               `}
+              onClick={() => handleDateClick(date, markers)}
             >
               <span>{date.getDate()}</span>
               
-              {/* Hunt markers */}
+              {/* Hunt markers - full day event bars */}
               {markers.length > 0 && (
-                <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 flex gap-0.5">
+                <div className="absolute bottom-0 left-0 right-0 flex flex-col gap-0.5 px-0.5">
                   {markers.map((marker, idx) => (
                     <div
                       key={idx}
-                      className={`w-1.5 h-1.5 rounded-full ${marker.color}`}
+                      className={`h-1 rounded-sm ${marker.color}`}
                       title={`${marker.count} ${marker.type === 'hosting' ? 'värd för jakt' : 'inbjuden till jakt'}`}
                     />
                   ))}
