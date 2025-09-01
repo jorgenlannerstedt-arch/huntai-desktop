@@ -647,6 +647,19 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
 const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[], recipientInvitations: any[] }) => {
   const [currentDate, setCurrentDate] = useState(new Date());
   
+  // Debug logging
+  console.log('Calendar invitations:', invitations.map(inv => ({ 
+    title: inv.title, 
+    huntDate: inv.huntDate, 
+    huntEndDate: inv.huntEndDate,
+    status: inv.status 
+  })));
+  console.log('Calendar recipient invitations:', recipientInvitations.map(inv => ({ 
+    title: inv.title, 
+    huntDate: inv.huntDate, 
+    huntEndDate: inv.huntEndDate 
+  })));
+  
   // Get current month and year
   const currentMonth = currentDate.getMonth();
   const currentYear = currentDate.getFullYear();
@@ -673,12 +686,26 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
     const dateStr = date.toISOString().split('T')[0];
     const markers = [];
     
-    // Check hosted hunts (orange markers)
+    // Check hosted hunts (orange markers) - include all statuses
     const hostedHunts = invitations.filter(inv => {
       if (!inv.huntDate) return false;
       const huntStart = new Date(inv.huntDate).toISOString().split('T')[0];
       const huntEnd = inv.huntEndDate ? new Date(inv.huntEndDate).toISOString().split('T')[0] : huntStart;
-      return dateStr >= huntStart && dateStr <= huntEnd;
+      const matches = dateStr >= huntStart && dateStr <= huntEnd;
+      
+      // Debug logging for date matches
+      if (matches) {
+        console.log('Found hosted hunt match:', {
+          hunt: inv.title,
+          huntDate: inv.huntDate,
+          huntEnd: inv.huntEndDate,
+          dateStr,
+          huntStart,
+          huntEnd
+        });
+      }
+      
+      return matches;
     });
     
     if (hostedHunts.length > 0) {
@@ -690,7 +717,21 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
       if (!inv.huntDate) return false;
       const huntStart = new Date(inv.huntDate).toISOString().split('T')[0];
       const huntEnd = inv.huntEndDate ? new Date(inv.huntEndDate).toISOString().split('T')[0] : huntStart;
-      return dateStr >= huntStart && dateStr <= huntEnd;
+      const matches = dateStr >= huntStart && dateStr <= huntEnd;
+      
+      // Debug logging for date matches
+      if (matches) {
+        console.log('Found invited hunt match:', {
+          hunt: inv.title,
+          huntDate: inv.huntDate,
+          huntEnd: inv.huntEndDate,
+          dateStr,
+          huntStart,
+          huntEnd
+        });
+      }
+      
+      return matches;
     });
     
     if (invitedHunts.length > 0) {
