@@ -29,6 +29,10 @@ function getStatusColor(status: string) {
     case "cancelled": 
     case "avbruten": 
       return "bg-red-500";
+    case "arkiv": 
+    case "archive": 
+    case "archived": 
+      return "bg-gray-400";
     default: 
       return "bg-gray-500";
   }
@@ -48,6 +52,10 @@ function getStatusText(status: string) {
     case "cancelled": 
     case "avbruten": 
       return "Avbruten";
+    case "arkiv": 
+    case "archive": 
+    case "archived": 
+      return "Arkiv";
     default: 
       return status;
   }
@@ -430,10 +438,10 @@ export default function HuntInvitations() {
               
               <div className="space-y-4">
                 {invitations.filter((inv: any) => 
-                  inv.status === 'completed'
+                  inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
                 ).length > 0 ? (
                   invitations.filter((inv: any) => 
-                    inv.status === 'completed'
+                    inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
                   ).map((invitation: any) => (
                     <div key={invitation.id} className="bg-gray-50 border border-gray-200 rounded-lg p-4">
                       <div className="flex items-start justify-between">
