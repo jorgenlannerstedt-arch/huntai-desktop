@@ -3569,6 +3569,29 @@ Huntcenter
     }
   });
 
+  // Specific routes must come BEFORE generic :id route
+  app.get("/api/dogs/leaderboard", isAuthenticated, async (req: any, res) => {
+    try {
+      const limit = parseInt(req.query.limit as string) || 10;
+      const leaderboard = await storage.getDogLeaderboard(limit);
+      res.json(leaderboard);
+    } catch (error) {
+      console.error("Error fetching dog leaderboard:", error);
+      res.status(500).json({ message: "Misslyckades att hämta topplista" });
+    }
+  });
+
+  app.get("/api/dogs/check-name/:name", isAuthenticated, async (req: any, res) => {
+    try {
+      const name = req.params.name;
+      const isAvailable = await storage.checkDogNameAvailability(name);
+      res.json({ available: isAvailable });
+    } catch (error) {
+      console.error("Error checking dog name availability:", error);
+      res.status(500).json({ message: "Misslyckades att kontrollera namn" });
+    }
+  });
+
   app.get("/api/dogs/:id", isAuthenticated, async (req: any, res) => {
     try {
       const dogId = parseInt(req.params.id);
@@ -3652,27 +3675,6 @@ Huntcenter
     }
   });
 
-  app.get("/api/dogs/check-name/:name", isAuthenticated, async (req: any, res) => {
-    try {
-      const name = req.params.name;
-      const isAvailable = await storage.checkDogNameAvailability(name);
-      res.json({ available: isAvailable });
-    } catch (error) {
-      console.error("Error checking dog name availability:", error);
-      res.status(500).json({ message: "Misslyckades att kontrollera namn" });
-    }
-  });
-
-  app.get("/api/dogs/leaderboard", isAuthenticated, async (req: any, res) => {
-    try {
-      const limit = parseInt(req.query.limit as string) || 10;
-      const leaderboard = await storage.getDogLeaderboard(limit);
-      res.json(leaderboard);
-    } catch (error) {
-      console.error("Error fetching dog leaderboard:", error);
-      res.status(500).json({ message: "Misslyckades att hämta topplista" });
-    }
-  });
 
   // Wildlife observation endpoints (Viltobs system)
   app.post("/api/wildlife-observations", isAuthenticated, async (req: any, res) => {
