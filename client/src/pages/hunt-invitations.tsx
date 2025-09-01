@@ -466,7 +466,7 @@ export default function HuntInvitations() {
                           <div className="flex justify-between items-start mb-2">
                             <h3 className="font-semibold text-gray-900">{invitation.title}</h3>
                             <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
-                              {formatStatus(invitation.status)}
+                              {getStatusText(invitation.status)}
                             </span>
                           </div>
                           <p className="text-sm text-gray-600 mb-2">{invitation.description}</p>
