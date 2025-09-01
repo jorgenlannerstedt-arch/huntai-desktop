@@ -2459,6 +2459,78 @@ export class DatabaseStorage implements IStorage {
     return result;
   }
 
+  async getHuntInvitationsAsRecipient(userEmail: string): Promise<Array<HuntInvitation & { recipients: HuntInvitationRecipient[], property?: HuntingProperty }>> {
+    // Query hunt invitations where the user's email appears in the recipients table
+    const invitationsData = await db
+      .select({
+        invitation: huntInvitations,
+        property: huntingProperties,
+      })
+      .from(huntInvitations)
+      .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
+      .innerJoin(huntInvitationRecipients, eq(huntInvitations.id, huntInvitationRecipients.invitationId))
+      .where(eq(huntInvitationRecipients.recipientEmail, userEmail))
+      .orderBy(desc(huntInvitations.createdAt));
+
+    const result: Array<HuntInvitation & { recipients: HuntInvitationRecipient[], property?: HuntingProperty }> = [];
+    
+    // Process each invitation and get its recipients
+    for (const invitationData of invitationsData) {
+      const invitation = invitationData.invitation;
+      
+      // Get all recipients for this invitation
+      const recipients = await db
+        .select()
+        .from(huntInvitationRecipients)
+        .where(eq(huntInvitationRecipients.invitationId, invitation.id));
+
+      // Format the invitation data
+      const formattedInvitation = {
+        id: invitation.id as number,
+        creatorId: invitation.creatorId as string,
+        propertyId: invitation.propertyId as number,
+        title: invitation.title as string,
+        description: invitation.description as string,
+        huntDate: invitation.huntDate as Date,
+        huntEndDate: invitation.huntEndDate as Date,
+        huntTime: invitation.huntTime as string,
+        endTime: invitation.endTime as string,
+        rsvpDeadline: invitation.rsvpDeadline as Date,
+        meetingPoint: invitation.meetingPoint as string,
+        additionalNotes: invitation.additionalNotes as string,
+        securityDetails: invitation.securityDetails as string,
+        securityTemplate: invitation.securityTemplate as string,
+        drivingInstructions: invitation.drivingInstructions as string,
+        animalQuotas: invitation.animalQuotas as any,
+        allowedAnimals: invitation.allowedAnimals as any,
+        huntHosts: invitation.huntHosts as any,
+        huntLeaderName: invitation.huntLeaderName as string,
+        huntLeaderEmail: invitation.huntLeaderEmail as string,
+        huntLeaderPhone: invitation.huntLeaderPhone as string,
+        radioFrequency: invitation.radioFrequency as string,
+        maxParticipants: invitation.maxParticipants as number,
+        requiresRsvp: invitation.requiresRsvp as boolean,
+        isPublic: invitation.isPublic as boolean,
+        showParticipantsToAll: invitation.showParticipantsToAll as boolean,
+        autoConnectAcceptedUsers: invitation.autoConnectAcceptedUsers as boolean,
+        googleMapsAddress: invitation.googleMapsAddress as string,
+        mapsUrl: invitation.mapsUrl as string,
+        createdAt: invitation.createdAt as Date,
+        updatedAt: invitation.updatedAt as Date,
+        status: invitation.status as string,
+        headerImageUrl: invitation.headerImageUrl as string,
+        sendReminderOneWeekBefore: invitation.sendReminderOneWeekBefore as boolean,
+        huntDayConfigs: invitation.huntDayConfigs as any,
+        recipients,
+        property: invitationData.property ? invitationData.property : undefined
+      } as any;
+      
+      result.push(formattedInvitation);
+    }
+    
+    return result;
+  }
+
   async getHuntInvitation(id: number): Promise<HuntInvitation & { recipients: HuntInvitationRecipient[], creator: User, property?: HuntingProperty } | undefined> {
     const [invitation] = await db
       .select({

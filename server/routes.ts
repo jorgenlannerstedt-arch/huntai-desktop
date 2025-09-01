@@ -5800,6 +5800,20 @@ Huntcenter
     }
   });
 
+  app.get("/api/hunt-invitations/recipient", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const userEmail = req.user.claims.email;
+      
+      // Get hunt invitations where user is a recipient
+      const invitations = await storage.getHuntInvitationsAsRecipient(userEmail);
+      res.json(invitations);
+    } catch (error) {
+      console.error("Error fetching recipient hunt invitations:", error);
+      res.status(500).json({ error: "Failed to fetch hunt invitations" });
+    }
+  });
+
   app.get("/api/hunt-invitations", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;

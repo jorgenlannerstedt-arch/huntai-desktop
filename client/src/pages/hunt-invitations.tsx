@@ -76,6 +76,11 @@ export default function HuntInvitations() {
     refetchIntervalInBackground: true, // Continue refreshing even when tab is not active
   });
 
+  // Fetch hunt invitations where user is a recipient
+  const { data: recipientInvitations = [] } = useQuery<any[]>({
+    queryKey: ['/api/hunt-invitations/recipient'],
+  });
+
   // Auto-update hunt invitation statuses based on dates
   const autoUpdateStatusMutation = useMutation({
     mutationFn: async () => {
@@ -241,8 +246,19 @@ export default function HuntInvitations() {
       <div className="absolute inset-0 bg-sage/90"></div>
       <div className="relative z-10">
         <Navigation />
-        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="space-y-6">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            {/* Left Sidebar - Calendar */}
+            <div className="lg:col-span-1">
+              <div className="bg-white rounded-lg shadow-sm border p-6 sticky top-8">
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Min kalender</h2>
+                <HuntCalendar invitations={invitations} recipientInvitations={recipientInvitations} />
+              </div>
+            </div>
+            
+            {/* Main Content */}
+            <div className="lg:col-span-3">
+              <div className="space-y-6">
           {/* Header */}
           <div className="mb-6">
             <BackButton text="Tillbaka till Jaktminnen" forceHome={true} />
@@ -516,8 +532,10 @@ export default function HuntInvitations() {
             </div>
             </>
           )}
-        </div>
-      </main>
+              </div>
+            </div>
+          </div>
+        </main>
     </div>
     </div>
   );
@@ -651,5 +669,158 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
         </div>
       </CardContent>
     </Card>
+  );
+};
+
+// HuntCalendar component for displaying hunt dates
+const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[], recipientInvitations: any[] }) => {
+  const [currentDate, setCurrentDate] = useState(new Date());
+  
+  // Get current month and year
+  const currentMonth = currentDate.getMonth();
+  const currentYear = currentDate.getFullYear();
+  
+  // Get first day of month and number of days
+  const firstDayOfMonth = new Date(currentYear, currentMonth, 1);
+  const lastDayOfMonth = new Date(currentYear, currentMonth + 1, 0);
+  const startDate = new Date(firstDayOfMonth);
+  startDate.setDate(startDate.getDate() - firstDayOfMonth.getDay());
+  
+  const daysInMonth = lastDayOfMonth.getDate();
+  const startDay = firstDayOfMonth.getDay();
+  
+  // Create array of dates for calendar grid
+  const calendarDays = [];
+  for (let i = 0; i < 42; i++) {
+    const date = new Date(startDate);
+    date.setDate(startDate.getDate() + i);
+    calendarDays.push(date);
+  }
+  
+  // Function to check if a date has hunt activities
+  const getHuntMarkers = (date: Date) => {
+    const dateStr = date.toISOString().split('T')[0];
+    const markers = [];
+    
+    // Check hosted hunts (orange markers)
+    const hostedHunts = invitations.filter(inv => {
+      if (!inv.huntDate) return false;
+      const huntStart = new Date(inv.huntDate).toISOString().split('T')[0];
+      const huntEnd = inv.huntEndDate ? new Date(inv.huntEndDate).toISOString().split('T')[0] : huntStart;
+      return dateStr >= huntStart && dateStr <= huntEnd;
+    });
+    
+    if (hostedHunts.length > 0) {
+      markers.push({ type: 'hosting', count: hostedHunts.length, color: 'bg-orange-500' });
+    }
+    
+    // Check invited hunts (blue markers)
+    const invitedHunts = recipientInvitations.filter(inv => {
+      if (!inv.huntDate) return false;
+      const huntStart = new Date(inv.huntDate).toISOString().split('T')[0];
+      const huntEnd = inv.huntEndDate ? new Date(inv.huntEndDate).toISOString().split('T')[0] : huntStart;
+      return dateStr >= huntStart && dateStr <= huntEnd;
+    });
+    
+    if (invitedHunts.length > 0) {
+      markers.push({ type: 'invited', count: invitedHunts.length, color: 'bg-blue-500' });
+    }
+    
+    return markers;
+  };
+  
+  const monthNames = [
+    'Januari', 'Februari', 'Mars', 'April', 'Maj', 'Juni',
+    'Juli', 'Augusti', 'September', 'Oktober', 'November', 'December'
+  ];
+  
+  const dayNames = ['Sön', 'Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör'];
+  
+  const goToPreviousMonth = () => {
+    setCurrentDate(new Date(currentYear, currentMonth - 1, 1));
+  };
+  
+  const goToNextMonth = () => {
+    setCurrentDate(new Date(currentYear, currentMonth + 1, 1));
+  };
+  
+  return (
+    <div className="w-full">
+      {/* Calendar Header */}
+      <div className="flex items-center justify-between mb-4">
+        <button 
+          onClick={goToPreviousMonth}
+          className="p-1 hover:bg-gray-100 rounded"
+        >
+          <span className="text-gray-600">‹</span>
+        </button>
+        <h3 className="text-lg font-semibold text-gray-900">
+          {monthNames[currentMonth]} {currentYear}
+        </h3>
+        <button 
+          onClick={goToNextMonth}
+          className="p-1 hover:bg-gray-100 rounded"
+        >
+          <span className="text-gray-600">›</span>
+        </button>
+      </div>
+      
+      {/* Day Names */}
+      <div className="grid grid-cols-7 gap-1 mb-2">
+        {dayNames.map(day => (
+          <div key={day} className="text-xs font-medium text-gray-500 text-center p-1">
+            {day}
+          </div>
+        ))}
+      </div>
+      
+      {/* Calendar Grid */}
+      <div className="grid grid-cols-7 gap-1">
+        {calendarDays.map((date, index) => {
+          const isCurrentMonth = date.getMonth() === currentMonth;
+          const isToday = date.toDateString() === new Date().toDateString();
+          const markers = getHuntMarkers(date);
+          
+          return (
+            <div
+              key={index}
+              className={`
+                relative p-1 h-8 text-center text-sm
+                ${isCurrentMonth ? 'text-gray-900' : 'text-gray-300'}
+                ${isToday ? 'font-bold' : ''}
+                hover:bg-gray-50 cursor-pointer
+              `}
+            >
+              <span>{date.getDate()}</span>
+              
+              {/* Hunt markers */}
+              {markers.length > 0 && (
+                <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 flex gap-0.5">
+                  {markers.map((marker, idx) => (
+                    <div
+                      key={idx}
+                      className={`w-1.5 h-1.5 rounded-full ${marker.color}`}
+                      title={`${marker.count} ${marker.type === 'hosting' ? 'värd för jakt' : 'inbjuden till jakt'}`}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      
+      {/* Legend */}
+      <div className="mt-4 text-xs text-gray-600 space-y-1">
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+          <span>Värd för jakt</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+          <span>Inbjuden till jakt</span>
+        </div>
+      </div>
+    </div>
   );
 };
