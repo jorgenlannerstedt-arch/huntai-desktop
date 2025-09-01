@@ -409,25 +409,116 @@ export default function StatisticsPage() {
                   <CardTitle>Fördelning per tid på dagen</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ResponsiveContainer width="100%" height={400}>
-                    <PieChart>
-                      <Pie
-                        data={timeChartData}
-                        cx="50%"
-                        cy="50%"
-                        labelLine={false}
-                        label={({ time, percent }) => `${time}: ${(percent * 100).toFixed(1)}%`}
-                        outerRadius={120}
-                        fill="#8884d8"
-                        dataKey="count"
-                      >
-                        {timeChartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                        ))}
-                      </Pie>
-                      <Tooltip />
-                    </PieChart>
-                  </ResponsiveContainer>
+                  <div className="flex justify-center items-center h-96">
+                    <div className="relative">
+                      {/* Clock Face */}
+                      <svg width="320" height="320" className="relative">
+                        {/* Outer circle */}
+                        <circle
+                          cx="160"
+                          cy="160"
+                          r="140"
+                          fill="white"
+                          stroke="#e5e7eb"
+                          strokeWidth="2"
+                        />
+                        
+                        {/* Inner circle */}
+                        <circle
+                          cx="160"
+                          cy="160"
+                          r="8"
+                          fill="#374151"
+                        />
+                        
+                        {/* Hour markers and labels */}
+                        {Array.from({ length: 24 }, (_, i) => {
+                          const hour = i;
+                          const angle = (hour * 15) - 90; // 15 degrees per hour, start from 12 o'clock
+                          const radian = (angle * Math.PI) / 180;
+                          const x1 = 160 + Math.cos(radian) * 120;
+                          const y1 = 160 + Math.sin(radian) * 120;
+                          const x2 = 160 + Math.cos(radian) * (hour % 6 === 0 ? 100 : 110);
+                          const y2 = 160 + Math.sin(radian) * (hour % 6 === 0 ? 100 : 110);
+                          const textX = 160 + Math.cos(radian) * 130;
+                          const textY = 160 + Math.sin(radian) * 130;
+                          
+                          return (
+                            <g key={hour}>
+                              {/* Hour marks */}
+                              <line
+                                x1={x1}
+                                y1={y1}
+                                x2={x2}
+                                y2={y2}
+                                stroke="#6b7280"
+                                strokeWidth={hour % 6 === 0 ? "3" : "1"}
+                              />
+                              {/* Hour labels (every 6 hours) */}
+                              {hour % 6 === 0 && (
+                                <text
+                                  x={textX}
+                                  y={textY}
+                                  textAnchor="middle"
+                                  dominantBaseline="middle"
+                                  className="text-sm font-semibold fill-gray-700"
+                                >
+                                  {hour.toString().padStart(2, '0')}
+                                </text>
+                              )}
+                            </g>
+                          );
+                        })}
+                        
+                        {/* Hunt markers */}
+                        {timeChartData.map((item, index) => {
+                          const hour = parseInt(item.time.split(':')[0]);
+                          const angle = (hour * 15) - 90;
+                          const radian = (angle * Math.PI) / 180;
+                          const markerX = 160 + Math.cos(radian) * 90;
+                          const markerY = 160 + Math.sin(radian) * 90;
+                          const maxCount = Math.max(...timeChartData.map(d => d.count));
+                          const markerSize = Math.max(6, (item.count / maxCount) * 20);
+                          
+                          return (
+                            <g key={`marker-${index}`}>
+                              <circle
+                                cx={markerX}
+                                cy={markerY}
+                                r={markerSize}
+                                fill="#f59e0b"
+                                stroke="#ffffff"
+                                strokeWidth="2"
+                                opacity="0.8"
+                              />
+                              <text
+                                x={markerX}
+                                y={markerY}
+                                textAnchor="middle"
+                                dominantBaseline="middle"
+                                className="text-xs font-bold fill-white"
+                              >
+                                {item.count}
+                              </text>
+                            </g>
+                          );
+                        })}
+                      </svg>
+                      
+                      {/* Legend */}
+                      <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2">
+                        <div className="flex items-center justify-center space-x-4 text-sm text-gray-600">
+                          <div className="flex items-center space-x-2">
+                            <div className="w-4 h-4 rounded-full bg-amber-500 border-2 border-white"></div>
+                            <span>Antal jakter</span>
+                          </div>
+                          <div className="text-xs">
+                            Större cirklar = fler jakter
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             </TabsContent>
