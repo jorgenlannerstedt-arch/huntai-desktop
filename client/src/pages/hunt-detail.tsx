@@ -889,34 +889,6 @@ export default function HuntDetail() {
                         />
                       </div>
 
-                      {/* Antal skott */}
-                      <div className="space-y-2">
-                        <Label htmlFor="hunt-shots" className="text-charcoal font-medium">Antal skott</Label>
-                        <Input
-                          id="hunt-shots"
-                          type="number"
-                          value={editData.shotsFired ?? hunt.shotsFired ?? ''}
-                          onChange={(e) => setEditData({...editData, shotsFired: e.target.value ? parseInt(e.target.value) : null})}
-                          className="focus:ring-forest"
-                          placeholder="Antal skott"
-                        />
-                      </div>
-
-                      {/* Antal träff i vital del */}
-                      <div className="space-y-2">
-                        <Label htmlFor="hunt-hits" className="text-charcoal font-medium">Antal träff i vital del</Label>
-                        <Input
-                          id="hunt-hits"
-                          type="number"
-                          min="0"
-                          max="10"
-                          value={editData.hitLocation ?? hunt.hitLocation ?? ''}
-                          onChange={(e) => setEditData({...editData, hitLocation: e.target.value ? parseInt(e.target.value) : null})}
-                          className="focus:ring-forest"
-                          placeholder="Antal träffar"
-                        />
-                      </div>
-
                       {/* Vapen */}
                       <div className="space-y-2">
                         <Label htmlFor="hunt-weapon" className="text-charcoal font-medium">Vapen</Label>
@@ -930,6 +902,35 @@ export default function HuntDetail() {
                         />
                       </div>
                     </div>
+
+                    {/* Antal skott - moved to separate row */}
+                    <div className="space-y-2">
+                      <Label htmlFor="hunt-shots" className="text-charcoal font-medium">Antal skott</Label>
+                      <Input
+                        id="hunt-shots"
+                        type="number"
+                        value={editData.shotsFired ?? hunt.shotsFired ?? ''}
+                        onChange={(e) => setEditData({...editData, shotsFired: e.target.value ? parseInt(e.target.value) : null})}
+                        className="focus:ring-forest"
+                        placeholder="Antal skott"
+                      />
+                    </div>
+
+                    {/* Antal träff i vital del */}
+                    <div className="space-y-2">
+                      <Label htmlFor="hunt-hits" className="text-charcoal font-medium">Antal träff i vital del</Label>
+                      <Input
+                        id="hunt-hits"
+                        type="number"
+                        min="0"
+                        max="10"
+                        value={editData.hitLocation ?? hunt.hitLocation ?? ''}
+                        onChange={(e) => setEditData({...editData, hitLocation: e.target.value ? parseInt(e.target.value) : null})}
+                        className="focus:ring-forest"
+                        placeholder="Antal träffar"
+                      />
+                    </div>
+
 
                     {/* Anteckningar */}
                     <div className="space-y-2">
