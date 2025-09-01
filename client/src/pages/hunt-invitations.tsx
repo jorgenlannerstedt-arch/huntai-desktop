@@ -675,6 +675,14 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
     const dateStr = date.toISOString().split('T')[0];
     const markers = [];
     
+    // Debug: Log date conversion for September 5-6 range
+    if (dateStr >= '2025-09-05' && dateStr <= '2025-09-07') {
+      console.log('🗓️ Calendar date check:', {
+        calendarDate: dateStr,
+        displayDate: date.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][date.getMonth()]
+      });
+    }
+    
     // Check hosted hunts (orange markers) - include all statuses except archived
     const hostedHunts = invitations.filter(inv => {
       if (!inv.huntDate) return false;
@@ -683,7 +691,22 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
       
       const huntStart = new Date(inv.huntDate).toISOString().split('T')[0];
       const huntEnd = inv.huntEndDate ? new Date(inv.huntEndDate).toISOString().split('T')[0] : huntStart;
-      return dateStr >= huntStart && dateStr <= huntEnd;
+      const matches = dateStr >= huntStart && dateStr <= huntEnd;
+      
+      // Debug: Log hunt matching for Bergvik hunt
+      if (inv.title?.includes('Bergvik') || (huntStart >= '2025-09-05' && huntStart <= '2025-09-07')) {
+        console.log('🎯 Hunt matching debug:', {
+          huntTitle: inv.title,
+          huntStart,
+          huntEnd,
+          calendarDate: dateStr,
+          matches,
+          rawHuntDate: inv.huntDate,
+          rawHuntEndDate: inv.huntEndDate
+        });
+      }
+      
+      return matches;
     });
     
     if (hostedHunts.length > 0) {
