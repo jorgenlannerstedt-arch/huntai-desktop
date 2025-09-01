@@ -3526,10 +3526,16 @@ Huntcenter
   });
 
   // Dog management routes
-  app.post("/api/dogs", isAuthenticated, async (req: any, res) => {
+  app.post("/api/dogs", isAuthenticated, upload.single('dogImage'), async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const dogData = insertDogSchema.parse(req.body);
+      
+      // Handle image upload
+      if (req.file) {
+        const imageBase64 = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+        dogData.imageUrl = imageBase64;
+      }
       
       // Check if dog name is already taken
       const isNameAvailable = await storage.checkDogNameAvailability(dogData.name);
@@ -3572,11 +3578,17 @@ Huntcenter
     }
   });
 
-  app.put("/api/dogs/:id", isAuthenticated, async (req: any, res) => {
+  app.put("/api/dogs/:id", isAuthenticated, upload.single('dogImage'), async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const dogId = parseInt(req.params.id);
       const updates = req.body;
+      
+      // Handle image upload
+      if (req.file) {
+        const imageBase64 = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+        updates.imageUrl = imageBase64;
+      }
       
       // Check if dog belongs to user
       const existingDog = await storage.getDog(dogId);

@@ -32,6 +32,8 @@ function DogManagementSection() {
   const [showEditDialog, setShowEditDialog] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [dogToDelete, setDogToDelete] = useState<Dog | null>(null);
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [editSelectedImage, setEditSelectedImage] = useState<File | null>(null);
 
   // Form schema for validation
   const dogFormSchema = insertDogSchema.extend({
@@ -78,8 +80,22 @@ function DogManagementSection() {
 
   // Mutations
   const createDogMutation = useMutation({
-    mutationFn: async (data: DogFormData) => {
-      return await apiRequest("/api/dogs", "POST", data);
+    mutationFn: async (data: DogFormData & { dogImage?: File }) => {
+      const formData = new FormData();
+      
+      // Add all dog data to form
+      Object.entries(data).forEach(([key, value]) => {
+        if (value !== null && value !== undefined && key !== 'dogImage') {
+          formData.append(key, value.toString());
+        }
+      });
+
+      // Handle image upload if present
+      if (data.dogImage instanceof File) {
+        formData.append('dogImage', data.dogImage);
+      }
+      
+      return await apiRequest("/api/dogs", "POST", formData);
     },
     onSuccess: () => {
       toast({
@@ -89,6 +105,7 @@ function DogManagementSection() {
       queryClient.invalidateQueries({ queryKey: ["/api/dogs"] });
       setShowAddDialog(false);
       addForm.reset();
+      setSelectedImage(null);
     },
     onError: (error: any) => {
       toast({
@@ -100,8 +117,22 @@ function DogManagementSection() {
   });
 
   const updateDogMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: number; data: Partial<DogFormData> }) => {
-      return await apiRequest(`/api/dogs/${id}`, "PUT", data);
+    mutationFn: async ({ id, data }: { id: number; data: Partial<DogFormData> & { dogImage?: File } }) => {
+      const formData = new FormData();
+      
+      // Add all dog data to form
+      Object.entries(data).forEach(([key, value]) => {
+        if (value !== null && value !== undefined && key !== 'dogImage') {
+          formData.append(key, value.toString());
+        }
+      });
+
+      // Handle image upload if present
+      if (data.dogImage instanceof File) {
+        formData.append('dogImage', data.dogImage);
+      }
+      
+      return await apiRequest(`/api/dogs/${id}`, "PUT", formData);
     },
     onSuccess: () => {
       toast({
@@ -111,6 +142,7 @@ function DogManagementSection() {
       queryClient.invalidateQueries({ queryKey: ["/api/dogs"] });
       setShowEditDialog(false);
       setEditingDog(null);
+      setEditSelectedImage(null);
     },
     onError: (error: any) => {
       toast({
@@ -161,12 +193,12 @@ function DogManagementSection() {
   };
 
   const onAddSubmit = (data: DogFormData) => {
-    createDogMutation.mutate(data);
+    createDogMutation.mutate({ ...data, dogImage: selectedImage || undefined });
   };
 
   const onEditSubmit = (data: DogFormData) => {
     if (!editingDog) return;
-    updateDogMutation.mutate({ id: editingDog.id, data });
+    updateDogMutation.mutate({ id: editingDog.id, data: { ...data, dogImage: editSelectedImage || undefined } });
   };
 
   return (
@@ -258,6 +290,27 @@ function DogManagementSection() {
                     </FormItem>
                   )}
                 />
+
+                {/* Dog Image Upload */}
+                <div>
+                  <Label>Hundbild (valfritt)</Label>
+                  <div className="mt-2">
+                    <Input 
+                      type="file" 
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        setSelectedImage(file || null);
+                      }}
+                      className="cursor-pointer"
+                    />
+                    {selectedImage && (
+                      <p className="text-sm text-green-600 mt-1">
+                        Bild vald: {selectedImage.name}
+                      </p>
+                    )}
+                  </div>
+                </div>
                 <DialogFooter>
                   <Button 
                     type="button" 
@@ -408,6 +461,32 @@ function DogManagementSection() {
                   </FormItem>
                 )}
               />
+              
+              {/* Dog Image Upload */}
+              <div>
+                <Label>Hundbild (valfritt)</Label>
+                <div className="mt-2">
+                  <Input 
+                    type="file" 
+                    accept="image/*"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      setEditSelectedImage(file || null);
+                    }}
+                    className="cursor-pointer"
+                  />
+                  {editSelectedImage && (
+                    <p className="text-sm text-green-600 mt-1">
+                      Bild vald: {editSelectedImage.name}
+                    </p>
+                  )}
+                  {editingDog?.imageUrl && !editSelectedImage && (
+                    <p className="text-sm text-gray-600 mt-1">
+                      Nuvarande bild kommer att behållas
+                    </p>
+                  )}
+                </div>
+              </div>
               <DialogFooter>
                 <Button 
                   type="button" 
