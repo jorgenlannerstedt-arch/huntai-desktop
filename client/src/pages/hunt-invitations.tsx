@@ -246,19 +246,8 @@ export default function HuntInvitations() {
       <div className="absolute inset-0 bg-sage/90"></div>
       <div className="relative z-10">
         <Navigation />
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            {/* Left Sidebar - Calendar */}
-            <div className="lg:col-span-1">
-              <div className="bg-white rounded-lg shadow-sm border p-6 sticky top-8">
-                <h2 className="text-xl font-semibold text-gray-900 mb-6">Min kalender</h2>
-                <HuntCalendar invitations={invitations} recipientInvitations={recipientInvitations} />
-              </div>
-            </div>
-            
-            {/* Main Content */}
-            <div className="lg:col-span-3">
-              <div className="space-y-6">
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="space-y-6">
           {/* Header */}
           <div className="mb-6">
             <BackButton text="Tillbaka till Jaktminnen" forceHome={true} />
@@ -530,12 +519,18 @@ export default function HuntInvitations() {
                 )}
               </div>
             </div>
-            </>
-          )}
+
+            {/* Calendar Section */}
+            <div className="mt-12">
+              <div className="bg-white rounded-lg shadow-sm border p-6">
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Min kalender</h2>
+                <HuntCalendar invitations={invitations} recipientInvitations={recipientInvitations} />
               </div>
             </div>
-          </div>
-        </main>
+            </>
+          )}
+        </div>
+      </main>
     </div>
     </div>
   );
