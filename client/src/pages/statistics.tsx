@@ -5,7 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line } from "recharts";
-import { Calendar, Target, TrendingUp, Award, MapPin, Clock, Users, BarChart3, Dog } from "lucide-react";
+import { Calendar, Target, TrendingUp, Award, MapPin, Clock, Users, BarChart3, Dog, TreePine } from "lucide-react";
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
 
@@ -298,12 +298,42 @@ export default function StatisticsPage() {
 
           {/* Charts */}
           <Tabs defaultValue="species" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-5">
-              <TabsTrigger value="species">Arter</TabsTrigger>
-              <TabsTrigger value="monthly">Månader</TabsTrigger>
-              <TabsTrigger value="properties">Jaktmarker</TabsTrigger>
-              <TabsTrigger value="time">Tid på dagen</TabsTrigger>
-              <TabsTrigger value="dogs">Hundar</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-5 h-14 bg-gradient-to-r from-forest/10 to-emerald-800/10 rounded-xl border border-emerald-200 shadow-md">
+              <TabsTrigger 
+                value="species" 
+                className="data-[state=active]:bg-emerald-600 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-emerald-100 flex items-center gap-2 font-semibold text-sm"
+              >
+                <TreePine className="w-4 h-4" />
+                Arter
+              </TabsTrigger>
+              <TabsTrigger 
+                value="monthly" 
+                className="data-[state=active]:bg-emerald-600 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-emerald-100 flex items-center gap-2 font-semibold text-sm"
+              >
+                <Calendar className="w-4 h-4" />
+                Månader
+              </TabsTrigger>
+              <TabsTrigger 
+                value="properties" 
+                className="data-[state=active]:bg-emerald-600 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-emerald-100 flex items-center gap-2 font-semibold text-sm"
+              >
+                <MapPin className="w-4 h-4" />
+                Jaktmarker
+              </TabsTrigger>
+              <TabsTrigger 
+                value="time" 
+                className="data-[state=active]:bg-emerald-600 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-emerald-100 flex items-center gap-2 font-semibold text-sm"
+              >
+                <Clock className="w-4 h-4" />
+                Tid på dagen
+              </TabsTrigger>
+              <TabsTrigger 
+                value="dogs" 
+                className="data-[state=active]:bg-emerald-600 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-emerald-100 flex items-center gap-2 font-semibold text-sm"
+              >
+                <Dog className="w-4 h-4" />
+                Hundar
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="species">
