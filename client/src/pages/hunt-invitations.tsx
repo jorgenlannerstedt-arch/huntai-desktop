@@ -443,7 +443,7 @@ export default function HuntInvitations() {
             {/* Min kalender - Left Column */}
             <div>
               <div className="bg-white rounded-lg shadow-sm border p-6">
-                <h2 className="text-xl font-semibold text-gray-900 mb-6">Min kalender</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-6">Min jaktkalender</h2>
                 <HuntCalendar invitations={invitations} recipientInvitations={recipientInvitations} />
               </div>
             </div>
