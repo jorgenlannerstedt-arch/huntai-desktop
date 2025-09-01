@@ -452,56 +452,86 @@ export default function HuntInvitations() {
             <div className="lg:col-span-2">
               <div className="bg-white rounded-lg shadow-sm border p-6">
                 <h2 className="text-xl font-semibold text-gray-900 mb-6">Arkiv</h2>
-                {invitations.filter((inv: any) => 
-                  inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
-                ).length === 0 ? (
-                  <p className="text-gray-500 text-center py-8">Inga arkiverade jaktinbjudningar</p>
-                ) : (
-                  <div className="space-y-4">
-                    {invitations.filter((inv: any) => 
-                      inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
-                    ).map((invitation: any) => (
-                      <Card key={invitation.id} className="cursor-pointer hover:shadow-md transition-shadow">
-                        <CardContent className="p-4">
-                          <div className="flex justify-between items-start mb-2">
-                            <h3 className="font-semibold text-gray-900">{invitation.title}</h3>
-                            <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
-                              {getStatusText(invitation.status)}
-                            </span>
-                          </div>
-                          <p className="text-sm text-gray-600 mb-2">{invitation.description}</p>
-                          <div className="flex justify-between items-center text-xs text-gray-500">
-                            <span>
-                              {invitation.huntDate ? new Date(invitation.huntDate).toLocaleDateString('sv-SE') : 'Inget datum satt'}
-                            </span>
-                            <span>{invitation.recipients?.length || 0} deltagare</span>
-                          </div>
-                          
-                          {/* Action buttons */}
-                          <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-gray-100">
-                            <Button 
-                              size="sm"
-                              className="bg-black text-white hover:bg-gray-800 h-8 px-3 text-xs"
-                              onClick={() => {/* Add edit handler */}}
-                            >
-                              <Eye className="h-3 w-3 mr-1" />
-                              Inbjudan
-                            </Button>
-                            <Button 
-                              size="sm"
-                              className="bg-orange-500 text-white hover:bg-orange-600 h-8 px-3 text-xs"
-                            >
-                              <Link href={`/hunt-journal/${invitation.id}`} className="flex items-center">
-                                <BookOpen className="h-3 w-3 mr-1" />
-                                Jaktjournal
-                              </Link>
-                            </Button>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                )}
+                {(() => {
+                  // Combine hosted and invited archived hunts
+                  const archivedHostedHunts = invitations.filter((inv: any) => 
+                    inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
+                  ).map((inv: any) => ({ ...inv, huntType: 'hosted' }));
+                  
+                  const archivedInvitedHunts = recipientInvitations.filter((inv: any) => 
+                    inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
+                  ).map((inv: any) => ({ ...inv, huntType: 'invited' }));
+                  
+                  const allArchivedHunts = [...archivedHostedHunts, ...archivedInvitedHunts]
+                    .sort((a, b) => new Date(b.huntDate || 0).getTime() - new Date(a.huntDate || 0).getTime());
+                  
+                  if (allArchivedHunts.length === 0) {
+                    return <p className="text-gray-500 text-center py-8">Inga arkiverade jaktinbjudningar</p>;
+                  }
+                  
+                  return (
+                    <>
+                      <div className="space-y-4">
+                        {allArchivedHunts.map((invitation: any) => (
+                          <Card key={`${invitation.huntType}-${invitation.id}`} className="cursor-pointer hover:shadow-md transition-shadow">
+                            <CardContent className="p-4">
+                              <div className="flex justify-between items-start mb-2">
+                                <div className="flex items-center gap-2">
+                                  {/* Color indicator */}
+                                  <div className={`w-3 h-3 rounded-full ${invitation.huntType === 'hosted' ? 'bg-orange-500' : 'bg-blue-500'}`}></div>
+                                  <h3 className="font-semibold text-gray-900">{invitation.title}</h3>
+                                </div>
+                                <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
+                                  {getStatusText(invitation.status)}
+                                </span>
+                              </div>
+                              <p className="text-sm text-gray-600 mb-2">{invitation.description}</p>
+                              <div className="flex justify-between items-center text-xs text-gray-500">
+                                <span>
+                                  {invitation.huntDate ? new Date(invitation.huntDate).toLocaleDateString('sv-SE') : 'Inget datum satt'}
+                                </span>
+                                <span>{invitation.recipients?.length || 0} deltagare</span>
+                              </div>
+                              
+                              {/* Action buttons */}
+                              <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-gray-100">
+                                <Button 
+                                  size="sm"
+                                  className="bg-black text-white hover:bg-gray-800 h-8 px-3 text-xs"
+                                  onClick={() => {/* Add edit handler */}}
+                                >
+                                  <Eye className="h-3 w-3 mr-1" />
+                                  Inbjudan
+                                </Button>
+                                <Button 
+                                  size="sm"
+                                  className="bg-orange-500 text-white hover:bg-orange-600 h-8 px-3 text-xs"
+                                >
+                                  <Link href={`/hunt-journal/${invitation.id}`} className="flex items-center">
+                                    <BookOpen className="h-3 w-3 mr-1" />
+                                    Jaktjournal
+                                  </Link>
+                                </Button>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                      
+                      {/* Archive Legend */}
+                      <div className="mt-6 pt-4 border-t border-gray-100 text-xs text-gray-600 flex items-center gap-4">
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                          <span>Värd för jakt</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                          <span>Inbjuden till jakt</span>
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
               </div>
             </div>
           </div>
