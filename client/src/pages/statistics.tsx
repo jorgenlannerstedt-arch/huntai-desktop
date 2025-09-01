@@ -410,13 +410,23 @@ export default function StatisticsPage() {
                 </CardHeader>
                 <CardContent>
                   <ResponsiveContainer width="100%" height={400}>
-                    <BarChart data={timeChartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="time" />
-                      <YAxis />
+                    <PieChart>
+                      <Pie
+                        data={timeChartData}
+                        cx="50%"
+                        cy="50%"
+                        labelLine={false}
+                        label={({ time, percent }) => `${time}: ${(percent * 100).toFixed(1)}%`}
+                        outerRadius={120}
+                        fill="#8884d8"
+                        dataKey="count"
+                      >
+                        {timeChartData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        ))}
+                      </Pie>
                       <Tooltip />
-                      <Bar dataKey="count" fill="#f59e0b" />
-                    </BarChart>
+                    </PieChart>
                   </ResponsiveContainer>
                 </CardContent>
               </Card>
