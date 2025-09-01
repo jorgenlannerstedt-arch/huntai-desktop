@@ -41,7 +41,8 @@ export default function SimpleTrophyUpload() {
       formData.append("file", file);
 
       console.log("Uploading image...");
-      const uploadResult = await apiRequest("/api/admin/upload", "POST", formData);
+      const uploadResponse = await apiRequest("/api/admin/upload", "POST", formData);
+      const uploadResult = await uploadResponse.json();
       
       const imageUrl = uploadResult.imageUrl;
       if (!imageUrl || typeof imageUrl !== 'string') {
