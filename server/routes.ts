@@ -3572,6 +3572,9 @@ Huntcenter
   app.get("/api/dogs/:id", isAuthenticated, async (req: any, res) => {
     try {
       const dogId = parseInt(req.params.id);
+      if (isNaN(dogId)) {
+        return res.status(400).json({ message: "Ogiltigt hund-ID" });
+      }
       const dog = await storage.getDog(dogId);
       
       if (!dog) {
@@ -3589,6 +3592,9 @@ Huntcenter
     try {
       const userId = req.user.claims.sub;
       const dogId = parseInt(req.params.id);
+      if (isNaN(dogId)) {
+        return res.status(400).json({ message: "Ogiltigt hund-ID" });
+      }
       const updates = { ...req.body };
       
       // Convert FormData strings to proper types
@@ -3628,6 +3634,9 @@ Huntcenter
     try {
       const userId = req.user.claims.sub;
       const dogId = parseInt(req.params.id);
+      if (isNaN(dogId)) {
+        return res.status(400).json({ message: "Ogiltigt hund-ID" });
+      }
       
       // Check if dog belongs to user
       const existingDog = await storage.getDog(dogId);
