@@ -52,6 +52,7 @@ export default function Friends() {
   const [searchTerm, setSearchTerm] = useState('');
   const [searchResults, setSearchResults] = useState<User[]>([]);
   const [isSearching, setIsSearching] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
   const [searchResult, setSearchResult] = useState<User | null>(null);
   const [selectedPost, setSelectedPost] = useState<any>(null);
   const [isPostDetailOpen, setIsPostDetailOpen] = useState(false);
@@ -138,6 +139,7 @@ export default function Friends() {
     if (!searchTerm.trim()) return;
     
     setIsSearching(true);
+    setHasSearched(true);
     try {
       const response = await apiRequest(`/api/users/search/${encodeURIComponent(searchTerm.trim())}`, 'GET');
       const results = await response.json();
@@ -258,6 +260,11 @@ export default function Friends() {
       });
     }
   }, [isLoading, isAuthenticated, toast]);
+
+  // Reset hasSearched when search term changes
+  useEffect(() => {
+    setHasSearched(false);
+  }, [searchTerm]);
 
   if (isLoading) {
     return <div className="min-h-screen bg-gray-50"></div>;
@@ -714,7 +721,7 @@ export default function Friends() {
                     </div>
                   )}
                   
-                  {searchTerm && searchResults.length === 0 && !isSearching && (
+                  {searchTerm && searchResults.length === 0 && !isSearching && hasSearched && (
                     <div className="mt-4 p-3 bg-gray-50 rounded-lg text-center text-sm text-gray-500">
                       Inga användare hittades för "{searchTerm}"
                     </div>
