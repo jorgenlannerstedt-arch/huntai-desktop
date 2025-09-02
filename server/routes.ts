@@ -1344,7 +1344,7 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
         .from(users)
         .where(
           and(
-            sql`(${users.username} ILIKE ${`%${query}%`} OR ${users.email} ILIKE ${`%${query}%`} OR ${users.firstName} ILIKE ${`%${query}%`} OR ${users.lastName} ILIKE ${`%${query}%`} OR CONCAT(${users.firstName}, ' ', ${users.lastName}) ILIKE ${`%${query}%`})`,
+            sql`(${users.username} ILIKE ${'%' + query + '%'} OR ${users.email} ILIKE ${'%' + query + '%'} OR ${users.firstName} ILIKE ${'%' + query + '%'} OR ${users.lastName} ILIKE ${'%' + query + '%'} OR CONCAT(${users.firstName}, ' ', ${users.lastName}) ILIKE ${'%' + query + '%'})`,
             sql`${users.id} != ${currentUserId}`
           )
         )
