@@ -176,7 +176,25 @@ export default function StatisticsPage() {
     count,
   }));
 
-  // Hunting stand distribution (Såt) - improved logic
+  // Point-in-polygon algorithm to check if hunt coordinates fall within area boundaries
+  const isPointInPolygon = (point: [number, number], polygon: number[][]) => {
+    const [lat, lng] = point;
+    let inside = false;
+    
+    for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+      const [lat1, lng1] = polygon[i];
+      const [lat2, lng2] = polygon[j];
+      
+      if (((lat1 > lat) !== (lat2 > lat)) &&
+          (lng < (lng2 - lng1) * (lat - lat1) / (lat2 - lat1) + lng1)) {
+        inside = !inside;
+      }
+    }
+    
+    return inside;
+  };
+
+  // Hunting stand distribution (Såt) - coordinate-based mapping
   const standData = processedData.reduce((acc: any, hunt) => {
     let stand = 'Okänt såt';
     
@@ -186,6 +204,24 @@ export default function StatisticsPage() {
       // Only use if it's not the same as property name (to avoid showing "Bergvik" as a hunting area)
       if (areaName !== hunt.propertyName) {
         stand = areaName;
+      }
+    }
+    
+    // If still unknown and we have coordinates, check which hunting area contains this point
+    if (stand === 'Okänt såt' && hunt.latitude && hunt.longitude) {
+      const huntPoint: [number, number] = [hunt.latitude, hunt.longitude];
+      
+      // Check each hunting area to see if the hunt coordinates fall within its boundaries
+      for (const area of allAreas) {
+        // Skip the main property area (Bergvik) - we want specific hunting areas
+        if (area.name === hunt.propertyName) continue;
+        
+        if (area.boundaryCoordinates && area.boundaryCoordinates.length > 0) {
+          if (isPointInPolygon(huntPoint, area.boundaryCoordinates)) {
+            stand = area.name;
+            break; // Found the area, stop checking
+          }
+        }
       }
     }
     
@@ -214,8 +250,6 @@ export default function StatisticsPage() {
         stand = passName;
       }
     }
-    
-    // Note: We don't use property name as fallback since that's not a specific hunting area
     
     acc[stand] = (acc[stand] || 0) + 1;
     return acc;
