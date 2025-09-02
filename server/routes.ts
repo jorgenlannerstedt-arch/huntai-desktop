@@ -2814,6 +2814,53 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  // Specific hunt invitation routes (must come before parameterized routes)
+  app.get("/api/hunt-invitations/recipient", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const userEmail = req.user.claims.email;
+      
+      // Get hunt invitations where user is a recipient
+      const invitations = await storage.getHuntInvitationsAsRecipient(userEmail);
+      res.json(invitations);
+    } catch (error) {
+      console.error("Error fetching recipient hunt invitations:", error);
+      res.status(500).json({ error: "Failed to fetch hunt invitations" });
+    }
+  });
+
+  app.get("/api/hunt-invitations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const invitations = await storage.getHuntInvitations(userId);
+      
+      // Serialize dates properly for JSON response
+      const serializedInvitations = invitations.map(invitation => ({
+        ...invitation,
+        huntDate: invitation.huntDate && !isNaN(new Date(invitation.huntDate).getTime()) ? new Date(invitation.huntDate).toISOString() : null,
+        huntEndDate: invitation.huntEndDate && !isNaN(new Date(invitation.huntEndDate).getTime()) ? new Date(invitation.huntEndDate).toISOString() : null,
+        rsvpDeadline: invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? new Date(invitation.rsvpDeadline).toISOString() : null,
+        createdAt: invitation.createdAt && !isNaN(new Date(invitation.createdAt).getTime()) ? new Date(invitation.createdAt).toISOString() : null,
+        updatedAt: invitation.updatedAt && !isNaN(new Date(invitation.updatedAt).getTime()) ? new Date(invitation.updatedAt).toISOString() : null,
+        // Include recipients and property in the response with separated names
+        recipients: (invitation.recipients || []).map(r => ({
+          ...r,
+          firstName: r.recipientFirstName || '', 
+          lastName: r.recipientLastName || '',
+          name: r.recipientName || `${r.recipientFirstName || ''} ${r.recipientLastName || ''}`.trim() || ''
+        })),
+        property: invitation.property || null,
+        // Explicitly include huntDayConfigs
+        huntDayConfigs: invitation.huntDayConfigs || [],
+      }));
+      
+      res.json(serializedInvitations);
+    } catch (error) {
+      console.error("Error fetching hunt invitations:", error);
+      res.status(500).json({ message: "Failed to fetch hunt invitations" });
+    }
+  });
+
   // Hosted hunt invitation endpoints (public access for Save the Date pages)
   app.get("/api/hunt-invitations/:huntId", async (req, res) => {
     try {
@@ -6127,7 +6174,7 @@ Huntcenter
     }
   });
 
-  // Hunt Invitation Routes
+  // Hunt Invitation Routes (POST for creating new invitations)
   app.post("/api/hunt-invitations", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
@@ -6146,52 +6193,6 @@ Huntcenter
     } catch (error) {
       console.error("Error creating hunt invitation:", error);
       res.status(500).json({ message: "Failed to create hunt invitation" });
-    }
-  });
-
-  app.get("/api/hunt-invitations/recipient", isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const userEmail = req.user.claims.email;
-      
-      // Get hunt invitations where user is a recipient
-      const invitations = await storage.getHuntInvitationsAsRecipient(userEmail);
-      res.json(invitations);
-    } catch (error) {
-      console.error("Error fetching recipient hunt invitations:", error);
-      res.status(500).json({ error: "Failed to fetch hunt invitations" });
-    }
-  });
-
-  app.get("/api/hunt-invitations", isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const invitations = await storage.getHuntInvitations(userId);
-      
-      // Serialize dates properly for JSON response
-      const serializedInvitations = invitations.map(invitation => ({
-        ...invitation,
-        huntDate: invitation.huntDate && !isNaN(new Date(invitation.huntDate).getTime()) ? new Date(invitation.huntDate).toISOString() : null,
-        huntEndDate: invitation.huntEndDate && !isNaN(new Date(invitation.huntEndDate).getTime()) ? new Date(invitation.huntEndDate).toISOString() : null,
-        rsvpDeadline: invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? new Date(invitation.rsvpDeadline).toISOString() : null,
-        createdAt: invitation.createdAt && !isNaN(new Date(invitation.createdAt).getTime()) ? new Date(invitation.createdAt).toISOString() : null,
-        updatedAt: invitation.updatedAt && !isNaN(new Date(invitation.updatedAt).getTime()) ? new Date(invitation.updatedAt).toISOString() : null,
-        // Include recipients and property in the response with separated names
-        recipients: (invitation.recipients || []).map(r => ({
-          ...r,
-          firstName: r.recipientFirstName || '', 
-          lastName: r.recipientLastName || '',
-          name: r.recipientName || `${r.recipientFirstName || ''} ${r.recipientLastName || ''}`.trim() || ''
-        })),
-        property: invitation.property || null,
-        // Explicitly include huntDayConfigs
-        huntDayConfigs: invitation.huntDayConfigs || [],
-      }));
-      
-      res.json(serializedInvitations);
-    } catch (error) {
-      console.error("Error fetching hunt invitations:", error);
-      res.status(500).json({ message: "Failed to fetch hunt invitations" });
     }
   });
 
