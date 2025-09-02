@@ -688,10 +688,13 @@ export default function Friends() {
                                   size="sm"
                                   onClick={() => {
                                     if (isAlreadyFriend) {
-                                      // Handle sending message to friend
-                                      toast({
-                                        title: "Meddelande",
-                                        description: "Meddelandefunktion kommer snart!",
+                                      // Open chat window with friend
+                                      setOpenChat({
+                                        friendId: result.id,
+                                        friendName: result.firstName && result.lastName ? 
+                                          `${result.firstName} ${result.lastName}` : 
+                                          result.email?.split('@')[0] || 'Okänd användare',
+                                        friendImage: result.profileImageUrl
                                       });
                                     } else {
                                       sendFriendRequestMutation.mutate(result.id);
