@@ -1,7 +1,8 @@
-import { ChevronLeft, Users, Settings, Bell, MapPin, Shield, ChevronDown, ChevronUp, MessageCircle, MessageSquare, X, Send, Sunset, Zap, AlertTriangle } from 'lucide-react';
+import { ChevronLeft, Users, Settings, Bell, MapPin, Shield, ChevronDown, ChevronUp, MessageCircle, MessageSquare, X, Send, Sunset, Zap, AlertTriangle, QrCode } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
+import QRCodeComponent from '@/components/qr-code';
 
 export default function HuntLeaderAdmin() {
   const queryClient = useQueryClient();
@@ -28,6 +29,7 @@ export default function HuntLeaderAdmin() {
   const [showBriefingGatheringField, setShowBriefingGatheringField] = useState(false);
   const [briefingGatheringLocation, setBriefingGatheringLocation] = useState('');
   const [showObservations, setShowObservations] = useState(false);
+  const [showQRCode, setShowQRCode] = useState(false);
   
   // Calculate sunset time for Bergvik location (59.276111, 18.385556)
   const calculateSunsetTime = () => {
@@ -1724,6 +1726,29 @@ export default function HuntLeaderAdmin() {
           )}
         </div>
 
+        {/* QR Code for Last-minute Hunters */}
+        <div className="bg-white bg-opacity-90 rounded-lg p-4">
+          <h2 
+            className="text-lg font-semibold text-gray-800 mb-4 flex items-center mt-1"
+            style={{ fontFamily: 'Rockwell, serif' }}
+          >
+            <QrCode className="w-5 h-5 mr-2" />
+            QR-kod för jakt
+          </h2>
+          
+          <button 
+            onClick={() => setShowQRCode(true)}
+            className="w-full py-4 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-left flex items-center justify-between"
+          >
+            <div className="flex items-center space-x-3">
+              <QrCode className="w-5 h-5" />
+              <div>
+                <span className="text-sm font-semibold">Visa QR-kod</span>
+                <p className="text-xs text-blue-100 mt-1">För sena jägare att gå med i jakten</p>
+              </div>
+            </div>
+          </button>
+        </div>
 
       </div>
 
@@ -1812,6 +1837,56 @@ export default function HuntLeaderAdmin() {
                 className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors text-sm font-medium"
               >
                 Starta ändå
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* QR Code Modal */}
+      {showQRCode && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 px-4">
+          <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setShowQRCode(false)} />
+          <div className="bg-white rounded-lg p-6 max-w-sm w-full mx-4 shadow-xl relative z-10">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-gray-800" style={{ fontFamily: 'Rockwell, serif' }}>
+                QR-kod för jakten
+              </h3>
+              <button
+                onClick={() => setShowQRCode(false)}
+                className="p-1 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <X className="w-5 h-5 text-gray-500" />
+              </button>
+            </div>
+            
+            <div className="text-center space-y-4">
+              <p className="text-sm text-gray-600">
+                Visa denna QR-kod för sena jägare som behöver gå med i jakten
+              </p>
+              
+              <div className="flex justify-center bg-gray-50 p-4 rounded-lg">
+                <QRCodeComponent 
+                  value={`${window.location.origin}/guest-access/hunt-28-access-token`}
+                  size={200}
+                  className="mx-auto"
+                />
+              </div>
+              
+              <div className="bg-blue-50 p-3 rounded-lg">
+                <p className="text-xs text-blue-700 font-medium">
+                  🔒 Säkert: Endast för denna jakt
+                </p>
+                <p className="text-xs text-blue-600 mt-1">
+                  Jägaren skannar koden för att få omedelbar tillgång till jakten och GPS-navigation till sitt pass
+                </p>
+              </div>
+              
+              <button
+                onClick={() => setShowQRCode(false)}
+                className="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm font-medium"
+              >
+                Stäng
               </button>
             </div>
           </div>
