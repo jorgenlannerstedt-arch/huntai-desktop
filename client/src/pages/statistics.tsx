@@ -572,7 +572,7 @@ export default function StatisticsPage() {
                                     ${index === 0 ? "bg-yellow-500 text-white" : ""}
                                     ${index === 1 ? "bg-gray-400 text-white" : ""}
                                     ${index === 2 ? "bg-amber-600 text-white" : ""}
-                                    font-bold min-w-[2rem] justify-center
+                                    font-bold min-w-[2rem] justify-center translate-y-0.5
                                   `}
                                 >
                                   #{index + 1}
