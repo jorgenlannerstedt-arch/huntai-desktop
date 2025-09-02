@@ -562,7 +562,7 @@ export default function StatisticsPage() {
                       </div>
                     ) : (
                       <div className="space-y-4">
-                        {hunterLeaderboard.filter((hunter: any) => hunter.points > 0).slice(0, 5).map((hunter: any, index: number) => (
+                        {hunterLeaderboard.filter((hunter: any) => hunter.huntCount > 0).slice(0, 5).map((hunter: any, index: number) => (
                           <div key={hunter.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                             <div className="flex items-center space-x-4">
                               <div className="flex-shrink-0">
