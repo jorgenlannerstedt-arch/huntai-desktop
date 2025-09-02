@@ -3592,6 +3592,16 @@ Huntcenter
     }
   });
 
+  app.post("/api/hunters/recalculate-points", isAuthenticated, async (req: any, res) => {
+    try {
+      await storage.recalculateAllUserPoints();
+      res.json({ message: "Poäng omberäknade för alla jägare" });
+    } catch (error) {
+      console.error("Error recalculating points:", error);
+      res.status(500).json({ message: "Misslyckades att omberäkna poäng" });
+    }
+  });
+
   app.get("/api/dogs/check-name/:name", isAuthenticated, async (req: any, res) => {
     try {
       const name = req.params.name;

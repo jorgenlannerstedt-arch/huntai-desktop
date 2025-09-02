@@ -128,6 +128,8 @@ export interface IStorage {
   updateDogPoints(name: string, pointsToAdd: number): Promise<void>;
   getDogLeaderboard(limit?: number): Promise<Array<Dog & { ownerName: string }>>;
   getHunterLeaderboard(limit?: number): Promise<Array<User & { huntCount: number; speciesCount: number; successRate: number }>>;
+  calculateHuntPoints(hunt: any): number;
+  recalculateAllUserPoints(): Promise<void>;
   processDogMentionsInHunt(huntNotes: string, isSuccessfulHunt: boolean, assignedDogName?: string): Promise<void>;
   
   // Friend operations
@@ -971,6 +973,93 @@ export class DatabaseStorage implements IStorage {
       .limit(limit);
     
     return result as Array<User & { huntCount: number; speciesCount: number; successRate: number }>;
+  }
+
+  calculateHuntPoints(hunt: any): number {
+    let points = 0;
+    
+    // Base points by species difficulty
+    const speciesPoints: Record<string, number> = {
+      'älg': 100,        // Elk - most challenging, dangerous
+      'björn': 120,      // Bear - extremely challenging
+      'vildsvin': 90,    // Wild boar - challenging, dangerous
+      'kronhjort': 80,   // Red deer - large, challenging
+      'dovhjort': 60,    // Fallow deer - medium challenge
+      'rådjur': 50,      // Roe deer - smaller, common
+      'hare': 30,        // Hare - small game
+      'and': 25,         // Duck - small, numerous
+      'gås': 35,         // Goose - larger waterfowl
+      'bäver': 70,       // Beaver - unique, challenging
+      'get': 60,         // Goat
+      'default': 40      // Default for unlisted species
+    };
+    
+    points += speciesPoints[hunt.species?.toLowerCase()] || speciesPoints.default;
+    
+    // Shot distance bonuses/penalties (promoting ethical distances)
+    if (hunt.shooting_distance) {
+      const distance = hunt.shooting_distance;
+      if (distance >= 30 && distance <= 150) {
+        // Ethical hunting distance - bonus points
+        points += Math.floor((150 - Math.abs(distance - 90)) / 10); // Max +6 at 90m
+      } else if (distance < 30) {
+        // Too close - safety concern
+        points -= 10;
+      } else if (distance > 200) {
+        // Too far - promotes risky shots
+        points -= Math.floor((distance - 200) / 10); // Penalty increases with distance
+      }
+    }
+    
+    // Vital hit bonus (clean, ethical kill)
+    if (hunt.hit_location === 1) {
+      points += 15; // Bonus for heart/lung shots
+    }
+    
+    // Shot efficiency bonus (one-shot kills)
+    if (hunt.shots_fired === 1) {
+      points += 10; // Bonus for clean one-shot kills
+    } else if (hunt.shots_fired && hunt.shots_fired > 3) {
+      points -= 5; // Penalty for excessive shots
+    }
+    
+    // Animal weight bonus (larger animals = more skill)
+    if (hunt.animal_weight) {
+      if (hunt.species?.toLowerCase() === 'älg' && hunt.animal_weight > 400) {
+        points += 10; // Bonus for large elk
+      } else if (hunt.animal_weight > 100) {
+        points += 5; // General large animal bonus
+      }
+    }
+    
+    // Age bonus (mature animals for sustainable hunting)
+    if (hunt.animal_age && hunt.animal_age >= 4) {
+      points += 5; // Bonus for hunting mature animals
+    }
+    
+    // Minimum points floor
+    return Math.max(points, 10);
+  }
+
+  async recalculateAllUserPoints(): Promise<void> {
+    // Get all hunts with their data
+    const allHunts = await db.select().from(hunts);
+    
+    // Calculate points for each user
+    const userPoints: Record<string, number> = {};
+    
+    for (const hunt of allHunts) {
+      const huntPoints = this.calculateHuntPoints(hunt);
+      userPoints[hunt.userId] = (userPoints[hunt.userId] || 0) + huntPoints;
+    }
+    
+    // Update all users' points
+    for (const [userId, totalPoints] of Object.entries(userPoints)) {
+      await db
+        .update(users)
+        .set({ points: totalPoints })
+        .where(eq(users.id, userId));
+    }
   }
 
   async processDogMentionsInHunt(huntNotes: string, isSuccessfulHunt: boolean, assignedDogName?: string): Promise<void> {
