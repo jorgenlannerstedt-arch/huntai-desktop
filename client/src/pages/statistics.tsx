@@ -648,7 +648,7 @@ export default function StatisticsPage() {
                         <div className="flex justify-between items-center">
                           <span className="text-sm text-gray-600">Totala jakter:</span>
                           <span className="font-semibold">
-                            {hunterLeaderboard.reduce((acc: number, hunter: any) => acc + (hunter.huntCount || 0), 0)}
+                            {hunterLeaderboard.reduce((acc: number, hunter: any) => acc + Number(hunter.huntCount || 0), 0)}
                           </span>
                         </div>
                         <div className="flex justify-between items-center">
