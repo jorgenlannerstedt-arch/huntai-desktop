@@ -176,33 +176,40 @@ export default function StatisticsPage() {
     count,
   }));
 
-  // Debug hunt data and area mapping
-  console.log('🎯 DEBUG: Hunt data sample:', processedData[0]);
-  console.log('🎯 DEBUG: Area mapping:', areaIdToName);
-  console.log('🎯 DEBUG: All areas data:', allAreas);
-
-  // Hunting stand distribution (Såt) - using hunting areas
+  // Hunting stand distribution (Såt) - improved logic
   const standData = processedData.reduce((acc: any, hunt) => {
     let stand = 'Okänt såt';
-    
-    console.log('🎯 Processing hunt:', {
-      id: hunt.id,
-      areaId: hunt.areaId,
-      pass: hunt.pass,
-      location: hunt.location,
-      mappedAreaName: hunt.areaId ? areaIdToName[hunt.areaId] : 'NO_AREA_ID'
-    });
     
     // First try to get area name from areaId
     if (hunt.areaId && areaIdToName[hunt.areaId]) {
       stand = areaIdToName[hunt.areaId];
     }
-    // Fallback to pass or location if no area mapping
-    else if (hunt.pass) {
-      stand = hunt.pass;
+    // Try to extract meaningful location from hunt data
+    else if (hunt.location && hunt.location.trim()) {
+      // Clean up location data
+      let location = hunt.location.trim();
+      // Check if location contains any of the known area names
+      const foundArea = allAreas.find((area: any) => 
+        location.toLowerCase().includes(area.name.toLowerCase()) ||
+        area.name.toLowerCase().includes(location.toLowerCase())
+      );
+      if (foundArea) {
+        stand = foundArea.name;
+      } else {
+        stand = location;
+      }
     }
-    else if (hunt.location) {
-      stand = hunt.location;
+    // Fallback to pass name
+    else if (hunt.pass && hunt.pass.trim()) {
+      stand = hunt.pass.trim();
+    }
+    // Try to find area by coordinates (simple proximity check)
+    else if (hunt.latitude && hunt.longitude && allAreas.length > 0) {
+      // For now, just use the main property area as fallback
+      const mainArea = allAreas.find((area: any) => area.name === hunt.propertyName);
+      if (mainArea) {
+        stand = mainArea.name;
+      }
     }
     
     acc[stand] = (acc[stand] || 0) + 1;
