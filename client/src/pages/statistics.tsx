@@ -180,37 +180,42 @@ export default function StatisticsPage() {
   const standData = processedData.reduce((acc: any, hunt) => {
     let stand = 'Okänt såt';
     
-    // First try to get area name from areaId
+    // First try to get area name from areaId (exclude property names)
     if (hunt.areaId && areaIdToName[hunt.areaId]) {
-      stand = areaIdToName[hunt.areaId];
+      const areaName = areaIdToName[hunt.areaId];
+      // Only use if it's not the same as property name (to avoid showing "Bergvik" as a hunting area)
+      if (areaName !== hunt.propertyName) {
+        stand = areaName;
+      }
     }
-    // Try to extract meaningful location from hunt data
-    else if (hunt.location && hunt.location.trim()) {
-      // Clean up location data
-      let location = hunt.location.trim();
-      // Check if location contains any of the known area names
+    
+    // If still unknown, try to extract meaningful location from hunt data
+    if (stand === 'Okänt såt' && hunt.location && hunt.location.trim()) {
+      const location = hunt.location.trim();
+      // Check if location contains any of the known area names (excluding property name)
       const foundArea = allAreas.find((area: any) => 
-        location.toLowerCase().includes(area.name.toLowerCase()) ||
-        area.name.toLowerCase().includes(location.toLowerCase())
+        area.name !== hunt.propertyName && (
+          location.toLowerCase().includes(area.name.toLowerCase()) ||
+          area.name.toLowerCase().includes(location.toLowerCase())
+        )
       );
       if (foundArea) {
         stand = foundArea.name;
-      } else {
+      } else if (location !== hunt.propertyName) {
+        // Use location only if it's not the property name
         stand = location;
       }
     }
-    // Fallback to pass name
-    else if (hunt.pass && hunt.pass.trim()) {
-      stand = hunt.pass.trim();
-    }
-    // Try to find area by coordinates (simple proximity check)
-    else if (hunt.latitude && hunt.longitude && allAreas.length > 0) {
-      // For now, just use the main property area as fallback
-      const mainArea = allAreas.find((area: any) => area.name === hunt.propertyName);
-      if (mainArea) {
-        stand = mainArea.name;
+    
+    // Fallback to pass name (if it's meaningful)
+    if (stand === 'Okänt såt' && hunt.pass && hunt.pass.trim()) {
+      const passName = hunt.pass.trim();
+      if (passName !== hunt.propertyName) {
+        stand = passName;
       }
     }
+    
+    // Note: We don't use property name as fallback since that's not a specific hunting area
     
     acc[stand] = (acc[stand] || 0) + 1;
     return acc;
