@@ -1166,6 +1166,16 @@ export default function Friends() {
                     size="sm" 
                     className="flex items-center gap-2 text-red-600 hover:text-red-700 hover:bg-red-50"
                     onClick={() => {
+                      // Update the selected post with increased like count
+                      const updatedPost = {
+                        ...selectedPost,
+                        likes: selectedPost.likes + 1
+                      };
+                      setSelectedPost(updatedPost);
+                      
+                      // Also update the post in the feed data by invalidating the query
+                      queryClient.invalidateQueries({ queryKey: ["/api/friends/feed"] });
+                      
                       toast({
                         title: "Gillad!",
                         description: "Du har gillat detta inlägg",
