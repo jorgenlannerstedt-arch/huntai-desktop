@@ -6267,6 +6267,9 @@ Huntcenter
   });
 
   app.put("/api/hunt-invitations/:id", isAuthenticated, async (req: any, res) => {
+    // Handle date fields - they come as ISO strings from client, convert to Date objects for Drizzle
+    const updateData = { ...req.body };
+    
     try {
       const invitationId = parseInt(req.params.id);
       const userId = req.user.claims.sub;
@@ -6279,9 +6282,6 @@ Huntcenter
       if (!existing || existing.creatorId !== userId) {
         return res.status(403).json({ message: "Access denied" });
       }
-      
-      // Handle date fields - they come as ISO strings from client, convert to Date objects for Drizzle
-      const updateData = { ...req.body };
       
       console.log("🔍 Raw update data received:", {
         huntDate: updateData.huntDate,
