@@ -176,9 +176,22 @@ export default function StatisticsPage() {
     count,
   }));
 
+  // Debug hunt data and area mapping
+  console.log('🎯 DEBUG: Hunt data sample:', processedData[0]);
+  console.log('🎯 DEBUG: Area mapping:', areaIdToName);
+  console.log('🎯 DEBUG: All areas data:', allAreas);
+
   // Hunting stand distribution (Såt) - using hunting areas
   const standData = processedData.reduce((acc: any, hunt) => {
     let stand = 'Okänt såt';
+    
+    console.log('🎯 Processing hunt:', {
+      id: hunt.id,
+      areaId: hunt.areaId,
+      pass: hunt.pass,
+      location: hunt.location,
+      mappedAreaName: hunt.areaId ? areaIdToName[hunt.areaId] : 'NO_AREA_ID'
+    });
     
     // First try to get area name from areaId
     if (hunt.areaId && areaIdToName[hunt.areaId]) {
