@@ -5,7 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line } from "recharts";
-import { Calendar, Target, TrendingUp, Award, MapPin, Clock, Users, BarChart3, Dog, TreePine } from "lucide-react";
+import { Calendar, Target, TrendingUp, Award, MapPin, Clock, Users, BarChart3, Dog, TreePine, User } from "lucide-react";
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
 
@@ -56,6 +56,16 @@ export default function StatisticsPage() {
     queryFn: async () => {
       const response = await fetch("/api/dogs/leaderboard?limit=20");
       if (!response.ok) throw new Error("Failed to fetch dog leaderboard");
+      return response.json();
+    }
+  });
+
+  // Fetch hunter leaderboard
+  const { data: hunterLeaderboard = [], isLoading: huntersLoading } = useQuery({
+    queryKey: ["/api/hunters/leaderboard"],
+    queryFn: async () => {
+      const response = await fetch("/api/hunters/leaderboard?limit=20");
+      if (!response.ok) throw new Error("Failed to fetch hunter leaderboard");
       return response.json();
     }
   });
@@ -298,7 +308,7 @@ export default function StatisticsPage() {
 
           {/* Charts */}
           <Tabs defaultValue="species" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-5 h-14 bg-gradient-to-r from-forest/10 to-orange-800/10 rounded-xl border border-orange-200 shadow-md">
+            <TabsList className="grid w-full grid-cols-6 h-14 bg-gradient-to-r from-forest/10 to-orange-800/10 rounded-xl border border-orange-200 shadow-md">
               <TabsTrigger 
                 value="species" 
                 className="data-[state=active]:bg-orange-600 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-orange-100 flex items-center gap-2 font-semibold text-sm"
@@ -326,6 +336,13 @@ export default function StatisticsPage() {
               >
                 <Clock className="w-4 h-4" />
                 Tid på dagen
+              </TabsTrigger>
+              <TabsTrigger 
+                value="hunters" 
+                className="data-[state=active]:bg-orange-600 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-orange-100 flex items-center gap-2 font-semibold text-sm"
+              >
+                <User className="w-4 h-4" />
+                Jägare
               </TabsTrigger>
               <TabsTrigger 
                 value="dogs" 
@@ -519,6 +536,132 @@ export default function StatisticsPage() {
                   </div>
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            <TabsContent value="hunters">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Hunter Leaderboard */}
+                <Card className="bg-white/95 backdrop-blur-sm shadow-lg">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <User className="h-5 w-5" />
+                      Jägartopplista
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    {huntersLoading ? (
+                      <div className="text-center py-8">
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-600 mx-auto"></div>
+                        <p className="text-gray-600 mt-2">Laddar topplista...</p>
+                      </div>
+                    ) : hunterLeaderboard.length === 0 ? (
+                      <div className="text-center py-8 text-gray-500">
+                        <User className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                        <p>Inga jägare registrerade än</p>
+                        <p className="text-sm mt-1">Börja jaga för att delta i topplistan</p>
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        {hunterLeaderboard.filter((hunter: any) => hunter.points > 0).slice(0, 5).map((hunter: any, index: number) => (
+                          <div key={hunter.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div className="flex items-center space-x-4">
+                              <div className="flex-shrink-0">
+                                <Badge 
+                                  variant={index < 3 ? "default" : "secondary"} 
+                                  className={`
+                                    ${index === 0 ? "bg-yellow-500 text-white" : ""}
+                                    ${index === 1 ? "bg-gray-400 text-white" : ""}
+                                    ${index === 2 ? "bg-amber-600 text-white" : ""}
+                                    font-bold min-w-[2rem] justify-center
+                                  `}
+                                >
+                                  #{index + 1}
+                                </Badge>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                {hunter.profileImageUrl ? (
+                                  <img 
+                                    src={hunter.profileImageUrl} 
+                                    alt="Profilbild"
+                                    className="w-10 h-10 rounded-full object-cover"
+                                  />
+                                ) : (
+                                  <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center">
+                                    <User className="w-5 h-5 text-orange-600" />
+                                  </div>
+                                )}
+                                <div>
+                                  <p className="font-semibold text-gray-900">
+                                    {hunter.firstName && hunter.lastName 
+                                      ? `${hunter.firstName} ${hunter.lastName}` 
+                                      : hunter.username}
+                                  </p>
+                                  <div className="text-sm text-gray-600 flex gap-3">
+                                    <span>{hunter.huntCount || 0} jakter</span>
+                                    <span>{hunter.speciesCount || 0} arter</span>
+                                    <span>{hunter.successRate || 0}% träff</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-lg font-bold text-orange-600">{hunter.points || 0}</p>
+                              <p className="text-sm text-gray-500">poäng</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+
+                {/* Hunter Statistics */}
+                <Card className="bg-white/95 backdrop-blur-sm shadow-lg">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <BarChart3 className="h-5 w-5" />
+                      Jägarstatistik
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-6">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-orange-600">{hunterLeaderboard.length}</p>
+                        <p className="text-sm text-gray-600">Registrerade jägare</p>
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600">Mest poäng:</span>
+                          <span className="font-semibold">
+                            {hunterLeaderboard.length > 0 ? hunterLeaderboard[0]?.points || 0 : 0} p
+                          </span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600">Genomsnitt poäng:</span>
+                          <span className="font-semibold">
+                            {hunterLeaderboard.length > 0 
+                              ? Math.round(hunterLeaderboard.reduce((acc: number, hunter: any) => acc + (hunter.points || 0), 0) / hunterLeaderboard.length)
+                              : 0} p
+                          </span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600">Totala jakter:</span>
+                          <span className="font-semibold">
+                            {hunterLeaderboard.reduce((acc: number, hunter: any) => acc + (hunter.huntCount || 0), 0)}
+                          </span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600">Unika arter:</span>
+                          <span className="font-semibold">
+                            {hunterLeaderboard.reduce((acc: number, hunter: any) => acc + (hunter.speciesCount || 0), 0)}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             </TabsContent>
 
             <TabsContent value="dogs">

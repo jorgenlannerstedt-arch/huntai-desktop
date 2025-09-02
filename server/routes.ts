@@ -3581,6 +3581,17 @@ Huntcenter
     }
   });
 
+  app.get("/api/hunters/leaderboard", isAuthenticated, async (req: any, res) => {
+    try {
+      const limit = parseInt(req.query.limit as string) || 10;
+      const leaderboard = await storage.getHunterLeaderboard(limit);
+      res.json(leaderboard);
+    } catch (error) {
+      console.error("Error fetching hunter leaderboard:", error);
+      res.status(500).json({ message: "Misslyckades att hämta jägartopplista" });
+    }
+  });
+
   app.get("/api/dogs/check-name/:name", isAuthenticated, async (req: any, res) => {
     try {
       const name = req.params.name;

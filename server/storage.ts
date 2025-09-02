@@ -127,6 +127,7 @@ export interface IStorage {
   checkDogNameAvailability(name: string): Promise<boolean>;
   updateDogPoints(name: string, pointsToAdd: number): Promise<void>;
   getDogLeaderboard(limit?: number): Promise<Array<Dog & { ownerName: string }>>;
+  getHunterLeaderboard(limit?: number): Promise<Array<User & { huntCount: number; speciesCount: number; successRate: number }>>;
   processDogMentionsInHunt(huntNotes: string, isSuccessfulHunt: boolean, assignedDogName?: string): Promise<void>;
   
   // Friend operations
@@ -952,6 +953,24 @@ export class DatabaseStorage implements IStorage {
       .limit(limit);
     
     return result as Array<Dog & { ownerName: string }>;
+  }
+
+  async getHunterLeaderboard(limit: number = 10): Promise<Array<User & { huntCount: number; speciesCount: number; successRate: number }>> {
+    const result = await db
+      .select({
+        ...getTableColumns(users),
+        huntCount: sql<number>`COUNT(${hunts.id})`,
+        speciesCount: sql<number>`COUNT(DISTINCT ${hunts.species})`,
+        successRate: sql<number>`ROUND((COUNT(${hunts.id})::decimal / NULLIF(COUNT(DISTINCT ${hunts.huntDate}), 0)) * 100, 1)`,
+      })
+      .from(users)
+      .leftJoin(hunts, eq(users.id, hunts.userId))
+      .groupBy(users.id)
+      .having(sql`COUNT(${hunts.id}) > 0`)
+      .orderBy(desc(users.points), desc(sql`COUNT(${hunts.id})`), desc(sql`COUNT(DISTINCT ${hunts.species})`))
+      .limit(limit);
+    
+    return result as Array<User & { huntCount: number; speciesCount: number; successRate: number }>;
   }
 
   async processDogMentionsInHunt(huntNotes: string, isSuccessfulHunt: boolean, assignedDogName?: string): Promise<void> {

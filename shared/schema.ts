@@ -42,6 +42,7 @@ export const users = pgTable("users", {
   profileImageUrl: varchar("profile_image_url"),
   country: varchar("country"), // Country code (e.g., 'SE', 'NO', 'FI')
   passwordHash: varchar("password_hash"), // Hashed password for authentication
+  points: integer("points").default(0), // Hunting achievement points
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
