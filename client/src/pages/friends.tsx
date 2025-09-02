@@ -657,40 +657,56 @@ export default function Friends() {
                     <div className="mt-4 space-y-2">
                       <h4 className="text-sm font-medium text-gray-700">Sökresultat:</h4>
                       <div className="space-y-2 max-h-60 overflow-y-auto">
-                        {searchResults.map((result) => (
-                          <div key={result.id} className="p-3 bg-gray-50 rounded-lg">
-                            <div className="flex items-center gap-3">
-                              {result.profileImageUrl ? (
-                                <img 
-                                  src={result.profileImageUrl} 
-                                  alt="Profile" 
-                                  className="w-8 h-8 rounded-full object-cover"
-                                />
-                              ) : (
-                                <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-sm">
-                                  {(result.firstName?.[0] || '') + (result.lastName?.[0] || '') || result.email?.[0] || '?'}
+                        {searchResults.map((result) => {
+                          // Check if this user is already a friend
+                          const isAlreadyFriend = friends && Array.isArray(friends) && friends.some((friend: any) => friend.id === result.id);
+                          
+                          return (
+                            <div key={result.id} className="p-3 bg-gray-50 rounded-lg">
+                              <div className="flex items-center gap-3">
+                                {result.profileImageUrl ? (
+                                  <img 
+                                    src={result.profileImageUrl} 
+                                    alt="Profile" 
+                                    className="w-8 h-8 rounded-full object-cover"
+                                  />
+                                ) : (
+                                  <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-medium text-sm">
+                                    {(result.firstName?.[0] || '') + (result.lastName?.[0] || '') || result.email?.[0] || '?'}
+                                  </div>
+                                )}
+                                <div className="flex-1 min-w-0">
+                                  <div className="font-medium text-sm text-gray-900">
+                                    {result.firstName && result.lastName ? 
+                                      `${result.firstName} ${result.lastName}` : 
+                                      result.email?.split('@')[0] || 'Okänd användare'
+                                    }
+                                  </div>
+                                  <div className="text-xs text-gray-500">{result.email}</div>
                                 </div>
-                              )}
-                              <div className="flex-1 min-w-0">
-                                <div className="font-medium text-sm text-gray-900">
-                                  {result.firstName && result.lastName ? 
-                                    `${result.firstName} ${result.lastName}` : 
-                                    result.email?.split('@')[0] || 'Okänd användare'
-                                  }
-                                </div>
-                                <div className="text-xs text-gray-500">{result.email}</div>
+                                <Button
+                                  size="sm"
+                                  onClick={() => {
+                                    if (isAlreadyFriend) {
+                                      // Handle sending message to friend
+                                      toast({
+                                        title: "Meddelande",
+                                        description: "Meddelandefunktion kommer snart!",
+                                      });
+                                    } else {
+                                      sendFriendRequestMutation.mutate(result.id);
+                                    }
+                                  }}
+                                  disabled={sendFriendRequestMutation.isPending}
+                                  className="text-xs px-3 py-1 h-7"
+                                >
+                                  {sendFriendRequestMutation.isPending ? "Skickar..." : 
+                                   isAlreadyFriend ? "Skicka meddelande" : "Skicka vänförfrågan"}
+                                </Button>
                               </div>
-                              <Button
-                                size="sm"
-                                onClick={() => sendFriendRequestMutation.mutate(result.id)}
-                                disabled={sendFriendRequestMutation.isPending}
-                                className="text-xs px-3 py-1 h-7"
-                              >
-                                {sendFriendRequestMutation.isPending ? "Skickar..." : "Skicka vänförfrågan"}
-                              </Button>
                             </div>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
                   )}
