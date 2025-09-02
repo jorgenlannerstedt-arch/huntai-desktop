@@ -878,7 +878,7 @@ export default function Settings() {
         </div>
 
         {/* Unified Settings Container */}
-        <div className="bg-white rounded-xl shadow-lg p-8">
+        <div className="bg-sage rounded-xl shadow-lg p-8">
           {/* Header Section */}
           <div className="mb-8 pb-6 border-b border-gray-200">
             <h2 className="text-2xl font-semibold text-charcoal mb-2">
