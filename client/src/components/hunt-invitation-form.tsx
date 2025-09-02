@@ -151,7 +151,16 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
   const shouldForceFullMode = forceFullMode || 
     (initialData?.status === 'active' || initialData?.status === 'aktiv') ||
     (initialData?.status === 'sent' || initialData?.status === 'skickad');
-  const [invitationType, setInvitationType] = useState<'save-the-date' | 'full'>(shouldForceFullMode ? 'full' : 'save-the-date');
+  
+  // Initialize invitation type from saved data or default behavior
+  const getInitialInvitationType = () => {
+    if (initialData?.invitationType) {
+      return initialData.invitationType as 'save-the-date' | 'full';
+    }
+    return shouldForceFullMode ? 'full' : 'save-the-date';
+  };
+  
+  const [invitationType, setInvitationType] = useState<'save-the-date' | 'full'>(getInitialInvitationType());
   
   // Track current invitation ID for preview functionality
   const [currentInvitationId, setCurrentInvitationId] = useState<number | null>(initialData?.id || null);
@@ -1130,6 +1139,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
       huntDayConfigs, // Include hunt day configurations
       radioType: radioTypeForDb, // Convert to database format
       recipients, // Include recipients with personal messages
+      invitationType, // Save invitation type (save-the-date vs full)
       ...(headerImage && { headerImageUrl: headerImage }),
       ...(mapsUrl && { mapsUrl }),
     };
