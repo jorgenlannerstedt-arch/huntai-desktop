@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -17,7 +18,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { MessageCircle, Users, UserMinus, Camera, Plus, Heart, MessageSquare, Share2, MapPin, Activity, UserPlus, Search, Send, Trash2, ChevronDown, ChevronUp } from "lucide-react";
+import { MessageCircle, Users, UserMinus, Camera, Plus, Heart, MessageSquare, Share2, MapPin, Activity, UserPlus, Search, Send, Trash2, ChevronDown, ChevronUp, Trophy } from "lucide-react";
 import type { User, Notification, WildlifeImage } from "@shared/schema";
 
 // Extended notification type with user info
@@ -583,6 +584,15 @@ export default function Friends() {
                             >
                               <MessageCircle className="w-3 h-3" />
                             </Button>
+                            <Link href={`/friend-trophies/${friend.id}`}>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="p-1 h-6 w-6 text-amber-600 hover:text-amber-700 hover:bg-amber-50"
+                              >
+                                <Trophy className="w-3 h-3" />
+                              </Button>
+                            </Link>
                             <Button
                               variant="ghost"
                               size="sm"

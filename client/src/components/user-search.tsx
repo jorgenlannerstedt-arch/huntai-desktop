@@ -30,7 +30,10 @@ export default function UserSearch() {
     queryKey: ["/api/users/search", searchQuery],
     queryFn: async () => {
       if (searchQuery.length < 2) return [];
-      const response = await fetch(`/api/users/search/${searchQuery}`);
+      const response = await fetch(`/api/users/search/${encodeURIComponent(searchQuery)}`);
+      if (!response.ok) {
+        throw new Error('Search failed');
+      }
       return await response.json();
     },
     enabled: searchQuery.length >= 2,
