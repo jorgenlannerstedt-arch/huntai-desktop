@@ -124,7 +124,7 @@ function AuthenticatedRouter() {
         <Route path="/hunt-list" component={HuntList} />
         <Route path="/hunt-list/:id" component={HuntDetail} />
         <Route path="/friends" component={Friends} />
-        <Route path="/friends/:userId" component={FriendTrophies} />
+        <Route path="/friend-trophies/:userId" component={FriendTrophies} />
         <Route path="/settings" component={Settings} />
         <Route path="/admin" component={Admin} />
         <Route path="/properties" component={Properties} />
