@@ -25,6 +25,7 @@ interface Hunt {
   propertyName?: string;
   pass?: string;
   location?: string;
+  areaId?: number;
 }
 
 interface Property {
@@ -69,6 +70,34 @@ export default function StatisticsPage() {
       return response.json();
     }
   });
+
+  // Fetch hunting areas for all properties to get area names
+  const propertyIds = properties.map((p: any) => p.id);
+  const { data: allAreas = [] } = useQuery({
+    queryKey: ["/api/hunting-areas", propertyIds],
+    queryFn: async () => {
+      const allAreas: any[] = [];
+      for (const propertyId of propertyIds) {
+        try {
+          const response = await fetch(`/api/properties/${propertyId}/areas`);
+          if (response.ok) {
+            const areas = await response.json();
+            allAreas.push(...areas);
+          }
+        } catch (error) {
+          console.warn(`Failed to fetch areas for property ${propertyId}:`, error);
+        }
+      }
+      return allAreas;
+    },
+    enabled: propertyIds.length > 0,
+  });
+
+  // Create mapping from areaId to area name
+  const areaIdToName = allAreas.reduce((acc: any, area: any) => {
+    acc[area.id] = area.name;
+    return acc;
+  }, {});
 
   // Get background image
   const { data: backgroundData } = useQuery({
@@ -147,9 +176,22 @@ export default function StatisticsPage() {
     count,
   }));
 
-  // Hunting stand distribution (Såt)
+  // Hunting stand distribution (Såt) - using hunting areas
   const standData = processedData.reduce((acc: any, hunt) => {
-    const stand = hunt.pass || hunt.location || 'Okänt såt';
+    let stand = 'Okänt såt';
+    
+    // First try to get area name from areaId
+    if (hunt.areaId && areaIdToName[hunt.areaId]) {
+      stand = areaIdToName[hunt.areaId];
+    }
+    // Fallback to pass or location if no area mapping
+    else if (hunt.pass) {
+      stand = hunt.pass;
+    }
+    else if (hunt.location) {
+      stand = hunt.location;
+    }
+    
     acc[stand] = (acc[stand] || 0) + 1;
     return acc;
   }, {});
