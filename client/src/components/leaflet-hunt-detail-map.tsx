@@ -43,14 +43,14 @@ const shotIcon = new L.DivIcon({
   className: 'shot-marker-icon',
   html: `<div style="
     background-color: #dc2626; 
-    width: 14px; 
-    height: 14px; 
+    width: 12px; 
+    height: 12px; 
     border-radius: 50%; 
     border: 2px solid white; 
     box-shadow: 0 2px 4px rgba(0,0,0,0.3);
   "></div>`,
-  iconSize: [14, 14],
-  iconAnchor: [7, 7]
+  iconSize: [12, 12],
+  iconAnchor: [6, 6]
 });
 
 export default function LeafletHuntDetailMap({ 
