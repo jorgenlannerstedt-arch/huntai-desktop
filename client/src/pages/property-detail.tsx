@@ -190,7 +190,7 @@ const getHuntingStandIcon = (standType: string) => {
           <div style="
             width: 4px; 
             height: 4px; 
-            background-color: #dc2626; 
+            background-color: white; 
             border-radius: 50%;
           "></div>
         </div>`,

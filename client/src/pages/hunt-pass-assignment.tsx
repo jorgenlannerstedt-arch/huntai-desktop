@@ -40,7 +40,7 @@ const huntingStandIcon = new L.DivIcon({
     <div style="
       width: 4px; 
       height: 4px; 
-      background-color: #dc2626; 
+      background-color: white; 
       border-radius: 50%;
     "></div>
   </div>`,
@@ -90,7 +90,7 @@ const createAssignedStandIcon = (areaNumber: number, sessionIndex: number = 0, i
       <div style="
         width: 4px; 
         height: 4px; 
-        background-color: #dc2626; 
+        background-color: white; 
         border-radius: 50%;
       "></div>
       <div style="
@@ -148,7 +148,7 @@ const createSelectedStandIcon = (sessionIndex: number = 0) => {
       <div style="
         width: 4px; 
         height: 4px; 
-        background-color: #dc2626; 
+        background-color: white; 
         border-radius: 50%;
       "></div>
     </div>`,
