@@ -136,6 +136,7 @@ function AuthenticatedRouter() {
         <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
         <Route path="/hunt-start" component={HuntStart} />
         <Route path="/statistics" component={Statistics} />
+        <Route path="/statistik" component={Statistics} />
         <Route component={NotFound} />
       </Switch>
     </HuntingModeProvider>
