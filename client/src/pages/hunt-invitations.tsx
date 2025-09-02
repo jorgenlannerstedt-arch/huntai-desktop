@@ -711,11 +711,9 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
     const dateStr = `${year}-${month}-${day}`;
     const markers = [];
     
-    // Check hosted hunts (orange markers) - include all statuses except archived
+    // Check hosted hunts (orange markers) - include all statuses including archived
     const hostedHunts = invitations.filter(inv => {
       if (!inv.huntDate) return false;
-      // Skip archived hunts for calendar display
-      if (inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived') return false;
       
       // Convert hunt dates to local date strings (YYYY-MM-DD)
       const huntStartDate = new Date(inv.huntDate);
