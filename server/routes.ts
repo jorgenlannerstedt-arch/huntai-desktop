@@ -2818,6 +2818,13 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
   app.get("/api/hunt-invitations/:huntId", async (req, res) => {
     try {
       const huntId = parseInt(req.params.huntId);
+      
+      // Validate huntId is a valid integer
+      if (isNaN(huntId) || huntId <= 0) {
+        console.log("❌ Invalid huntId provided:", req.params.huntId);
+        return res.status(400).json({ message: "Invalid hunt invitation ID" });
+      }
+      
       // Fetching hunt invitation
       const invitation = await storage.getHuntInvitation(huntId);
       
