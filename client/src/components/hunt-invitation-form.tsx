@@ -197,7 +197,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     if (initialData?.huntDayConfigs && Array.isArray(initialData.huntDayConfigs)) {
       console.log("🔄 Client: Initializing huntDayConfigs from initialData:", initialData.huntDayConfigs);
       console.log("🔄 Client: DETAILED huntDayConfigs:", JSON.stringify(initialData.huntDayConfigs, null, 2));
-      return initialData.huntDayConfigs.map(config => ({
+      return initialData.huntDayConfigs.map((config: any) => ({
         ...config,
         sameAsAbove: false // Ensure this field exists
       }));
@@ -278,10 +278,14 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     refetchInterval: 10000, // Refresh every 10 seconds for responsive updates
     refetchIntervalInBackground: true, // Continue refreshing even when tab is not active
     retry: false,
-    onSuccess: (data) => {
-      console.log('🔍 Raw API recipient data:', JSON.stringify(data, null, 2));
-    },
   });
+
+  // Log fresh recipient data when it changes
+  useEffect(() => {
+    if (freshRecipients) {
+      console.log('🔍 Raw API recipient data:', JSON.stringify(freshRecipients, null, 2));
+    }
+  }, [freshRecipients]);
 
   // Check if essential data is still loading
   const isFormLoading = propertiesLoading || securityLoading;
@@ -299,10 +303,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
         name: r.recipientName || undefined,
         phone: r.recipientPhone || undefined,
         role: r.recipientRole || "Skytt",
-        personalMessage: r.personalMessage || undefined,
-        status: r.status || 'pending',
-        specialRequests: r.specialRequests || undefined,
-        rsvpAt: r.rsvpAt || undefined
+        personalMessage: r.personalMessage || undefined
       }));
       setRecipients(formattedRecipients);
       
