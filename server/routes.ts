@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { insertShotLocationSchema, insertMapDownloadRequestSchema } from "@shared/schema";
 import { db } from "./db";
 import { users, hunts, huntImages, dogs, insertDogSchema, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations, huntInvitationStates, voiceObservations, insertVoiceObservationSchema, notifications, wildlifeObservations, insertWildlifeObservationSchema, huntingStands, wildlifeImages, insertWildlifeImageSchema } from "@shared/schema";
-import { and, or, sql, eq, desc } from "drizzle-orm";
+import { and, or, sql, eq, desc, inArray } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
 import { z } from "zod";
@@ -915,6 +915,176 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     } catch (error) {
       console.error("Error fetching hunts:", error);
       res.status(500).json({ message: "Failed to fetch hunts" });
+    }
+  });
+
+  // Comprehensive hunt history endpoint with detailed results
+  app.get("/api/hunt-history", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const page = parseInt(req.query.page as string) || 1;
+      const limit = parseInt(req.query.limit as string) || 20;
+      const species = req.query.species as string;
+      const year = req.query.year as string;
+      const offset = (page - 1) * limit;
+
+      // Get user's hunts with filters
+      let query = db.select({
+        id: hunts.id,
+        species: hunts.species,
+        animalType: hunts.animalType,
+        huntDate: hunts.huntDate,
+        huntTime: hunts.huntTime,
+        location: hunts.location,
+        pass: hunts.pass,
+        latitude: hunts.latitude,
+        longitude: hunts.longitude,
+        shotLatitude: hunts.shotLatitude,
+        shotLongitude: hunts.shotLongitude,
+        shootingDistance: hunts.shootingDistance,
+        shotsFired: hunts.shotsFired,
+        weapon: hunts.weapon,
+        ammunitionType: hunts.ammunitionType,
+        animalAge: hunts.animalAge,
+        animalWeight: hunts.animalWeight,
+        hitLocation: hunts.hitLocation,
+        notes: hunts.notes,
+        huntImageUrl: hunts.huntImageUrl,
+        dogName: hunts.dogName,
+        dogOwner: hunts.dogOwner,
+        dogBreed: hunts.dogBreed,
+        dogAge: hunts.dogAge,
+        dogRole: hunts.dogRole,
+        weatherTemp: hunts.weatherTemp,
+        weatherDescription: hunts.weatherDescription,
+        weatherWindSpeed: hunts.weatherWindSpeed,
+        weatherWindDirection: hunts.weatherWindDirection,
+        weatherHumidity: hunts.weatherHumidity,
+        weatherPressure: hunts.weatherPressure,
+        createdAt: hunts.createdAt,
+        propertyId: hunts.propertyId,
+        areaId: hunts.areaId
+      }).from(hunts).where(eq(hunts.userId, userId));
+
+      // Apply filters
+      if (species) {
+        query = query.where(and(eq(hunts.userId, userId), eq(hunts.species, species)));
+      }
+      if (year) {
+        query = query.where(and(
+          eq(hunts.userId, userId),
+          sql`EXTRACT(year FROM ${hunts.huntDate}) = ${year}`
+        ));
+      }
+
+      // Get total count for pagination
+      const totalQuery = await db.select({ count: sql<number>`count(*)` })
+        .from(hunts)
+        .where(species ? and(eq(hunts.userId, userId), eq(hunts.species, species)) : eq(hunts.userId, userId));
+      const total = totalQuery[0]?.count || 0;
+
+      // Get hunts with pagination
+      const huntResults = await query
+        .orderBy(desc(hunts.huntDate), desc(hunts.createdAt))
+        .limit(limit)
+        .offset(offset);
+
+      // Get hunt images for each hunt
+      const huntIds = huntResults.map(h => h.id);
+      const images = huntIds.length > 0 ? await db.select()
+        .from(huntImages)
+        .where(inArray(huntImages.huntId, huntIds))
+        .orderBy(desc(huntImages.isPrimary), huntImages.createdAt) : [];
+
+      // Get wildlife observations for each hunt
+      const observations = huntIds.length > 0 ? await db.select()
+        .from(wildlifeObservations)
+        .where(inArray(wildlifeObservations.huntId, huntIds))
+        .orderBy(wildlifeObservations.observationTime) : [];
+
+      // Get property names
+      const propertyIds = [...new Set(huntResults.map(h => h.propertyId).filter(Boolean))];
+      const properties = propertyIds.length > 0 ? await db.select()
+        .from(huntingProperties)
+        .where(inArray(huntingProperties.id, propertyIds)) : [];
+
+      // Combine data
+      const enrichedHunts = huntResults.map(hunt => {
+        const huntImgs = images.filter(img => img.huntId === hunt.id);
+        const huntObs = observations.filter(obs => obs.huntId === hunt.id);
+        const property = hunt.propertyId ? properties.find(p => p.id === hunt.propertyId) : null;
+
+        return {
+          ...hunt,
+          images: huntImgs,
+          observations: huntObs,
+          property: property ? {
+            id: property.id,
+            name: property.name
+          } : null,
+          // Calculate hunt statistics
+          stats: {
+            totalImages: huntImgs.length,
+            totalObservations: huntObs.length,
+            observedSpecies: [...new Set(huntObs.flatMap(obs => 
+              Array.isArray(obs.parsedAnimals) ? obs.parsedAnimals.map((a: any) => a.species) : []
+            ))],
+            hasWeatherData: !!(hunt.weatherTemp || hunt.weatherDescription),
+            hasDogInfo: !!(hunt.dogName || hunt.dogBreed),
+            hasLocationData: !!(hunt.latitude && hunt.longitude)
+          }
+        };
+      });
+
+      // Calculate summary statistics
+      const yearlyStats = await db.select({
+        year: sql<number>`EXTRACT(year FROM ${hunts.huntDate})`,
+        count: sql<number>`count(*)`,
+        species: sql<string[]>`array_agg(DISTINCT ${hunts.species})`
+      })
+      .from(hunts)
+      .where(eq(hunts.userId, userId))
+      .groupBy(sql`EXTRACT(year FROM ${hunts.huntDate})`)
+      .orderBy(sql`EXTRACT(year FROM ${hunts.huntDate}) DESC`);
+
+      const speciesStats = await db.select({
+        species: hunts.species,
+        count: sql<number>`count(*)`,
+        lastHuntDate: sql<string>`MAX(${hunts.huntDate})`,
+        avgWeight: sql<number>`AVG(${hunts.animalWeight})`,
+        totalWeight: sql<number>`SUM(${hunts.animalWeight})`
+      })
+      .from(hunts)
+      .where(eq(hunts.userId, userId))
+      .groupBy(hunts.species)
+      .orderBy(sql`count(*) DESC`);
+
+      res.json({
+        hunts: enrichedHunts,
+        pagination: {
+          page,
+          limit,
+          total,
+          totalPages: Math.ceil(total / limit),
+          hasNext: page * limit < total,
+          hasPrev: page > 1
+        },
+        filters: {
+          species,
+          year
+        },
+        summary: {
+          totalHunts: total,
+          totalSpecies: speciesStats.length,
+          yearlyStats,
+          speciesStats,
+          firstHuntDate: huntResults.length > 0 ? huntResults[huntResults.length - 1]?.huntDate : null,
+          lastHuntDate: huntResults.length > 0 ? huntResults[0]?.huntDate : null
+        }
+      });
+    } catch (error) {
+      console.error("Error fetching hunt history:", error);
+      res.status(500).json({ message: "Failed to fetch hunt history" });
     }
   });
 

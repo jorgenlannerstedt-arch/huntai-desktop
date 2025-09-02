@@ -4,7 +4,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Calendar, Clock, Users, MapPin, Plus, Send, Eye, Edit, Trash2, Mail, Map, CheckCircle, XCircle, Clock4, BookOpen } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calendar, Clock, Users, MapPin, Plus, Send, Eye, Edit, Trash2, Mail, Map, CheckCircle, XCircle, Clock4, BookOpen, History, Target, Camera, Cloud, Binoculars, TrendingUp, Filter } from "lucide-react";
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
 import HuntInvitationForm from "@/components/hunt-invitation-form";
@@ -65,6 +67,12 @@ export default function HuntInvitations() {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [selectedInvitation, setSelectedInvitation] = useState<any>(null);
   const [showEditForm, setShowEditForm] = useState(false);
+  
+  // Hunt history state
+  const [selectedSpecies, setSelectedSpecies] = useState<string>("");
+  const [selectedYear, setSelectedYear] = useState<string>("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [activeTab, setActiveTab] = useState("invitations");
 
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -79,6 +87,13 @@ export default function HuntInvitations() {
   // Fetch hunt invitations where user is a recipient
   const { data: recipientInvitations = [] } = useQuery<any[]>({
     queryKey: ['/api/hunt-invitations/recipient'],
+  });
+
+  // Fetch comprehensive hunt history
+  const { data: huntHistory, isLoading: isHistoryLoading } = useQuery({
+    queryKey: ['/api/hunt-history', { species: selectedSpecies, year: selectedYear, page: currentPage }],
+    enabled: activeTab === "history",
+    staleTime: 5 * 60 * 1000, // Cache for 5 minutes
   });
 
   // Auto-update hunt invitation statuses based on dates
@@ -438,102 +453,254 @@ export default function HuntInvitations() {
             </>
           )}
 
-          {/* Two-column grid: Calendar on left, Archive on right */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12">
-            {/* Min kalender - Left Column (1/3) */}
-            <div>
-              <div className="bg-white rounded-lg shadow-sm border p-6">
-                <h2 className="text-xl font-semibold text-gray-900 mb-6">Min jaktkalender</h2>
-                <HuntCalendar invitations={invitations} recipientInvitations={recipientInvitations} />
-              </div>
-            </div>
+          {/* Main Tabs Section */}
+          <div className="mt-12">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="grid w-full grid-cols-2 mb-8">
+                <TabsTrigger value="invitations" className="flex items-center gap-2">
+                  <Send className="h-4 w-4" />
+                  Inbjudningar & Kalender
+                </TabsTrigger>
+                <TabsTrigger value="history" className="flex items-center gap-2">
+                  <History className="h-4 w-4" />
+                  Jakthistorik
+                </TabsTrigger>
+              </TabsList>
 
-            {/* Arkiv - Right Column (2/3) */}
-            <div className="lg:col-span-2">
-              <div className="bg-white rounded-lg shadow-sm border p-6">
-                <h2 className="text-xl font-semibold text-gray-900 mb-6">Arkiv</h2>
-                {(() => {
-                  // Combine hosted and invited archived hunts
-                  const archivedHostedHunts = invitations.filter((inv: any) => 
-                    inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
-                  ).map((inv: any) => ({ ...inv, huntType: 'hosted' }));
-                  
-                  const archivedInvitedHunts = recipientInvitations.filter((inv: any) => 
-                    inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
-                  ).map((inv: any) => ({ ...inv, huntType: 'invited' }));
-                  
-                  const allArchivedHunts = [...archivedHostedHunts, ...archivedInvitedHunts]
-                    .sort((a, b) => new Date(b.huntDate || 0).getTime() - new Date(a.huntDate || 0).getTime());
-                  
-                  if (allArchivedHunts.length === 0) {
-                    return <p className="text-gray-500 text-center py-8">Inga arkiverade jaktinbjudningar</p>;
-                  }
-                  
-                  return (
-                    <>
-                      <div className="space-y-4">
-                        {allArchivedHunts.map((invitation: any) => (
-                          <Card key={`${invitation.huntType}-${invitation.id}`} className="cursor-pointer hover:shadow-md transition-shadow">
-                            <CardContent className="p-4">
-                              <div className="flex justify-between items-start mb-2">
-                                <div className="flex items-center gap-2">
-                                  {/* Color indicator */}
-                                  <div className={`w-2 h-2 rounded-full ${invitation.huntType === 'hosted' ? 'bg-orange-500' : 'bg-blue-500'}`}></div>
-                                  <h3 className="font-semibold text-gray-900">{invitation.title}</h3>
-                                </div>
-                                <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
-                                  {getStatusText(invitation.status)}
-                                </span>
+              {/* Hunt Invitations Tab */}
+              <TabsContent value="invitations">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  {/* Min kalender - Left Column (1/3) */}
+                  <div>
+                    <div className="bg-white rounded-lg shadow-sm border p-6">
+                      <h2 className="text-xl font-semibold text-gray-900 mb-6">Min jaktkalender</h2>
+                      <HuntCalendar invitations={invitations} recipientInvitations={recipientInvitations} />
+                    </div>
+                  </div>
+
+                  {/* Arkiv - Right Column (2/3) */}
+                  <div className="lg:col-span-2">
+                    <div className="bg-white rounded-lg shadow-sm border p-6">
+                      <h2 className="text-xl font-semibold text-gray-900 mb-6">Arkiv</h2>
+                      {(() => {
+                        // Combine hosted and invited archived hunts
+                        const archivedHostedHunts = invitations.filter((inv: any) => 
+                          inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
+                        ).map((inv: any) => ({ ...inv, huntType: 'hosted' }));
+                        
+                        const archivedInvitedHunts = recipientInvitations.filter((inv: any) => 
+                          inv.status === 'completed' || inv.status === 'arkiv' || inv.status === 'archive' || inv.status === 'archived'
+                        ).map((inv: any) => ({ ...inv, huntType: 'invited' }));
+                        
+                        const allArchivedHunts = [...archivedHostedHunts, ...archivedInvitedHunts]
+                          .sort((a, b) => new Date(b.huntDate || 0).getTime() - new Date(a.huntDate || 0).getTime());
+                        
+                        if (allArchivedHunts.length === 0) {
+                          return <p className="text-gray-500 text-center py-8">Inga arkiverade jaktinbjudningar</p>;
+                        }
+                        
+                        return (
+                          <>
+                            <div className="space-y-4">
+                              {allArchivedHunts.map((invitation: any) => (
+                                <Card key={`${invitation.huntType}-${invitation.id}`} className="cursor-pointer hover:shadow-md transition-shadow">
+                                  <CardContent className="p-4">
+                                    <div className="flex justify-between items-start mb-2">
+                                      <div className="flex items-center gap-2">
+                                        {/* Color indicator */}
+                                        <div className={`w-2 h-2 rounded-full ${invitation.huntType === 'hosted' ? 'bg-orange-500' : 'bg-blue-500'}`}></div>
+                                        <h3 className="font-semibold text-gray-900">{invitation.title}</h3>
+                                      </div>
+                                      <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
+                                        {getStatusText(invitation.status)}
+                                      </span>
+                                    </div>
+                                    <p className="text-sm text-gray-600 mb-2">{invitation.description}</p>
+                                    <div className="flex justify-between items-center text-xs text-gray-500">
+                                      <span>
+                                        {invitation.huntDate ? new Date(invitation.huntDate).toLocaleDateString('sv-SE') : 'Inget datum satt'}
+                                      </span>
+                                      <span>{invitation.recipients?.length || 0} deltagare</span>
+                                    </div>
+                                    
+                                    {/* Action buttons */}
+                                    <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-gray-100">
+                                      <Button 
+                                        size="sm"
+                                        className="bg-black text-white hover:bg-gray-800 h-8 px-3 text-xs"
+                                        onClick={() => {/* Add edit handler */}}
+                                      >
+                                        <Eye className="h-3 w-3 mr-1" />
+                                        Inbjudan
+                                      </Button>
+                                      <Button 
+                                        size="sm"
+                                        className="bg-orange-500 text-white hover:bg-orange-600 h-8 px-3 text-xs"
+                                      >
+                                        <Link href={`/hunt-journal/${invitation.id}`} className="flex items-center">
+                                          <BookOpen className="h-3 w-3 mr-1" />
+                                          Jaktjournal
+                                        </Link>
+                                      </Button>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+                              ))}
+                            </div>
+                            {/* Archive Legend */}
+                            <div className="mt-6 pt-4 border-t border-gray-100 text-xs text-gray-600 flex items-center gap-4">
+                              <div className="flex items-center gap-2">
+                                <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                                <span>Värd för jakt</span>
                               </div>
-                              <p className="text-sm text-gray-600 mb-2">{invitation.description}</p>
-                              <div className="flex justify-between items-center text-xs text-gray-500">
-                                <span>
-                                  {invitation.huntDate ? new Date(invitation.huntDate).toLocaleDateString('sv-SE') : 'Inget datum satt'}
-                                </span>
-                                <span>{invitation.recipients?.length || 0} deltagare</span>
+                              <div className="flex items-center gap-2">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span>Inbjuden till jakt</span>
                               </div>
-                              
-                              {/* Action buttons */}
-                              <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-gray-100">
-                                <Button 
-                                  size="sm"
-                                  className="bg-black text-white hover:bg-gray-800 h-8 px-3 text-xs"
-                                  onClick={() => {/* Add edit handler */}}
-                                >
-                                  <Eye className="h-3 w-3 mr-1" />
-                                  Inbjudan
-                                </Button>
-                                <Button 
-                                  size="sm"
-                                  className="bg-orange-500 text-white hover:bg-orange-600 h-8 px-3 text-xs"
-                                >
-                                  <Link href={`/hunt-journal/${invitation.id}`} className="flex items-center">
-                                    <BookOpen className="h-3 w-3 mr-1" />
-                                    Jaktjournal
-                                  </Link>
-                                </Button>
-                              </div>
-                            </CardContent>
-                          </Card>
-                        ))}
+                            </div>
+                          </>
+                        );
+                      })()}
+                    </div>
+                  </div>
+                </div>
+              </TabsContent>
+
+              {/* Hunt History Tab */}
+              <TabsContent value="history">
+                <div className="space-y-6">
+                  {/* Hunt History Header with Filters */}
+                  <div className="bg-white rounded-lg shadow-sm border p-6">
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                      <div>
+                        <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                          <Target className="h-6 w-6 text-orange-500" />
+                          Jakthistorik
+                        </h2>
+                        <p className="text-gray-600 mt-1">Dina genomförda jakter med resultat och statistik</p>
                       </div>
-                      {/* Archive Legend */}
-                      <div className="mt-6 pt-4 border-t border-gray-100 text-xs text-gray-600 flex items-center gap-4">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                          <span>Värd för jakt</span>
+                      
+                      {/* Filters */}
+                      <div className="flex flex-col sm:flex-row gap-3">
+                        <Select value={selectedSpecies} onValueChange={(value) => {
+                          setSelectedSpecies(value);
+                          setCurrentPage(1);
+                        }}>
+                          <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Välj viltslag" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="">Alla viltslag</SelectItem>
+                            {huntHistory?.summary?.speciesStats?.map((species: any) => (
+                              <SelectItem key={species.species} value={species.species}>
+                                {species.species} ({species.count})
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        
+                        <Select value={selectedYear} onValueChange={(value) => {
+                          setSelectedYear(value);
+                          setCurrentPage(1);
+                        }}>
+                          <SelectTrigger className="w-[140px]">
+                            <SelectValue placeholder="Välj år" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="">Alla år</SelectItem>
+                            {huntHistory?.summary?.yearlyStats?.map((year: any) => (
+                              <SelectItem key={year.year} value={year.year.toString()}>
+                                {year.year} ({year.count})
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    {/* Quick Statistics */}
+                    {huntHistory?.summary && (
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <div className="bg-orange-50 rounded-lg p-4 text-center">
+                          <div className="text-2xl font-bold text-orange-600">{huntHistory.summary.totalHunts}</div>
+                          <div className="text-sm text-orange-700">Totala jakter</div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                          <span>Inbjuden till jakt</span>
+                        <div className="bg-green-50 rounded-lg p-4 text-center">
+                          <div className="text-2xl font-bold text-green-600">{huntHistory.summary.totalSpecies}</div>
+                          <div className="text-sm text-green-700">Viltslag</div>
+                        </div>
+                        <div className="bg-blue-50 rounded-lg p-4 text-center">
+                          <div className="text-2xl font-bold text-blue-600">
+                            {huntHistory.hunts?.reduce((sum: number, hunt: any) => sum + (hunt.images?.length || 0), 0) || 0}
+                          </div>
+                          <div className="text-sm text-blue-700">Foton</div>
+                        </div>
+                        <div className="bg-purple-50 rounded-lg p-4 text-center">
+                          <div className="text-2xl font-bold text-purple-600">
+                            {huntHistory.hunts?.reduce((sum: number, hunt: any) => sum + (hunt.observations?.length || 0), 0) || 0}
+                          </div>
+                          <div className="text-sm text-purple-700">Observationer</div>
                         </div>
                       </div>
-                    </>
-                  );
-                })()}
-              </div>
-            </div>
+                    )}
+                  </div>
+
+                  {/* Hunt History Cards */}
+                  {isHistoryLoading ? (
+                    <div className="text-center py-12">
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500 mx-auto"></div>
+                      <p className="text-gray-500 mt-4">Laddar jakthistorik...</p>
+                    </div>
+                  ) : huntHistory?.hunts?.length === 0 ? (
+                    <Card className="text-center py-12">
+                      <CardContent>
+                        <Target className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+                        <h3 className="text-lg font-semibold text-gray-900 mb-2">Inga jakter funna</h3>
+                        <p className="text-gray-600">
+                          {selectedSpecies || selectedYear 
+                            ? "Inga jakter matchar de valda filtren" 
+                            : "Du har inga registrerade jakter än"
+                          }
+                        </p>
+                      </CardContent>
+                    </Card>
+                  ) : (
+                    <div className="space-y-6">
+                      {huntHistory?.hunts?.map((hunt: any) => (
+                        <HuntHistoryCard key={hunt.id} hunt={hunt} />
+                      ))}
+                      
+                      {/* Pagination */}
+                      {huntHistory?.pagination && huntHistory.pagination.totalPages > 1 && (
+                        <div className="flex justify-center items-center gap-2 mt-8">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={!huntHistory.pagination.hasPrev}
+                            onClick={() => setCurrentPage(currentPage - 1)}
+                          >
+                            Föregående
+                          </Button>
+                          <span className="text-sm text-gray-600">
+                            Sida {huntHistory.pagination.page} av {huntHistory.pagination.totalPages}
+                          </span>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={!huntHistory.pagination.hasNext}
+                            onClick={() => setCurrentPage(currentPage + 1)}
+                          >
+                            Nästa
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </TabsContent>
+            </Tabs>
           </div>
+
         </div>
       </main>
     </div>
@@ -858,5 +1025,314 @@ const HuntCalendar = ({ invitations, recipientInvitations }: { invitations: any[
         </div>
       </div>
     </div>
+  );
+};
+
+// HuntHistoryCard component for displaying detailed hunt results
+const HuntHistoryCard = ({ hunt }: { hunt: any }) => {
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('sv-SE', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  };
+
+  const formatTime = (timeString: string) => {
+    if (!timeString) return '';
+    return timeString.slice(0, 5); // HH:MM format
+  };
+
+  return (
+    <Card className="overflow-hidden hover:shadow-lg transition-shadow">
+      <CardContent className="p-0">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-0">
+          {/* Left Column - Main Hunt Info */}
+          <div className="lg:col-span-2 p-6">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h3 className="text-xl font-semibold text-gray-900 flex items-center gap-2">
+                  <Target className="h-5 w-5 text-orange-500" />
+                  {hunt.species}
+                  {hunt.animalType && hunt.animalType !== hunt.species && (
+                    <span className="text-sm text-gray-500">({hunt.animalType})</span>
+                  )}
+                </h3>
+                <div className="flex items-center gap-4 text-sm text-gray-600 mt-1">
+                  <span className="flex items-center gap-1">
+                    <Calendar className="h-4 w-4" />
+                    {formatDate(hunt.huntDate)}
+                  </span>
+                  {hunt.huntTime && (
+                    <span className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {formatTime(hunt.huntTime)}
+                    </span>
+                  )}
+                  {hunt.property && (
+                    <span className="flex items-center gap-1">
+                      <MapPin className="h-4 w-4" />
+                      {hunt.property.name}
+                    </span>
+                  )}
+                </div>
+              </div>
+              
+              {/* Quick Stats */}
+              <div className="flex gap-3">
+                {hunt.stats.totalImages > 0 && (
+                  <div className="flex items-center gap-1 text-xs bg-blue-50 px-2 py-1 rounded-full">
+                    <Camera className="h-3 w-3 text-blue-600" />
+                    <span className="text-blue-700">{hunt.stats.totalImages}</span>
+                  </div>
+                )}
+                {hunt.stats.totalObservations > 0 && (
+                  <div className="flex items-center gap-1 text-xs bg-green-50 px-2 py-1 rounded-full">
+                    <Binoculars className="h-3 w-3 text-green-600" />
+                    <span className="text-green-700">{hunt.stats.totalObservations}</span>
+                  </div>
+                )}
+                {hunt.stats.hasWeatherData && (
+                  <div className="flex items-center gap-1 text-xs bg-purple-50 px-2 py-1 rounded-full">
+                    <Cloud className="h-3 w-3 text-purple-600" />
+                    <span className="text-purple-700">Väder</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Hunt Details Grid */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+              {hunt.location && (
+                <div>
+                  <div className="text-xs text-gray-500 uppercase tracking-wide">Plats</div>
+                  <div className="text-sm font-medium text-gray-900">{hunt.location}</div>
+                </div>
+              )}
+              {hunt.pass && (
+                <div>
+                  <div className="text-xs text-gray-500 uppercase tracking-wide">Pass</div>
+                  <div className="text-sm font-medium text-gray-900">{hunt.pass}</div>
+                </div>
+              )}
+              {hunt.shootingDistance && (
+                <div>
+                  <div className="text-xs text-gray-500 uppercase tracking-wide">Avstånd</div>
+                  <div className="text-sm font-medium text-gray-900">{hunt.shootingDistance}m</div>
+                </div>
+              )}
+              {hunt.animalWeight && (
+                <div>
+                  <div className="text-xs text-gray-500 uppercase tracking-wide">Vikt</div>
+                  <div className="text-sm font-medium text-gray-900">{hunt.animalWeight}kg</div>
+                </div>
+              )}
+              {hunt.weapon && (
+                <div>
+                  <div className="text-xs text-gray-500 uppercase tracking-wide">Vapen</div>
+                  <div className="text-sm font-medium text-gray-900">{hunt.weapon}</div>
+                </div>
+              )}
+              {hunt.ammunitionType && (
+                <div>
+                  <div className="text-xs text-gray-500 uppercase tracking-wide">Ammunition</div>
+                  <div className="text-sm font-medium text-gray-900">{hunt.ammunitionType}</div>
+                </div>
+              )}
+              {hunt.shotsFired && (
+                <div>
+                  <div className="text-xs text-gray-500 uppercase tracking-wide">Skott</div>
+                  <div className="text-sm font-medium text-gray-900">{hunt.shotsFired}</div>
+                </div>
+              )}
+              {hunt.hitLocation && (
+                <div>
+                  <div className="text-xs text-gray-500 uppercase tracking-wide">Träffplats</div>
+                  <div className="text-sm font-medium text-gray-900">{hunt.hitLocation}</div>
+                </div>
+              )}
+            </div>
+
+            {/* Dog Information */}
+            {hunt.stats.hasDogInfo && (
+              <div className="mb-4 p-3 bg-amber-50 rounded-lg border border-amber-200">
+                <h4 className="text-sm font-medium text-amber-800 mb-2">Hundinformation</h4>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                  {hunt.dogName && (
+                    <div>
+                      <span className="text-amber-600">Namn:</span>
+                      <span className="ml-1 text-amber-800 font-medium">{hunt.dogName}</span>
+                    </div>
+                  )}
+                  {hunt.dogBreed && (
+                    <div>
+                      <span className="text-amber-600">Ras:</span>
+                      <span className="ml-1 text-amber-800 font-medium">{hunt.dogBreed}</span>
+                    </div>
+                  )}
+                  {hunt.dogAge && (
+                    <div>
+                      <span className="text-amber-600">Ålder:</span>
+                      <span className="ml-1 text-amber-800 font-medium">{hunt.dogAge}</span>
+                    </div>
+                  )}
+                  {hunt.dogOwner && (
+                    <div>
+                      <span className="text-amber-600">Ägare:</span>
+                      <span className="ml-1 text-amber-800 font-medium">{hunt.dogOwner}</span>
+                    </div>
+                  )}
+                  {hunt.dogRole && (
+                    <div>
+                      <span className="text-amber-600">Roll:</span>
+                      <span className="ml-1 text-amber-800 font-medium">{hunt.dogRole}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Weather Information */}
+            {hunt.stats.hasWeatherData && (
+              <div className="mb-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                <h4 className="text-sm font-medium text-blue-800 mb-2 flex items-center gap-1">
+                  <Cloud className="h-4 w-4" />
+                  Väderförhållanden
+                </h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                  {hunt.weatherTemp && (
+                    <div>
+                      <span className="text-blue-600">Temperatur:</span>
+                      <span className="ml-1 text-blue-800 font-medium">{hunt.weatherTemp}°C</span>
+                    </div>
+                  )}
+                  {hunt.weatherDescription && (
+                    <div>
+                      <span className="text-blue-600">Beskrivning:</span>
+                      <span className="ml-1 text-blue-800 font-medium">{hunt.weatherDescription}</span>
+                    </div>
+                  )}
+                  {hunt.weatherWindSpeed && (
+                    <div>
+                      <span className="text-blue-600">Vind:</span>
+                      <span className="ml-1 text-blue-800 font-medium">{hunt.weatherWindSpeed} m/s</span>
+                    </div>
+                  )}
+                  {hunt.weatherHumidity && (
+                    <div>
+                      <span className="text-blue-600">Luftfuktighet:</span>
+                      <span className="ml-1 text-blue-800 font-medium">{hunt.weatherHumidity}%</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Wildlife Observations */}
+            {hunt.observations && hunt.observations.length > 0 && (
+              <div className="mb-4 p-3 bg-green-50 rounded-lg border border-green-200">
+                <h4 className="text-sm font-medium text-green-800 mb-2 flex items-center gap-1">
+                  <Binoculars className="h-4 w-4" />
+                  Viltobservationer ({hunt.observations.length})
+                </h4>
+                <div className="space-y-2">
+                  {hunt.observations.slice(0, 3).map((obs: any, index: number) => (
+                    <div key={index} className="text-xs">
+                      <span className="text-green-600">
+                        {obs.observationTime ? new Date(obs.observationTime).toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' }) : ''}:
+                      </span>
+                      <span className="ml-1 text-green-800">
+                        {obs.observationText || 'Observation registrerad'}
+                      </span>
+                      {obs.parsedAnimals && obs.parsedAnimals.length > 0 && (
+                        <div className="ml-4 text-green-700">
+                          {obs.parsedAnimals.map((animal: any, idx: number) => (
+                            <span key={idx} className="mr-2">
+                              {animal.species} ({animal.type})
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  {hunt.observations.length > 3 && (
+                    <div className="text-xs text-green-600">
+                      ... och {hunt.observations.length - 3} fler observationer
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Notes */}
+            {hunt.notes && (
+              <div className="mb-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                <h4 className="text-sm font-medium text-gray-800 mb-2">Anteckningar</h4>
+                <p className="text-sm text-gray-700">{hunt.notes}</p>
+              </div>
+            )}
+          </div>
+
+          {/* Right Column - Images */}
+          <div className="lg:border-l border-gray-200 p-6">
+            <h4 className="text-sm font-medium text-gray-800 mb-3 flex items-center gap-1">
+              <Camera className="h-4 w-4" />
+              Bilder ({hunt.stats.totalImages})
+            </h4>
+            
+            {hunt.images && hunt.images.length > 0 ? (
+              <div className="space-y-3">
+                {hunt.images.slice(0, 4).map((image: any, index: number) => (
+                  <div key={image.id} className="relative">
+                    <img
+                      src={image.imageUrl}
+                      alt={`Hunt photo ${index + 1}`}
+                      className="w-full h-32 object-cover rounded-lg border border-gray-200"
+                    />
+                    {image.isPrimary && (
+                      <div className="absolute top-2 left-2 bg-orange-500 text-white text-xs px-2 py-1 rounded-full">
+                        Huvudbild
+                      </div>
+                    )}
+                  </div>
+                ))}
+                {hunt.images.length > 4 && (
+                  <div className="text-center text-xs text-gray-500 py-2">
+                    +{hunt.images.length - 4} fler bilder
+                  </div>
+                )}
+              </div>
+            ) : hunt.huntImageUrl ? (
+              <div className="relative">
+                <img
+                  src={hunt.huntImageUrl}
+                  alt="Hunt photo"
+                  className="w-full h-32 object-cover rounded-lg border border-gray-200"
+                />
+              </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center h-32 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+                <Camera className="h-8 w-8 text-gray-400 mb-2" />
+                <span className="text-xs text-gray-500">Inga bilder</span>
+              </div>
+            )}
+
+            {/* Action Buttons */}
+            <div className="mt-4 space-y-2">
+              <Button size="sm" className="w-full bg-orange-500 hover:bg-orange-600 text-white">
+                <Eye className="h-3 w-3 mr-2" />
+                Visa detaljer
+              </Button>
+              {hunt.stats.totalImages > 0 && (
+                <Button size="sm" variant="outline" className="w-full">
+                  <Camera className="h-3 w-3 mr-2" />
+                  Visa alla bilder
+                </Button>
+              )}
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   );
 };
