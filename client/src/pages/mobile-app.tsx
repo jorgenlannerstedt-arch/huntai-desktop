@@ -9,6 +9,7 @@ import HuntVerification from '@/components/mobile/hunt-verification';
 import MapboxHuntNavigation from '@/components/mobile/MapboxHuntNavigation';
 import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
 import NavigateToStand from '@/components/mobile/NavigateToStand';
+import HuntSelection from '@/components/mobile/hunt-selection';
 
 import { 
   useMobileAuth, 
@@ -26,12 +27,13 @@ import { useQuery } from '@tanstack/react-query';
 import callingBackgroundImage from "@assets/Figma/ Web Save date/images/calling.jpg";
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'loading' | 'hunt-connect-prompt' | 'property-selection' | 'navigate-to-stand' | 'authenticated' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'loading' | 'hunt-connect-prompt' | 'property-selection' | 'hunt-selection' | 'navigate-to-stand' | 'authenticated' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation'>('loading');
   
   // State for startup logic scenarios
   const [startupData, setStartupData] = useState<any>(null);
   const [selectedProperty, setSelectedProperty] = useState<any>(null);
   const [huntToConnect, setHuntToConnect] = useState<any>(null);
+  const [availableHunts, setAvailableHunts] = useState<any[]>([]);
   const [hasConnectedToHunt, setHasConnectedToHunt] = useState(false); // Track if user connected
   
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
@@ -94,6 +96,20 @@ export default function MobileApp() {
     initializeApp();
   }, []);
 
+  // Helper function to load hunt and property data
+  const loadHuntAndProperty = async (hunt: any) => {
+    console.log('🎯 LOADING HUNT:', hunt.title, 'Property ID:', hunt.propertyId);
+    
+    // Load property data for the hunt
+    const propertyResponse = await fetch(`/api/properties/${hunt.propertyId}`);
+    if (propertyResponse.ok) {
+      const propertyData = await propertyResponse.json();
+      console.log('🏠 PROPERTY LOADED:', propertyData.name, 'Boundaries:', propertyData.boundaryCoordinates?.length);
+      setSelectedProperty(propertyData);
+      setHuntToConnect(hunt);
+    }
+  };
+
   const initializeApp = async () => {
     // Development mode: Check for ?dev=true in URL to show prototypes
     const urlParams = new URLSearchParams(window.location.search);
@@ -115,23 +131,49 @@ export default function MobileApp() {
     if (isAuthenticated && user) {
       await cacheEssentialData(user);
       
-      // FIXED: Load active hunts to provide proper context
+      // ENHANCED: Load active hunts and handle multiple hunt selection
       try {
         const activeHuntsResponse = await fetch('/api/my-active-hunts');
         if (activeHuntsResponse.ok) {
           const activeHuntsData = await activeHuntsResponse.json();
           if (activeHuntsData && activeHuntsData.hasActiveHunts && activeHuntsData.hunts?.length > 0) {
-            const activeHunt = activeHuntsData.hunts[0];
-            console.log('🎯 ACTIVE HUNT DETECTED:', activeHunt.title, 'Property ID:', activeHunt.propertyId);
+            const hunts = activeHuntsData.hunts;
+            console.log('🎯 ACTIVE HUNTS DETECTED:', hunts.length, 'hunts available');
             
-            // Load property data for the active hunt
-            const propertyResponse = await fetch(`/api/properties/${activeHunt.propertyId}`);
-            if (propertyResponse.ok) {
-              const propertyData = await propertyResponse.json();
-              console.log('🏠 PROPERTY LOADED:', propertyData.name, 'Boundaries:', propertyData.boundaryCoordinates?.length);
-              setSelectedProperty(propertyData);
-              setHuntToConnect(activeHunt);
+            // Check if user has already selected a hunt
+            const savedHuntSelection = localStorage.getItem('selectedHuntId');
+            const savedHuntTimestamp = localStorage.getItem('selectedHuntTimestamp');
+            
+            // Clear saved selection if it's older than 24 hours or hunt not found
+            const isSelectionExpired = savedHuntTimestamp && (Date.now() - parseInt(savedHuntTimestamp)) > (24 * 60 * 60 * 1000);
+            const savedHunt = savedHuntSelection && !isSelectionExpired ? hunts.find((h: any) => h.id.toString() === savedHuntSelection) : null;
+            
+            if (isSelectionExpired || (savedHuntSelection && !savedHunt)) {
+              console.log('🗑️ CLEARING EXPIRED/INVALID HUNT SELECTION');
+              localStorage.removeItem('selectedHuntId');
+              localStorage.removeItem('selectedHuntTimestamp');
             }
+            
+            if (hunts.length === 1) {
+              // Single hunt - proceed directly
+              const activeHunt = hunts[0];
+              await loadHuntAndProperty(activeHunt);
+              setCurrentScreen('navigate-to-stand');
+            } else if (hunts.length > 1 && savedHunt) {
+              // Multiple hunts but user has a valid saved selection
+              console.log('🎯 USING SAVED HUNT SELECTION:', savedHunt.title);
+              await loadHuntAndProperty(savedHunt);
+              setCurrentScreen('navigate-to-stand');
+            } else if (hunts.length > 1) {
+              // Multiple hunts - show selection screen
+              console.log('🎯 MULTIPLE HUNTS DETECTED - SHOWING SELECTION');
+              setAvailableHunts(hunts);
+              setCurrentScreen('hunt-selection');
+            } else {
+              // No valid hunts
+              setCurrentScreen('navigate-to-stand');
+            }
+            return;
           }
         }
       } catch (error) {
@@ -293,6 +335,7 @@ export default function MobileApp() {
   };
 
   const handleBackToWelcome = () => {
+    clearHuntSelection(); // Clear hunt selection when going back to welcome
     setCurrentScreen('welcome');
   };
 
@@ -308,6 +351,46 @@ export default function MobileApp() {
     setCurrentScreen('password-recovery');
     setPasswordRecoveryError('');
     setPasswordRecoverySuccess(false);
+  };
+
+  // Handle hunt selection
+  const handleHuntSelect = async (selectedHunt: any) => {
+    console.log('🎯 USER SELECTED HUNT:', selectedHunt.title);
+    
+    try {
+      // Save user's selection with timestamp
+      localStorage.setItem('selectedHuntId', selectedHunt.id.toString());
+      localStorage.setItem('selectedHuntTimestamp', Date.now().toString());
+      localStorage.setItem('selectedHuntName', selectedHunt.title);
+      
+      // Load hunt and property data
+      await loadHuntAndProperty(selectedHunt);
+      
+      // Navigate to hunt screen
+      setCurrentScreen('navigate-to-stand');
+    } catch (error) {
+      console.error('🔴 Error selecting hunt:', error);
+      setAuthError('Kunde inte ansluta till vald jakt. Försök igen.');
+    }
+  };
+
+  const handleHuntSelectionBack = () => {
+    // Clear any saved selection and go back to welcome
+    localStorage.removeItem('selectedHuntId');
+    localStorage.removeItem('selectedHuntTimestamp');
+    localStorage.removeItem('selectedHuntName');
+    setAvailableHunts([]);
+    setCurrentScreen('welcome');
+  };
+
+  // Clear hunt selection when logging out or switching users
+  const clearHuntSelection = () => {
+    localStorage.removeItem('selectedHuntId');
+    localStorage.removeItem('selectedHuntTimestamp');
+    localStorage.removeItem('selectedHuntName');
+    setAvailableHunts([]);
+    setHuntToConnect(null);
+    setSelectedProperty(null);
   };
 
   const handleSendPasswordRecovery = async (email: string) => {
@@ -751,6 +834,18 @@ export default function MobileApp() {
           </div>
         </div>
       </div>
+    );
+  }
+
+  // Hunt Selection - Multiple hunts available
+  if (currentScreen === 'hunt-selection') {
+    return (
+      <HuntSelection
+        availableHunts={availableHunts}
+        onHuntSelect={handleHuntSelect}
+        onBack={handleHuntSelectionBack}
+        isLoading={isLoggingIn}
+      />
     );
   }
 

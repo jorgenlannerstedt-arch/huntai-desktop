@@ -1389,23 +1389,26 @@ export class DatabaseStorage implements IStorage {
           huntEndDate: huntInvitations.huntEndDate,
           status: huntInvitations.status,
           creatorId: huntInvitations.creatorId,
-          userRole: sql<string>`'creator'`
+          userRole: sql<string>`'creator'`,
+          propertyName: huntingProperties.name
         })
         .from(huntInvitations)
+        .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
         .where(
           and(
             eq(huntInvitations.creatorId, userId),
             or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad"), eq(huntInvitations.status, "aktiv")),
+            // Include upcoming hunts and recent hunts (within 30 days past or future)
             and(
-              lte(huntInvitations.huntDate, sql`CURRENT_DATE`),
-              gte(huntInvitations.huntEndDate, sql`CURRENT_DATE`)
+              gte(huntInvitations.huntDate, sql`CURRENT_DATE - INTERVAL '7 days'`),
+              lte(huntInvitations.huntDate, sql`CURRENT_DATE + INTERVAL '30 days'`)
             )
           )
         );
 
       console.log("🔧 DEBUG: Created hunts found:", createdHunts.length, createdHunts);
 
-      // Get hunts where user is a recipient
+      // Get hunts where user is a recipient with accepted status
       const invitedHunts = await db
         .select({
           id: huntInvitations.id,
@@ -1415,17 +1418,21 @@ export class DatabaseStorage implements IStorage {
           huntEndDate: huntInvitations.huntEndDate,
           status: huntInvitations.status,
           creatorId: huntInvitations.creatorId,
-          userRole: sql<string>`'recipient'`
+          userRole: sql<string>`'recipient'`,
+          propertyName: huntingProperties.name
         })
         .from(huntInvitations)
         .innerJoin(huntInvitationRecipients, eq(huntInvitations.id, huntInvitationRecipients.invitationId))
+        .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
         .where(
           and(
             eq(huntInvitationRecipients.recipientEmail, user.email),
+            or(eq(huntInvitationRecipients.status, "yes"), eq(huntInvitationRecipients.status, "accepted")),
             or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "skickad"), eq(huntInvitations.status, "aktiv")),
+            // Include upcoming hunts and recent hunts (within 30 days past or future)
             and(
-              lte(huntInvitations.huntDate, sql`CURRENT_DATE`),
-              gte(huntInvitations.huntEndDate, sql`CURRENT_DATE`)
+              gte(huntInvitations.huntDate, sql`CURRENT_DATE - INTERVAL '7 days'`),
+              lte(huntInvitations.huntDate, sql`CURRENT_DATE + INTERVAL '30 days'`)
             )
           )
         );
