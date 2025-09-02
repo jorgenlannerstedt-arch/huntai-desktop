@@ -180,6 +180,7 @@ export default function FriendTrophies() {
                       lastAmmunitionType={trophy.lastAmmunitionType}
                       lastAnimalAge={trophy.lastAnimalAge}
                       lastAnimalWeight={trophy.lastAnimalWeight}
+                      clickable={false}
                     />
                   ))
                 ) : (

@@ -8,6 +8,7 @@ interface TrophyCardProps {
   lastAmmunitionType: string | null;
   lastAnimalAge: number | null;
   lastAnimalWeight: number | null;
+  clickable?: boolean;
 }
 
 const getSpeciesImage = (species: string): string => {
@@ -39,7 +40,7 @@ const getSpeciesDisplayName = (species: string): string => {
   return species.charAt(0).toUpperCase() + species.slice(1);
 };
 
-export default function TrophyCard({ species, count, lastHuntDate, bestDistance, lastAmmunitionType, lastAnimalAge, lastAnimalWeight }: TrophyCardProps) {
+export default function TrophyCard({ species, count, lastHuntDate, bestDistance, lastAmmunitionType, lastAnimalAge, lastAnimalWeight, clickable = true }: TrophyCardProps) {
   const [, navigate] = useLocation();
 
   const handleClick = () => {
@@ -63,12 +64,12 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
   return (
     <div 
       key={`trophy-${species}-v2`}
-      onClick={(e) => {
+      onClick={clickable ? (e) => {
         e.preventDefault();
         e.stopPropagation();
         handleClick();
-      }}
-      className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1 hover:scale-[1.02]"
+      } : undefined}
+      className={`bg-white rounded-xl shadow-lg ${clickable ? 'hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1 hover:scale-[1.02]' : ''}`}
       style={{
         pointerEvents: 'auto',
         zIndex: 10

@@ -10,6 +10,7 @@ interface TrophyDisplayProps {
   lastAmmunitionType: string | null;
   lastAnimalAge: number | null;
   lastAnimalWeight: number | null;
+  clickable?: boolean;
 }
 
 interface TrophyCardData {
@@ -28,6 +29,7 @@ export default function TrophyDisplay({
   lastAmmunitionType,
   lastAnimalAge,
   lastAnimalWeight,
+  clickable = true,
 }: TrophyDisplayProps) {
   // Check if custom trophy card exists for this species
   const { data: customCard, isLoading } = useQuery<TrophyCardData>({
@@ -56,6 +58,7 @@ export default function TrophyDisplay({
       <CustomTrophyCard
         species={species}
         count={count}
+        clickable={clickable}
       />
     );
   }
@@ -70,6 +73,7 @@ export default function TrophyDisplay({
       lastAmmunitionType={lastAmmunitionType}
       lastAnimalAge={lastAnimalAge}
       lastAnimalWeight={lastAnimalWeight}
+      clickable={clickable}
     />
   );
 }

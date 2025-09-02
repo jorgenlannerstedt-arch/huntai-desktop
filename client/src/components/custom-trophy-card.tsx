@@ -6,6 +6,7 @@ interface CustomTrophyCardProps {
   species: string;
   count: number;
   className?: string;
+  clickable?: boolean;
 }
 
 interface TrophyCard {
@@ -16,7 +17,7 @@ interface TrophyCard {
   updatedAt: string;
 }
 
-export default function CustomTrophyCard({ species, count, className = "" }: CustomTrophyCardProps) {
+export default function CustomTrophyCard({ species, count, className = "", clickable = true }: CustomTrophyCardProps) {
   // All hooks must be called at the top level, before any conditional logic
   const [, navigate] = useLocation();
   
@@ -47,24 +48,24 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
 
   return (
     <div 
-      className={`cursor-pointer hover:scale-[1.06] flex flex-col ${className}`} 
+      className={`${clickable ? 'cursor-pointer hover:scale-[1.06]' : ''} flex flex-col ${className}`} 
       style={{ 
-        transition: 'transform 0.5s ease-in',
-        willChange: 'transform',
+        transition: clickable ? 'transform 0.5s ease-in' : 'none',
+        willChange: clickable ? 'transform' : 'auto',
         pointerEvents: 'auto',
         zIndex: 10
       }}
-      onMouseEnter={(e) => {
+      onMouseEnter={clickable ? (e) => {
         e.currentTarget.style.transition = 'transform 0.2s ease-out';
-      }}
-      onMouseLeave={(e) => {
+      } : undefined}
+      onMouseLeave={clickable ? (e) => {
         e.currentTarget.style.transition = 'transform 0.5s ease-in';
-      }}
-      onClick={(e) => {
+      } : undefined}
+      onClick={clickable ? (e) => {
         e.preventDefault();
         e.stopPropagation();
         handleClick();
-      }}
+      } : undefined}
     >
       {/* PNG image with transparent background */}
       <div className="relative overflow-hidden" style={{ width: "140px", height: "140px" }}>
