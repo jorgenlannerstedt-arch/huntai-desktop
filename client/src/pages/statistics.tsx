@@ -105,7 +105,7 @@ export default function StatisticsPage() {
   const speciesChartData = Object.entries(speciesData).map(([species, count]) => ({
     species: species.charAt(0).toUpperCase() + species.slice(1),
     count,
-  }));
+  })).sort((a, b) => b.count - a.count);
 
   // Monthly distribution
   const monthlyData = processedData.reduce((acc: any, hunt) => {
