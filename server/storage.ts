@@ -999,9 +999,9 @@ export class DatabaseStorage implements IStorage {
     // Shot distance bonuses/penalties (promoting ethical distances)
     if (hunt.shooting_distance) {
       const distance = hunt.shooting_distance;
-      if (distance >= 30 && distance <= 150) {
-        // Ethical hunting distance - bonus points
-        points += Math.floor((150 - Math.abs(distance - 90)) / 10); // Max +6 at 90m
+      if (distance >= 30 && distance <= 200) {
+        // Ethical hunting distance - bonus points (extended to 200m)
+        points += Math.floor((200 - Math.abs(distance - 115)) / 15); // Max +6 at 115m
       } else if (distance < 30) {
         // Too close - safety concern
         points -= 10;
