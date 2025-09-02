@@ -122,18 +122,7 @@ export default function FriendTrophies() {
                 </div>
               </div>
             ) : (
-              <div className="flex items-center mb-4">
-                {friendInfo?.profileImageUrl ? (
-                  <img 
-                    src={friendInfo.profileImageUrl} 
-                    alt={friendName}
-                    className="w-16 h-16 rounded-full object-cover mr-4 border-4 border-warm-brown"
-                  />
-                ) : (
-                  <div className="w-16 h-16 rounded-full bg-hunter flex items-center justify-center text-white font-medium text-xl mr-4 border-4 border-warm-brown">
-                    {friendInfo?.firstName?.[0] || friendInfo?.email?.[0] || '?'}
-                  </div>
-                )}
+              <div className="mb-4">
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2 flex items-center">
                     {friendName}s Jaktminnen
