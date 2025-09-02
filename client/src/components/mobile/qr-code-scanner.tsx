@@ -87,21 +87,21 @@ export default function QRCodeScanner({
   };
 
   const handleVideoClick = () => {
-    // Simulate QR code detection on tap
-    // In production, this would be handled by a proper QR library
-    const mockQRCode = 'huntbase://hunt/access/abc123';
+    // Simulate QR code detection on tap - using correct hunt access token format
+    const mockQRCode = `${window.location.origin}/guest-access/hunt-28-access-token`;
+    console.log('QR Scanner: Simulating scan result:', mockQRCode);
     onScanSuccess(mockQRCode);
   };
 
   const toggleFlash = async () => {
     if (stream) {
       const track = stream.getVideoTracks()[0];
-      const capabilities = track.getCapabilities();
+      const capabilities = track.getCapabilities() as any;
       
       if (capabilities.torch) {
         try {
           await track.applyConstraints({
-            advanced: [{ torch: !flashEnabled }]
+            advanced: [{ torch: !flashEnabled } as any]
           });
           setFlashEnabled(!flashEnabled);
         } catch (error) {

@@ -2784,7 +2784,12 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       {/* QR Code Scanner Modal */}
       {showQRScanner && (
         <QRCodeScanner
+          isOpen={showQRScanner}
           onScanSuccess={handleQRScan}
+          onScanError={(error) => {
+            console.error('QR Scanner Error:', error);
+            setShowQRScanner(false);
+          }}
           onClose={() => setShowQRScanner(false)}
         />
       )}
@@ -3792,12 +3797,15 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
               {/* 5. QR kod - Show QR code if has active hunt, scanner if not */}
               <button
                 onClick={() => {
+                  console.log('🔍 QR Menu Click:', { hasActiveHunt, guestHuntData: !!guestHuntData });
                   setMenuOpen(false);
                   if (hasActiveHunt || guestHuntData) {
                     // User has active hunt - show QR code for sharing
+                    console.log('🔍 Navigating to hunt QR code page');
                     setLocation('/mobile/hunt-qr-code');
                   } else {
                     // User has no active hunt - open QR scanner to join hunt
+                    console.log('🔍 Opening QR scanner');
                     setShowQRScanner(true);
                   }
                 }}
