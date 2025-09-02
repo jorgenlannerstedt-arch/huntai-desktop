@@ -138,7 +138,7 @@ export default function Friends() {
     
     setIsSearching(true);
     try {
-      const response = await apiRequest(`/api/users/search?query=${encodeURIComponent(searchTerm.trim())}`, 'GET');
+      const response = await apiRequest(`/api/users/search/${encodeURIComponent(searchTerm.trim())}`, 'GET');
       const results = await response.json();
       setSearchResults(Array.isArray(results) ? results : []);
     } catch (error) {
