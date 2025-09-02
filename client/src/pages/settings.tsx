@@ -866,7 +866,7 @@ export default function Settings() {
       }}
     >
       {/* Overlay for better readability */}
-      <div className="absolute inset-0 bg-sage/90"></div>
+      <div className="absolute inset-0 bg-sage"></div>
       <div className="relative z-10">
         <Navigation />
         
