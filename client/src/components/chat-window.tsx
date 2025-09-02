@@ -132,7 +132,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
   };
 
   return (
-    <Card className="w-80 h-[32rem] flex flex-col shadow-lg">
+    <Card className="fixed bottom-4 right-4 w-80 h-[32rem] flex flex-col shadow-lg z-50">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 flex-shrink-0">
         <CardTitle className="flex items-center gap-2 text-sm">
           <Avatar className="h-8 w-8">
