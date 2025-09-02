@@ -149,7 +149,7 @@ export default function StatisticsPage() {
 
   // Hunting stand distribution (Såt)
   const standData = processedData.reduce((acc: any, hunt) => {
-    const stand = hunt.huntingStand || hunt.satName || hunt.stand || 'Okänt såt';
+    const stand = hunt.pass || hunt.location || 'Okänt såt';
     acc[stand] = (acc[stand] || 0) + 1;
     return acc;
   }, {});
