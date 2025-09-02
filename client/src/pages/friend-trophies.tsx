@@ -4,7 +4,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useQuery } from "@tanstack/react-query";
 import { useRoute } from "wouter";
 import Navigation from "@/components/navigation";
-import TrophyCard from "@/components/trophy-card";
+import TrophyDisplay from "@/components/trophy-display";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
@@ -182,7 +182,7 @@ export default function FriendTrophies() {
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                 {trophySummary && trophySummary.length > 0 ? (
                   trophySummary.map((trophy) => (
-                    <TrophyCard
+                    <TrophyDisplay
                       key={trophy.species}
                       species={trophy.species}
                       count={trophy.count}
