@@ -147,6 +147,18 @@ export default function StatisticsPage() {
     count,
   }));
 
+  // Hunting stand distribution (Såt)
+  const standData = processedData.reduce((acc: any, hunt) => {
+    const stand = hunt.huntingStand || hunt.satName || hunt.stand || 'Okänt såt';
+    acc[stand] = (acc[stand] || 0) + 1;
+    return acc;
+  }, {});
+
+  const standChartData = Object.entries(standData).map(([stand, count]) => ({
+    stand,
+    count,
+  })).sort((a, b) => b.count - a.count);
+
   // Average shooting distance
   const averageDistance = processedData.filter(hunt => hunt.shootingDistance).reduce((acc, hunt) => {
     return acc + (hunt.shootingDistance || 0);
@@ -308,7 +320,7 @@ export default function StatisticsPage() {
 
           {/* Charts */}
           <Tabs defaultValue="species" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-6 h-14 bg-gradient-to-r from-forest/10 to-orange-800/10 rounded-xl border border-orange-200 shadow-md">
+            <TabsList className="grid w-full grid-cols-7 h-14 bg-gradient-to-r from-forest/10 to-orange-800/10 rounded-xl border border-orange-200 shadow-md">
               <TabsTrigger 
                 value="species" 
                 className="data-[state=active]:bg-orange-600 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-orange-100 flex items-center gap-2 font-semibold text-sm"
@@ -336,6 +348,13 @@ export default function StatisticsPage() {
               >
                 <Clock className="w-4 h-4" />
                 Tid på dagen
+              </TabsTrigger>
+              <TabsTrigger 
+                value="stands" 
+                className="data-[state=active]:bg-orange-600 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-orange-100 flex items-center gap-2 font-semibold text-sm"
+              >
+                <Target className="w-4 h-4" />
+                Såt
               </TabsTrigger>
               <TabsTrigger 
                 value="hunters" 
@@ -534,6 +553,38 @@ export default function StatisticsPage() {
                       </div>
                     </div>
                   </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="stands">
+              <Card className="bg-white/95 backdrop-blur-sm shadow-lg">
+                <CardHeader>
+                  <CardTitle>Fördelning per såt</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {standChartData.length === 0 ? (
+                    <div className="text-center py-8 text-gray-500">
+                      <Target className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                      <p>Inga såt-data tillgängliga</p>
+                      <p className="text-sm mt-1">Jaktminnen behöver innehålla såt-information</p>
+                    </div>
+                  ) : (
+                    <ResponsiveContainer width="100%" height={400}>
+                      <BarChart data={standChartData.slice(0, 10)}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis 
+                          dataKey="stand" 
+                          angle={-45}
+                          textAnchor="end"
+                          height={80}
+                        />
+                        <YAxis />
+                        <Tooltip />
+                        <Bar dataKey="count" fill="#f97316" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>
