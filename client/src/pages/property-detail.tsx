@@ -1878,21 +1878,6 @@ export default function PropertyDetailPage() {
                 </div>
               </div>
 
-              {/* Pass Statistics Chart */}
-              <div className="space-y-2">
-                <h4 className="font-medium text-xs">Mest framgångsrika Pass</h4>
-                <div className="h-32">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={getStatisticsData()} layout="horizontal">
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis type="number" fontSize={8} />
-                      <YAxis type="category" dataKey="name" fontSize={8} width={40} />
-                      <RechartsTooltip />
-                      <Bar dataKey="count" fill="#16a34a" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
             </div>
 
             {/* Property Badge Section */}
