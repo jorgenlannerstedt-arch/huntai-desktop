@@ -34,8 +34,8 @@ interface User {
 export default function FriendTrophies() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading } = useAuth();
-  const [, params] = useRoute("/friend/:friendId/trophies");
-  const friendId = params?.friendId;
+  const [, params] = useRoute("/friend-trophies/:userId");
+  const friendId = params?.userId;
 
   // Helper function to get country flag
   const getCountryFlag = (countryCode: string | null | undefined) => {
