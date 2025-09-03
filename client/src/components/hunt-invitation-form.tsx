@@ -1287,7 +1287,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
         <CardHeader>
           <CardTitle className="flex items-center gap-3">
             <Trash2 className="h-5 w-5 -mt-1.5" />
-            Rubrikbild
+            Bild till inbjudan
           </CardTitle>
         </CardHeader>
         <CardContent>
