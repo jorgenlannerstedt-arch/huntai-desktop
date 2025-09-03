@@ -76,27 +76,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                              host === 'app.huntai.se' ||
                              hostname === 'app.huntai.se';
       
-      // Admin bypass: Only for specific admin user (Jörgen)
-      const adminUserId = "43466662";
-      const isAdminRequest = process.env.NODE_ENV === 'development' && (
-        hostname === 'localhost' || 
-        isCustomDomain ||
-        hostname.includes('.replit.')
-      );
-      
-      if (isAdminRequest) {
-        console.log('✅ Admin bypass activated');
-        const dbUser = await storage.getUser(adminUserId);
-        
-        if (dbUser) {
-          console.log('✅ Admin user found:', dbUser.username);
-          res.json(dbUser);
-          return;
-        } else {
-          console.log('❌ Admin user not found in database');
-          return res.status(404).json({ message: "Admin user not found in database" });
-        }
-      }
+      // Everyone must authenticate properly - no bypasses
       
       // Production authentication
       if (!req.isAuthenticated()) {
@@ -1298,19 +1278,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const host = req.get('host');
       
       let userId;
-      // Admin bypass: Only for specific admin user (Jörgen)
-      const adminUserId = "43466662";
-      const isAdminRequest = process.env.NODE_ENV === 'development' && (
-        hostname === 'localhost' || 
-        isCustomDomain ||
-        hostname.includes('.replit.')
-      );
-      
-      if (isAdminRequest) {
-        userId = adminUserId; // Admin bypass user ID
-      } else {
-        userId = req.user?.claims?.sub;
-      }
+      // Everyone must authenticate properly 
+      userId = req.user?.claims?.sub;
 
       if (!userId) {
         return res.status(401).json({ message: "Unauthorized" });

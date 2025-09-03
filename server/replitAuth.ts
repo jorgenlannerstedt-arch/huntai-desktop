@@ -158,25 +158,7 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
                          host === 'app.huntai.se' ||
                          hostname === 'app.huntai.se';
   
-  // Admin bypass: Only for specific admin user (Jörgen)
-  const adminEmails = ['jorgen.lannerstedt@gmail.com'];
-  const adminUserId = "43466662";
-  
-  // Check if this should get admin bypass
-  if (process.env.NODE_ENV === 'development' && (
-      hostname === 'localhost' || 
-      isCustomDomain ||
-      hostname.includes('.replit.')
-  )) {
-    // Admin bypass for development/custom domain
-    req.user = {
-      claims: {
-        sub: adminUserId,
-        email: 'jorgen.lannerstedt@gmail.com'
-      }
-    };
-    return next();
-  }
+  // No authentication bypass - everyone must log in properly
 
   const user = req.user as any;
 

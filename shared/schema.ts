@@ -43,6 +43,7 @@ export const users = pgTable("users", {
   country: varchar("country"), // Country code (e.g., 'SE', 'NO', 'FI')
   passwordHash: varchar("password_hash"), // Hashed password for authentication
   points: integer("points").default(0), // Hunting achievement points
+  isAdmin: boolean("is_admin").default(false), // Admin privileges for system management
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
