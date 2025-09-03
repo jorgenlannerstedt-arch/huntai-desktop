@@ -40,7 +40,10 @@ export default function Landing() {
           <div className="space-y-4">
             <Button 
               className="w-full bg-forest text-white hover:scale-[1.02] transition-transform duration-200"
-              onClick={() => window.location.href = '/api/login'}
+              onClick={() => {
+                // Desktop app uses authentication bypass - go directly to home
+                window.location.href = '/';
+              }}
             >
               Logga in
             </Button>
@@ -57,7 +60,10 @@ export default function Landing() {
             <Button 
               variant="outline"
               className="w-full border-forest text-forest hover:scale-[1.02] transition-transform duration-200"
-              onClick={() => window.location.href = '/api/login'}
+              onClick={() => {
+                // Desktop app uses authentication bypass - go directly to home
+                window.location.href = '/';
+              }}
             >
               Skapa konto
             </Button>
