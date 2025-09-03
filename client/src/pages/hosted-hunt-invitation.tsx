@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Mail, Calendar, Download, ChevronDown, ChevronUp, Users, Target, Trees, UtensilsCrossed, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import huntcenterLogo from "@assets/Figma/Huntbase_liggande.svg";
+import huntcenterLogo from "@assets/Figma/ Web Save date/images/Huntbase_liggande.svg";
 import type { HuntInvitation, HuntInvitationRecipient } from "@shared/schema";
 
 export default function HostedHuntInvitation() {
@@ -898,7 +898,24 @@ END:VCALENDAR`;
         </div>
 
           {/* Participants Section - only show if showParticipantsToAll is enabled */}
-          {invitation?.showParticipantsToAll && (
+          {invitation?.showParticipantsToAll && (() => {
+            // Hide participants section for hundförare and drev
+            const recipientParam = urlParams.get('recipient');
+            let currentRecipientData = null;
+            
+            if (recipientParam && participants.length > 0) {
+              // Try to find recipient by email first, then by ID
+              currentRecipientData = participants.find(p => p.recipientEmail === decodeURIComponent(recipientParam)) ||
+                                   participants.find(p => p.id.toString() === recipientParam);
+            }
+            
+            // Hide for hundförare and drev
+            if (currentRecipientData && (currentRecipientData.recipientRole === 'Hundförare' || currentRecipientData.recipientRole === 'Drev')) {
+              return false;
+            }
+            
+            return true;
+          })() && (
             <div className="full-invitation-section" style={{ margin: '10px auto 5px auto' }}>
               <div style={{ 
                 position: 'relative',
