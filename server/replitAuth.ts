@@ -90,10 +90,7 @@ export async function setupAuth(app: Express) {
   // Configure strategies for all domains (Replit + custom)
   const allDomains = process.env.REPLIT_DOMAINS!.split(",");
   
-  // Add custom domain if not already included
-  if (!allDomains.includes('app.huntai.se')) {
-    allDomains.push('app.huntai.se');
-  }
+  // Custom domain forwards to Replit domain, so no separate strategy needed
   
   for (const domain of allDomains) {
     const strategy = new Strategy(
@@ -114,36 +111,20 @@ export async function setupAuth(app: Express) {
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
-    // For desktop app on custom domain, redirect to home since auth bypass is active
-    const hostname = req.hostname;
-    const forwardedHost = req.get('x-forwarded-host');
-    const host = req.get('host');
+    // Use the configured Replit domain for all authentication
+    const authDomain = process.env.REPLIT_DOMAINS!.split(',')[0];
     
-    if (hostname === 'localhost' || 
-        hostname === 'app.huntai.se' || 
-        forwardedHost === 'app.huntai.se' ||
-        host === 'app.huntai.se' ||
-        process.env.NODE_ENV === 'development') {
-      return res.redirect('/');
-    }
-    
-    passport.authenticate(`replitauth:${req.hostname}`, {
+    passport.authenticate(`replitauth:${authDomain}`, {
       prompt: "login consent",
       scope: ["openid", "email", "profile", "offline_access"],
     })(req, res, next);
   });
 
   app.get("/api/callback", (req, res, next) => {
-    // For custom domain, redirect to replit.dev for authentication
-    if (req.hostname === 'app.huntai.se') {
-      const replitDomain = process.env.REPLIT_DOMAINS!.split(',')[0];
-      return passport.authenticate(`replitauth:${replitDomain}`, {
-        successReturnToOrRedirect: "https://app.huntai.se/",
-        failureRedirect: `https://app.huntai.se/api/login`,
-      })(req, res, next);
-    }
+    // Use the configured Replit domain for all authentication
+    const authDomain = process.env.REPLIT_DOMAINS!.split(',')[0];
     
-    passport.authenticate(`replitauth:${req.hostname}`, {
+    passport.authenticate(`replitauth:${authDomain}`, {
       successReturnToOrRedirect: "/",
       failureRedirect: "/api/login",
     })(req, res, next);
