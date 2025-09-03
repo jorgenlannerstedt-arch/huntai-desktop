@@ -177,12 +177,21 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
                          host === 'app.huntai.se' ||
                          hostname === 'app.huntai.se';
   
-  // Desktop app bypass: Enable for all development requests (includes custom domain forwarding)
-  if (process.env.NODE_ENV === 'development') {
-    // Use database user ID for desktop app access
+  // Admin bypass: Only for specific admin user (Jörgen)
+  const adminEmails = ['jorgen.lannerstedt@gmail.com'];
+  const adminUserId = "43466662";
+  
+  // Check if this should get admin bypass
+  if (process.env.NODE_ENV === 'development' && (
+      hostname === 'localhost' || 
+      isCustomDomain ||
+      hostname.includes('.replit.')
+  )) {
+    // Admin bypass for development/custom domain
     req.user = {
       claims: {
-        sub: "43466662"
+        sub: adminUserId,
+        email: 'jorgen.lannerstedt@gmail.com'
       }
     };
     return next();

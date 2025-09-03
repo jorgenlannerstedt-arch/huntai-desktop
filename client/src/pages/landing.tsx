@@ -41,8 +41,8 @@ export default function Landing() {
             <Button 
               className="w-full bg-forest text-white hover:scale-[1.02] transition-transform duration-200"
               onClick={() => {
-                // Desktop app uses authentication bypass - go directly to home
-                window.location.href = '/';
+                // Redirect to Replit Auth login
+                window.location.href = '/api/login';
               }}
             >
               Logga in
@@ -61,8 +61,8 @@ export default function Landing() {
               variant="outline"
               className="w-full border-forest text-forest hover:scale-[1.02] transition-transform duration-200"
               onClick={() => {
-                // Desktop app uses authentication bypass - go directly to home
-                window.location.href = '/';
+                // Redirect to Replit Auth for account creation
+                window.location.href = '/api/login';
               }}
             >
               Skapa konto

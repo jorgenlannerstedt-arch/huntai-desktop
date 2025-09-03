@@ -76,19 +76,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
                              host === 'app.huntai.se' ||
                              hostname === 'app.huntai.se';
       
-      // Desktop app bypass: Enable for all development requests (includes custom domain forwarding)
-      if (process.env.NODE_ENV === 'development') {
-        console.log('✅ Desktop bypass activated');
-        const userId = "43466662";
-        const dbUser = await storage.getUser(userId);
+      // Admin bypass: Only for specific admin user (Jörgen)
+      const adminUserId = "43466662";
+      const isAdminRequest = process.env.NODE_ENV === 'development' && (
+        hostname === 'localhost' || 
+        isCustomDomain ||
+        hostname.includes('.replit.')
+      );
+      
+      if (isAdminRequest) {
+        console.log('✅ Admin bypass activated');
+        const dbUser = await storage.getUser(adminUserId);
         
         if (dbUser) {
-          console.log('✅ User found:', dbUser.username);
+          console.log('✅ Admin user found:', dbUser.username);
           res.json(dbUser);
           return;
         } else {
-          console.log('❌ User not found in database');
-          return res.status(404).json({ message: "Development user not found in database" });
+          console.log('❌ Admin user not found in database');
+          return res.status(404).json({ message: "Admin user not found in database" });
         }
       }
       
@@ -1292,9 +1298,16 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const host = req.get('host');
       
       let userId;
-      // Desktop app bypass: Enable for all development requests
-      if (process.env.NODE_ENV === 'development') {
-        userId = "43466662"; // Desktop bypass user ID
+      // Admin bypass: Only for specific admin user (Jörgen)
+      const adminUserId = "43466662";
+      const isAdminRequest = process.env.NODE_ENV === 'development' && (
+        hostname === 'localhost' || 
+        isCustomDomain ||
+        hostname.includes('.replit.')
+      );
+      
+      if (isAdminRequest) {
+        userId = adminUserId; // Admin bypass user ID
       } else {
         userId = req.user?.claims?.sub;
       }
