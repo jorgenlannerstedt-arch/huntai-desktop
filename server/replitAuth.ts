@@ -101,22 +101,16 @@ export async function setupAuth(app: Express) {
     passport.use(strategy);
   }
 
-  // Add custom domain strategy for app.huntai.se
-  const customDomainStrategy = new Strategy(
-    {
-      name: `replitauth:app.huntai.se`,
-      config,
-      scope: "openid email profile offline_access",
-      callbackURL: `https://app.huntai.se/api/callback`,
-    },
-    verify,
-  );
-  passport.use(customDomainStrategy);
-
   passport.serializeUser((user: Express.User, cb) => cb(null, user));
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
+    // For custom domain, redirect to replit.dev for authentication
+    if (req.hostname === 'app.huntai.se') {
+      const replitDomain = process.env.REPLIT_DOMAINS!.split(',')[0];
+      return res.redirect(`https://${replitDomain}/api/login`);
+    }
+    
     passport.authenticate(`replitauth:${req.hostname}`, {
       prompt: "login consent",
       scope: ["openid", "email", "profile", "offline_access"],
@@ -124,6 +118,15 @@ export async function setupAuth(app: Express) {
   });
 
   app.get("/api/callback", (req, res, next) => {
+    // For custom domain, redirect to replit.dev for authentication
+    if (req.hostname === 'app.huntai.se') {
+      const replitDomain = process.env.REPLIT_DOMAINS!.split(',')[0];
+      return passport.authenticate(`replitauth:${replitDomain}`, {
+        successReturnToOrRedirect: "https://app.huntai.se/",
+        failureRedirect: `https://app.huntai.se/api/login`,
+      })(req, res, next);
+    }
+    
     passport.authenticate(`replitauth:${req.hostname}`, {
       successReturnToOrRedirect: "/",
       failureRedirect: "/api/login",
