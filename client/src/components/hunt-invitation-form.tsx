@@ -2510,7 +2510,10 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex-1">
                             <div className="mb-1">
-                              <Badge variant="secondary" className={`text-xs ${(initialData?.status === "active" || initialData?.status === "skickad") ? "bg-blue-300 text-blue-900" : "bg-gray-400 text-gray-800"}`}>
+                              <Badge variant="secondary" className={`text-xs ${
+                                recipient.role === "Drev" ? "bg-gray-200 text-gray-700" :
+                                (initialData?.status === "active" || initialData?.status === "skickad") ? "bg-blue-300 text-blue-900" : "bg-gray-400 text-gray-800"
+                              }`}>
                                 {recipient.role || "Skytt"}
                               </Badge>
                             </div>
@@ -2691,7 +2694,9 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                                   recipient.name || recipient.email
                                 }
                               </p>
-                              <Badge variant="secondary" className="text-xs">
+                              <Badge variant="secondary" className={`text-xs ${
+                                recipient.role === "Drev" ? "bg-gray-200 text-gray-700" : ""
+                              }`}>
                                 {recipient.role || "Skytt"}
                               </Badge>
                             </div>
