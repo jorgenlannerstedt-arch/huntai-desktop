@@ -624,8 +624,8 @@ export class DatabaseStorage implements IStorage {
     
     // Delete chat messages
     await db.delete(chatMessages).where(or(
-      eq(chatMessages.senderId, userId),
-      eq(chatMessages.receiverId, userId)
+      eq(chatMessages.fromUserId, userId),
+      eq(chatMessages.toUserId, userId)
     ));
     
     // Delete property-related data
@@ -656,8 +656,8 @@ export class DatabaseStorage implements IStorage {
     const invitationIds = userHuntInvitations.map(i => i.id);
     
     if (invitationIds.length > 0) {
-      await db.delete(huntInvitationRecipients).where(sql`${huntInvitationRecipients.huntInvitationId} IN (${invitationIds.join(',')})`);
-      await db.delete(huntInvitationStates).where(sql`${huntInvitationStates.huntInvitationId} IN (${invitationIds.join(',')})`);
+      await db.delete(huntInvitationRecipients).where(sql`${huntInvitationRecipients.invitationId} IN (${invitationIds.join(',')})`);
+      await db.delete(huntInvitationStates).where(sql`${huntInvitationStates.invitationId} IN (${invitationIds.join(',')})`);
     }
     
     // Delete hunt invitations as recipient

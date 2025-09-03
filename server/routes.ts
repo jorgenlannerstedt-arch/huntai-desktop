@@ -137,10 +137,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         user = {
           id: "demo-" + Date.now(),
+          username: null,
           email: email,
+          phone: null,
           firstName: firstName || "Demo",
           lastName: lastName || "User",
           profileImageUrl: null,
+          country: null,
+          passwordHash: null,
+          points: null,
           createdAt: new Date(),
           updatedAt: new Date()
         };
@@ -321,7 +326,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 Jägare: ${userName}
 E-post: ${userEmail}
 Jakt: ${huntInvitation.title}
-Datum: ${new Date(huntInvitation.huntDate).toLocaleDateString('sv-SE')}
+Datum: ${huntInvitation.huntDate ? new Date(huntInvitation.huntDate).toLocaleDateString('sv-SE') : 'Ej angivet'}
 Tid: ${currentTime}
 ${locationString}
 
@@ -342,9 +347,9 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
 
       // Send email notification to hunt leader
       try {
-        const emailService = (await import('./email-service')).default;
-        await emailService.sendEmail({
-          to: huntLeader.email,
+        const { sendEmail } = await import('./email-service');
+        await sendEmail({
+          to: huntLeader.email || '',
           subject: `Jaktförfrågan - ${huntInvitation.title}`,
           text: pingMessage,
           html: `<pre style="font-family: monospace; white-space: pre-wrap;">${pingMessage}</pre>`
@@ -597,7 +602,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
   app.post("/api/support-feedback", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const user = await storage.getUserById(userId);
+      const user = await storage.getUser(userId);
       const { message } = req.body;
       
       if (!message || message.trim().length < 10) {
@@ -640,7 +645,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
   app.delete("/api/auth/account", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const user = await storage.getUserById(userId);
+      const user = await storage.getUser(userId);
       const { confirmationText } = req.body;
       
       if (!confirmationText || confirmationText !== "DELETE") {
@@ -800,8 +805,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       console.log("🌤️ Property found:", property.name);
       
       // Use existing center coordinates or calculate from boundary
-      let centerLat = property.centerLatitude || property.center_latitude || 59.3293; // Default to Stockholm
-      let centerLon = property.centerLongitude || property.center_longitude || 18.0686;
+      let centerLat = property.centerLatitude || 59.3293; // Default to Stockholm
+      let centerLon = property.centerLongitude || 18.0686;
       
       // If no center coordinates available, calculate from boundary
       if (!centerLat || !centerLon) {
@@ -2104,7 +2109,6 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         fromUserId,
         toUserId, 
         message,
-        isRead: false,
       });
       
       res.json(newMessage);
@@ -4686,7 +4690,7 @@ Huntcenter
       // Send a simple confirmation email instead of invitation
       try {
         const property = await storage.getProperty(propertyId);
-        const emailProvider = createEmailProvider();
+        const { emailProvider } = await import('./email-providers');
         await emailProvider.sendEmail({
           to: invitedEmail,
           subject: 'Välkommen till jaktlaget!',
