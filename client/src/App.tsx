@@ -105,7 +105,10 @@ function Router() {
 function AuthenticatedRouter() {
   const { isAuthenticated, isLoading, user } = useAuth();
 
+  console.log('🔍 AuthenticatedRouter - isAuthenticated:', isAuthenticated, 'isLoading:', isLoading, 'user:', user?.email || 'none');
+
   if (isLoading) {
+    console.log('⏳ Showing loading screen');
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
@@ -117,8 +120,11 @@ function AuthenticatedRouter() {
   }
 
   if (!isAuthenticated) {
+    console.log('🚪 User not authenticated, showing login page');
     return <Login />;
   }
+
+  console.log('✅ User authenticated, showing main app');
 
   return (
     <HuntingModeProvider>

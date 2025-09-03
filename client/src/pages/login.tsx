@@ -11,6 +11,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useEffect } from "react";
 
 export default function Login() {
+  console.log('🚪 Login page rendered');
+  
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -18,6 +20,8 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [, setLocation] = useLocation();
   const { user, isLoading } = useAuth();
+
+  console.log('🚪 Login page - user:', user?.email || 'none', 'isLoading:', isLoading);
 
   // Redirect if already logged in
   useEffect(() => {
