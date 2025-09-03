@@ -6,6 +6,19 @@ const app = express();
 app.use(express.json({ limit: '10mb' })); // Increase JSON payload limit for image uploads
 app.use(express.urlencoded({ extended: false, limit: '10mb' })); // Increase URL-encoded payload limit
 
+// Add aggressive cache-busting for API routes on custom domain
+app.use('/api/*', (req, res, next) => {
+  if (req.hostname === 'app.huntai.se') {
+    res.set({
+      'Cache-Control': 'no-cache, no-store, must-revalidate, max-age=0',
+      'Pragma': 'no-cache',
+      'Expires': '0',
+      'Last-Modified': new Date().toUTCString()
+    });
+  }
+  next();
+});
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
