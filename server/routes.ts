@@ -33,15 +33,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
   
-  // Override login endpoint for custom domain after auth setup
-  app.get('/api/login', (req, res, next) => {
-    console.log(`🔍 LOGIN OVERRIDE - hostname: ${req.hostname}, host: ${req.get('host')}`);
-    if (req.hostname === 'app.huntai.se' || req.get('host') === 'app.huntai.se') {
-      console.log('✅ Custom domain login bypass active');
-      return res.json({ message: "Desktop app authentication bypass active" });
-    }
-    next(); // Let original handler process other domains
-  });
 
   // Serve uploaded files
   app.get('/uploads/:filename', (req, res) => {

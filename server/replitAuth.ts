@@ -100,20 +100,28 @@ export async function setupAuth(app: Express) {
     );
     passport.use(strategy);
   }
+  
+  // Add strategy for custom domain to prevent "Unknown strategy" error
+  const customStrategy = new Strategy(
+    {
+      name: `replitauth:app.huntai.se`,
+      config,
+      scope: "openid email profile offline_access",
+      callbackURL: `https://app.huntai.se/api/callback`,
+    },
+    verify,
+  );
+  passport.use(customStrategy);
 
   passport.serializeUser((user: Express.User, cb) => cb(null, user));
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
-    console.log(`🔍 Login attempt - hostname: ${req.hostname}, host header: ${req.get('host')}`);
-    
     // For desktop app on custom domain, return success since auth bypass is active
-    if (req.hostname === 'app.huntai.se' || req.get('host') === 'app.huntai.se') {
-      console.log('✅ Using desktop app authentication bypass');
-      return res.json({ message: "Desktop app authentication bypass active" });
+    if (req.hostname === 'app.huntai.se') {
+      return res.json({ message: "Desktop app authentication bypass active - no login required" });
     }
     
-    console.log(`🔑 Using passport auth for domain: ${req.hostname}`);
     passport.authenticate(`replitauth:${req.hostname}`, {
       prompt: "login consent",
       scope: ["openid", "email", "profile", "offline_access"],
