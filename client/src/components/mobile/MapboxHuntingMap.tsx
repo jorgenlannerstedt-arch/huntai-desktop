@@ -519,16 +519,29 @@ export default function MapboxHuntingMap({
         `;
       }
 
-      // Add marker to map with role-specific z-index
+      // Add marker to map with role-specific z-index - Create safe popup
+      const popupContainer = document.createElement('div');
+      popupContainer.className = 'p-2';
+      
+      const nameDiv = document.createElement('div');
+      nameDiv.className = 'font-bold';
+      nameDiv.textContent = participant.name;
+      
+      const roleDiv = document.createElement('div');
+      roleDiv.className = 'text-sm text-gray-600';
+      roleDiv.textContent = participant.role;
+      
+      const passDiv = document.createElement('div');
+      passDiv.className = 'text-sm text-gray-600';
+      passDiv.textContent = `Pass: ${participant.assignedPass}`;
+      
+      popupContainer.appendChild(nameDiv);
+      popupContainer.appendChild(roleDiv);
+      popupContainer.appendChild(passDiv);
+
       const marker = new mapboxgl.Marker(markerElement)
         .setLngLat([participant.longitude, participant.latitude])
-        .setPopup(new mapboxgl.Popup().setHTML(`
-          <div class="p-2">
-            <div class="font-bold">${participant.name}</div>
-            <div class="text-sm text-gray-600">${participant.role}</div>
-            <div class="text-sm text-gray-600">Pass: ${participant.assignedPass}</div>
-          </div>
-        `))
+        .setPopup(new mapboxgl.Popup().setDOMContent(popupContainer))
         .addTo(map.current!);
       
       // Set z-index for all hunters below mobile interface elements
@@ -544,32 +557,44 @@ export default function MapboxHuntingMap({
         const labelElement = document.createElement('div');
         labelElement.className = 'hunter-label';
         
-        // Different content for Hundförare (no pass) vs others
-        const labelContent = participant.role === 'Hundförare' 
-          ? `<div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.name.split(' ')[0]}</div>`
-          : `<div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.name}</div>
-             <div style="font-size: 10px; opacity: 0.8; line-height: 1.1;">${participant.assignedPass}</div>`;
-        
-        labelElement.innerHTML = `
-          <div style="
-            position: absolute;
-            top: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: rgba(0, 0, 0, 0.4);
-            color: white;
-            padding: 1px 4px;
-            border-radius: 3px;
-            font-size: 11px;
-            white-space: nowrap;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            z-index: 1000;
-            pointer-events: none;
-          ">
-            ${labelContent}
-          </div>
+        // Create safe label container
+        const labelContainer = document.createElement('div');
+        labelContainer.style.cssText = `
+          position: absolute;
+          top: 15px;
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: rgba(0, 0, 0, 0.4);
+          color: white;
+          padding: 1px 4px;
+          border-radius: 3px;
+          font-size: 11px;
+          white-space: nowrap;
+          text-align: center;
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          z-index: 1000;
+          pointer-events: none;
         `;
+        
+        // Different content for Hundförare (no pass) vs others
+        if (participant.role === 'Hundförare') {
+          const nameDiv = document.createElement('div');
+          nameDiv.style.cssText = 'font-size: 12px; font-weight: 500; line-height: 1.1;';
+          nameDiv.textContent = participant.name.split(' ')[0];
+          labelContainer.appendChild(nameDiv);
+        } else {
+          const nameDiv = document.createElement('div');
+          nameDiv.style.cssText = 'font-size: 12px; font-weight: 500; line-height: 1.1;';
+          nameDiv.textContent = participant.name;
+          labelContainer.appendChild(nameDiv);
+          
+          const passDiv = document.createElement('div');
+          passDiv.style.cssText = 'font-size: 10px; opacity: 0.8; line-height: 1.1;';
+          passDiv.textContent = participant.assignedPass;
+          labelContainer.appendChild(passDiv);
+        }
+        
+        labelElement.appendChild(labelContainer);
 
         const labelMarker = new mapboxgl.Marker({ element: labelElement })
           .setLngLat([participant.longitude, participant.latitude])
@@ -960,18 +985,29 @@ export default function MapboxHuntingMap({
           font-weight: bold;
           white-space: nowrap;
           pointer-events: none;
-        ">${targetPassName || 'Target'}</div>
+"></div>
       </div>
     `;
 
     const targetMarker = new mapboxgl.Marker(targetMarkerElement)
       .setLngLat([targetLng, targetLat])
-      .setPopup(new mapboxgl.Popup().setHTML(`
-        <div class="p-2">
-          <div class="font-bold">${targetPassName || 'Target Pass'}</div>
-          <div class="text-sm text-gray-600">Navigation target</div>
-        </div>
-      `))
+.setPopup((() => {
+        const popupDiv = document.createElement('div');
+        popupDiv.className = 'p-2';
+        
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'font-bold';
+        titleDiv.textContent = targetPassName || 'Target Pass';
+        
+        const descDiv = document.createElement('div');
+        descDiv.className = 'text-sm text-gray-600';
+        descDiv.textContent = 'Navigation target';
+        
+        popupDiv.appendChild(titleDiv);
+        popupDiv.appendChild(descDiv);
+        
+        return new mapboxgl.Popup().setDOMContent(popupDiv);
+      })())
       .addTo(map.current!);
     
     // Set z-index for target marker below mobile interface
@@ -1261,21 +1297,55 @@ export default function MapboxHuntingMap({
         // Create popup with improved content only if not in pass selection mode
         let marker;
         if (!onPassClick) {
+          const popupContent = document.createElement('div');
+          popupContent.className = 'p-2';
+          
+          const nameDiv = document.createElement('div');
+          nameDiv.className = 'font-bold';
+          nameDiv.textContent = stand.name;
+          popupContent.appendChild(nameDiv);
+          
+          if (stand.description) {
+            const descDiv = document.createElement('div');
+            descDiv.className = 'text-sm text-gray-600';
+            descDiv.textContent = stand.description;
+            popupContent.appendChild(descDiv);
+          }
+          
+          if ((stand as any).standType === 'parking') {
+            const parkingDiv = document.createElement('div');
+            parkingDiv.className = 'text-xs text-blue-600 font-bold';
+            parkingDiv.textContent = '🅿️ Parking';
+            popupContent.appendChild(parkingDiv);
+          }
+          
+          if ((stand as any).standType === 'gathering_place') {
+            const gatheringDiv = document.createElement('div');
+            gatheringDiv.className = 'text-xs text-brown-600 font-bold';
+            gatheringDiv.textContent = '🏠 Gathering Place';
+            popupContent.appendChild(gatheringDiv);
+          }
+          
+          if ((stand as any).standType === 'sub_area') {
+            const subAreaDiv = document.createElement('div');
+            subAreaDiv.className = 'text-xs text-gray-600 font-bold';
+            subAreaDiv.textContent = '📍 Såt Area';
+            popupContent.appendChild(subAreaDiv);
+          }
+          
+          if (isCurrentPass) {
+            const targetDiv = document.createElement('div');
+            targetDiv.className = 'text-xs text-orange-600 font-bold';
+            targetDiv.textContent = 'Magnus Navigation Target';
+            popupContent.appendChild(targetDiv);
+          }
+
           const popup = new mapboxgl.Popup({ 
             offset: 25,
             closeButton: false,
             closeOnClick: false,
             className: 'hunting-stand-popup'
-          }).setHTML(`
-            <div class="p-2">
-              <div class="font-bold">${stand.name}</div>
-              ${stand.description ? `<div class="text-sm text-gray-600">${stand.description}</div>` : ''}
-              ${(stand as any).standType === 'parking' ? '<div class="text-xs text-blue-600 font-bold">🅿️ Parking</div>' : ''}
-              ${(stand as any).standType === 'gathering_place' ? '<div class="text-xs text-brown-600 font-bold">🏠 Gathering Place</div>' : ''}
-              ${(stand as any).standType === 'sub_area' ? '<div class="text-xs text-gray-600 font-bold">📍 Såt Area</div>' : ''}
-              ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Magnus Navigation Target</div>' : ''}
-            </div>
-          `);
+          }).setDOMContent(popupContent);
 
           marker = new mapboxgl.Marker(passMarkerElement)
             .setLngLat([stand.longitude, stand.latitude])
