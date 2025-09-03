@@ -177,11 +177,8 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
                          host === 'app.huntai.se' ||
                          hostname === 'app.huntai.se';
   
-  // Desktop app bypass: Enable for development (includes custom domain forwarding)
-  if (hostname === 'localhost' || 
-      isCustomDomain ||
-      process.env.NODE_ENV === 'development' ||
-      hostname.includes('.replit.')) {
+  // Desktop app bypass: Enable for all development requests (includes custom domain forwarding)
+  if (process.env.NODE_ENV === 'development') {
     // Use database user ID for desktop app access
     req.user = {
       claims: {

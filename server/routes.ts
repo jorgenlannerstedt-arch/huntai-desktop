@@ -76,11 +76,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
                              host === 'app.huntai.se' ||
                              hostname === 'app.huntai.se';
       
-      // Desktop app bypass: Enable for development (includes custom domain forwarding)
-      if (hostname === 'localhost' || 
-          isCustomDomain ||
-          process.env.NODE_ENV === 'development' ||
-          hostname.includes('.replit.')) {
+      // Desktop app bypass: Enable for all development requests (includes custom domain forwarding)
+      if (process.env.NODE_ENV === 'development') {
         console.log('✅ Desktop bypass activated');
         const userId = "43466662";
         const dbUser = await storage.getUser(userId);
@@ -1295,15 +1292,9 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const host = req.get('host');
       
       let userId;
-      if (hostname === 'localhost' || 
-          hostname === 'app.huntai.se' || 
-          forwardedHost === 'app.huntai.se' ||
-          host === 'app.huntai.se' ||
-          process.env.NODE_ENV === 'development') {
+      // Desktop app bypass: Enable for all development requests
+      if (process.env.NODE_ENV === 'development') {
         userId = "43466662"; // Desktop bypass user ID
-      } else if (hostname.includes('.replit.') && process.env.NODE_ENV === 'development') {
-        // Also handle replit domain in development (for custom domain forwarding)
-        userId = "43466662";
       } else {
         userId = req.user?.claims?.sub;
       }
