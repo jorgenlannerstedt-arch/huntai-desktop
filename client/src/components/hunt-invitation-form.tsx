@@ -157,7 +157,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
     if (initialData?.invitationType) {
       return initialData.invitationType as 'save-the-date' | 'full';
     }
-    return shouldForceFullMode ? 'full' : 'save-the-date';
+    return 'full';
   };
   
   const [invitationType, setInvitationType] = useState<'save-the-date' | 'full'>(getInitialInvitationType());
