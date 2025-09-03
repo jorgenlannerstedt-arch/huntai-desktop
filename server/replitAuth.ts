@@ -105,11 +105,15 @@ export async function setupAuth(app: Express) {
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
-    // For desktop app on custom domain, redirect to main app
-    if (req.hostname === 'app.huntai.se') {
-      return res.redirect('/');
+    console.log(`🔍 Login attempt - hostname: ${req.hostname}, host header: ${req.get('host')}`);
+    
+    // For desktop app on custom domain, return success since auth bypass is active
+    if (req.hostname === 'app.huntai.se' || req.get('host') === 'app.huntai.se') {
+      console.log('✅ Using desktop app authentication bypass');
+      return res.json({ message: "Desktop app authentication bypass active" });
     }
     
+    console.log(`🔑 Using passport auth for domain: ${req.hostname}`);
     passport.authenticate(`replitauth:${req.hostname}`, {
       prompt: "login consent",
       scope: ["openid", "email", "profile", "offline_access"],
