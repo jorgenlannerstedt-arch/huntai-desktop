@@ -1385,7 +1385,26 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                 )}
               />
 
-
+              <FormField
+                control={form.control}
+                name="huntForareDescription"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Text till hundförare, drev</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="Specifik information för hundförare och drev som inte ska delta i sociala aktiviteter..."
+                        className="min-h-[100px]"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormDescription className="text-xs">
+                      Denna text skickas endast till hundförare och drev, inte till deltagare i sociala aktiviteter
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
             </CardContent>
           </Card>
