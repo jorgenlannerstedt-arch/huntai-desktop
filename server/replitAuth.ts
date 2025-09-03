@@ -105,10 +105,9 @@ export async function setupAuth(app: Express) {
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
-    // For custom domain, redirect to replit.dev for authentication
+    // For desktop app on custom domain, redirect to main app
     if (req.hostname === 'app.huntai.se') {
-      const replitDomain = process.env.REPLIT_DOMAINS!.split(',')[0];
-      return res.redirect(`https://${replitDomain}/api/login`);
+      return res.redirect('/');
     }
     
     passport.authenticate(`replitauth:${req.hostname}`, {
