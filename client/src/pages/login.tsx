@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Label } from "@/components/ui/label";
-import { loginWithEmail, signupWithEmail, loginWithGoogle } from "../../../firebase";
+import { loginWithEmail, signupWithEmail, loginWithGoogle, logout } from "../../../firebase";
 import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect } from "react";
@@ -79,8 +79,27 @@ export default function Login() {
     }
   };
 
+  // Add logout function to clear stuck authentication
+  const handleLogout = async () => {
+    try {
+      await logout();
+      console.log('🚪 Logged out successfully');
+    } catch (error) {
+      console.error('❌ Logout error:', error);
+    }
+  };
+
   if (isLoading) {
-    return <div className="flex items-center justify-center min-h-screen">Loading...</div>;
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div>Loading...</div>
+          <Button variant="outline" onClick={handleLogout} className="mt-4">
+            Reset Login
+          </Button>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -91,6 +110,14 @@ export default function Login() {
           <CardDescription>
             Sign in to your hunting management account
           </CardDescription>
+          {user && (
+            <div className="text-sm text-red-600 bg-red-50 p-2 rounded">
+              Authentication issue detected. 
+              <Button variant="link" onClick={handleLogout} className="text-red-600 p-0 h-auto">
+                Click here to reset
+              </Button>
+            </div>
+          )}
         </CardHeader>
         <CardContent>
           {error && (

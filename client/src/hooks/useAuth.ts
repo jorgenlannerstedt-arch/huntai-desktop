@@ -46,6 +46,8 @@ export function useAuth() {
     },
     enabled: !!firebaseUser && !!token,
     retry: 1,
+    refetchInterval: false, // Prevent constant retries
+    refetchOnWindowFocus: false, // Prevent refetch on focus
   });
 
   // Log any query errors
