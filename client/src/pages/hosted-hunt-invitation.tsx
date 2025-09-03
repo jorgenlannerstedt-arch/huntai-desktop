@@ -534,7 +534,24 @@ END:VCALENDAR`;
             margin: '0 0 20px 0',
             lineHeight: '1.4'
           }}>
-            {invitation.description}
+            {(() => {
+              // Determine if current recipient is a hundförare
+              const recipientParam = urlParams.get('recipient');
+              let currentRecipientData = null;
+              
+              if (recipientParam && participants.length > 0) {
+                // Try to find recipient by email first, then by ID
+                currentRecipientData = participants.find(p => p.recipientEmail === decodeURIComponent(recipientParam)) ||
+                                     participants.find(p => p.id.toString() === recipientParam);
+              }
+              
+              // Show different text based on recipient role
+              if (currentRecipientData && currentRecipientData.recipientRole === 'Hundförare') {
+                return invitation.huntForareDescription || 'Information för hundförare kommer senare...';
+              } else {
+                return invitation.description;
+              }
+            })()}
           </div>
           
           <h3 className="osa-heading">
@@ -797,7 +814,25 @@ END:VCALENDAR`;
           <div className="full-invitation-section">
             <div className="schedule-content">
               {invitation?.huntDayConfigs && Array.isArray(invitation.huntDayConfigs) && invitation.huntDayConfigs.length > 0 ? (
-                invitation.huntDayConfigs.map((dayConfig: any, index: number) => {
+                invitation.huntDayConfigs.filter((dayConfig: any) => {
+                  // Determine if current recipient is a hundförare
+                  const recipientParam = urlParams.get('recipient');
+                  let currentRecipientData = null;
+                  
+                  if (recipientParam && participants.length > 0) {
+                    // Try to find recipient by email first, then by ID
+                    currentRecipientData = participants.find(p => p.recipientEmail === decodeURIComponent(recipientParam)) ||
+                                         participants.find(p => p.id.toString() === recipientParam);
+                  }
+                  
+                  // If recipient is hundförare, only show hunt days (not social events)
+                  if (currentRecipientData && currentRecipientData.recipientRole === 'Hundförare') {
+                    return dayConfig.isHuntDay; // Only show "Jaktdag" events
+                  }
+                  
+                  // For hunters, show all events
+                  return true;
+                }).map((dayConfig: any, index: number) => {
                   const date = new Date(dayConfig.date);
                   const dayName = date.toLocaleDateString('sv-SE', { weekday: 'long' });
                   const formattedDate = date.toLocaleDateString('sv-SE', { 
@@ -1224,10 +1259,10 @@ END:VCALENDAR`;
         {/* Footer section */}
         <div className="footer-section">
           <div className="huntbase-logo">
-            <img src={huntcenterLogo} alt="Huntcenter" />
+            <img src={huntcenterLogo} alt="HuntAi" />
           </div>
           <div className="footer-text">
-            Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
+            Inbjudan skapad i HuntAi. Registrera dig gärna innan jakten på <a href="https://www.huntai.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntai.se</a>
           </div>
         </div>
         
