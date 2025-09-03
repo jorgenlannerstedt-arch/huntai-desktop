@@ -1399,7 +1399,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                       />
                     </FormControl>
                     <FormDescription className="text-xs">
-                      Denna text skickas endast till hundförare och drev, inte till deltagare i sociala aktiviteter
+                      Denna text skickas ENDAST till hundförare och drev - de får inte texten från "Text till inbjudan"
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
