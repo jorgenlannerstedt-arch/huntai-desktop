@@ -8,7 +8,11 @@ try {
   
   if (!rootElement) {
     console.error('main.tsx: Root element not found');
-    document.body.innerHTML = '<div style="color: red; padding: 20px;">Error: Root element not found</div>';
+    const errorDiv = document.createElement('div');
+    errorDiv.style.color = 'red';
+    errorDiv.style.padding = '20px';
+    errorDiv.textContent = 'Error: Root element not found';
+    document.body.appendChild(errorDiv);
   } else {
     console.log('main.tsx: Root element found, creating React root...');
     const root = createRoot(rootElement);
@@ -18,5 +22,9 @@ try {
   }
 } catch (error) {
   console.error('main.tsx: Error rendering app:', error);
-  document.body.innerHTML = `<div style="color: red; padding: 20px;">Error: ${error}</div>`;
+  const errorDiv = document.createElement('div');
+  errorDiv.style.color = 'red';
+  errorDiv.style.padding = '20px';
+  errorDiv.textContent = `Error: ${error}`;
+  document.body.appendChild(errorDiv);
 }
