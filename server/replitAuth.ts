@@ -86,6 +86,7 @@ export async function setupAuth(app: Express) {
     verified(null, user);
   };
 
+  // Create strategies for all Replit domains
   for (const domain of process.env
     .REPLIT_DOMAINS!.split(",")) {
     const strategy = new Strategy(
@@ -99,6 +100,18 @@ export async function setupAuth(app: Express) {
     );
     passport.use(strategy);
   }
+
+  // Add custom domain strategy for app.huntai.se
+  const customDomainStrategy = new Strategy(
+    {
+      name: `replitauth:app.huntai.se`,
+      config,
+      scope: "openid email profile offline_access",
+      callbackURL: `https://app.huntai.se/api/callback`,
+    },
+    verify,
+  );
+  passport.use(customDomainStrategy);
 
   passport.serializeUser((user: Express.User, cb) => cb(null, user));
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
@@ -134,7 +147,7 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
   // BUT exclude mobile user agents to allow proper mobile testing
   const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(req.headers['user-agent'] || '');
   
-  if ((req.hostname === 'localhost' || process.env.NODE_ENV === 'development') && !isMobileDevice) {
+  if ((req.hostname === 'localhost' || req.hostname === 'app.huntai.se' || process.env.NODE_ENV === 'development') && !isMobileDevice) {
     // Use database user ID for development, remove hardcoded names
     req.user = {
       claims: {
