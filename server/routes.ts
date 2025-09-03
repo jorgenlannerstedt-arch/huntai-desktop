@@ -66,7 +66,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     
     try {
       // Desktop app bypass: if running on localhost/custom domain/development, get user from database
-      if (req.hostname === 'localhost' || req.hostname === 'app.huntai.se' || process.env.NODE_ENV === 'development') {
+      const hostname = req.hostname;
+      const forwardedHost = req.get('x-forwarded-host');
+      const host = req.get('host');
+      
+      if (hostname === 'localhost' || 
+          hostname === 'app.huntai.se' || 
+          forwardedHost === 'app.huntai.se' ||
+          host === 'app.huntai.se' ||
+          process.env.NODE_ENV === 'development') {
         console.log('✅ Desktop bypass activated');
         const userId = "43466662";
         const dbUser = await storage.getUser(userId);

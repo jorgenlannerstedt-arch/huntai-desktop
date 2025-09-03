@@ -158,7 +158,15 @@ export async function setupAuth(app: Express) {
 
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
   // Desktop app bypass: allow access on localhost and custom domain
-  if (req.hostname === 'localhost' || req.hostname === 'app.huntai.se' || process.env.NODE_ENV === 'development') {
+  const hostname = req.hostname;
+  const forwardedHost = req.get('x-forwarded-host');
+  const host = req.get('host');
+  
+  if (hostname === 'localhost' || 
+      hostname === 'app.huntai.se' || 
+      forwardedHost === 'app.huntai.se' ||
+      host === 'app.huntai.se' ||
+      process.env.NODE_ENV === 'development') {
     // Use database user ID for desktop app access
     req.user = {
       claims: {
