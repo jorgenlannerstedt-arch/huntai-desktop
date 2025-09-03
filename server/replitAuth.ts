@@ -146,12 +146,9 @@ export async function setupAuth(app: Express) {
 }
 
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
-  // Development bypass: allow access on localhost with database user ID
-  // BUT exclude mobile user agents to allow proper mobile testing
-  const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(req.headers['user-agent'] || '');
-  
-  if ((req.hostname === 'localhost' || req.hostname === 'app.huntai.se' || process.env.NODE_ENV === 'development') && !isMobileDevice) {
-    // Use database user ID for development, remove hardcoded names
+  // Desktop app bypass: allow access on localhost and custom domain
+  if (req.hostname === 'localhost' || req.hostname === 'app.huntai.se' || process.env.NODE_ENV === 'development') {
+    // Use database user ID for desktop app access
     req.user = {
       claims: {
         sub: "43466662"

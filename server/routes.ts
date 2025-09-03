@@ -50,7 +50,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth routes
   app.get('/api/auth/user', async (req: any, res) => {
     try {
-      // Development bypass: if running on localhost/development/custom domain, get user from database
+      // Desktop app bypass: if running on localhost/custom domain/development, get user from database
       if (req.hostname === 'localhost' || req.hostname === 'app.huntai.se' || process.env.NODE_ENV === 'development') {
         const userId = "43466662";
         const dbUser = await storage.getUser(userId);
