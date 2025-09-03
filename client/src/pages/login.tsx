@@ -11,8 +11,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { useEffect } from "react";
 
 export default function Login() {
-  console.log('🚪 Login page rendered');
-  
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -20,8 +18,6 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [, setLocation] = useLocation();
   const { user, isLoading } = useAuth();
-
-  console.log('🚪 Login page - user:', user?.email || 'none', 'isLoading:', isLoading);
 
   // Redirect if already logged in
   useEffect(() => {
@@ -83,9 +79,8 @@ export default function Login() {
   const handleLogout = async () => {
     try {
       await logout();
-      console.log('🚪 Logged out successfully');
     } catch (error) {
-      console.error('❌ Logout error:', error);
+      console.error('Logout error:', error);
     }
   };
 
@@ -110,14 +105,6 @@ export default function Login() {
           <CardDescription>
             Sign in to your hunting management account
           </CardDescription>
-          {user && (
-            <div className="text-sm text-red-600 bg-red-50 p-2 rounded">
-              Authentication issue detected. 
-              <Button variant="link" onClick={handleLogout} className="text-red-600 p-0 h-auto">
-                Click here to reset
-              </Button>
-            </div>
-          )}
         </CardHeader>
         <CardContent>
           {error && (
