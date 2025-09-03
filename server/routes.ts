@@ -59,6 +59,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Auth routes
   app.get('/api/auth/user', async (req: any, res) => {
+    // Add cache-busting headers to prevent browser caching issues
+    res.set({
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0'
+    });
+    
     try {
       // Desktop app bypass: if running on localhost/custom domain/development, get user from database
       if (req.hostname === 'localhost' || req.hostname === 'app.huntai.se' || process.env.NODE_ENV === 'development') {
