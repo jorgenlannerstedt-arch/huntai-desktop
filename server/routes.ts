@@ -1283,7 +1283,25 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
   // Check if user can connect to hunt (is invited - location check removed for demo access)
   app.post("/api/check-hunt-eligibility", isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      // Handle desktop bypass similar to other endpoints
+      const hostname = req.hostname;
+      const forwardedHost = req.get('x-forwarded-host');
+      const host = req.get('host');
+      
+      let userId;
+      if (hostname === 'localhost' || 
+          hostname === 'app.huntai.se' || 
+          forwardedHost === 'app.huntai.se' ||
+          host === 'app.huntai.se' ||
+          process.env.NODE_ENV === 'development') {
+        userId = "43466662"; // Desktop bypass user ID
+      } else {
+        userId = req.user?.claims?.sub;
+      }
+
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
 
       // Get active hunt invitations for the user
       const activeInvitations = await storage.getActiveHuntInvitationsForUser(userId);
