@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const MAPBOX_TOKEN = "pk.eyJ1Ijoid2hvb29vcCIsImEiOiJjbWRkMWh0MGowMzQ2MmxxeHV4Zml4YnZyIn0.5RjkOoxIU_xefFZR60epOw";
+const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
 
 export default function MapboxTest() {
   const [testResults, setTestResults] = useState<any[]>([]);
@@ -76,7 +76,7 @@ export default function MapboxTest() {
         
         <div className="bg-white p-4 rounded-lg shadow mb-4">
           <h2 className="font-semibold mb-2">Token Info</h2>
-          <p className="text-sm font-mono break-all text-gray-600">{MAPBOX_TOKEN}</p>
+          <p className="text-sm text-gray-600">Token: {MAPBOX_TOKEN ? 'Configured ✅' : 'Missing ❌'}</p>
           <p className="text-sm mt-2">Domain: {window.location.hostname}</p>
           <p className="text-sm">Full URL: {window.location.href}</p>
         </div>
