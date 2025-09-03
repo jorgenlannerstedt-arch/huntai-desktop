@@ -1369,7 +1369,7 @@ export default function HuntInvitationForm({ onSuccess, initialData, forceFullMo
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Text till inbjudan</FormLabel>
+                    <FormLabel>Text till skyttar</FormLabel>
                     <FormControl>
                       <Textarea 
                         placeholder={invitationType === 'save-the-date' ? 
