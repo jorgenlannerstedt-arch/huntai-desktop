@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { HuntingModeProvider } from "@/contexts/HuntingModeContext";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
+import Login from "@/pages/login";
 import Home from "@/pages/home";
 import AddHunt from "@/pages/add-hunt";
 import HuntList from "@/pages/hunt-list";
@@ -92,6 +93,9 @@ function Router() {
       <Route path="/mobile/hunt/:huntId" component={MobileHunt} />
       <Route path="/mobile-app" component={MobileApp} />
       
+      {/* Login route for authentication */}
+      <Route path="/login" component={Login} />
+      
       {/* All other routes require authentication */}
       <Route component={AuthenticatedRouter} />
     </Switch>
@@ -106,14 +110,14 @@ function AuthenticatedRouter() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Laddar...</p>
+          <p className="text-gray-600">Loading...</p>
         </div>
       </div>
     );
   }
 
   if (!isAuthenticated) {
-    return <Landing />;
+    return <Login />;
   }
 
   return (

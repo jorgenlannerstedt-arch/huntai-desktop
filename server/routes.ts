@@ -60,23 +60,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
-  // Auth routes  
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  // Firebase Auth routes
+  app.get('/api/auth/user', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      console.log(`✅ User authenticated, fetching data for ID: ${userId}`);
+      const authHeader = req.headers.authorization;
+      if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        return res.status(401).json({ message: 'No token provided' });
+      }
+
+      const token = authHeader.split('Bearer ')[1];
       
-      const user = await storage.getUser(userId);
-      if (user) {
-        console.log(`✅ User found: ${user.email} (admin: ${user.isAdmin})`);
-      } else {
-        console.log(`❌ User not found in database for ID: ${userId}`);
+      // Import Firebase admin here to avoid circular imports
+      const { adminAuth } = await import('./firebase-admin');
+      const decodedToken = await adminAuth.verifyIdToken(token);
+      
+      // Get or create user in database
+      let user = await storage.getUser(decodedToken.uid);
+      if (!user) {
+        user = await storage.upsertUser({
+          id: decodedToken.uid,
+          email: decodedToken.email || null,
+          firstName: decodedToken.name?.split(' ')[0] || null,
+          lastName: decodedToken.name?.split(' ').slice(1).join(' ') || null,
+          profileImageUrl: decodedToken.picture || null,
+        });
       }
       
+      console.log(`✅ Firebase user authenticated: ${user.email} (admin: ${user.isAdmin})`);
       res.json(user);
     } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
+      console.error("Firebase token verification failed:", error);
+      res.status(401).json({ message: 'Invalid token' });
     }
   });
 

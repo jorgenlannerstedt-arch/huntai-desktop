@@ -1,3 +1,4 @@
+import { useFirebaseAuth } from "./useFirebaseAuth";
 import { useQuery } from "@tanstack/react-query";
 
 interface User {
@@ -6,23 +7,40 @@ interface User {
   firstName: string;
   lastName: string;
   profileImageUrl?: string;
+  isAdmin?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
 
 export function useAuth() {
-  const { data: user, isLoading, error } = useQuery<User>({
-    queryKey: ["/api/auth/user"],
-    retry: 3, // Retry auth failures
-    staleTime: 30000, // Cache for 30 seconds
-    refetchOnWindowFocus: true, // Refetch when window gains focus
+  const { user: firebaseUser, token, isLoading: firebaseLoading } = useFirebaseAuth();
+
+  const { data: dbUser, isLoading: dbLoading } = useQuery<User>({
+    queryKey: ["/api/auth/user", firebaseUser?.uid],
+    queryFn: async () => {
+      if (!token) throw new Error("No token");
+      
+      const response = await fetch("/api/auth/user", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      
+      if (!response.ok) {
+        throw new Error("Failed to fetch user");
+      }
+      
+      return response.json();
+    },
+    enabled: !!firebaseUser && !!token,
+    retry: 1,
   });
 
-  // console.log('useAuth - user:', user, 'isLoading:', isLoading, 'error:', error); // Disabled to reduce console spam
-
   return {
-    user,
-    isLoading,
-    isAuthenticated: !!user,
+    user: dbUser,
+    firebaseUser,
+    token,
+    isLoading: firebaseLoading || dbLoading,
+    isAuthenticated: !!firebaseUser && !!dbUser,
   };
 }
