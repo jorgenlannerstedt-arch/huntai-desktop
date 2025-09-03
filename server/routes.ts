@@ -64,19 +64,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/auth/user', async (req: any, res) => {
     try {
       const authHeader = req.headers.authorization;
+      console.log('🔍 Auth header received:', authHeader ? 'Bearer token present' : 'No auth header');
+      
       if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        console.log('❌ No Bearer token provided');
         return res.status(401).json({ message: 'No token provided' });
       }
 
       const token = authHeader.split('Bearer ')[1];
+      console.log('🔑 Token extracted, length:', token ? token.length : 'none');
       
       // Import Firebase admin here to avoid circular imports
       const { adminAuth } = await import('./firebase-admin');
+      console.log('🔥 Firebase Admin loaded, attempting token verification...');
+      
       const decodedToken = await adminAuth.verifyIdToken(token);
+      console.log('✅ Token verified successfully for user:', decodedToken.uid, decodedToken.email);
       
       // Get or create user in database
       let user = await storage.getUser(decodedToken.uid);
       if (!user) {
+        console.log('👤 Creating new user in database...');
         user = await storage.upsertUser({
           id: decodedToken.uid,
           email: decodedToken.email || null,
@@ -84,12 +92,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
           lastName: decodedToken.name?.split(' ').slice(1).join(' ') || null,
           profileImageUrl: decodedToken.picture || null,
         });
+        console.log('✅ New user created:', user.email);
+      } else {
+        console.log('✅ Existing user found:', user.email);
       }
       
-      console.log(`✅ Firebase user authenticated: ${user.email} (admin: ${user.isAdmin})`);
+      console.log(`🎯 User authenticated: ${user.email} (admin: ${user.isAdmin})`);
       res.json(user);
     } catch (error) {
-      console.error("Firebase token verification failed:", error);
+      console.error("🚨 Firebase token verification failed:", error);
+      console.error("Error details:", error.message);
       res.status(401).json({ message: 'Invalid token' });
     }
   });
