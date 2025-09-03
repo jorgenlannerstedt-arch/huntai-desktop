@@ -59,7 +59,7 @@ export default function Home() {
   const totalHunts = Array.isArray(hunts) ? hunts.length : 0;
   const totalSpecies = Array.isArray(trophySummary) ? trophySummary.length : 0;
   const memberSince = Array.isArray(hunts) && hunts.length > 0 ? 
-    new Date(hunts[hunts.length - 1]?.huntDate || new Date()).getFullYear() : new Date().getFullYear();
+    new Date(hunts[0]?.huntDate || new Date()).getFullYear() : new Date().getFullYear();
 
   return (
     <div 
