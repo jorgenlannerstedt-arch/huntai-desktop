@@ -48,25 +48,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Mobile route removed from here - now handled in index.ts before other middleware
 
+  // Debug endpoint to check what hostname is being received
+  app.get('/api/debug/hostname', (req, res) => {
+    res.json({
+      hostname: req.hostname,
+      host: req.get('host'),
+      'x-forwarded-host': req.get('x-forwarded-host'),
+      'x-replit-domain': req.get('x-replit-domain'),
+      NODE_ENV: process.env.NODE_ENV,
+      headers: req.headers
+    });
+  });
+
   // Auth routes
   app.get('/api/auth/user', async (req: any, res) => {
-    // Add cache-busting headers to prevent browser caching issues
-    res.set({
-      'Cache-Control': 'no-cache, no-store, must-revalidate',
-      'Pragma': 'no-cache',
-      'Expires': '0'
-    });
+    console.log(`🔍 AUTH CHECK: hostname=${req.hostname}, host=${req.get('host')}, x-forwarded-host=${req.get('x-forwarded-host')}`);
     
     try {
       // Desktop app bypass: if running on localhost/custom domain/development, get user from database
       if (req.hostname === 'localhost' || req.hostname === 'app.huntai.se' || process.env.NODE_ENV === 'development') {
+        console.log('✅ Desktop bypass activated');
         const userId = "43466662";
         const dbUser = await storage.getUser(userId);
         
         if (dbUser) {
+          console.log('✅ User found:', dbUser.username);
           res.json(dbUser);
           return;
         } else {
+          console.log('❌ User not found in database');
           return res.status(404).json({ message: "Development user not found in database" });
         }
       }
