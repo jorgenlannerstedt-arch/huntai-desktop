@@ -87,13 +87,20 @@ export async function setupAuth(app: Express) {
   };
 
   // Create strategies for all Replit domains
-  for (const domain of process.env
-    .REPLIT_DOMAINS!.split(",")) {
+  // Configure strategies for all domains (Replit + custom)
+  const allDomains = process.env.REPLIT_DOMAINS!.split(",");
+  
+  // Add custom domain if not already included
+  if (!allDomains.includes('app.huntai.se')) {
+    allDomains.push('app.huntai.se');
+  }
+  
+  for (const domain of allDomains) {
     const strategy = new Strategy(
       {
         name: `replitauth:${domain}`,
         config,
-        scope: "openid email profile offline_access",
+        scope: "openid email profile offline_access", 
         callbackURL: `https://${domain}/api/callback`,
       },
       verify,
@@ -101,25 +108,23 @@ export async function setupAuth(app: Express) {
     passport.use(strategy);
   }
   
-  // Add strategy for custom domain to prevent "Unknown strategy" error
-  const customStrategy = new Strategy(
-    {
-      name: `replitauth:app.huntai.se`,
-      config,
-      scope: "openid email profile offline_access",
-      callbackURL: `https://app.huntai.se/api/callback`,
-    },
-    verify,
-  );
-  passport.use(customStrategy);
+  // Custom domain strategy is now included in the allDomains loop above
 
   passport.serializeUser((user: Express.User, cb) => cb(null, user));
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
-    // For desktop app on custom domain, return success since auth bypass is active
-    if (req.hostname === 'app.huntai.se') {
-      return res.json({ message: "Desktop app authentication bypass active - no login required" });
+    // For desktop app on custom domain, redirect to home since auth bypass is active
+    const hostname = req.hostname;
+    const forwardedHost = req.get('x-forwarded-host');
+    const host = req.get('host');
+    
+    if (hostname === 'localhost' || 
+        hostname === 'app.huntai.se' || 
+        forwardedHost === 'app.huntai.se' ||
+        host === 'app.huntai.se' ||
+        process.env.NODE_ENV === 'development') {
+      return res.redirect('/');
     }
     
     passport.authenticate(`replitauth:${req.hostname}`, {
