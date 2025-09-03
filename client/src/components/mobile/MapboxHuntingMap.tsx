@@ -335,7 +335,7 @@ interface MapboxHuntingMapProps {
   propertyId?: number;
   userLocation?: {lat: number; lng: number} | null;
   deviceOrientation?: number;
-  hundforareData?: Array<{id: number; name: string; lat: number; lng: number; role: string}>;
+  safetyParticipantsData?: Array<{id: number; name: string; lat: number; lng: number; role: string}>;
   onMapReady?: (map: mapboxgl.Map) => void;
   onPassClick?: (passId: number, passName: string) => void;
   showLabels?: boolean;
@@ -376,7 +376,7 @@ export default function MapboxHuntingMap({
   passName = "S2", // Will be overridden by props
   allAssignedPasses = [], // All assigned passes for the hunter
   allHuntingStands = [], // All hunting stands at the property
-  hundforareData = [], // Hundförare data
+  safetyParticipantsData = [], // Safety participants (Hundförare and Drev) data
   hideAllPasses = false,
   hideCurrentStand: propsHideCurrentStand = false,
   targetPassName: propsTargetPassName = null,

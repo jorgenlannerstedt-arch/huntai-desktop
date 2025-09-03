@@ -282,7 +282,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
   const [hasConfirmedArrival, setHasConfirmedArrival] = useState(false);
   const [showModeSelection, setShowModeSelection] = useState(false);
   const [hasSetInitialBounds, setHasSetInitialBounds] = useState(false);
-  const [nearbyHundforare, setNearbyHundforare] = useState<string[]>([]);
+  const [nearbySafetyParticipants, setNearbySafetyParticipants] = useState<string[]>([]);
   const [showSafetyWarning, setShowSafetyWarning] = useState(false);
   const [warningManuallyDismissed, setWarningManuallyDismissed] = useState(false);
   // Shot detection state for native implementation
@@ -1505,16 +1505,20 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
     return location;
   };
 
-  // Hundförare locations for safety warnings - only when user has properties
-  const hundforareData = hasProperties ? [
-    {
-      id: 1,
-      name: "Erik Johansson",
-      lat: 59.285776, // About 70m south of S1 for realistic testing
-      lng: 18.395389,
-      role: "Hundförare"
-    }
-  ] : [];
+  // Safety-critical participants (Hundförare and Drev) for proximity warnings - only when user has properties
+  const safetyParticipantsData = hasProperties && participantData && Array.isArray(participantData) ? 
+    (participantData as any[])
+      .filter((participant: any) => 
+        (participant.recipientRole === 'Hundförare' || participant.recipientRole === 'Drev') &&
+        participant.latitude && participant.longitude
+      )
+      .map((participant: any) => ({
+        id: participant.id,
+        name: participant.recipientName || `${participant.recipientFirstName} ${participant.recipientLastName}`.trim(),
+        lat: participant.latitude,
+        lng: participant.longitude,
+        role: participant.recipientRole
+      })) : [];
 
   // Device orientation detection
   const detectMobileOS = () => {
@@ -2323,37 +2327,37 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
 
 
 
-  // Check for nearby Hundförare within 100m range - DISABLED IN SLEEP MODE
+  // Check for nearby Hundförare and Drev within 100m range - DISABLED IN SLEEP MODE
   useEffect(() => {
     // Battery conservation: Disable safety checks in sleep mode
     if (sleepMode || !userLocation || !activeMode) {
-      setNearbyHundforare([]);
+      setNearbySafetyParticipants([]);
       setShowSafetyWarning(false);
       return;
     }
 
-    console.log('Checking Hundförare proximity - User location:', userLocation, 'Active mode:', activeMode);
+    console.log('Checking Hundförare/Drev proximity - User location:', userLocation, 'Active mode:', activeMode);
 
-    const nearby = hundforareData.filter(hundforare => {
+    const nearby = safetyParticipantsData.filter(participant => {
       const distance = calculateDistance(
         userLocation,
-        { lat: hundforare.lat, lng: hundforare.lng }
+        { lat: participant.lat, lng: participant.lng }
       );
-      console.log(`Distance to ${hundforare.name}:`, distance, 'meters');
+      console.log(`Distance to ${participant.name} (${participant.role}):`, distance, 'meters');
       return distance <= 100; // 100m safety range
-    }).map(h => h.name);
+    }).map(p => `${p.name} (${p.role})`);
 
-    console.log('Nearby Hundförare:', nearby);
-    setNearbyHundforare(nearby);
+    console.log('Nearby Hundförare/Drev:', nearby);
+    setNearbySafetyParticipants(nearby);
     
-    // Auto-show warning when Hundförare enters range (unless manually dismissed)
+    // Auto-show warning when Hundförare or Drev enters range (unless manually dismissed)
     if (nearby.length > 0 && !warningManuallyDismissed) {
       setShowSafetyWarning(true);
       
-      // EVENT 2: Double vibration for Hundförare closer than 100m
+      // EVENT 2: Double vibration for Hundförare/Drev closer than 100m
       if (navigator.vibrate) {
-        navigator.vibrate([300, 200, 300]); // Double vibration for Hundförare proximity
-        console.log('🔔 EVENT 2: Double vibration triggered for Hundförare closer than 100m');
+        navigator.vibrate([300, 200, 300]); // Double vibration for safety proximity
+        console.log('🔔 EVENT 2: Double vibration triggered for Hundförare/Drev closer than 100m');
       }
     } 
     // Auto-hide when out of range and reset manual dismissal
@@ -2361,7 +2365,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       setShowSafetyWarning(false);
       setWarningManuallyDismissed(false); // Reset dismissal when out of range
     }
-  }, [userLocation, activeMode, warningManuallyDismissed, sleepMode]);
+  }, [userLocation, activeMode, warningManuallyDismissed, sleepMode, safetyParticipantsData]);
 
   // Check for wildlife alerts from hunt leader
   useEffect(() => {
@@ -2527,7 +2531,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
           distanceToPass={distanceToPass}
           directionToPass={directionToPass}
           showCompassElements={showTextLabels}
-          hundforareData={hundforareData}
+          safetyParticipantsData={safetyParticipantsData}
           passName={(() => {
             // Get assigned pass from participant data - show current user's assignment
             let assignedPassFromParticipants = null;
@@ -2795,7 +2799,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
       )}
 
       {/* Separate Safety Warning Box */}
-      {showSafetyWarning && nearbyHundforare.length > 0 && (
+      {showSafetyWarning && nearbySafetyParticipants.length > 0 && (
         <div 
           className="absolute left-4 right-4 bg-red-600 bg-opacity-70 backdrop-blur-sm text-white px-4 py-1 rounded-lg z-[1001] shadow-lg h-10 flex items-center animate-slide-in-left" 
           style={{ 
@@ -2807,7 +2811,7 @@ export default function NavigateToStand({ onMenuOpen, hasActiveHunt = false, use
             <div className="flex items-center space-x-2">
               <span className="text-base">⚠️</span>
               <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif', paddingTop: '2px' }}>
-                Hundförare i närheten
+                Hundförare/drev i närheten
               </span>
             </div>
             <button
