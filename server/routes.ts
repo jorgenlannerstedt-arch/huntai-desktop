@@ -60,35 +60,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
-  // Auth routes
-  app.get('/api/auth/user', async (req: any, res) => {
-    const hostname = req.hostname;
-    const forwardedHost = req.get('x-forwarded-host');
-    const host = req.get('host');
-    const originalUrl = req.get('referer') || req.get('origin') || '';
-    
-    console.log(`🔍 AUTH CHECK: hostname=${hostname}, host=${host}, forwardedHost=${forwardedHost}, referer=${originalUrl}`);
-    
+  // Auth routes  
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
-      // Desktop app bypass: Check for custom domain access in multiple ways
-      const isCustomDomain = originalUrl.includes('app.huntai.se') || 
-                             forwardedHost === 'app.huntai.se' ||
-                             host === 'app.huntai.se' ||
-                             hostname === 'app.huntai.se';
+      const userId = req.user.claims.sub;
+      console.log(`✅ User authenticated, fetching data for ID: ${userId}`);
       
-      // Everyone must authenticate properly - no bypasses
-      
-      // Production authentication
-      if (!req.isAuthenticated()) {
-        return res.status(401).json({ message: "Unauthorized" });
+      const user = await storage.getUser(userId);
+      if (user) {
+        console.log(`✅ User found: ${user.email} (admin: ${user.isAdmin})`);
+      } else {
+        console.log(`❌ User not found in database for ID: ${userId}`);
       }
       
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
       res.json(user);
     } catch (error) {
       console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Misslyckades att hämta användare" });
+      res.status(500).json({ message: "Failed to fetch user" });
     }
   });
 

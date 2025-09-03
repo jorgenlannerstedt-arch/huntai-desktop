@@ -38,10 +38,10 @@ export function getSession() {
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: true, // Always secure for both dev and production
       maxAge: sessionTtl,
-      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-      domain: process.env.NODE_ENV === 'production' ? '.replit.dev' : undefined,
+      sameSite: 'none', // Required for cross-domain auth
+      // Remove domain restriction to work with custom domains
     },
   });
 }
@@ -123,6 +123,7 @@ export async function setupAuth(app: Express) {
   app.get("/api/callback", (req, res, next) => {
     // Use the configured Replit domain for all authentication
     const authDomain = process.env.REPLIT_DOMAINS!.split(',')[0];
+    console.log(`🔄 Callback received for domain: ${authDomain}`);
     
     passport.authenticate(`replitauth:${authDomain}`, {
       successReturnToOrRedirect: "/",
@@ -143,26 +144,30 @@ export async function setupAuth(app: Express) {
 }
 
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
-  // Desktop app bypass: allow access on localhost and custom domain
+  // Debug logging to see what we're actually receiving
   const hostname = req.hostname;
   const forwardedHost = req.get('x-forwarded-host');
   const host = req.get('host');
-  const originalUrl = req.get('referer') || req.get('origin') || '';
   
-  // Debug logging to see what we're actually receiving
-  console.log(`🔧 HOSTNAME DEBUG: hostname=${hostname}, forwardedHost=${forwardedHost}, host=${host}, referer=${originalUrl}`);
+  console.log(`🔍 AUTH CHECK: hostname=${hostname}, host=${host}, forwardedHost=${forwardedHost}, referer=${req.get('referer') || 'none'}`);
   
-  // Check for custom domain access in multiple ways
-  const isCustomDomain = originalUrl.includes('app.huntai.se') || 
-                         forwardedHost === 'app.huntai.se' ||
-                         host === 'app.huntai.se' ||
-                         hostname === 'app.huntai.se';
-  
-  // No authentication bypass - everyone must log in properly
+  // Check if user is authenticated via passport
+  if (!req.isAuthenticated()) {
+    console.log('❌ Not authenticated - redirecting to login');
+    return res.status(401).json({ message: "Unauthorized" });
+  }
 
   const user = req.user as any;
+  
+  // Check if user object exists and has required claims
+  if (!user || !user.claims) {
+    console.log('❌ User or claims missing');
+    return res.status(401).json({ message: "Unauthorized" });
+  }
 
-  if (!req.isAuthenticated() || !user.expires_at) {
+  // Check token expiration if available  
+  if (!user.expires_at) {
+    console.log('❌ No expiration time found');
     return res.status(401).json({ message: "Unauthorized" });
   }
 
