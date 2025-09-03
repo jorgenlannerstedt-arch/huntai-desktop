@@ -1071,33 +1071,67 @@ export default function MapboxHuntingMap({
         passMarkerElement.style.cursor = 'pointer';
         passMarkerElement.style.zIndex = '1001'; // Higher than other passes
         
-        passMarkerElement.innerHTML = `
-          <div style="display: flex; flex-direction: column; align-items: center;">
-            <svg width="32" height="40" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));">
-              <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="#f97316" stroke="white" stroke-width="2"/>
-              <circle cx="12" cy="9" r="3" fill="white"/>
-            </svg>
-            <div style="
-              color: white;
-              font-family: 'Rockwell', serif;
-              font-size: 12px;
-              font-weight: bold;
-              text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-              white-space: nowrap;
-              text-align: center;
-              margin-top: -2px;
-            ">${passName}</div>
-          </div>
+        // Create marker content using safe DOM methods
+        const container = document.createElement('div');
+        container.style.cssText = 'display: flex; flex-direction: column; align-items: center;';
+        
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', '32');
+        svg.setAttribute('height', '40');
+        svg.setAttribute('viewBox', '0 0 24 30');
+        svg.setAttribute('fill', 'none');
+        svg.style.cssText = 'filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));';
+        
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z');
+        path.setAttribute('fill', '#f97316');
+        path.setAttribute('stroke', 'white');
+        path.setAttribute('stroke-width', '2');
+        
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', '12');
+        circle.setAttribute('cy', '9');
+        circle.setAttribute('r', '3');
+        circle.setAttribute('fill', 'white');
+        
+        svg.appendChild(path);
+        svg.appendChild(circle);
+        
+        const label = document.createElement('div');
+        label.style.cssText = `
+          color: white;
+          font-family: 'Rockwell', serif;
+          font-size: 12px;
+          font-weight: bold;
+          text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+          white-space: nowrap;
+          text-align: center;
+          margin-top: -2px;
         `;
+        label.textContent = passName;
+        
+        container.appendChild(svg);
+        container.appendChild(label);
+        passMarkerElement.appendChild(container);
+
+        // Create popup content using safe DOM methods
+        const popupContainer = document.createElement('div');
+        popupContainer.className = 'p-2';
+        
+        const nameDiv = document.createElement('div');
+        nameDiv.className = 'font-bold';
+        nameDiv.textContent = passName;
+        
+        const descDiv = document.createElement('div');
+        descDiv.className = 'text-sm text-gray-600';
+        descDiv.textContent = 'Your current pass';
+        
+        popupContainer.appendChild(nameDiv);
+        popupContainer.appendChild(descDiv);
 
         new mapboxgl.Marker(passMarkerElement)
           .setLngLat([currentUserStand?.longitude || 0, currentUserStand?.latitude || 0])
-          .setPopup(new mapboxgl.Popup().setHTML(`
-            <div class="p-2">
-              <div class="font-bold">${passName}</div>
-              <div class="text-sm text-gray-600">Your current pass</div>
-            </div>
-          `))
+          .setPopup(new mapboxgl.Popup().setDOMContent(popupContainer))
           .addTo(map.current!);
         
         console.log('🎯 Showing current user pass marker:', passName);
@@ -1183,107 +1217,148 @@ export default function MapboxHuntingMap({
                               isSelectedPass ? { width: 32, height: 40, fontSize: '12px' } : 
                               { width: 24, height: 30, fontSize: '10px' };
         
-        // Create different marker types based on standType
-        let markerContent = '';
+        // Create different marker types based on standType using safe DOM methods
+        let markerElement: HTMLElement;
         
         if ((stand as any).standType && (stand as any).standType === 'parking') {
           // Blue parking marker with white "P"
-          markerContent = `
-            <div style="display: flex; flex-direction: column; align-items: center;">
-              <div style="
-                width: 20px;
-                height: 20px;
-                background: #2563eb;
-                border: 2px solid white;
-                border-radius: 50%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                color: white;
-                font-size: 12px;
-                font-weight: bold;
-                font-family: Arial, sans-serif;
-              ">P</div>
-              <div style="
-                color: white;
-                font-family: 'Rockwell', serif;
-                font-size: ${markerSizeObj.fontSize};
-                font-weight: bold;
-                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-                white-space: nowrap;
-                text-align: center;
-                margin-top: 2px;
-              ">${stand.name}</div>
-            </div>
+          const container = document.createElement('div');
+          container.style.cssText = 'display: flex; flex-direction: column; align-items: center;';
+          
+          const icon = document.createElement('div');
+          icon.style.cssText = `
+            width: 20px;
+            height: 20px;
+            background: #2563eb;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
           `;
+          icon.textContent = 'P';
+          
+          const label = document.createElement('div');
+          label.style.cssText = `
+            color: white;
+            font-family: 'Rockwell', serif;
+            font-size: ${markerSizeObj.fontSize};
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            white-space: nowrap;
+            text-align: center;
+            margin-top: 2px;
+          `;
+          label.textContent = stand.name;
+          
+          container.appendChild(icon);
+          container.appendChild(label);
+          markerElement = container;
         } else if ((stand as any).standType && (stand as any).standType === 'gathering_place') {
           // Brown gathering place marker with house icon
-          markerContent = `
-            <div style="display: flex; flex-direction: column; align-items: center;">
-              <div style="
-                width: 20px;
-                height: 20px;
-                background: #8b6f47;
-                border: 2px solid white;
-                border-radius: 50%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                color: white;
-                font-size: 10px;
-              ">🏠</div>
-              <div style="
-                color: white;
-                font-family: 'Rockwell', serif;
-                font-size: ${markerSizeObj.fontSize};
-                font-weight: bold;
-                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-                white-space: nowrap;
-                text-align: center;
-                margin-top: 2px;
-              ">${stand.name}</div>
-            </div>
+          const container = document.createElement('div');
+          container.style.cssText = 'display: flex; flex-direction: column; align-items: center;';
+          
+          const icon = document.createElement('div');
+          icon.style.cssText = `
+            width: 20px;
+            height: 20px;
+            background: #8b6f47;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            color: white;
+            font-size: 10px;
           `;
+          icon.textContent = '🏠';
+          
+          const label = document.createElement('div');
+          label.style.cssText = `
+            color: white;
+            font-family: 'Rockwell', serif;
+            font-size: ${markerSizeObj.fontSize};
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            white-space: nowrap;
+            text-align: center;
+            margin-top: 2px;
+          `;
+          label.textContent = stand.name;
+          
+          container.appendChild(icon);
+          container.appendChild(label);
+          markerElement = container;
         } else if ((stand as any).standType && (stand as any).standType === 'sub_area') {
           // Såt area label
-          markerContent = `
-            <div style="
-              background: rgba(255, 255, 255, 0.9);
-              border: 1px solid #ccc;
-              border-radius: 8px;
-              padding: 4px 8px;
-              font-size: 12px;
-              font-weight: 500;
-              color: #666;
-              box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-              white-space: nowrap;
-            ">${stand.name}</div>
+          const label = document.createElement('div');
+          label.style.cssText = `
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #666;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            white-space: nowrap;
           `;
+          label.textContent = stand.name;
+          markerElement = label;
         } else {
           // Default hunting stand marker
-          markerContent = `
-            <div style="display: flex; flex-direction: column; align-items: center;">
-              <svg width="${markerSizeObj.width}" height="${markerSizeObj.height}" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));">
-                <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="${markerColor}" stroke="white" stroke-width="2"/>
-                <circle cx="12" cy="9" r="3" fill="white"/>
-              </svg>
-              <div style="
-                color: white;
-                font-family: 'Rockwell', serif;
-                font-size: ${markerSizeObj.fontSize};
-                font-weight: bold;
-                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-                white-space: nowrap;
-                text-align: center;
-                margin-top: -2px;
-              ">${stand.name}</div>
-            </div>
+          const container = document.createElement('div');
+          container.style.cssText = 'display: flex; flex-direction: column; align-items: center;';
+          
+          // Create SVG element safely
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('width', markerSizeObj.width.toString());
+          svg.setAttribute('height', markerSizeObj.height.toString());
+          svg.setAttribute('viewBox', '0 0 24 30');
+          svg.setAttribute('fill', 'none');
+          svg.style.cssText = 'filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));';
+          
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', 'M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z');
+          path.setAttribute('fill', markerColor);
+          path.setAttribute('stroke', 'white');
+          path.setAttribute('stroke-width', '2');
+          
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', '12');
+          circle.setAttribute('cy', '9');
+          circle.setAttribute('r', '3');
+          circle.setAttribute('fill', 'white');
+          
+          svg.appendChild(path);
+          svg.appendChild(circle);
+          
+          const label = document.createElement('div');
+          label.style.cssText = `
+            color: white;
+            font-family: 'Rockwell', serif;
+            font-size: ${markerSizeObj.fontSize};
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            white-space: nowrap;
+            text-align: center;
+            margin-top: -2px;
           `;
+          label.textContent = stand.name;
+          
+          container.appendChild(svg);
+          container.appendChild(label);
+          markerElement = container;
         }
         
-        passMarkerElement.innerHTML = markerContent;
+        passMarkerElement.appendChild(markerElement);
 
         // Add click handler for pass selection
         if (onPassClick) {
