@@ -1173,10 +1173,10 @@ END:VCALENDAR`;
           {/* Footer section */}
           <div className="footer-section">
             <div className="huntbase-logo">
-              <img src={huntcenterLogo} alt="Huntcenter" />
+              <img src={huntcenterLogo} alt="HuntAi" />
             </div>
             <div className="footer-text">
-              Inbjudan skapad i Huntcenter. Registrera dig gärna innan jakten på <a href="https://www.huntcenter.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntcenter.se</a>
+              Inbjudan skapad i HuntAi. Registrera dig gärna innan jakten på <a href="https://www.huntai.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntai.se</a>
             </div>
           </div>
           
