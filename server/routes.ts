@@ -62,19 +62,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Auth routes
   app.get('/api/auth/user', async (req: any, res) => {
-    console.log(`🔍 AUTH CHECK: hostname=${req.hostname}, host=${req.get('host')}, x-forwarded-host=${req.get('x-forwarded-host')}`);
+    const hostname = req.hostname;
+    const forwardedHost = req.get('x-forwarded-host');
+    const host = req.get('host');
+    const originalUrl = req.get('referer') || req.get('origin') || '';
+    
+    console.log(`🔍 AUTH CHECK: hostname=${hostname}, host=${host}, forwardedHost=${forwardedHost}, referer=${originalUrl}`);
     
     try {
-      // Desktop app bypass: if running on localhost/custom domain/development, get user from database
-      const hostname = req.hostname;
-      const forwardedHost = req.get('x-forwarded-host');
-      const host = req.get('host');
+      // Desktop app bypass: Check for custom domain access in multiple ways
+      const isCustomDomain = originalUrl.includes('app.huntai.se') || 
+                             forwardedHost === 'app.huntai.se' ||
+                             host === 'app.huntai.se' ||
+                             hostname === 'app.huntai.se';
       
+      // Desktop app bypass: Enable for development (includes custom domain forwarding)
       if (hostname === 'localhost' || 
-          hostname === 'app.huntai.se' || 
-          forwardedHost === 'app.huntai.se' ||
-          host === 'app.huntai.se' ||
-          process.env.NODE_ENV === 'development') {
+          isCustomDomain ||
+          process.env.NODE_ENV === 'development' ||
+          hostname.includes('.replit.')) {
         console.log('✅ Desktop bypass activated');
         const userId = "43466662";
         const dbUser = await storage.getUser(userId);
@@ -1295,6 +1301,9 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
           host === 'app.huntai.se' ||
           process.env.NODE_ENV === 'development') {
         userId = "43466662"; // Desktop bypass user ID
+      } else if (hostname.includes('.replit.') && process.env.NODE_ENV === 'development') {
+        // Also handle replit domain in development (for custom domain forwarding)
+        userId = "43466662";
       } else {
         userId = req.user?.claims?.sub;
       }

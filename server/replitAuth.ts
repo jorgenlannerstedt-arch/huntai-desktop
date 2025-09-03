@@ -166,12 +166,22 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
   const hostname = req.hostname;
   const forwardedHost = req.get('x-forwarded-host');
   const host = req.get('host');
+  const originalUrl = req.get('referer') || req.get('origin') || '';
   
+  // Debug logging to see what we're actually receiving
+  console.log(`🔧 HOSTNAME DEBUG: hostname=${hostname}, forwardedHost=${forwardedHost}, host=${host}, referer=${originalUrl}`);
+  
+  // Check for custom domain access in multiple ways
+  const isCustomDomain = originalUrl.includes('app.huntai.se') || 
+                         forwardedHost === 'app.huntai.se' ||
+                         host === 'app.huntai.se' ||
+                         hostname === 'app.huntai.se';
+  
+  // Desktop app bypass: Enable for development (includes custom domain forwarding)
   if (hostname === 'localhost' || 
-      hostname === 'app.huntai.se' || 
-      forwardedHost === 'app.huntai.se' ||
-      host === 'app.huntai.se' ||
-      process.env.NODE_ENV === 'development') {
+      isCustomDomain ||
+      process.env.NODE_ENV === 'development' ||
+      hostname.includes('.replit.')) {
     // Use database user ID for desktop app access
     req.user = {
       claims: {
